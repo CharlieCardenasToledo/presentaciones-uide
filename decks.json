@@ -118,6 +118,11 @@
         "n": 4,
         "slug": "hci-semana-04",
         "tema": "Leyes de Fitts y Hick-Hyman, experimentos controlados, tamaño de efecto y validez"
+      },
+      {
+        "n": 6,
+        "slug": "hci-semana-06",
+        "tema": "Interacción multimodal y natural: voz, gestos, tacto, háptica y combinación de modalidades"
       }
     ]
   },

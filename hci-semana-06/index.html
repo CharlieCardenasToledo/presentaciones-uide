@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LTI_05U_IHC · Semana 6: Interacción Hombre Computadora</title>
+    <script>
+      // El modo público se distingue en la pestaña del navegador.
+      if (new URLSearchParams(location.search).get("mode") === "audience") {
+        document.title = "LTI_05U_IHC · Semana 6: Interacción Hombre Computadora" + " (pantalla del público)";
+      }
+    </script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { height: 100%; background: #0a0a0a; overflow: hidden; }
+      hyperframes-slideshow { display: block; position: relative; width: 100vw; height: 100vh; }
+      hyperframes-player { position: absolute; inset: 0; }
+    </style>
+    <script src="../vendor/hyperframes-player.global.js"></script>
+    <script src="../vendor/hyperframes-slideshow.global.js"></script>
+  </head>
+  <body>
+    <hyperframes-slideshow tabindex="0" notes-storage-key="hci-semana-06">
+      <hyperframes-player interactive src="composition/index.html"></hyperframes-player>
+      <script type="application/hyperframes-slideshow+json">
+{
+  "slides": [
+    {
+      "sceneId": "portada",
+      "startTime": 0,
+      "endTime": 3.5,
+      "notes": "Abrir con una pregunta sin teoría: la última vez que le hablaron a su celular, cuántas veces tuvieron que repetirlo y por qué. Anotar dos o tres respuestas. La clase de hoy trata de lo que cada forma de dar una orden hace bien y mal, de cómo elegir según el contexto y de qué debe hacer un sistema cuando no entiende. Hoy se entrega PE-2.1 al terminar la clase."
+    },
+    {
+      "sceneId": "ruta",
+      "startTime": 3.5,
+      "endTime": 7,
+      "notes": "Presentar la ruta en un minuto. Primero un caso cotidiano, la receta con las manos mojadas. Luego lo que permite y lo que falla en cada modalidad, con dos ejemplos a fondo: la pantalla táctil y el retraso. Después cómo se compara con cuatro criterios y se decide con una matriz. Por último, cómo se combinan dos modalidades en una orden y qué hace el sistema cuando algo sale mal. La práctica de hoy, PE-2.1, es una prueba de concepto en una página web que ya corre."
+    },
+    {
+      "sceneId": "caso",
+      "startTime": 7,
+      "endTime": 13.5,
+      "notes": "Paula cocina con las manos llenas de masa y quiere avanzar la receta del celular. Antes de avanzar, preguntar qué modalidad usarían ustedes. Primer avance: toca la pantalla con el dorso de la mano y no pasa nada; el toque necesita dedos limpios y precisos. Segundo avance: le habla y el extractor hace que el celular entienda otra cosa; la voz sufre con el ruido. Tercer avance: en el autobús la voz tampoco sirve, porque los demás escucharían el mensaje. La misma persona, el mismo celular, tres contextos, tres modalidades distintas. Fuente: Wickens y Carswell (2006), sobre voz frente a control manual.",
+      "fragments": [
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "sceneId": "modalidades",
+      "startTime": 13.5,
+      "endTime": 21,
+      "notes": "Cinco modalidades, cada una con una fortaleza y un límite. Primer avance, la pantalla táctil: responde donde se toca, pero el dedo tapa el objetivo. Segundo avance, la voz: libera las manos, pero el ruido la confunde; es buena para órdenes categóricas como izquierda o derecha y mala para valores continuos como un poco más a la izquierda. Tercer avance, la mirada: apunta sin manos, pero los ojos son sensores y señalar con ellos exige fijaciones deliberadas. Cuarto avance, el cerebro-computador: control sin músculos, pero señales débiles si no es invasivo y cirugía si lo es. Ninguna gana en todo. Fuentes: MacKenzie (2013), capítulos 2 y 3; Wickens y Carswell (2006), sección 6.6; Maiseli et al. (2023).",
+      "fragments": [
+        15.5,
+        16.5,
+        17.5,
+        18.5,
+        19.5
+      ]
+    },
+    {
+      "sceneId": "dedo",
+      "startTime": 21,
+      "endTime": 27.5,
+      "notes": "Un ejemplo a fondo de límite y de reparación. Primer avance: en una pantalla táctil, tres botones juntos de un cajero. Segundo avance: el dedo tapa el botón y el contacto forma un área, no un punto; MacKenzie lo llama el problema del dedo gordo. Preguntar cuál botón apretó la persona. Tercer avance: una animación desplazada sobre el dedo muestra cuál está tentativamente elegido, y la persona puede deslizar a otro botón antes de soltar; se llama selección al levantar el dedo. Cierre: el error no fue de la persona; el diseño no tuvo en cuenta cómo es un dedo. Fuente: MacKenzie (2013), sección 3.7, p. 107.",
+      "fragments": [
+        23,
+        24,
+        25,
+        26
+      ]
+    },
+    {
+      "sceneId": "voz",
+      "startTime": 27.5,
+      "endTime": 34,
+      "notes": "La voz tiene un perfil muy claro. Primer avance: es buena para información simbólica o verbal y para órdenes categóricas, como izquierda y derecha; en un estudio de entrada de texto en el celular se midieron 18 palabras por minuto sentado. Segundo avance: es mala para información continua, como un poco más a la izquierda; y baja a 13 palabras por minuto caminando. Tercer avance: es valiosa cuando los ojos y sobre todo las manos están ocupados, pero problemática cuando hay mucha actividad verbal cerca, porque el reconocedor se confunde. Preguntar dónde usarían voz y dónde no. Fuentes: MacKenzie (2013), p. 42; Wickens y Carswell (2006), pp. 138 y 139.",
+      "fragments": [
+        29.5,
+        30.5,
+        31.5,
+        32.5
+      ]
+    },
+    {
+      "sceneId": "criterios",
+      "startTime": 34,
+      "endTime": 41.5,
+      "notes": "Elegir no es cuestión de gusto: se compara con criterios. Primer avance, precisión: cuánto se equivoca la modalidad. Segundo avance, carga física: el esfuerzo del cuerpo; los músculos de la mano y los dedos están muy representados frente a los del codo y el hombro, y un gesto en el aire con el brazo extendido carga justo los de menor representación; además, aunque una tarea se haga rápido y sin errores, la fatiga y la incomodidad importan. Tercer avance, privacidad: cuánto queda expuesto; hablar en voz alta revela lo que dices. Cuarto avance, latencia: el retraso entre la acción y la respuesta, que veremos con datos. Los criterios pesan distinto según el contexto. Fuentes: MacKenzie (2013), pp. 39 y 131; Wickens y Carswell (2006); Maiseli et al. (2023), p. 8.",
+      "fragments": [
+        36,
+        37,
+        38,
+        39,
+        40
+      ]
+    },
+    {
+      "sceneId": "latencia",
+      "startTime": 41.5,
+      "endTime": 48,
+      "notes": "Un dato concreto. MacKenzie y Ware introdujeron latencia de forma sistemática en una tarea simple de apuntar y seleccionar. Primer avance: la tarea y las dos medidas, tiempo de movimiento y tasa de error. Segundo avance: con 75 milisegundos de retraso, el tiempo subió 16 por ciento y los errores 36 por ciento. Tercer avance: con 225 milisegundos, el tiempo subió 64 por ciento y los errores 214 por ciento. Cuarto mensaje, en la figura: una modalidad que sigue un gesto en el espacio sufre más con el retraso. Preguntar qué pasaría con un gesto en el aire si la pantalla responde un cuarto de segundo tarde. Fuente: MacKenzie (2013), sección 3.2.3, p. 84.",
+      "fragments": [
+        43.5,
+        44.5,
+        45.5,
+        46.5
+      ]
+    },
+    {
+      "sceneId": "matriz",
+      "startTime": 48,
+      "endTime": 55.5,
+      "notes": "La matriz junta los cuatro criterios. Contexto: un conductor que quiere cambiar la canción en una avenida con tráfico. Primer avance, la pantalla táctil: precisión baja porque hay que mirar, se descarta. Segundo avance, la voz: libera manos y ojos, pero el motor la ensucia; queda de respaldo. Tercer avance, el botón del volante: se encuentra sin mirar. Cuarto avance, la decisión: el criterio que más pesó fue que los ojos y las manos ya están ocupados. La razón es la teoría de recursos múltiples: dos tareas simultáneas se hacen mejor si usan recursos separados. Es la estructura de TA-2.1, con tres contextos que se dan. Fuente: Wickens y Carswell (2006), sección 7.2.3, p. 141.",
+      "fragments": [
+        50,
+        51,
+        52,
+        53,
+        54
+      ]
+    },
+    {
+      "sceneId": "multimodal",
+      "startTime": 55.5,
+      "endTime": 63,
+      "notes": "Una interacción multimodal acepta la misma orden por más de un canal. Primer avance: la acción es lo único que importa. Segundo avance: la voz o el texto pasan por una función que los interpreta; el reconocimiento de voz del navegador entrega texto y de ahí en adelante la función es la misma; ese reconocimiento no está en los libros del curso y se usa solo como herramienta. Tercer avance: el toque del botón produce la acción directamente. Cuarto avance: el sistema confirma por varios canales a la vez. Una sola lógica ejecuta la acción. La teoría de recursos múltiples respalda combinar canales: dos tareas simultáneas se hacen mejor con recursos separados, como respuesta vocal y manual. Es el diseño de PE-2.1. Fuente: Wickens y Carswell (2006), p. 141.",
+      "fragments": [
+        57.5,
+        58.5,
+        59.5,
+        60.5,
+        61.5
+      ]
+    },
+    {
+      "sceneId": "errores",
+      "startTime": 63,
+      "endTime": 69.5,
+      "notes": "Un sistema multimodal se equivoca; la pregunta es qué hace entonces. Primer avance: si se entendió, se ejecuta y se confirma nombrando la acción, no solo diciendo listo. Segundo avance: si es ambigua, porque coincide con dos acciones, no se ejecuta nada y se pregunta cuál se quiso decir. Tercer avance: si no se reconoció, se explica qué órdenes sí entiende, sin culpar a la persona. MacKenzie observa que muchos errores que se atribuyen al usuario son errores inducidos por el diseño. Preguntar qué mensaje mostrarían ustedes ante frase desconocida. Es la sección de errores de PE-2.1. Fuente: MacKenzie (2013), sección 3.8, p. 116.",
+      "fragments": [
+        65,
+        66,
+        67,
+        68
+      ]
+    },
+    {
+      "sceneId": "retro",
+      "startTime": 69.5,
+      "endTime": 76,
+      "notes": "La confirmación cierra el ciclo. Wickens y Carswell dicen que una retroalimentación clara, saliente e inmediata, como una luz visible o un clic auditivo o táctil, remedia en parte los problemas de respuestas poco discriminables. Primer avance, el canal visual: un mensaje que nombra la acción ejecutada. Segundo avance, el canal sonoro: un pitido corto. Tercer avance, el canal háptico: una vibración de unos 60 milisegundos si el dispositivo la tiene. Dos canales como mínimo: si uno falla, el otro compensa. Es la sección de retroalimentación de PE-2.1. Fuente: Wickens y Carswell (2006), sección 6.8, p. 139.",
+      "fragments": [
+        71.5,
+        72.5,
+        73.5,
+        74.5
+      ]
+    },
+    {
+      "sceneId": "actividades",
+      "startTime": 76,
+      "endTime": 79.5,
+      "notes": "Las consignas completas, las plantillas y las rúbricas están en Canvas. PE-2.1 vale 2,25 puntos, es individual y se entrega al terminar la clase de hoy, martes 1 de diciembre a las 18:00. Parten del archivo multimodal_inicio.html, que ya corre: completan el mapa de órdenes, los mensajes de error y la confirmación, y registran diez intentos con su tasa de error. TA-2.1 vale 2,25 puntos y cierra el domingo 6 de diciembre a las 23:59: una matriz de cuatro modalidades en tres contextos, con evidencia de las lecturas. Recordar abrir la página de partida en Chrome o Edge y permitir el micrófono si usan voz."
+    },
+    {
+      "sceneId": "cierre",
+      "startTime": 79.5,
+      "endTime": 83,
+      "notes": "Cerrar volviendo a la pregunta del inicio: ahora saben por qué un celular entiende mal en una cocina con ruido y qué cambiar en el diseño. Pedir que escriban en una frase una situación donde la voz sería mala y otra donde sería buena. Recordar abrir multimodal_inicio.html para empezar PE-2.1."
+    }
+  ],
+  "slideSequences": []
+}
+    </script>
+    </hyperframes-slideshow>
+  </body>
+</html>
