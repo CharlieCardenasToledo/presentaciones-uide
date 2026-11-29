@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LTI_05A_INS · Semana 6: Ingeniería del Software</title>
+    <script>
+      // El modo público se distingue en la pestaña del navegador.
+      if (new URLSearchParams(location.search).get("mode") === "audience") {
+        document.title = "LTI_05A_INS · Semana 6: Ingeniería del Software" + " (pantalla del público)";
+      }
+    </script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { height: 100%; background: #0a0a0a; overflow: hidden; }
+      hyperframes-slideshow { display: block; position: relative; width: 100vw; height: 100vh; }
+      hyperframes-player { position: absolute; inset: 0; }
+    </style>
+    <script src="../vendor/hyperframes-player.global.js"></script>
+    <script src="../vendor/hyperframes-slideshow.global.js"></script>
+  </head>
+  <body>
+    <hyperframes-slideshow tabindex="0" notes-storage-key="ins-semana-06">
+      <hyperframes-player interactive src="composition/index.html"></hyperframes-player>
+      <script type="application/hyperframes-slideshow+json">
+{
+  "slides": [
+    {
+      "sceneId": "portada",
+      "startTime": 0,
+      "endTime": 3.5,
+      "notes": "Abrir con una pregunta sin definir nada: si le piden a su grupo que el sistema sea rápido y fácil de usar, cuántas formas distintas de entenderlo habría. Anotar dos o tres respuestas. La clase de hoy trata de escribir lo que el sistema debe hacer de forma que todos entiendan lo mismo, de decidir dónde termina y de dejar por escrito las decisiones de arquitectura."
+    },
+    {
+      "sceneId": "ruta",
+      "startTime": 3.5,
+      "endTime": 7,
+      "notes": "Presentar la ruta en un minuto. Se parte de lo que el sistema debe hacer y de lo que debe cumplir. Luego cómo se escribe de forma medible, el proceso de cuatro actividades y la plantilla estructurada. Después el modelo de contexto: dónde termina el sistema. Por último, el registro de decisiones y la elección entre monolito modular y microservicios. El ejemplo resuelto de toda la clase es la app de reservas de canchas de un municipio; el Marketplace Agrícola queda para las actividades."
+    },
+    {
+      "sceneId": "funcional-no-funcional",
+      "startTime": 7,
+      "endTime": 12.5,
+      "notes": "Dos grupos de requisitos. Primer avance, los funcionales: enunciados de los servicios que el sistema debe proveer, de cómo reacciona a entradas particulares y de cómo se comporta en situaciones específicas; en la app de reservas, el jugador reserva una cancha libre. Segundo avance, los no funcionales: limitaciones sobre los servicios o funciones, como restricciones de tiempo, del proceso de desarrollo o impuestas por estándares, y suelen aplicarse al sistema como un todo; en la app, la lista de horarios carga en menos de 3 segundos. Sommerville dice que los usuarios pueden trabajar alrededor de una función que no cubre todo, pero que si falla un no funcional crítico, todo el sistema puede volverse inútil. Preguntar cuál de las dos clases olvidan más los equipos. Fuente: Sommerville (2011), capítulo 4, sección 4.1.",
+      "fragments": [
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "sceneId": "tipos-rnf",
+      "startTime": 12.5,
+      "endTime": 19,
+      "notes": "Sommerville agrupa los no funcionales según su origen. Primer avance, del producto: especifican o restringen el comportamiento del software, como el rendimiento, la fiabilidad, la seguridad o la usabilidad. Segundo avance, de la organización: se derivan de políticas y procedimientos del cliente o del desarrollador, por ejemplo el lenguaje de programación o el entorno de operación. Tercer avance, externos: vienen de factores ajenos al sistema y a su desarrollo, como regulación, legislación o requisitos éticos; por ejemplo la protección de datos personales. Pedir que clasifiquen tres requisitos que digan ustedes. Fuente: Sommerville (2011), sección 4.1.2.",
+      "fragments": [
+        14.5,
+        15.5,
+        16.5,
+        17.5
+      ]
+    },
+    {
+      "sceneId": "vago-medible",
+      "startTime": 19,
+      "endTime": 25.5,
+      "notes": "Un problema común: los clientes piden los no funcionales como metas generales, como facilidad de uso o rapidez de respuesta. Sommerville explica que dejan espacio para la interpretación y la disputa una vez entregado el sistema. Antes de avanzar, preguntar qué entenderían tres personas distintas por rápida y fácil. Primer avance, la rapidez se mide con tiempo de respuesta por evento, con una cifra y con unas condiciones. Segundo avance, la facilidad de uso se mide con tiempo de capacitación y con errores. Tercer avance, la prueba que se escribiría para cada una. Un requisito es verificable cuando se puede escribir un conjunto de pruebas que demuestre que el sistema lo cumple. Las cifras son un ejemplo de cómo se escribe, no las que debe usar cada equipo. Es la sección de métricas de GA-2.1. Fuente: Sommerville (2011), secciones 4.1.2 y 4.6.",
+      "fragments": [
+        21,
+        22,
+        23,
+        24
+      ]
+    },
+    {
+      "sceneId": "espiral",
+      "startTime": 25.5,
+      "endTime": 33,
+      "notes": "El proceso de ingeniería de requisitos tiene cuatro actividades de alto nivel. Primer avance, el estudio de factibilidad: si el sistema contribuye a los objetivos, si se puede con el presupuesto, el plazo y la tecnología, y si se integra con otros sistemas. Segundo avance, adquisición y análisis: descubrir, clasificar y organizar, priorizar y negociar; la negociación existe porque los participantes entran en conflicto. Tercer avance, especificación: escribir los requisitos del usuario y del sistema en un documento. Cuarto avance, validación, y el ciclo: en la práctica es iterativo y las actividades se entrelazan en una espiral; el documento gana detalle en cada vuelta. Por qué validar: arreglar un error de requisitos tarde cuesta mucho más que un error de código. Fuente: Sommerville (2011), capítulo 4, secciones 4.4 a 4.6.",
+      "fragments": [
+        27.5,
+        28.5,
+        29.5,
+        30.5,
+        31.5
+      ]
+    },
+    {
+      "sceneId": "plantilla",
+      "startTime": 33,
+      "endTime": 38.5,
+      "notes": "Dos niveles y dos formas de escribir. Los requisitos del usuario se escriben en lenguaje natural, sin jerga; los del sistema añaden detalle. Primer avance, el lenguaje natural: expresivo, intuitivo y universal, pero puede ser vago y ambiguo; se recomienda un formato estándar con razón y fuente, distinguir obligatorio de deseable con el verbo, y evitar la jerga. Segundo avance, el lenguaje natural estructurado: una plantilla con un campo por aspecto, que conserva la expresividad y asegura uniformidad; los campos de condición previa y efecto posterior obligan a pensar en lo que el lenguaje natural suele omitir. El ejemplo de la plantilla es una cancelación de reserva. Es la sección de la plantilla estructurada de GA-2.1. Fuente: Sommerville (2011), sección 4.3.",
+      "fragments": [
+        35,
+        36,
+        37
+      ]
+    },
+    {
+      "sceneId": "contexto",
+      "startTime": 38.5,
+      "endTime": 42,
+      "notes": "Cambio de tema: hasta aquí qué debe hacer el sistema; ahora, dónde termina. Preguntar si el cobro con tarjeta de una app lo hace la app o un banco. Esa duda es decidir la frontera del sistema. Fuente: Sommerville (2011), capítulo 5, sección 5.1."
+    },
+    {
+      "sceneId": "modelo-contexto",
+      "startTime": 42,
+      "endTime": 48.5,
+      "notes": "Un modelo de contexto muestra cómo se ubica el sistema en su entorno con respecto a otros sistemas y procesos, y ayuda a definir sus fronteras. Primer avance: la frontera encierra lo que construimos. Segundo avance: los actores usan el sistema desde fuera. Tercer avance, los sistemas externos prestan servicios, como cobrar y avisar, y cada flecha lleva el dato que viaja. Sommerville advierte que la frontera no es un juicio libre de valor: factores sociales y organizacionales pueden determinar dónde se coloca. Un modelo de contexto no muestra el tipo de relación, por eso se usa junto con otros modelos. Preguntar qué costo tiene depender de la pasarela de pagos: si no está disponible, ese cobro tampoco. Es la base de PE-2.1, que se entrega hoy al terminar la clase. Fuente: Sommerville (2011), sección 5.1.",
+      "fragments": [
+        44,
+        45,
+        46,
+        47
+      ]
+    },
+    {
+      "sceneId": "adr-seccion",
+      "startTime": 48.5,
+      "endTime": 52,
+      "notes": "Cambio de tema: una decisión de arquitectura que no se escribe se olvida. Preguntar quién recuerda por qué su grupo eligió una herramienta hace dos meses. Fuente: Pressman y Maxim (2020), sobre el registro de decisiones arquitectónicas."
+    },
+    {
+      "sceneId": "adr",
+      "startTime": 52,
+      "endTime": 60.5,
+      "notes": "Un registro ligero de decisión arquitectónica tiene cinco partes, y el estado suma una más a la lectura. Revelar una por avance y preguntar qué esperan encontrar en cada una. Título, que nombra la decisión; estado, que dice si es propuesto, aceptado o rechazado; contexto, con supuestos y restricciones; decisión, la resolución en una o dos frases; consecuencias, con lo que se gana y lo que cuesta. Decir con claridad que un ADR que solo enumera ventajas no sirve para decidir. Cuando cambian las condiciones, un nuevo ADR reemplaza al anterior y el anterior queda con estado reemplazado. Es la estructura de TA-2.1. Fuente: Pressman y Maxim (2020).",
+      "fragments": [
+        54,
+        55,
+        56,
+        57,
+        58,
+        59
+      ]
+    },
+    {
+      "sceneId": "monolito",
+      "startTime": 60.5,
+      "endTime": 67,
+      "notes": "La decisión de la semana. Primer avance: un monolito modular es un solo programa con módulos que no se mezclan, un solo despliegue y una sola base de datos. Sommerville recomienda normalmente un monolito para el prototipo y quizá para la primera versión: al experimentar es más fácil con un solo programa, sin identificar servicios ni administrar muchas bases de datos. Segundo avance: con datos de uso reales se ve qué cambia más y qué necesita escalar; Sommerville recomienda microservicios cuando distintas partes deben actualizarse en momentos diferentes o cuando hay que escalar una parte aunque las demás no cambien. Tercer avance: solo el módulo que lo pide pasa a servicio propio, y la decisión queda en un ADR. El DevOps Handbook agrega que los monolitos no son malos por naturaleza y suelen ser la mejor opción al inicio. Es el primer ADR de TA-2.1. Fuente: Sommerville (2020), capítulos 5 y 6; Kim et al. (2016).",
+      "fragments": [
+        62.5,
+        63.5,
+        64.5,
+        65.5
+      ]
+    },
+    {
+      "sceneId": "contextos",
+      "startTime": 67,
+      "endTime": 73.5,
+      "notes": "Para poder separar después, los módulos deben dibujarse bien desde el inicio. Los contextos delimitados, idea que el DevOps Handbook toma de Eric Evans, dicen que un desarrollador debe poder entender y modificar un servicio sin conocer el interior de los demás. Primer avance: cada módulo es dueño de sus datos. Segundo avance: los módulos se comunican por una interfaz y no leen las tablas de otro. Tercer avance: no comparten estructuras de datos ni esquemas de base de datos. Aclarar que los libros del curso no desarrollan el diseño guiado por el dominio completo; aquí se usa solo esta idea. Es la lista de contextos delimitados de TA-2.1. Fuente: Kim et al. (2016), capítulo 7.",
+      "fragments": [
+        69,
+        70,
+        71,
+        72
+      ]
+    },
+    {
+      "sceneId": "actividades",
+      "startTime": 73.5,
+      "endTime": 77,
+      "notes": "Las consignas completas, las plantillas y las rúbricas están en Canvas. PE-2.1 vale 2 puntos, es individual y se entrega al terminar la clase de hoy, lunes 30 de noviembre a las 17:00. GA-2.1 vale 1 punto y TA-2.1 vale 2 puntos; las dos cierran el domingo 6 de diciembre a las 23:59. El módulo 4 del curso ASU Inclusive Mindset se completa aparte, con su quiz, y su resultado se suma a la nota de TA-2.1. Las tres son sobre el Marketplace Agrícola. Para PE-2.1 conviene abrir draw.io desde ya."
+    },
+    {
+      "sceneId": "cierre",
+      "startTime": 77,
+      "endTime": 80.5,
+      "notes": "Cerrar volviendo a la pregunta del inicio: ahora saben cómo convertir una frase vaga en un requisito que se prueba, cómo marcar la frontera de un sistema y cómo dejar por escrito una decisión con sus costos. Pedir que escriban en una frase un requisito no funcional de su proyecto con una cifra. Recordar que PE-2.1 se entrega hoy al terminar la clase."
+    }
+  ],
+  "slideSequences": []
+}
+    </script>
+    </hyperframes-slideshow>
+  </body>
+</html>

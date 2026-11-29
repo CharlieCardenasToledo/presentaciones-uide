@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Semana 6 · Requisitos, contexto y ADR</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      :root {
+        /* Colores tomados del logotipo UIDE: vino #910048 y dorado #E8A920. Sin degradados. */
+        --paper: #ffffff; --ink: #1f1a1d; --muted: #5a5257; --wine: #910048; --wine-deep: #6d0036; --gold: #e8a920;
+        --teal: #0c6b62; --teal-soft: #e3f2f0; --amber: #7a5200; --amber-soft: #fcefc9; --card: #ffffff; --line: #e2dcdf; --tint: #f6f1f3;
+      }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--paper); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: system-ui, sans-serif; color: var(--ink); }
+      .slide { position: absolute; inset: 0; }
+      .frame { position: absolute; inset: 0; padding: 92px 120px 150px; display: flex; flex-direction: column; justify-content: center; opacity: 0; background: var(--paper); }
+      .frame::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 22px; background: var(--wine); }
+      .frame::after { content: ""; position: absolute; left: 22px; top: 0; bottom: 0; width: 8px; background: var(--gold); }
+      .dark .frame { background: var(--wine); color: #fff; }
+      .dark .frame::before { background: var(--gold); }
+      .dark .frame::after { display: none; }
+      .logo { position: absolute; top: 44px; right: 96px; height: 92px; width: auto; }
+      .dark .logo { top: 0; right: 96px; height: 150px; padding: 26px 30px 22px; background: #fff; border-radius: 0 0 18px 18px; box-sizing: border-box; }
+      .num { position: absolute; bottom: 52px; left: 120px; font-size: 26px; letter-spacing: 0.14em; color: var(--muted); font-variant-numeric: tabular-nums; }
+      .dark .num { color: #f1d3e0; }
+      .course { font-size: 34px; font-weight: 600; color: var(--gold); margin-bottom: 30px; }
+      .claim { font-family: ui-serif, serif; font-weight: 700; font-size: 74px; line-height: 1.08; letter-spacing: -0.015em; max-width: 1480px; margin-bottom: 44px; }
+      .claim.long { font-size: 62px; max-width: 1640px; }
+      .claim.xl { font-size: 96px; max-width: 1500px; }
+      .lead { font-size: 48px; line-height: 1.25; color: #ffffff; max-width: 1400px; }
+      .lead.dark-ink { color: var(--muted); margin-top: -14px; margin-bottom: 40px; }
+      .byline { font-size: 32px; color: #f6dfe9; margin-top: 70px; }
+      .source { font-size: 30px; color: var(--muted); margin-top: 34px; }
+      .punch { font-family: ui-serif, serif; font-size: 56px; font-weight: 700; color: var(--wine); margin-top: 44px; }
+      .punch.soft { color: var(--ink); font-size: 46px; margin-top: 18px; }
+      .punch.good { color: var(--teal); }
+
+      .steps { list-style: none; display: grid; gap: 18px; max-width: 1500px; }
+      .steps li { display: flex; align-items: center; gap: 30px; font-size: 46px; background: var(--tint); border-radius: 18px; padding: 18px 30px; }
+      .steps b { flex: none; width: 72px; height: 72px; border-radius: 50%; background: var(--wine); color: #fff; display: grid; place-items: center; font-size: 40px; }
+
+      .cards { display: grid; gap: 30px; }
+      .cards.three { grid-template-columns: repeat(3, 1fr); }
+      .cards.two { grid-template-columns: repeat(2, 1fr); }
+      .cards.four { grid-template-columns: repeat(4, 1fr); }
+      .cards.grid2 { grid-template-columns: repeat(2, 1fr); gap: 26px; }
+      .cards.tight { margin-top: 30px; }
+      .card { background: var(--tint); border-radius: 22px; padding: 36px 40px; display: flex; flex-direction: column; gap: 14px; }
+      .card strong { font-size: 48px; line-height: 1.12; font-weight: 800; }
+      .card em { font-style: normal; font-size: 40px; line-height: 1.2; color: var(--muted); }
+      .card .tag, .panel .tag { align-self: flex-start; font-size: 34px; font-weight: 600; color: var(--wine); }
+      .card.file strong { font-family: ui-monospace, monospace; font-size: 46px; }
+      .card.empty, .card.warn { background: var(--amber-soft); }
+      .card.warn strong { color: var(--amber); }
+      .card.pill { align-items: center; text-align: center; padding: 30px 20px; }
+      .card.pill b { width: 68px; height: 68px; border-radius: 50%; background: var(--wine); color: #fff; display: grid; place-items: center; font-size: 38px; }
+      .cards.tall .card { min-height: 300px; }
+      .verdict { margin-top: auto; padding: 14px 18px; border-radius: 12px; background: #fbe3a6; color: var(--amber) !important; font-weight: 700; }
+      .verdict.good { background: #cfe9e5; color: var(--teal) !important; }
+
+      table.data { border-collapse: collapse; width: 100%; background: var(--tint); border-radius: 20px; overflow: hidden; }
+      table.data th { text-align: left; font-size: 30px; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; background: var(--wine-deep); padding: 20px 28px; }
+      table.data td { font-size: 42px; padding: 22px 28px; border-top: 3px solid #ffffff; font-variant-numeric: tabular-nums; }
+      table.data.matrix td { font-size: 40px; padding: 24px 28px; }
+      table.data.matrix b { color: var(--wine); }
+      .chips { display: flex; gap: 22px; margin-top: 36px; flex-wrap: wrap; }
+      .chip { font-size: 40px; font-weight: 700; padding: 16px 28px; border-radius: 999px; background: var(--amber-soft); color: var(--amber); }
+
+      .split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+      .panel { background: var(--tint); border-radius: 22px; padding: 30px 34px; display: flex; flex-direction: column; gap: 18px; }
+      .panel.good { background: var(--teal-soft); }
+      .panel.good .tag { color: var(--teal); }
+      .box { font-size: 40px; padding: 18px 24px; border-radius: 14px; background: #ffffff; }
+      .box i { font-style: normal; color: var(--amber); font-weight: 700; }
+      .box.strong { background: var(--teal); color: #fff; font-weight: 700; }
+      .box.new { background: var(--teal-soft); color: var(--teal); font-weight: 700; }
+      .schema { font-family: ui-monospace, monospace; font-size: 44px; font-weight: 700; padding: 26px 32px; border-radius: 18px; background: var(--tint); }
+      .schema.main { font-size: 50px; background: var(--wine-deep); color: #fff; }
+      .schema.small { font-size: 40px; background: #ffffff; }
+      .schema u { text-decoration-thickness: 5px; text-underline-offset: 8px; }
+
+      .layers { display: grid; gap: 22px; max-width: 1500px; }
+      .layer { display: flex; align-items: baseline; gap: 34px; padding: 30px 38px; border-radius: 20px; background: var(--wine); color: #fff; }
+      .layer.mid { background: #7f003f; margin-left: 70px; }
+      .layer.low { background: var(--wine-deep); margin-left: 140px; }
+      .layer strong { font-size: 50px; flex: none; width: 430px; }
+      .layer em { font-style: normal; font-size: 40px; color: #ffffff; }
+
+      .timeline { display: grid; gap: 14px; }
+      .timeline .row { display: grid; grid-template-columns: 170px 560px 1fr; align-items: center; gap: 30px; background: var(--tint); border-radius: 16px; padding: 14px 28px; }
+      .timeline b { font-family: ui-serif, serif; font-size: 52px; color: var(--wine); font-variant-numeric: tabular-nums; }
+      .timeline strong { font-size: 42px; }
+      .timeline em { font-style: normal; font-size: 40px; color: var(--muted); }
+
+      iframe.fig { flex: none; width: 1560px; height: 720px; border: 0; background: transparent; align-self: center; margin-top: -24px; }
+
+      /* Transiciones solo al presentar en vivo: el reproductor salta entre
+         puntos de la línea de tiempo y el navegador suaviza el cambio. */
+      html.live .frame { transition: opacity 0.45s ease; }
+      html.live [data-in], html.live [data-f] { transition: opacity 0.5s ease, transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: calc(var(--i, 0) * 70ms); }
+      html.live [data-hl] { transition: background-color 0.4s ease, color 0.4s ease; }
+    </style>
+  </head>
+  <body>
+    <script type="application/hyperframes-slideshow+json">
+{
+  "slides": [
+    {
+      "sceneId": "portada",
+      "startTime": 0,
+      "endTime": 3.5,
+      "notes": "Abrir con una pregunta sin definir nada: si le piden a su grupo que el sistema sea rápido y fácil de usar, cuántas formas distintas de entenderlo habría. Anotar dos o tres respuestas. La clase de hoy trata de escribir lo que el sistema debe hacer de forma que todos entiendan lo mismo, de decidir dónde termina y de dejar por escrito las decisiones de arquitectura."
+    },
+    {
+      "sceneId": "ruta",
+      "startTime": 3.5,
+      "endTime": 7,
+      "notes": "Presentar la ruta en un minuto. Se parte de lo que el sistema debe hacer y de lo que debe cumplir. Luego cómo se escribe de forma medible, el proceso de cuatro actividades y la plantilla estructurada. Después el modelo de contexto: dónde termina el sistema. Por último, el registro de decisiones y la elección entre monolito modular y microservicios. El ejemplo resuelto de toda la clase es la app de reservas de canchas de un municipio; el Marketplace Agrícola queda para las actividades."
+    },
+    {
+      "sceneId": "funcional-no-funcional",
+      "startTime": 7,
+      "endTime": 12.5,
+      "notes": "Dos grupos de requisitos. Primer avance, los funcionales: enunciados de los servicios que el sistema debe proveer, de cómo reacciona a entradas particulares y de cómo se comporta en situaciones específicas; en la app de reservas, el jugador reserva una cancha libre. Segundo avance, los no funcionales: limitaciones sobre los servicios o funciones, como restricciones de tiempo, del proceso de desarrollo o impuestas por estándares, y suelen aplicarse al sistema como un todo; en la app, la lista de horarios carga en menos de 3 segundos. Sommerville dice que los usuarios pueden trabajar alrededor de una función que no cubre todo, pero que si falla un no funcional crítico, todo el sistema puede volverse inútil. Preguntar cuál de las dos clases olvidan más los equipos. Fuente: Sommerville (2011), capítulo 4, sección 4.1.",
+      "fragments": [
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "sceneId": "tipos-rnf",
+      "startTime": 12.5,
+      "endTime": 19,
+      "notes": "Sommerville agrupa los no funcionales según su origen. Primer avance, del producto: especifican o restringen el comportamiento del software, como el rendimiento, la fiabilidad, la seguridad o la usabilidad. Segundo avance, de la organización: se derivan de políticas y procedimientos del cliente o del desarrollador, por ejemplo el lenguaje de programación o el entorno de operación. Tercer avance, externos: vienen de factores ajenos al sistema y a su desarrollo, como regulación, legislación o requisitos éticos; por ejemplo la protección de datos personales. Pedir que clasifiquen tres requisitos que digan ustedes. Fuente: Sommerville (2011), sección 4.1.2.",
+      "fragments": [
+        14.5,
+        15.5,
+        16.5,
+        17.5
+      ]
+    },
+    {
+      "sceneId": "vago-medible",
+      "startTime": 19,
+      "endTime": 25.5,
+      "notes": "Un problema común: los clientes piden los no funcionales como metas generales, como facilidad de uso o rapidez de respuesta. Sommerville explica que dejan espacio para la interpretación y la disputa una vez entregado el sistema. Antes de avanzar, preguntar qué entenderían tres personas distintas por rápida y fácil. Primer avance, la rapidez se mide con tiempo de respuesta por evento, con una cifra y con unas condiciones. Segundo avance, la facilidad de uso se mide con tiempo de capacitación y con errores. Tercer avance, la prueba que se escribiría para cada una. Un requisito es verificable cuando se puede escribir un conjunto de pruebas que demuestre que el sistema lo cumple. Las cifras son un ejemplo de cómo se escribe, no las que debe usar cada equipo. Es la sección de métricas de GA-2.1. Fuente: Sommerville (2011), secciones 4.1.2 y 4.6.",
+      "fragments": [
+        21,
+        22,
+        23,
+        24
+      ]
+    },
+    {
+      "sceneId": "espiral",
+      "startTime": 25.5,
+      "endTime": 33,
+      "notes": "El proceso de ingeniería de requisitos tiene cuatro actividades de alto nivel. Primer avance, el estudio de factibilidad: si el sistema contribuye a los objetivos, si se puede con el presupuesto, el plazo y la tecnología, y si se integra con otros sistemas. Segundo avance, adquisición y análisis: descubrir, clasificar y organizar, priorizar y negociar; la negociación existe porque los participantes entran en conflicto. Tercer avance, especificación: escribir los requisitos del usuario y del sistema en un documento. Cuarto avance, validación, y el ciclo: en la práctica es iterativo y las actividades se entrelazan en una espiral; el documento gana detalle en cada vuelta. Por qué validar: arreglar un error de requisitos tarde cuesta mucho más que un error de código. Fuente: Sommerville (2011), capítulo 4, secciones 4.4 a 4.6.",
+      "fragments": [
+        27.5,
+        28.5,
+        29.5,
+        30.5,
+        31.5
+      ]
+    },
+    {
+      "sceneId": "plantilla",
+      "startTime": 33,
+      "endTime": 38.5,
+      "notes": "Dos niveles y dos formas de escribir. Los requisitos del usuario se escriben en lenguaje natural, sin jerga; los del sistema añaden detalle. Primer avance, el lenguaje natural: expresivo, intuitivo y universal, pero puede ser vago y ambiguo; se recomienda un formato estándar con razón y fuente, distinguir obligatorio de deseable con el verbo, y evitar la jerga. Segundo avance, el lenguaje natural estructurado: una plantilla con un campo por aspecto, que conserva la expresividad y asegura uniformidad; los campos de condición previa y efecto posterior obligan a pensar en lo que el lenguaje natural suele omitir. El ejemplo de la plantilla es una cancelación de reserva. Es la sección de la plantilla estructurada de GA-2.1. Fuente: Sommerville (2011), sección 4.3.",
+      "fragments": [
+        35,
+        36,
+        37
+      ]
+    },
+    {
+      "sceneId": "contexto",
+      "startTime": 38.5,
+      "endTime": 42,
+      "notes": "Cambio de tema: hasta aquí qué debe hacer el sistema; ahora, dónde termina. Preguntar si el cobro con tarjeta de una app lo hace la app o un banco. Esa duda es decidir la frontera del sistema. Fuente: Sommerville (2011), capítulo 5, sección 5.1."
+    },
+    {
+      "sceneId": "modelo-contexto",
+      "startTime": 42,
+      "endTime": 48.5,
+      "notes": "Un modelo de contexto muestra cómo se ubica el sistema en su entorno con respecto a otros sistemas y procesos, y ayuda a definir sus fronteras. Primer avance: la frontera encierra lo que construimos. Segundo avance: los actores usan el sistema desde fuera. Tercer avance, los sistemas externos prestan servicios, como cobrar y avisar, y cada flecha lleva el dato que viaja. Sommerville advierte que la frontera no es un juicio libre de valor: factores sociales y organizacionales pueden determinar dónde se coloca. Un modelo de contexto no muestra el tipo de relación, por eso se usa junto con otros modelos. Preguntar qué costo tiene depender de la pasarela de pagos: si no está disponible, ese cobro tampoco. Es la base de PE-2.1, que se entrega hoy al terminar la clase. Fuente: Sommerville (2011), sección 5.1.",
+      "fragments": [
+        44,
+        45,
+        46,
+        47
+      ]
+    },
+    {
+      "sceneId": "adr-seccion",
+      "startTime": 48.5,
+      "endTime": 52,
+      "notes": "Cambio de tema: una decisión de arquitectura que no se escribe se olvida. Preguntar quién recuerda por qué su grupo eligió una herramienta hace dos meses. Fuente: Pressman y Maxim (2020), sobre el registro de decisiones arquitectónicas."
+    },
+    {
+      "sceneId": "adr",
+      "startTime": 52,
+      "endTime": 60.5,
+      "notes": "Un registro ligero de decisión arquitectónica tiene cinco partes, y el estado suma una más a la lectura. Revelar una por avance y preguntar qué esperan encontrar en cada una. Título, que nombra la decisión; estado, que dice si es propuesto, aceptado o rechazado; contexto, con supuestos y restricciones; decisión, la resolución en una o dos frases; consecuencias, con lo que se gana y lo que cuesta. Decir con claridad que un ADR que solo enumera ventajas no sirve para decidir. Cuando cambian las condiciones, un nuevo ADR reemplaza al anterior y el anterior queda con estado reemplazado. Es la estructura de TA-2.1. Fuente: Pressman y Maxim (2020).",
+      "fragments": [
+        54,
+        55,
+        56,
+        57,
+        58,
+        59
+      ]
+    },
+    {
+      "sceneId": "monolito",
+      "startTime": 60.5,
+      "endTime": 67,
+      "notes": "La decisión de la semana. Primer avance: un monolito modular es un solo programa con módulos que no se mezclan, un solo despliegue y una sola base de datos. Sommerville recomienda normalmente un monolito para el prototipo y quizá para la primera versión: al experimentar es más fácil con un solo programa, sin identificar servicios ni administrar muchas bases de datos. Segundo avance: con datos de uso reales se ve qué cambia más y qué necesita escalar; Sommerville recomienda microservicios cuando distintas partes deben actualizarse en momentos diferentes o cuando hay que escalar una parte aunque las demás no cambien. Tercer avance: solo el módulo que lo pide pasa a servicio propio, y la decisión queda en un ADR. El DevOps Handbook agrega que los monolitos no son malos por naturaleza y suelen ser la mejor opción al inicio. Es el primer ADR de TA-2.1. Fuente: Sommerville (2020), capítulos 5 y 6; Kim et al. (2016).",
+      "fragments": [
+        62.5,
+        63.5,
+        64.5,
+        65.5
+      ]
+    },
+    {
+      "sceneId": "contextos",
+      "startTime": 67,
+      "endTime": 73.5,
+      "notes": "Para poder separar después, los módulos deben dibujarse bien desde el inicio. Los contextos delimitados, idea que el DevOps Handbook toma de Eric Evans, dicen que un desarrollador debe poder entender y modificar un servicio sin conocer el interior de los demás. Primer avance: cada módulo es dueño de sus datos. Segundo avance: los módulos se comunican por una interfaz y no leen las tablas de otro. Tercer avance: no comparten estructuras de datos ni esquemas de base de datos. Aclarar que los libros del curso no desarrollan el diseño guiado por el dominio completo; aquí se usa solo esta idea. Es la lista de contextos delimitados de TA-2.1. Fuente: Kim et al. (2016), capítulo 7.",
+      "fragments": [
+        69,
+        70,
+        71,
+        72
+      ]
+    },
+    {
+      "sceneId": "actividades",
+      "startTime": 73.5,
+      "endTime": 77,
+      "notes": "Las consignas completas, las plantillas y las rúbricas están en Canvas. PE-2.1 vale 2 puntos, es individual y se entrega al terminar la clase de hoy, lunes 30 de noviembre a las 17:00. GA-2.1 vale 1 punto y TA-2.1 vale 2 puntos; las dos cierran el domingo 6 de diciembre a las 23:59. El módulo 4 del curso ASU Inclusive Mindset se completa aparte, con su quiz, y su resultado se suma a la nota de TA-2.1. Las tres son sobre el Marketplace Agrícola. Para PE-2.1 conviene abrir draw.io desde ya."
+    },
+    {
+      "sceneId": "cierre",
+      "startTime": 77,
+      "endTime": 80.5,
+      "notes": "Cerrar volviendo a la pregunta del inicio: ahora saben cómo convertir una frase vaga en un requisito que se prueba, cómo marcar la frontera de un sistema y cómo dejar por escrito una decisión con sus costos. Pedir que escriban en una frase un requisito no funcional de su proyecto con una cifra. Recordar que PE-2.1 se entrega hoy al terminar la clase."
+    }
+  ],
+  "slideSequences": []
+}
+    </script>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="80.5" data-width="1920" data-height="1080">
+
+      <section id="portada" class="clip slide dark" data-start="0" data-duration="3.5" data-track-index="0" data-label="Portada" data-frags="0">
+        <div class="frame" id="portada-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">01 / 15</span>
+      <p class="course" data-in="0" style="--i:0">LTI_05A_INS · Semana 6</p>
+      <h1 class="claim xl" data-in="1" style="--i:1">Un buen requisito se puede probar y una buena decisión se puede revisar</h1>
+      <p class="lead" data-in="2" style="--i:2">Requisitos, modelo de contexto y ADR</p>
+      <p class="byline" data-in="3" style="--i:3">Ingeniería del Software · Charlie Cárdenas Toledo</p>
+        </div>
+      </section>
+
+      <section id="ruta" class="clip slide" data-start="3.5" data-duration="3.5" data-track-index="0" data-label="Ruta de la clase" data-frags="0">
+        <div class="frame" id="ruta-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">02 / 15</span>
+      <h1 class="claim" data-in="0" style="--i:0">La clase va de lo que el sistema debe hacer a cómo se organiza</h1>
+      <ol class="steps">
+        <li data-in="1" style="--i:1"><b>1</b><span>Requisitos funcionales y no funcionales</span></li>
+        <li data-in="2" style="--i:2"><b>2</b><span>De una meta a una métrica que se puede probar</span></li>
+        <li data-in="3" style="--i:3"><b>3</b><span>El proceso y la plantilla para especificar</span></li>
+        <li data-in="4" style="--i:4"><b>4</b><span>Modelo de contexto: dónde termina el sistema</span></li>
+        <li data-in="5" style="--i:5"><b>5</b><span>ADR, monolito modular y microservicios</span></li>
+      </ol>
+        </div>
+      </section>
+
+      <section id="funcional-no-funcional" class="clip slide" data-start="7" data-duration="5.5" data-track-index="0" data-label="Funcional y no funcional" data-frags="2">
+        <div class="frame" id="funcional-no-funcional-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">03 / 15</span>
+      <h1 class="claim" data-in="0" style="--i:0">Lo funcional dice qué hace el sistema; lo no funcional, qué tan bien</h1>
+      <div class="cards two tall">
+        <div class="card" data-f="1"><span class="tag">Funcional</span><strong>Un servicio que el sistema ofrece</strong><em>El jugador reserva una cancha libre en un horario</em></div>
+        <div class="card" data-f="2"><span class="tag">No funcional</span><strong>Una limitación sobre ese servicio</strong><em>La lista de horarios carga en menos de 3 segundos</em></div>
+      </div>
+        </div>
+      </section>
+
+      <section id="tipos-rnf" class="clip slide" data-start="12.5" data-duration="6.5" data-track-index="0" data-label="Tres tipos de no funcional" data-frags="3">
+        <div class="frame" id="tipos-rnf-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">04 / 15</span>
+      <h1 class="claim" data-in="0" style="--i:0">Un no funcional puede venir del producto, de la organización o de fuera</h1>
+      <div class="cards three tall">
+        <div class="card" data-f="1"><span class="tag">Del producto</span><strong>Rendimiento, seguridad, usabilidad</strong><em>El 95 % de las consultas responde en menos de 2 segundos</em></div>
+        <div class="card" data-f="2"><span class="tag">De la organización</span><strong>Políticas y procesos</strong><em>El sistema se desarrolla en un lenguaje que el equipo ya domina</em></div>
+        <div class="card" data-f="3"><span class="tag">Externo</span><strong>Ley, regulación, ética</strong><em>Los datos personales se tratan según la ley de protección de datos</em></div>
+      </div>
+        </div>
+      </section>
+
+      <section id="vago-medible" class="clip slide" data-start="19" data-duration="6.5" data-track-index="0" data-label="De la meta a la métrica" data-frags="3">
+        <div class="frame" id="vago-medible-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">05 / 15</span>
+      <h1 class="claim" data-in="0" style="--i:0">Una cifra convierte un deseo en algo que se puede probar</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/vago-medible/vago-medible.html?embed" title="Un requisito vago, una pantalla rápida y fácil de usar, se reescribe con dos métricas, tiempo de respuesta y tiempo y errores de uso, y cada una con su prueba." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="espiral" class="clip slide" data-start="25.5" data-duration="7.5" data-track-index="0" data-label="Cuatro actividades" data-frags="4">
+        <div class="frame" id="espiral-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">06 / 15</span>
+      <h1 class="claim" data-in="0" style="--i:0">Los requisitos se descubren, se escriben y se validan en vueltas</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/espiral-requisitos/espiral-requisitos.html?embed" title="Cuatro actividades, estudio de factibilidad, adquisición y análisis, especificación y validación, que forman un ciclo y producen el documento de requisitos del sistema." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="plantilla" class="clip slide" data-start="33" data-duration="5.5" data-track-index="0" data-label="Lenguaje natural y plantilla" data-frags="2">
+        <div class="frame" id="plantilla-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">07 / 15</span>
+      <h1 class="claim" data-in="0" style="--i:0">La plantilla obliga a pensar en lo que la frase libre omite</h1>
+      <div class="split">
+        <div class="panel" data-f="1"><span class="tag">Lenguaje natural</span><div class="box">El sistema permitirá al jugador cancelar una reserva.</div><div class="box">Razón: liberar la cancha para otras personas.</div><div class="box">Fuente: entrevista con el administrador.</div></div>
+        <div class="panel good" data-f="2"><span class="tag">Plantilla estructurada</span><div class="box">Entrada: código de la reserva</div><div class="box">Condición previa: faltan más de 24 horas</div><div class="box new">Efecto posterior: el horario vuelve a estar libre</div></div>
+      </div>
+        </div>
+      </section>
+
+      <section id="contexto" class="clip slide dark" data-start="38.5" data-duration="3.5" data-track-index="0" data-label="Contexto" data-frags="0">
+        <div class="frame" id="contexto-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">08 / 15</span>
+      <h1 class="claim xl" data-in="0" style="--i:0">Antes de diseñar hay que decidir dónde termina el sistema</h1>
+      <p class="lead" data-in="1" style="--i:1">El modelo de contexto muestra qué queda dentro y con quién intercambia datos</p>
+        </div>
+      </section>
+
+      <section id="modelo-contexto" class="clip slide" data-start="42" data-duration="6.5" data-track-index="0" data-label="Modelo de contexto" data-frags="3">
+        <div class="frame" id="modelo-contexto-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">09 / 15</span>
+      <h1 class="claim" data-in="0" style="--i:0">El contexto muestra al sistema, a quien lo usa y a quien le presta servicios</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/contexto-reservas/contexto-reservas.html?embed" title="Una app de reservas dentro de una frontera punteada, con dos actores a la izquierda y dos sistemas externos a la derecha, cada flecha con el dato que viaja." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="adr-seccion" class="clip slide dark" data-start="48.5" data-duration="3.5" data-track-index="0" data-label="Decisiones" data-frags="0">
+        <div class="frame" id="adr-seccion-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">10 / 15</span>
+      <h1 class="claim xl" data-in="0" style="--i:0">Una decisión que no se escribe se olvida</h1>
+      <p class="lead" data-in="1" style="--i:1">Un ADR deja la razón por escrito, con lo que se gana y lo que se pierde</p>
+        </div>
+      </section>
+
+      <section id="adr" class="clip slide" data-start="52" data-duration="8.5" data-track-index="0" data-label="Partes de un ADR" data-frags="5">
+        <div class="frame" id="adr-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">11 / 15</span>
+      <h1 class="claim" data-in="0" style="--i:0">Un ADR dice qué se decidió, por qué y a qué costo</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="5" src="figuras/adr-partes/adr-partes.html?embed" title="Un registro de decisión de la app de reservas con seis filas, título, estado, contexto, decisión, consecuencias a favor y consecuencias en contra." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="monolito" class="clip slide" data-start="60.5" data-duration="6.5" data-track-index="0" data-label="Monolito modular o servicios" data-frags="3">
+        <div class="frame" id="monolito-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">12 / 15</span>
+      <h1 class="claim" data-in="0" style="--i:0">Se empieza modular y se separa lo que los datos de uso piden</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/monolito-servicio/monolito-servicio.html?embed" title="Un monolito modular con cuatro módulos y una sola base de datos; con datos de uso real el módulo de pagos pasa a un servicio propio con su base de datos." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="contextos" class="clip slide" data-start="67" data-duration="6.5" data-track-index="0" data-label="Contextos delimitados" data-frags="3">
+        <div class="frame" id="contextos-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">13 / 15</span>
+      <h1 class="claim" data-in="0" style="--i:0">Cada módulo es dueño de sus datos y se ofrece por una interfaz</h1>
+      <div class="cards three tall">
+        <div class="card" data-f="1"><span class="tag">Dueño de sus datos</span><strong>Reservas, Pagos, Avisos</strong><em>Cada módulo guarda y cambia solo lo suyo</em></div>
+        <div class="card" data-f="2"><span class="tag">Una interfaz</span><strong>Cobrar un monto</strong><em>Reservas le pide a Pagos cobrar; no lee sus tablas</em></div>
+        <div class="card" data-f="3"><span class="tag">Sin compartir esquemas</span><strong>Separar es posible</strong><em>Si Pagos crece, se puede llevar a un servicio propio</em></div>
+      </div>
+        </div>
+      </section>
+
+      <section id="actividades" class="clip slide" data-start="73.5" data-duration="3.5" data-track-index="0" data-label="Actividades" data-frags="0">
+        <div class="frame" id="actividades-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">14 / 15</span>
+      <h1 class="claim" data-in="0" style="--i:0">Tres actividades son sobre el Marketplace Agrícola</h1>
+      <div class="cards three tall">
+        <div class="card" data-in="1" style="--i:1"><span class="tag">PE-2.1 · 2 puntos</span><strong>Modelo de contexto</strong><em>Diagrama en draw.io y lista de dentro y fuera, hoy en clase</em></div>
+        <div class="card" data-in="2" style="--i:2"><span class="tag">TA-2.1 · 2 puntos</span><strong>ADR del proyecto</strong><em>Dos ADR y los contextos delimitados, más el módulo 4 de ASU</em></div>
+        <div class="card" data-in="3" style="--i:3"><span class="tag">GA-2.1 · 1 punto</span><strong>Requisitos del sistema</strong><em>Tres funcionales, tres no funcionales y una plantilla</em></div>
+      </div>
+        </div>
+      </section>
+
+      <section id="cierre" class="clip slide dark" data-start="77" data-duration="3.5" data-track-index="0" data-label="Cierre" data-frags="0">
+        <div class="frame" id="cierre-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">15 / 15</span>
+      <h1 class="claim xl" data-in="0" style="--i:0">Si se puede probar, delimitar y registrar, hay menos discusiones después</h1>
+      <p class="lead" data-in="1" style="--i:1">Las actividades usan el Marketplace Agrícola de tu equipo</p>
+      <p class="byline" data-in="2" style="--i:2">Fuentes: Sommerville (2011, 2020) · Pressman y Maxim (2020) · Kim et al. (2016)</p>
+        </div>
+      </section>
+    </div>
+    <script>
+      // Con el motor de HyperFrames (check, Studio) el registro ya existe.
+      // Al presentar, el reproductor mueve esta línea de tiempo directamente.
+      const engineHosted = Object.prototype.hasOwnProperty.call(window, "__timelines");
+      window.__timelines = window.__timelines || {};
+      if (!engineHosted) document.documentElement.classList.add("live");
+
+      // Las figuras incrustadas reenvían las flechas aquí: se les quita el foco y se entrega la tecla
+      // al documento donde el reproductor la escucha, para que las flechas siempre controlen el deck.
+      window.addEventListener("message", (ev) => {
+        const m = ev.data;
+        if (!m || m.type !== "deck-key") return;
+        let w = window;
+        for (;;) {
+          try { if (w.document.activeElement && w.document.activeElement !== w.document.body) w.document.activeElement.blur(); } catch (e) {}
+          if (w === w.parent) break;
+          w = w.parent;
+        }
+        try { w.focus(); w.document.dispatchEvent(new KeyboardEvent("keydown", { key: m.key, bubbles: true, cancelable: true })); } catch (e) {}
+      });
+
+      // El reproductor retrocede de diapositiva en diapositiva. Se reemplaza prev() del controlador para
+      // que teclado, botón y deslizamiento deshagan un avance a la vez: de un avance al anterior y,
+      // desde el primero, al último avance de la diapositiva previa.
+      (function installStepBack() {
+        let w = window, host = null;
+        for (;;) {
+          try { host = w.document.querySelector("hyperframes-slideshow"); } catch (e) {}
+          if (host || w === w.parent) break;
+          w = w.parent;
+        }
+        if (!host) return;
+        const patch = () => {
+          const c = host.controller;
+          if (!c) return false;
+          if (c.__stepBack) return true;
+          c.__stepBack = true;
+          const original = c.prev.bind(c);
+          c.prev = () => {
+            const f = c.frame;
+            if (c.stack.length > 1) return original();
+            if (f.fragmentIndex > 0) c.resumeSlide(f.slideIndex, f.fragmentIndex - 1);
+            else if (f.slideIndex > 0) {
+              const p = f.slideIndex - 1, n = c.show.slides[p].fragments.length;
+              c.resumeSlide(p, n > 0 ? n - 1 : -1);
+            }
+          };
+          return true;
+        };
+        setInterval(patch, 300);
+        patch();
+      })();
+
+      const ENTER = 2;
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 80.5 }, 0);
+
+      const figSyncs = [];
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      slides.forEach((slide, index) => {
+        const start = Number(slide.dataset.start);
+        const end = start + Number(slide.dataset.duration);
+        const frame = slide.querySelector(".frame");
+        tl.set(frame, { opacity: 1 }, start);
+        if (index < slides.length - 1) tl.set(frame, { opacity: 0 }, end);
+
+        slide.querySelectorAll("[data-in]").forEach((el) => {
+          const i = Number(el.dataset.in);
+          tl.fromTo(el, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, start + 0.12 + i * 0.07);
+        });
+        slide.querySelectorAll("[data-f]").forEach((el) => {
+          const hold = start + ENTER + Number(el.dataset.f);
+          tl.fromTo(el, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, hold - 0.6);
+        });
+        slide.querySelectorAll("iframe[data-fig]").forEach((el) => {
+          // La figura corre en su propio documento: en vivo anima sola hacia el estado pedido;
+          // con el motor (check, Studio) sigue la línea de tiempo cuadro a cuadro.
+          // El estado se calcula desde el tiempo de la línea de tiempo, así responde igual
+          // al avanzar, al retroceder y al saltar entre diapositivas.
+          const steps = Number(el.dataset.fig);
+          let sent = -1;
+          const wanted = () => {
+            const t = tl.time();
+            let u = 0;
+            for (let step = 1; step <= steps; step++) u += Math.min(1, Math.max(0, (t - (start + ENTER + step - 0.6)) / 0.6));
+            return engineHosted ? u / steps : Math.round(u) / steps;
+          };
+          const send = (force) => {
+            const value = wanted();
+            if (!el.contentWindow || (!force && value === sent)) return;
+            sent = value;
+            el.contentWindow.postMessage({ type: "fig", mode: engineHosted ? "set" : "go", value }, "*");
+          };
+          figSyncs.push(send);
+          el.addEventListener("load", () => send(true));
+        });
+        slide.querySelectorAll("[data-hl]").forEach((el) => {
+          const hold = start + ENTER + Number(el.dataset.hl);
+          tl.to(el, { backgroundColor: "#fbe3a6", color: "#5c3d00", duration: 0.4 }, hold - 0.5);
+        });
+      });
+
+      tl.eventCallback("onUpdate", () => figSyncs.forEach((sync) => sync()));
+      // En vivo el reproductor puede mover la línea de tiempo sin emitir eventos: se revisa en cada tic de GSAP.
+      if (!engineHosted) gsap.ticker.add(() => figSyncs.forEach((sync) => sync()));
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

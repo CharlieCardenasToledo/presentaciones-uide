@@ -85,6 +85,11 @@
         "n": 4,
         "slug": "ins-semana-04",
         "tema": "Scrum y Kanban, refinamiento del backlog, Git, integración continua y cultura DevOps"
+      },
+      {
+        "n": 6,
+        "slug": "ins-semana-06",
+        "tema": "Requisitos, modelo de contexto, ADR y monolito modular frente a microservicios"
       }
     ]
   },
