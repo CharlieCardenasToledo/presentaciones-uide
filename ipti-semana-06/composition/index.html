@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Semana 6 · Firmware, Secure Boot y Zero Trust</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      :root {
+        /* Colores tomados del logotipo UIDE: vino #910048 y dorado #E8A920. Sin degradados. */
+        --paper: #ffffff; --ink: #1f1a1d; --muted: #5a5257; --wine: #910048; --wine-deep: #6d0036; --gold: #e8a920;
+        --teal: #0c6b62; --teal-soft: #e3f2f0; --amber: #7a5200; --amber-soft: #fcefc9; --card: #ffffff; --line: #e2dcdf; --tint: #f6f1f3;
+      }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--paper); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: system-ui, sans-serif; color: var(--ink); }
+      .slide { position: absolute; inset: 0; }
+      .frame { position: absolute; inset: 0; padding: 92px 120px 150px; display: flex; flex-direction: column; justify-content: center; opacity: 0; background: var(--paper); }
+      .frame::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 22px; background: var(--wine); }
+      .frame::after { content: ""; position: absolute; left: 22px; top: 0; bottom: 0; width: 8px; background: var(--gold); }
+      .dark .frame { background: var(--wine); color: #fff; }
+      .dark .frame::before { background: var(--gold); }
+      .dark .frame::after { display: none; }
+      .logo { position: absolute; top: 44px; right: 96px; height: 92px; width: auto; }
+      .dark .logo { top: 0; right: 96px; height: 150px; padding: 26px 30px 22px; background: #fff; border-radius: 0 0 18px 18px; box-sizing: border-box; }
+      .num { position: absolute; bottom: 52px; left: 120px; font-size: 26px; letter-spacing: 0.14em; color: var(--muted); font-variant-numeric: tabular-nums; }
+      .dark .num { color: #f1d3e0; }
+      .course { font-size: 34px; font-weight: 600; color: var(--gold); margin-bottom: 30px; }
+      .claim { font-family: ui-serif, serif; font-weight: 700; font-size: 74px; line-height: 1.08; letter-spacing: -0.015em; max-width: 1480px; margin-bottom: 44px; }
+      .claim.long { font-size: 62px; max-width: 1640px; }
+      .claim.xl { font-size: 96px; max-width: 1500px; }
+      .lead { font-size: 48px; line-height: 1.25; color: #ffffff; max-width: 1400px; }
+      .lead.dark-ink { color: var(--muted); margin-top: -14px; margin-bottom: 40px; }
+      .byline { font-size: 32px; color: #f6dfe9; margin-top: 70px; }
+      .source { font-size: 30px; color: var(--muted); margin-top: 34px; }
+      .punch { font-family: ui-serif, serif; font-size: 56px; font-weight: 700; color: var(--wine); margin-top: 44px; }
+      .punch.soft { color: var(--ink); font-size: 46px; margin-top: 18px; }
+      .punch.good { color: var(--teal); }
+
+      .steps { list-style: none; display: grid; gap: 18px; max-width: 1500px; }
+      .steps li { display: flex; align-items: center; gap: 30px; font-size: 46px; background: var(--tint); border-radius: 18px; padding: 18px 30px; }
+      .steps b { flex: none; width: 72px; height: 72px; border-radius: 50%; background: var(--wine); color: #fff; display: grid; place-items: center; font-size: 40px; }
+
+      .cards { display: grid; gap: 30px; }
+      .cards.three { grid-template-columns: repeat(3, 1fr); }
+      .cards.two { grid-template-columns: repeat(2, 1fr); }
+      .cards.four { grid-template-columns: repeat(4, 1fr); }
+      .cards.grid2 { grid-template-columns: repeat(2, 1fr); gap: 26px; }
+      .cards.tight { margin-top: 30px; }
+      .card { background: var(--tint); border-radius: 22px; padding: 36px 40px; display: flex; flex-direction: column; gap: 14px; }
+      .card strong { font-size: 48px; line-height: 1.12; font-weight: 800; }
+      .card em { font-style: normal; font-size: 40px; line-height: 1.2; color: var(--muted); }
+      .card .tag, .panel .tag { align-self: flex-start; font-size: 34px; font-weight: 600; color: var(--wine); }
+      .card.file strong { font-family: ui-monospace, monospace; font-size: 46px; }
+      .card.empty, .card.warn { background: var(--amber-soft); }
+      .card.warn strong { color: var(--amber); }
+      .card.pill { align-items: center; text-align: center; padding: 30px 20px; }
+      .card.pill b { width: 68px; height: 68px; border-radius: 50%; background: var(--wine); color: #fff; display: grid; place-items: center; font-size: 38px; }
+      .cards.tall .card { min-height: 300px; }
+      .verdict { margin-top: auto; padding: 14px 18px; border-radius: 12px; background: #fbe3a6; color: var(--amber) !important; font-weight: 700; }
+      .verdict.good { background: #cfe9e5; color: var(--teal) !important; }
+
+      table.data { border-collapse: collapse; width: 100%; background: var(--tint); border-radius: 20px; overflow: hidden; }
+      table.data th { text-align: left; font-size: 30px; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; background: var(--wine-deep); padding: 20px 28px; }
+      table.data td { font-size: 42px; padding: 22px 28px; border-top: 3px solid #ffffff; font-variant-numeric: tabular-nums; }
+      table.data.matrix td { font-size: 40px; padding: 24px 28px; }
+      table.data.matrix b { color: var(--wine); }
+      .chips { display: flex; gap: 22px; margin-top: 36px; flex-wrap: wrap; }
+      .chip { font-size: 40px; font-weight: 700; padding: 16px 28px; border-radius: 999px; background: var(--amber-soft); color: var(--amber); }
+
+      .split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+      .panel { background: var(--tint); border-radius: 22px; padding: 30px 34px; display: flex; flex-direction: column; gap: 18px; }
+      .panel.good { background: var(--teal-soft); }
+      .panel.good .tag { color: var(--teal); }
+      .box { font-size: 40px; padding: 18px 24px; border-radius: 14px; background: #ffffff; }
+      .box i { font-style: normal; color: var(--amber); font-weight: 700; }
+      .box.strong { background: var(--teal); color: #fff; font-weight: 700; }
+      .box.new { background: var(--teal-soft); color: var(--teal); font-weight: 700; }
+      .schema { font-family: ui-monospace, monospace; font-size: 44px; font-weight: 700; padding: 26px 32px; border-radius: 18px; background: var(--tint); }
+      .schema.main { font-size: 50px; background: var(--wine-deep); color: #fff; }
+      .schema.small { font-size: 40px; background: #ffffff; }
+      .schema u { text-decoration-thickness: 5px; text-underline-offset: 8px; }
+
+      .layers { display: grid; gap: 22px; max-width: 1500px; }
+      .layer { display: flex; align-items: baseline; gap: 34px; padding: 30px 38px; border-radius: 20px; background: var(--wine); color: #fff; }
+      .layer.mid { background: #7f003f; margin-left: 70px; }
+      .layer.low { background: var(--wine-deep); margin-left: 140px; }
+      .layer strong { font-size: 50px; flex: none; width: 430px; }
+      .layer em { font-style: normal; font-size: 40px; color: #ffffff; }
+
+      .timeline { display: grid; gap: 14px; }
+      .timeline .row { display: grid; grid-template-columns: 170px 560px 1fr; align-items: center; gap: 30px; background: var(--tint); border-radius: 16px; padding: 14px 28px; }
+      .timeline b { font-family: ui-serif, serif; font-size: 52px; color: var(--wine); font-variant-numeric: tabular-nums; }
+      .timeline strong { font-size: 42px; }
+      .timeline em { font-style: normal; font-size: 40px; color: var(--muted); }
+
+      iframe.fig { flex: none; width: 1560px; height: 720px; border: 0; background: transparent; align-self: center; margin-top: -24px; }
+
+      /* Transiciones solo al presentar en vivo: el reproductor salta entre
+         puntos de la línea de tiempo y el navegador suaviza el cambio. */
+      html.live .frame { transition: opacity 0.45s ease; }
+      html.live [data-in], html.live [data-f] { transition: opacity 0.5s ease, transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: calc(var(--i, 0) * 70ms); }
+      html.live [data-hl] { transition: background-color 0.4s ease, color 0.4s ease; }
+    </style>
+  </head>
+  <body>
+    <script type="application/hyperframes-slideshow+json">
+{
+  "slides": [
+    {
+      "sceneId": "portada",
+      "startTime": 0,
+      "endTime": 3.5,
+      "notes": "Abrir con una pregunta sin teoría: la última vez que su celular o su laptop les pidió una actualización de firmware o de BIOS, ¿la instalaron o la pospusieron? Anotar dos o tres respuestas. La clase trata de una capa que casi nadie mira y que se ejecuta antes que el sistema operativo y antes que cualquier antivirus."
+    },
+    {
+      "sceneId": "ruta",
+      "startTime": 3.5,
+      "endTime": 7,
+      "notes": "Presentar la ruta en un minuto. Primero un caso concreto, la tarjeta de red de repuesto. Luego qué es el firmware y dónde está. Después la ruta de arranque con Secure Boot y los tres puntos de ataque. Después los tres principios del NIST con sus raíces de confianza. Por último Zero Trust para decidir un acceso. La clase termina con las actividades de la semana."
+    },
+    {
+      "sceneId": "caso",
+      "startTime": 7,
+      "endTime": 13.5,
+      "notes": "El servidor de Matrícula y Pagos dejó de reconocer una tarjeta de red. Antes de avanzar, preguntar qué creen ustedes que podría salir mal con una tarjeta comprada en una tienda en línea. Primer avance: la tarjeta de repuesto funcionó a la primera y nadie notó nada. Segundo avance: un mes después el servidor envía datos a una dirección desconocida. Tercer avance: el sistema operativo está actualizado y el antivirus no reporta nada. Dejar la pregunta abierta: ¿dónde está el problema?",
+      "fragments": [
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "sceneId": "firmware",
+      "startTime": 13.5,
+      "endTime": 20,
+      "notes": "Responder el caso: la tarjeta tiene su propio programa interno, su firmware. Primer avance: arriba corre el sistema operativo con su antivirus. Segundo avance: debajo hay varios dispositivos, y el NIST señala que no solo el BIOS tiene firmware: también los controladores de almacenamiento y de red, las GPU y los procesadores de servicio, todos con privilegios altos. Tercer avance: el sistema operativo confía en lo que le entregan. Cuarto momento: si el firmware de una tarjeta se altera, el antivirus no lo ve porque corre por debajo.",
+      "fragments": [
+        15.5,
+        16.5,
+        17.5,
+        18.5
+      ]
+    },
+    {
+      "sceneId": "uefi",
+      "startTime": 20,
+      "endTime": 26.5,
+      "notes": "Ledin explica que UEFI es un estándar de 2007 que cumple las funciones del BIOS y agrega mejoras. Primer avance: en el BIOS clásico el firmware lee el cargador de arranque y le transfiere el control; en ese punto el BIOS deja de estar activo y nada comprueba que el cargador sea legítimo. Segundo avance: UEFI agrega aplicaciones UEFI, como la consola o GRUB, y controladores guardados en memoria flash; todo ese código corre antes del sistema operativo. Tercer avance: Secure Boot valida la firma digital de cada componente antes de permitirle ejecutarse.",
+      "fragments": [
+        22,
+        23,
+        24,
+        25
+      ]
+    },
+    {
+      "sceneId": "arranque",
+      "startTime": 26.5,
+      "endTime": 34,
+      "notes": "Recorrer la ruta paso a paso. Primero corre el firmware UEFI y nadie lo verifica antes, por eso hay que protegerlo con otros mecanismos. Segundo: UEFI verifica la firma de los controladores. Tercero: verifica la firma del cargador de arranque. Cuarto: el cargador carga el sistema operativo. Quinto avance: las tres letras son puntos de ataque, y hay que decir con honestidad que las fuentes explican el mecanismo de verificación pero no enumeran ataques; los tres puntos salen de preguntar qué pasaría si cada eslabón estuviera alterado. Los estudiantes harán esto en PE-S6.",
+      "fragments": [
+        28.5,
+        29.5,
+        30.5,
+        31.5,
+        32.5
+      ]
+    },
+    {
+      "sceneId": "secureboot",
+      "startTime": 34,
+      "endTime": 40.5,
+      "notes": "Secure Boot en tres ideas. Primer avance, qué verifica: la firma digital de los controladores y de los cargadores, con certificados criptográficos. Segundo avance, qué pasa si falla: el componente no se ejecuta y el arranque se detiene. Tercer avance, su límite: Secure Boot depende de la configuración, y si la contraseña de administrador es la de fábrica alguien puede desactivarlo. Ese es el punto A de la ruta. La medida es contraseña propia y registro de cambios.",
+      "fragments": [
+        36,
+        37,
+        38,
+        39
+      ]
+    },
+    {
+      "sceneId": "pdr",
+      "startTime": 40.5,
+      "endTime": 47,
+      "notes": "El NIST SP 800-193 organiza la resiliencia en tres principios. Primer avance, protección: mecanismos que mantienen el firmware íntegro, por ejemplo la autenticidad de las actualizaciones. Segundo avance, detección: notar que cambió respecto de un estado autorizado. Tercer avance, recuperación: volver a un estado íntegro. Analogía: la cerradura protege, la alarma detecta y el plan de emergencia recupera. El documento dice que la protección puede ser imperfecta en algunos dispositivos, y por eso hacen falta los otros dos.",
+      "fragments": [
+        42.5,
+        43.5,
+        44.5,
+        45.5
+      ]
+    },
+    {
+      "sceneId": "raices",
+      "startTime": 47,
+      "endTime": 53.5,
+      "notes": "Para sostener los tres principios el documento define tres raíces de confianza, que son componentes lógicos. RTU, para actualización: autentica las actualizaciones de firmware y los cambios de datos críticos. RTD, para detección: detecta corrupción. RTRec, para recuperación: restaura el firmware cuando se detecta corrupción o cuando lo ordena un administrador. Aclarar que no tienen por qué ser distintos: muchas veces comparten partes del firmware de bajo nivel.",
+      "fragments": [
+        49,
+        50,
+        51,
+        52
+      ]
+    },
+    {
+      "sceneId": "attestation",
+      "startTime": 53.5,
+      "endTime": 59,
+      "notes": "Decir con honestidad el alcance: las fuentes de la semana mencionan la verificación del estado, attestation, solo de forma breve. Primer avance: el TPM es un coprocesador de seguridad que guarda claves y mediciones del estado de la plataforma, y su firmware debe protegerse. Segundo avance: esas mediciones pueden usarse para atestiguar el estado del sistema; la idea es que un dispositivo muestra pruebas de en qué estado está y quien lo recibe decide si le cree. Los detalles de protocolos de attestation no se piden esta semana.",
+      "fragments": [
+        55.5,
+        56.5,
+        57.5
+      ]
+    },
+    {
+      "sceneId": "zerotrust",
+      "startTime": 59,
+      "endTime": 65.5,
+      "notes": "Zero Trust parte de un cambio de supuesto: ya no se confía en un dispositivo por estar dentro de la red. Primer avance, del NIST SP 800-207: la comunicación se asegura sin importar la ubicación y la ubicación por sí sola no implica confianza. Segundo avance: ningún activo es confiable por definición; la organización mide su integridad y postura antes de concederle acceso. Tercer avance: el acceso lo decide una política dinámica que considera el estado del solicitante, incluidas características como las versiones de software instaladas.",
+      "fragments": [
+        61,
+        62,
+        63,
+        64
+      ]
+    },
+    {
+      "sceneId": "decision",
+      "startTime": 65.5,
+      "endTime": 72,
+      "notes": "Volver al servidor de reemplazo con firmware sin verificar. Primer avance: pide acceso a la base de datos de Matrícula y Pagos. Segundo avance: el motor de políticas decide conceder, negar o revocar; el administrador de políticas ejecuta la decisión mediante los puntos de aplicación. Tercer avance: con el firmware sin verificar la postura es incierta. Decisión razonable: negar, o conceder con límites, por ejemplo un entorno aislado. Lo que no cabe es conceder todo por estar en el centro de datos.",
+      "fragments": [
+        67.5,
+        68.5,
+        69.5,
+        70.5
+      ]
+    },
+    {
+      "sceneId": "suministro",
+      "startTime": 72,
+      "endTime": 77.5,
+      "notes": "Decir con claridad el alcance. La cadena de suministro de hardware está casi sin cubrir en las fuentes de la semana. Primer avance, lo que dicen: el SP 800-207 recomienda evaluar a los proveedores considerando sus controles de seguridad, los costos de cambiar de proveedor y la gestión del riesgo de la cadena de suministro. De ahí sale una pregunta práctica: de dónde viene cada pieza y quién respalda su firmware. Segundo avance, lo que no dicen: no hay una lista de ataques a la cadena de suministro, y no la vamos a inventar.",
+      "fragments": [
+        74,
+        75,
+        76
+      ]
+    },
+    {
+      "sceneId": "actividades",
+      "startTime": 77.5,
+      "endTime": 81,
+      "notes": "Las consignas completas, las plantillas y las rúbricas están en Canvas. GA-S6 es un cuestionario de 1 punto con cuatro preguntas de selección y dos cortas, disponible hasta el domingo 6 de diciembre a las 23:59. PE-S6 vale 2,25 puntos, es individual y se entrega al terminar la clase de hoy, miércoles 2 de diciembre a las 18:00: un diagrama en draw.io de la ruta de arranque con tres puntos de ataque. TA-S6 vale 2,25 puntos y se entrega el domingo 6 de diciembre a las 23:59: una nota técnica de una a dos páginas con la decisión de acceso justificada con Zero Trust."
+    }
+  ],
+  "slideSequences": []
+}
+    </script>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="81" data-width="1920" data-height="1080">
+
+      <section id="portada" class="clip slide dark" data-start="0" data-duration="3.5" data-track-index="0" data-label="Portada" data-frags="0">
+        <div class="frame" id="portada-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">01 / 14</span>
+      <p class="course" data-in="0" style="--i:0">PP_08_IPTI · Semana 6</p>
+      <h1 class="claim xl" data-in="1" style="--i:1">Un servidor puede verse sano por fuera y estar comprometido por debajo</h1>
+      <p class="lead" data-in="2" style="--i:2">Firmware, Secure Boot y Zero Trust</p>
+      <p class="byline" data-in="3" style="--i:3">Arquitectura e Integración de Plataformas de TI · Charlie Cárdenas Toledo</p>
+        </div>
+      </section>
+
+      <section id="ruta" class="clip slide" data-start="3.5" data-duration="3.5" data-track-index="0" data-label="Ruta de la clase" data-frags="0">
+        <div class="frame" id="ruta-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">02 / 14</span>
+      <h1 class="claim" data-in="0" style="--i:0">La clase va del caso al firmware, al arranque y a la decisión</h1>
+      <ol class="steps">
+        <li data-in="1" style="--i:1"><b>1</b><span>Un caso: la tarjeta de red de repuesto</span></li>
+        <li data-in="2" style="--i:2"><b>2</b><span>Qué es el firmware y dónde está en un servidor</span></li>
+        <li data-in="3" style="--i:3"><b>3</b><span>La ruta de arranque y Secure Boot</span></li>
+        <li data-in="4" style="--i:4"><b>4</b><span>Proteger, detectar y recuperar, según el NIST</span></li>
+        <li data-in="5" style="--i:5"><b>5</b><span>Zero Trust: decidir un acceso sin confiar por defecto</span></li>
+      </ol>
+        </div>
+      </section>
+
+      <section id="caso" class="clip slide" data-start="7" data-duration="6.5" data-track-index="0" data-label="La tarjeta de repuesto" data-frags="3">
+        <div class="frame" id="caso-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">03 / 14</span>
+      <h1 class="claim" data-in="0" style="--i:0">La tarjeta funcionó a la primera y nadie notó nada</h1>
+      <div class="cards three tall">
+        <div class="card" data-f="1"><span class="tag">Al instalarla</span><strong>Todo funciona</strong><em>Era una tarjeta de repuesto comprada en línea</em></div>
+        <div class="card warn" data-f="2"><span class="tag">Un mes después</span><strong>Salen datos del servidor</strong><em>Van hacia una dirección desconocida</em></div>
+        <div class="card warn" data-f="3"><span class="tag">Pero el antivirus</span><strong>No reporta nada</strong><em>El sistema operativo está al día</em></div>
+      </div>
+        </div>
+      </section>
+
+      <section id="firmware" class="clip slide" data-start="13.5" data-duration="6.5" data-track-index="0" data-label="Firmware en capas" data-frags="3">
+        <div class="frame" id="firmware-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">04 / 14</span>
+      <h1 class="claim" data-in="0" style="--i:0">El firmware vive debajo del sistema operativo, en muchos dispositivos</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/firmware-capas/firmware-capas.html?embed" title="Arriba el sistema operativo con su antivirus. Debajo cinco dispositivos con firmware propio: UEFI o BIOS, tarjeta de red, controlador de almacenamiento, procesador de servicio y TPM. El sistema operativo confía en lo que le entregan; si el firmware de una tarjeta se altera, nada de arriba lo ve." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="uefi" class="clip slide" data-start="20" data-duration="6.5" data-track-index="0" data-label="BIOS y UEFI" data-frags="3">
+        <div class="frame" id="uefi-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">05 / 14</span>
+      <h1 class="claim" data-in="0" style="--i:0">UEFI hace lo del BIOS y agrega una verificación de firmas</h1>
+      <div class="cards three tall">
+        <div class="card warn" data-f="1"><span class="tag">BIOS clásico</span><strong>Ejecuta el cargador</strong><em>Le pasa el control y deja de estar activo; no lo verifica</em></div>
+        <div class="card" data-f="2"><span class="tag">UEFI</span><strong>Más código antes del sistema</strong><em>Aplicaciones, como GRUB, y controladores en memoria flash</em></div>
+        <div class="card" data-f="3"><span class="tag">Secure Boot</span><strong>Valida cada firma</strong><em>Antes de permitir que un componente se ejecute</em></div>
+      </div>
+        </div>
+      </section>
+
+      <section id="arranque" class="clip slide" data-start="26.5" data-duration="7.5" data-track-index="0" data-label="Ruta de arranque" data-frags="4">
+        <div class="frame" id="arranque-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">06 / 14</span>
+      <h1 class="claim" data-in="0" style="--i:0">Cada paso verifica al siguiente, y cada paso es un punto de ataque</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/arranque-cadena/arranque-cadena.html?embed" title="Cuatro pasos en fila: firmware UEFI, controladores, cargador de arranque y sistema operativo, unidos por verificaciones de firma. Tres puntos de ataque marcados A, B y C: Secure Boot desactivado, un controlador alterado y un cargador reemplazado." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="secureboot" class="clip slide" data-start="34" data-duration="6.5" data-track-index="0" data-label="Secure Boot" data-frags="3">
+        <div class="frame" id="secureboot-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">07 / 14</span>
+      <h1 class="claim" data-in="0" style="--i:0">Secure Boot protege el arranque, pero depende de su configuración</h1>
+      <div class="cards three tall">
+        <div class="card" data-f="1"><span class="tag">Qué verifica</span><strong>La firma digital</strong><em>De controladores y cargadores, con certificados criptográficos</em></div>
+        <div class="card" data-f="2"><span class="tag">Si la firma falla</span><strong>El arranque se detiene</strong><em>El componente sin firma válida no se ejecuta</em></div>
+        <div class="card warn" data-f="3"><span class="tag">Su límite</span><strong>Se puede desactivar</strong><em>Con la contraseña de fábrica o sin control de cambios</em></div>
+      </div>
+        </div>
+      </section>
+
+      <section id="pdr" class="clip slide" data-start="40.5" data-duration="6.5" data-track-index="0" data-label="Tres principios" data-frags="3">
+        <div class="frame" id="pdr-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">08 / 14</span>
+      <h1 class="claim" data-in="0" style="--i:0">Proteger, detectar y recuperar: ninguno basta solo</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/pdr-tres/pdr-tres.html?embed" title="Tres columnas: protección con la raíz RTU, detección con la raíz RTD y recuperación con la raíz RTRec, cada una con su idea central." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="raices" class="clip slide" data-start="47" data-duration="6.5" data-track-index="0" data-label="Raíces de confianza" data-frags="3">
+        <div class="frame" id="raices-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">09 / 14</span>
+      <h1 class="claim" data-in="0" style="--i:0">Cada principio descansa en una raíz de confianza</h1>
+      <div class="cards three tall">
+        <div class="card" data-f="1"><span class="tag">RTU</span><strong>Actualización</strong><em>Autentica actualizaciones y cambios de datos críticos</em></div>
+        <div class="card" data-f="2"><span class="tag">RTD</span><strong>Detección</strong><em>Detecta la corrupción del firmware y los datos críticos</em></div>
+        <div class="card" data-f="3"><span class="tag">RTRec</span><strong>Recuperación</strong><em>Restaura el firmware cuando se detecta corrupción</em></div>
+      </div>
+        </div>
+      </section>
+
+      <section id="attestation" class="clip slide" data-start="53.5" data-duration="5.5" data-track-index="0" data-label="Attestation" data-frags="2">
+        <div class="frame" id="attestation-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">10 / 14</span>
+      <h1 class="claim" data-in="0" style="--i:0">Un dispositivo muestra pruebas de su estado y otro decide si le cree</h1>
+      <div class="cards two tall">
+        <div class="card" data-f="1"><span class="tag">El TPM</span><strong>Guarda mediciones</strong><em>Claves y mediciones del estado de la plataforma</em></div>
+        <div class="card" data-f="2"><span class="tag">Quien recibe</span><strong>Decide si le cree</strong><em>Esas mediciones sirven para atestiguar el estado del sistema</em></div>
+      </div>
+        </div>
+      </section>
+
+      <section id="zerotrust" class="clip slide" data-start="59" data-duration="6.5" data-track-index="0" data-label="Principios de Zero Trust" data-frags="3">
+        <div class="frame" id="zerotrust-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">11 / 14</span>
+      <h1 class="claim" data-in="0" style="--i:0">Estar dentro de la red ya no es una razón para confiar</h1>
+      <div class="cards three tall">
+        <div class="card" data-f="1"><span class="tag">Ubicación</span><strong>No implica confianza</strong><em>Un dispositivo del centro de datos se evalúa como cualquier otro</em></div>
+        <div class="card" data-f="2"><span class="tag">Activos</span><strong>Ninguno es confiable por definición</strong><em>Se mide su integridad y su postura antes del acceso</em></div>
+        <div class="card" data-f="3"><span class="tag">Acceso</span><strong>Lo decide una política</strong><em>Dinámica, con el estado del dispositivo como entrada</em></div>
+      </div>
+        </div>
+      </section>
+
+      <section id="decision" class="clip slide" data-start="65.5" data-duration="6.5" data-track-index="0" data-label="Decidir el acceso" data-frags="3">
+        <div class="frame" id="decision-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">12 / 14</span>
+      <h1 class="claim" data-in="0" style="--i:0">Con firmware sin verificar, el acceso se niega o se limita</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/zerotrust-decision/zerotrust-decision.html?embed" title="Un servidor de reemplazo con firmware sin verificar pide acceso. La política de acceso evalúa el estado del dispositivo. Las decisiones posibles son negar, limitar o conceder; para este caso se resalta negar." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="suministro" class="clip slide" data-start="72" data-duration="5.5" data-track-index="0" data-label="Cadena de suministro" data-frags="2">
+        <div class="frame" id="suministro-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">13 / 14</span>
+      <h1 class="claim" data-in="0" style="--i:0">De dónde viene cada pieza también es una pregunta de seguridad</h1>
+      <div class="cards two tall">
+        <div class="card" data-f="1"><span class="tag">Lo que dicen las fuentes</span><strong>Evaluar al proveedor</strong><em>Sus controles de seguridad y la gestión del riesgo de su cadena</em></div>
+        <div class="card warn" data-f="2"><span class="tag">Lo que no dicen</span><strong>Una lista de ataques</strong><em>No la inventamos: queda como pregunta para cada pieza</em></div>
+      </div>
+        </div>
+      </section>
+
+      <section id="actividades" class="clip slide" data-start="77.5" data-duration="3.5" data-track-index="0" data-label="Actividades" data-frags="0">
+        <div class="frame" id="actividades-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">14 / 14</span>
+      <h1 class="claim" data-in="0" style="--i:0">Un cuestionario, un diagrama de arranque y una nota técnica</h1>
+      <div class="cards three tall">
+        <div class="card" data-in="1" style="--i:1"><span class="tag">GA-S6 · 1 punto · dom 6 dic</span><strong>Preguntas sobre firmware</strong><em>Cuatro de selección y dos cortas, en Canvas</em></div>
+        <div class="card" data-in="2" style="--i:2"><span class="tag">PE-S6 · 2,25 puntos · hoy</span><strong>Ruta de arranque UEFI</strong><em>Diagrama en draw.io con tres puntos de ataque y su medida</em></div>
+        <div class="card" data-in="3" style="--i:3"><span class="tag">TA-S6 · 2,25 puntos · dom 6 dic</span><strong>Nota técnica</strong><em>Protección, detección, recuperación y decisión de acceso</em></div>
+      </div>
+        </div>
+      </section>
+    </div>
+    <script>
+      // Con el motor de HyperFrames (check, Studio) el registro ya existe.
+      // Al presentar, el reproductor mueve esta línea de tiempo directamente.
+      const engineHosted = Object.prototype.hasOwnProperty.call(window, "__timelines");
+      window.__timelines = window.__timelines || {};
+      if (!engineHosted) document.documentElement.classList.add("live");
+
+      // Las figuras incrustadas reenvían las flechas aquí: se les quita el foco y se entrega la tecla
+      // al documento donde el reproductor la escucha, para que las flechas siempre controlen el deck.
+      window.addEventListener("message", (ev) => {
+        const m = ev.data;
+        if (!m || m.type !== "deck-key") return;
+        let w = window;
+        for (;;) {
+          try { if (w.document.activeElement && w.document.activeElement !== w.document.body) w.document.activeElement.blur(); } catch (e) {}
+          if (w === w.parent) break;
+          w = w.parent;
+        }
+        try { w.focus(); w.document.dispatchEvent(new KeyboardEvent("keydown", { key: m.key, bubbles: true, cancelable: true })); } catch (e) {}
+      });
+
+      // El reproductor retrocede de diapositiva en diapositiva. Se reemplaza prev() del controlador para
+      // que teclado, botón y deslizamiento deshagan un avance a la vez: de un avance al anterior y,
+      // desde el primero, al último avance de la diapositiva previa.
+      (function installStepBack() {
+        let w = window, host = null;
+        for (;;) {
+          try { host = w.document.querySelector("hyperframes-slideshow"); } catch (e) {}
+          if (host || w === w.parent) break;
+          w = w.parent;
+        }
+        if (!host) return;
+        const patch = () => {
+          const c = host.controller;
+          if (!c) return false;
+          if (c.__stepBack) return true;
+          c.__stepBack = true;
+          const original = c.prev.bind(c);
+          c.prev = () => {
+            const f = c.frame;
+            if (c.stack.length > 1) return original();
+            if (f.fragmentIndex > 0) c.resumeSlide(f.slideIndex, f.fragmentIndex - 1);
+            else if (f.slideIndex > 0) {
+              const p = f.slideIndex - 1, n = c.show.slides[p].fragments.length;
+              c.resumeSlide(p, n > 0 ? n - 1 : -1);
+            }
+          };
+          return true;
+        };
+        setInterval(patch, 300);
+        patch();
+      })();
+
+      const ENTER = 2;
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 81 }, 0);
+
+      const figSyncs = [];
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      slides.forEach((slide, index) => {
+        const start = Number(slide.dataset.start);
+        const end = start + Number(slide.dataset.duration);
+        const frame = slide.querySelector(".frame");
+        tl.set(frame, { opacity: 1 }, start);
+        if (index < slides.length - 1) tl.set(frame, { opacity: 0 }, end);
+
+        slide.querySelectorAll("[data-in]").forEach((el) => {
+          const i = Number(el.dataset.in);
+          tl.fromTo(el, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, start + 0.12 + i * 0.07);
+        });
+        slide.querySelectorAll("[data-f]").forEach((el) => {
+          const hold = start + ENTER + Number(el.dataset.f);
+          tl.fromTo(el, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, hold - 0.6);
+        });
+        slide.querySelectorAll("iframe[data-fig]").forEach((el) => {
+          // La figura corre en su propio documento: en vivo anima sola hacia el estado pedido;
+          // con el motor (check, Studio) sigue la línea de tiempo cuadro a cuadro.
+          // El estado se calcula desde el tiempo de la línea de tiempo, así responde igual
+          // al avanzar, al retroceder y al saltar entre diapositivas.
+          const steps = Number(el.dataset.fig);
+          let sent = -1;
+          const wanted = () => {
+            const t = tl.time();
+            let u = 0;
+            for (let step = 1; step <= steps; step++) u += Math.min(1, Math.max(0, (t - (start + ENTER + step - 0.6)) / 0.6));
+            return engineHosted ? u / steps : Math.round(u) / steps;
+          };
+          const send = (force) => {
+            const value = wanted();
+            if (!el.contentWindow || (!force && value === sent)) return;
+            sent = value;
+            el.contentWindow.postMessage({ type: "fig", mode: engineHosted ? "set" : "go", value }, "*");
+          };
+          figSyncs.push(send);
+          el.addEventListener("load", () => send(true));
+        });
+        slide.querySelectorAll("[data-hl]").forEach((el) => {
+          const hold = start + ENTER + Number(el.dataset.hl);
+          tl.to(el, { backgroundColor: "#fbe3a6", color: "#5c3d00", duration: 0.4 }, hold - 0.5);
+        });
+      });
+
+      tl.eventCallback("onUpdate", () => figSyncs.forEach((sync) => sync()));
+      // En vivo el reproductor puede mover la línea de tiempo sin emitir eventos: se revisa en cada tic de GSAP.
+      if (!engineHosted) gsap.ticker.add(() => figSyncs.forEach((sync) => sync()));
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

@@ -146,6 +146,11 @@
         "n": 4,
         "slug": "ipti-semana-04",
         "tema": "Integración de hardware y software, infraestructura como código y ciclo de vida"
+      },
+      {
+        "n": 6,
+        "slug": "ipti-semana-06",
+        "tema": "Firmware, Secure Boot y Zero Trust en infraestructuras de TI"
       }
     ]
   },

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PP_08_IPTI · Semana 6: Firmware, Secure Boot y Zero Trust en infraestructuras de TI</title>
+    <script>
+      // El modo público se distingue en la pestaña del navegador.
+      if (new URLSearchParams(location.search).get("mode") === "audience") {
+        document.title = "PP_08_IPTI · Semana 6: Firmware, Secure Boot y Zero Trust en infraestructuras de TI" + " (pantalla del público)";
+      }
+    </script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { height: 100%; background: #0a0a0a; overflow: hidden; }
+      hyperframes-slideshow { display: block; position: relative; width: 100vw; height: 100vh; }
+      hyperframes-player { position: absolute; inset: 0; }
+    </style>
+    <script src="../vendor/hyperframes-player.global.js"></script>
+    <script src="../vendor/hyperframes-slideshow.global.js"></script>
+  </head>
+  <body>
+    <hyperframes-slideshow tabindex="0" notes-storage-key="ipti-semana-06">
+      <hyperframes-player interactive src="composition/index.html"></hyperframes-player>
+      <script type="application/hyperframes-slideshow+json">
+{
+  "slides": [
+    {
+      "sceneId": "portada",
+      "startTime": 0,
+      "endTime": 3.5,
+      "notes": "Abrir con una pregunta sin teoría: la última vez que su celular o su laptop les pidió una actualización de firmware o de BIOS, ¿la instalaron o la pospusieron? Anotar dos o tres respuestas. La clase trata de una capa que casi nadie mira y que se ejecuta antes que el sistema operativo y antes que cualquier antivirus."
+    },
+    {
+      "sceneId": "ruta",
+      "startTime": 3.5,
+      "endTime": 7,
+      "notes": "Presentar la ruta en un minuto. Primero un caso concreto, la tarjeta de red de repuesto. Luego qué es el firmware y dónde está. Después la ruta de arranque con Secure Boot y los tres puntos de ataque. Después los tres principios del NIST con sus raíces de confianza. Por último Zero Trust para decidir un acceso. La clase termina con las actividades de la semana."
+    },
+    {
+      "sceneId": "caso",
+      "startTime": 7,
+      "endTime": 13.5,
+      "notes": "El servidor de Matrícula y Pagos dejó de reconocer una tarjeta de red. Antes de avanzar, preguntar qué creen ustedes que podría salir mal con una tarjeta comprada en una tienda en línea. Primer avance: la tarjeta de repuesto funcionó a la primera y nadie notó nada. Segundo avance: un mes después el servidor envía datos a una dirección desconocida. Tercer avance: el sistema operativo está actualizado y el antivirus no reporta nada. Dejar la pregunta abierta: ¿dónde está el problema?",
+      "fragments": [
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "sceneId": "firmware",
+      "startTime": 13.5,
+      "endTime": 20,
+      "notes": "Responder el caso: la tarjeta tiene su propio programa interno, su firmware. Primer avance: arriba corre el sistema operativo con su antivirus. Segundo avance: debajo hay varios dispositivos, y el NIST señala que no solo el BIOS tiene firmware: también los controladores de almacenamiento y de red, las GPU y los procesadores de servicio, todos con privilegios altos. Tercer avance: el sistema operativo confía en lo que le entregan. Cuarto momento: si el firmware de una tarjeta se altera, el antivirus no lo ve porque corre por debajo.",
+      "fragments": [
+        15.5,
+        16.5,
+        17.5,
+        18.5
+      ]
+    },
+    {
+      "sceneId": "uefi",
+      "startTime": 20,
+      "endTime": 26.5,
+      "notes": "Ledin explica que UEFI es un estándar de 2007 que cumple las funciones del BIOS y agrega mejoras. Primer avance: en el BIOS clásico el firmware lee el cargador de arranque y le transfiere el control; en ese punto el BIOS deja de estar activo y nada comprueba que el cargador sea legítimo. Segundo avance: UEFI agrega aplicaciones UEFI, como la consola o GRUB, y controladores guardados en memoria flash; todo ese código corre antes del sistema operativo. Tercer avance: Secure Boot valida la firma digital de cada componente antes de permitirle ejecutarse.",
+      "fragments": [
+        22,
+        23,
+        24,
+        25
+      ]
+    },
+    {
+      "sceneId": "arranque",
+      "startTime": 26.5,
+      "endTime": 34,
+      "notes": "Recorrer la ruta paso a paso. Primero corre el firmware UEFI y nadie lo verifica antes, por eso hay que protegerlo con otros mecanismos. Segundo: UEFI verifica la firma de los controladores. Tercero: verifica la firma del cargador de arranque. Cuarto: el cargador carga el sistema operativo. Quinto avance: las tres letras son puntos de ataque, y hay que decir con honestidad que las fuentes explican el mecanismo de verificación pero no enumeran ataques; los tres puntos salen de preguntar qué pasaría si cada eslabón estuviera alterado. Los estudiantes harán esto en PE-S6.",
+      "fragments": [
+        28.5,
+        29.5,
+        30.5,
+        31.5,
+        32.5
+      ]
+    },
+    {
+      "sceneId": "secureboot",
+      "startTime": 34,
+      "endTime": 40.5,
+      "notes": "Secure Boot en tres ideas. Primer avance, qué verifica: la firma digital de los controladores y de los cargadores, con certificados criptográficos. Segundo avance, qué pasa si falla: el componente no se ejecuta y el arranque se detiene. Tercer avance, su límite: Secure Boot depende de la configuración, y si la contraseña de administrador es la de fábrica alguien puede desactivarlo. Ese es el punto A de la ruta. La medida es contraseña propia y registro de cambios.",
+      "fragments": [
+        36,
+        37,
+        38,
+        39
+      ]
+    },
+    {
+      "sceneId": "pdr",
+      "startTime": 40.5,
+      "endTime": 47,
+      "notes": "El NIST SP 800-193 organiza la resiliencia en tres principios. Primer avance, protección: mecanismos que mantienen el firmware íntegro, por ejemplo la autenticidad de las actualizaciones. Segundo avance, detección: notar que cambió respecto de un estado autorizado. Tercer avance, recuperación: volver a un estado íntegro. Analogía: la cerradura protege, la alarma detecta y el plan de emergencia recupera. El documento dice que la protección puede ser imperfecta en algunos dispositivos, y por eso hacen falta los otros dos.",
+      "fragments": [
+        42.5,
+        43.5,
+        44.5,
+        45.5
+      ]
+    },
+    {
+      "sceneId": "raices",
+      "startTime": 47,
+      "endTime": 53.5,
+      "notes": "Para sostener los tres principios el documento define tres raíces de confianza, que son componentes lógicos. RTU, para actualización: autentica las actualizaciones de firmware y los cambios de datos críticos. RTD, para detección: detecta corrupción. RTRec, para recuperación: restaura el firmware cuando se detecta corrupción o cuando lo ordena un administrador. Aclarar que no tienen por qué ser distintos: muchas veces comparten partes del firmware de bajo nivel.",
+      "fragments": [
+        49,
+        50,
+        51,
+        52
+      ]
+    },
+    {
+      "sceneId": "attestation",
+      "startTime": 53.5,
+      "endTime": 59,
+      "notes": "Decir con honestidad el alcance: las fuentes de la semana mencionan la verificación del estado, attestation, solo de forma breve. Primer avance: el TPM es un coprocesador de seguridad que guarda claves y mediciones del estado de la plataforma, y su firmware debe protegerse. Segundo avance: esas mediciones pueden usarse para atestiguar el estado del sistema; la idea es que un dispositivo muestra pruebas de en qué estado está y quien lo recibe decide si le cree. Los detalles de protocolos de attestation no se piden esta semana.",
+      "fragments": [
+        55.5,
+        56.5,
+        57.5
+      ]
+    },
+    {
+      "sceneId": "zerotrust",
+      "startTime": 59,
+      "endTime": 65.5,
+      "notes": "Zero Trust parte de un cambio de supuesto: ya no se confía en un dispositivo por estar dentro de la red. Primer avance, del NIST SP 800-207: la comunicación se asegura sin importar la ubicación y la ubicación por sí sola no implica confianza. Segundo avance: ningún activo es confiable por definición; la organización mide su integridad y postura antes de concederle acceso. Tercer avance: el acceso lo decide una política dinámica que considera el estado del solicitante, incluidas características como las versiones de software instaladas.",
+      "fragments": [
+        61,
+        62,
+        63,
+        64
+      ]
+    },
+    {
+      "sceneId": "decision",
+      "startTime": 65.5,
+      "endTime": 72,
+      "notes": "Volver al servidor de reemplazo con firmware sin verificar. Primer avance: pide acceso a la base de datos de Matrícula y Pagos. Segundo avance: el motor de políticas decide conceder, negar o revocar; el administrador de políticas ejecuta la decisión mediante los puntos de aplicación. Tercer avance: con el firmware sin verificar la postura es incierta. Decisión razonable: negar, o conceder con límites, por ejemplo un entorno aislado. Lo que no cabe es conceder todo por estar en el centro de datos.",
+      "fragments": [
+        67.5,
+        68.5,
+        69.5,
+        70.5
+      ]
+    },
+    {
+      "sceneId": "suministro",
+      "startTime": 72,
+      "endTime": 77.5,
+      "notes": "Decir con claridad el alcance. La cadena de suministro de hardware está casi sin cubrir en las fuentes de la semana. Primer avance, lo que dicen: el SP 800-207 recomienda evaluar a los proveedores considerando sus controles de seguridad, los costos de cambiar de proveedor y la gestión del riesgo de la cadena de suministro. De ahí sale una pregunta práctica: de dónde viene cada pieza y quién respalda su firmware. Segundo avance, lo que no dicen: no hay una lista de ataques a la cadena de suministro, y no la vamos a inventar.",
+      "fragments": [
+        74,
+        75,
+        76
+      ]
+    },
+    {
+      "sceneId": "actividades",
+      "startTime": 77.5,
+      "endTime": 81,
+      "notes": "Las consignas completas, las plantillas y las rúbricas están en Canvas. GA-S6 es un cuestionario de 1 punto con cuatro preguntas de selección y dos cortas, disponible hasta el domingo 6 de diciembre a las 23:59. PE-S6 vale 2,25 puntos, es individual y se entrega al terminar la clase de hoy, miércoles 2 de diciembre a las 18:00: un diagrama en draw.io de la ruta de arranque con tres puntos de ataque. TA-S6 vale 2,25 puntos y se entrega el domingo 6 de diciembre a las 23:59: una nota técnica de una a dos páginas con la decisión de acceso justificada con Zero Trust."
+    }
+  ],
+  "slideSequences": []
+}
+    </script>
+    </hyperframes-slideshow>
+  </body>
+</html>
