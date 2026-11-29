@@ -22,6 +22,7 @@ Sitio: https://charliecardenastoledo.github.io/presentaciones-uide/
 | LTI_05U_ESD Estructura de Datos | 2. Arreglos y listas, acceso aleatorio y secuencial, invariantes | [esd-semana-02](https://charliecardenastoledo.github.io/presentaciones-uide/esd-semana-02/) |
 | LTI_05U_ESD Estructura de Datos | 3. Pilas, colas, pruebas unitarias y costo amortizado | [esd-semana-03](https://charliecardenastoledo.github.io/presentaciones-uide/esd-semana-03/) |
 | LTI_05U_ESD Estructura de Datos | 4. Búsqueda lineal y binaria, invariantes y micro-benchmarks | [esd-semana-04](https://charliecardenastoledo.github.io/presentaciones-uide/esd-semana-04/) |
+| LTI_05U_ESD Estructura de Datos | 6. Interfaces y clases abstractas, genéricos, iteradores y pruebas de caja negra | [esd-semana-06](https://charliecardenastoledo.github.io/presentaciones-uide/esd-semana-06/) |
 | PP_08_IPTI Arquitectura e Integración de Plataformas de TI | 2. Contratos de API, SOA y microservicios | [ipti-semana-02](https://charliecardenastoledo.github.io/presentaciones-uide/ipti-semana-02/) |
 | PP_08_IPTI Arquitectura e Integración de Plataformas de TI | 3. Invocación remota, eventos y teorema CAP | [ipti-semana-03](https://charliecardenastoledo.github.io/presentaciones-uide/ipti-semana-03/) |
 | PP_08_IPTI Arquitectura e Integración de Plataformas de TI | 4. Infraestructura como código y ciclo de vida de la infraestructura | [ipti-semana-04](https://charliecardenastoledo.github.io/presentaciones-uide/ipti-semana-04/) |

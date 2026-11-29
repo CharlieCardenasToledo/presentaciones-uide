@@ -44,14 +44,19 @@
         "tema": "Costos de arreglo y lista, acceso aleatorio y secuencial, e invariantes de un TDA"
       },
       {
+        "n": 3,
+        "slug": "esd-semana-03",
+        "tema": "Pilas, colas, pruebas unitarias y costo amortizado"
+      },
+      {
         "n": 4,
         "slug": "esd-semana-04",
         "tema": "Búsqueda lineal y binaria, invariantes y micro-benchmarks"
       },
       {
-        "n": 3,
-        "slug": "esd-semana-03",
-        "tema": "Pilas, colas, pruebas unitarias y costo amortizado"
+        "n": 6,
+        "slug": "esd-semana-06",
+        "tema": "Interfaces y clases abstractas, genéricos, iteradores y pruebas de caja negra"
       }
     ]
   },
