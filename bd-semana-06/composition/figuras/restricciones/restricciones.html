@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Las cuatro combinaciones de restricciones de una especialización</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; background: #ffffff; color-scheme: light; overflow: hidden; }
+  body { display: grid; place-items: center; font-family: system-ui, "Segoe UI", Arial, sans-serif; cursor: pointer; }
+  svg { width: 100%; height: 100%; display: block; }
+  .status { font-size: 28px; font-weight: 700; fill: #910048; }
+  .set { font-size: 22px; font-weight: 800; fill: #910048; letter-spacing: 0.04em; }
+  .sub { font-size: 20px; font-weight: 700; fill: #1f1a1d; }
+  .box { font-size: 18px; font-weight: 700; fill: #1f1a1d; }
+  .letter { font-size: 30px; font-weight: 800; fill: #910048; }
+  .read { font-size: 22px; font-weight: 700; fill: #1f1a1d; }
+  .hint { font-size: 19px; fill: #5a5257; }
+  .wire { stroke: #3a3337; stroke-width: 2.4; fill: none; }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 1200 640" role="img" aria-labelledby="t d" preserveAspectRatio="xMidYMid meet">
+  <title id="t">Una superclase, dos subclases y las cuatro combinaciones de restricciones</title>
+  <desc id="d">A la izquierda, un conjunto grande con ocho entidades y dos conjuntos más pequeños dentro, las subclases A y B. En el primer paso las subclases no se tocan y contienen a las ocho entidades: disjunta y total. En el segundo, dos entidades quedan fuera de las dos subclases: disjunta y parcial. En el tercero, las subclases se cruzan, dos entidades están en las dos y ninguna queda fuera: traslapada y total. En el cuarto, dos están en las dos y dos quedan fuera: traslapada y parcial. A la derecha, la notación del diagrama EER cambia con cada paso: la letra del círculo es d u o, y la línea hacia la superclase es doble o sencilla.</desc>
+
+  <text id="status" class="status" x="60" y="46"></text>
+  <g id="dots" transform="translate(1010 36)"></g>
+
+  <ellipse cx="440" cy="330" rx="380" ry="232" fill="#f6f1f3" />
+  <text class="set" x="150" y="150">SUPERCLASE</text>
+  <ellipse id="subA" cy="330" ry="130" fill="#ffffff" fill-opacity="0.7" stroke="#910048" stroke-width="3" />
+  <ellipse id="subB" cy="330" ry="130" fill="#ffffff" fill-opacity="0.7" stroke="#910048" stroke-width="3" />
+  <text id="labA" class="sub" y="186" text-anchor="middle">SUBCLASE A</text>
+  <text id="labB" class="sub" y="186" text-anchor="middle">SUBCLASE B</text>
+  <g id="ents"></g>
+
+  <g id="notation">
+    <rect x="930" y="150" width="170" height="46" fill="#f6f1f3" stroke="#910048" stroke-width="2.4" />
+    <text class="box" x="1015" y="180" text-anchor="middle">SUPERCLASE</text>
+    <line id="single" class="wire" x1="1015" y1="196" x2="1015" y2="262" />
+    <g id="double"><line class="wire" x1="1010" y1="196" x2="1010" y2="262" /><line class="wire" x1="1020" y1="196" x2="1020" y2="262" /></g>
+    <line class="wire" x1="1000" y1="302" x2="940" y2="380" /><line class="wire" x1="1030" y1="302" x2="1090" y2="380" />
+    <circle cx="1015" cy="286" r="24" fill="#ffffff" stroke="#3a3337" stroke-width="2.4" />
+    <text id="letter" class="letter" x="1015" y="296" text-anchor="middle"></text>
+    <rect x="880" y="380" width="110" height="42" fill="#f6f1f3" stroke="#910048" stroke-width="2.4" /><text class="box" x="935" y="407" text-anchor="middle">A</text>
+    <rect x="1040" y="380" width="110" height="42" fill="#f6f1f3" stroke="#910048" stroke-width="2.4" /><text class="box" x="1095" y="407" text-anchor="middle">B</text>
+    <text id="read1" class="read" x="1015" y="476" text-anchor="middle"></text>
+    <text id="read2" class="read" x="1015" y="508" text-anchor="middle"></text>
+  </g>
+
+  <text id="step" class="hint" x="60" y="620">Paso 0 de 4</text>
+  <text class="hint" x="1140" y="620" text-anchor="end">Un clic avanza un paso</text>
+</svg>
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const STEPS = 4;
+// Estado de cada paso: radio y centros de las subclases, letra, línea y posición de las ocho entidades.
+const S = [
+  { rx: 120, a: 300, b: 580, show: 0, letter: "", total: null, text: "una superclase y ocho entidades, todavía sin subclases", r1: "", r2: "",
+    p: [[230, 250], [330, 400], [250, 330], [440, 230], [560, 260], [640, 400], [540, 380], [440, 430]] },
+  { rx: 120, a: 300, b: 580, show: 1, letter: "d", total: true, text: "disjunta y total: cada entidad en una subclase, y solo en una", r1: "disjunta", r2: "total",
+    p: [[250, 290], [340, 300], [260, 375], [340, 385], [530, 290], [620, 300], [540, 375], [630, 385]] },
+  { rx: 120, a: 300, b: 580, show: 1, letter: "d", total: false, text: "disjunta y parcial: nadie en dos subclases, y dos entidades fuera", r1: "disjunta", r2: "parcial",
+    p: [[250, 290], [340, 300], [260, 375], [440, 168], [530, 290], [620, 300], [540, 375], [440, 496]] },
+  { rx: 180, a: 300, b: 580, show: 1, letter: "o", total: true, text: "traslapada y total: dos entidades en las dos subclases, ninguna fuera", r1: "traslapada", r2: "total",
+    p: [[200, 300], [300, 290], [260, 385], [440, 295], [600, 300], [680, 310], [620, 385], [440, 370]] },
+  { rx: 180, a: 300, b: 580, show: 1, letter: "o", total: false, text: "traslapada y parcial: dos en las dos subclases y dos fuera", r1: "traslapada", r2: "parcial",
+    p: [[200, 300], [440, 160], [260, 385], [440, 295], [600, 300], [680, 310], [440, 504], [440, 370]] },
+];
+const $ = (id) => document.getElementById(id);
+const el = (tag, attrs, parent) => {
+  const node = document.createElementNS(NS, tag);
+  for (const key in attrs) node.setAttribute(key, attrs[key]);
+  parent.appendChild(node);
+  return node;
+};
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const ease = (x) => x * x * (3 - 2 * x);
+const lerp = (a, b, t) => a + (b - a) * t;
+
+const ents = S[0].p.map(() => el("circle", { r: 15, fill: "#1f1a1d" }, $("ents")));
+const marks = Array.from({ length: STEPS }, (_, i) => el("circle", { cx: i * 34, cy: 0, r: 9, fill: "#e2dcdf" }, $("dots")));
+
+let u = 0, target = 0, raf = 0, last = 0;
+
+function draw() {
+  const x = u * STEPS;
+  const i = Math.min(STEPS - 1, Math.floor(x)), t = ease(clamp(x - i, 0, 1));
+  const A = S[i], B = S[i + 1];
+  const rx = lerp(A.rx, B.rx, t), show = lerp(A.show, B.show, t);
+  for (const [id, lab, c] of [["subA", "labA", lerp(A.a, B.a, t)], ["subB", "labB", lerp(A.b, B.b, t)]]) {
+    $(id).setAttribute("cx", c); $(id).setAttribute("rx", rx); $(id).setAttribute("opacity", show);
+    $(lab).setAttribute("x", c); $(lab).setAttribute("opacity", show);
+  }
+  ents.forEach((node, k) => {
+    node.setAttribute("cx", lerp(A.p[k][0], B.p[k][0], t).toFixed(1));
+    node.setAttribute("cy", lerp(A.p[k][1], B.p[k][1], t).toFixed(1));
+  });
+  const step = Math.round(x), now = S[step];
+  const near = clamp(1 - 2.2 * Math.abs(x - step), 0, 1);
+  $("status").textContent = now.text;
+  $("notation").setAttribute("opacity", step === 0 ? 0 : near);
+  $("letter").textContent = now.letter;
+  $("double").setAttribute("opacity", now.total === true ? 1 : 0);
+  $("single").setAttribute("opacity", now.total === false ? 1 : 0);
+  $("read1").textContent = now.r1;
+  $("read2").textContent = now.r2;
+  $("step").textContent = "Paso " + step + " de " + STEPS;
+  marks.forEach((c, k) => c.setAttribute("fill", k < step ? "#910048" : "#e2dcdf"));
+}
+
+function tick(now) {
+  const dt = Math.min(0.125, (now - last) / 1000);
+  last = now;
+  const speed = (1 / STEPS) / 0.9;
+  const d = target - u;
+  if (Math.abs(d) <= speed * dt) u = target;
+  else u += Math.sign(d) * speed * dt;
+  draw();
+  raf = u === target ? 0 : requestAnimationFrame(tick);
+}
+
+function go(v) {
+  target = clamp(v, 0, 1);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { u = target; draw(); return; }
+  if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+}
+
+function advance(dir) {
+  const current = Math.round(target * STEPS);
+  const next = dir > 0 ? (current >= STEPS ? 0 : current + 1) : Math.max(0, current - 1);
+  go(next / STEPS);
+}
+
+window.__fig = {
+  set(v) { cancelAnimationFrame(raf); raf = 0; u = target = clamp(v, 0, 1); draw(); },
+  go,
+};
+addEventListener("message", (event) => {
+  const m = event.data;
+  if (!m || m.type !== "fig") return;
+  if (m.mode === "set") window.__fig.set(Number(m.value)); else go(Number(m.value));
+});
+if (window.parent !== window) {
+  // Dentro del deck las flechas controlan las diapositivas, no la figura.
+  const KEYMAP = { ArrowRight: "ArrowRight", PageDown: "ArrowRight", " ": "ArrowRight", Enter: "ArrowRight", ArrowLeft: "ArrowLeft", PageUp: "ArrowLeft", Backspace: "ArrowLeft" };
+  addEventListener("keydown", (e) => { const k = KEYMAP[e.key]; if (!k) return; e.preventDefault(); e.stopImmediatePropagation(); parent.postMessage({ type: "deck-key", key: k }, "*"); }, true);
+} else {
+  addEventListener("click", () => advance(1));
+  addEventListener("keydown", (event) => {
+    if (event.key === "ArrowRight" || event.key === " " || event.key === "Enter") advance(1);
+    if (event.key === "ArrowLeft") advance(-1);
+  });
+}
+draw();
+</script>
+</body>
+</html>

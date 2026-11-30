@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CC05A_IFT200 · Semana 6: Restricciones de especialización y categorías de unión</title>
+    <script>
+      // El modo público se distingue en la pestaña del navegador.
+      if (new URLSearchParams(location.search).get("mode") === "audience") {
+        document.title = "CC05A_IFT200 · Semana 6: Restricciones de especialización y categorías de unión" + " (pantalla del público)";
+      }
+    </script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { height: 100%; background: #0a0a0a; overflow: hidden; }
+      hyperframes-slideshow { display: block; position: relative; width: 100vw; height: 100vh; }
+      hyperframes-player { position: absolute; inset: 0; }
+    </style>
+    <script src="../vendor/hyperframes-player.global.js"></script>
+    <script src="../vendor/hyperframes-slideshow.global.js"></script>
+  </head>
+  <body>
+    <hyperframes-slideshow tabindex="0" notes-storage-key="bd-semana-06">
+      <hyperframes-player interactive src="composition/index.html"></hyperframes-player>
+      <script type="application/hyperframes-slideshow+json">
+{
+  "slides": [
+    {
+      "sceneId": "portada",
+      "startTime": 0,
+      "endTime": 3.5,
+      "notes": "Abrir con una pregunta: en la biblioteca ya no hay solo estudiantes, también docentes y administrativos. ¿Los metemos a todos en la misma ficha? Recoger respuestas sin corregirlas. Casi siempre aparece la idea de un atributo tipo; la clase muestra cuándo eso alcanza y cuándo no."
+    },
+    {
+      "sceneId": "ruta",
+      "startTime": 3.5,
+      "endTime": 7,
+      "notes": "Presentar la ruta en un minuto. Primero el problema, después los nombres técnicos, las dos restricciones, el caso raro de la categoría y al final la comparación con UML."
+    },
+    {
+      "sceneId": "problema",
+      "startTime": 7,
+      "endTime": 13.5,
+      "notes": "El pedido nuevo de la biblioteca. Mostrar la ficha con tres usuarios distintos. Primer avance: los NULL; una docente o una administrativa lleva NULL en carrera y en tipo de beca. Segundo avance: una relación pensada para estudiantes, PERTENECE_A carrera, se aplicaría a todos. Tercer avance: el préstamo lo hace un usuario, un departamento o una biblioteca asociada, con tres claves distintas. Pedir un ejemplo de cada problema antes de avanzar.",
+      "fragments": [
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "sceneId": "idea",
+      "startTime": 13.5,
+      "endTime": 17,
+      "notes": "El modelo EER incluye todo el modelo ER y agrega subclases, especialización, generalización y categorías. La relación superclase y subclase se lee es un: un docente es un usuario. Insistir en que son la misma entidad, no dos fichas conectadas."
+    },
+    {
+      "sceneId": "herencia",
+      "startTime": 17,
+      "endTime": 23.5,
+      "notes": "La subclase hereda todos los atributos de la superclase y todas las relaciones en que participa. Primer avance: la flecha es un, y los tres atributos aparecen en DOCENTE sin repetirse. Segundo avance: solo se anota lo que la superclase no tiene, la categoría. Tercer avance: también hereda la relación, el docente presta libros. Preguntar qué atributos tendría una entidad de BECARIO en total.",
+      "fragments": [
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "sceneId": "dos-pruebas",
+      "startTime": 23.5,
+      "endTime": 30,
+      "notes": "No todo grupo merece una subclase. Las dos razones del texto base funcionan como pruebas. Primer avance: BECARIO pasa la primera, tiene un atributo propio. Segundo avance: ESTUDIANTE pasa la segunda, por PERTENECE_A. Tercer avance, el contraejemplo: usuarios que viven fuera de Loja, solo para enviarles avisos; no pasa ninguna, basta un atributo.",
+      "fragments": [
+        25.5,
+        26.5,
+        27.5,
+        28.5
+      ]
+    },
+    {
+      "sceneId": "dos-preguntas",
+      "startTime": 30,
+      "endTime": 34.5,
+      "notes": "Cada especialización deja dos preguntas. Son parientes del máximo y el mínimo de la semana 4. La disyunción se indica con d u o en el círculo; la completitud, con línea doble o sencilla entre la superclase y el círculo.",
+      "fragments": [
+        32,
+        33
+      ]
+    },
+    {
+      "sceneId": "figura-restricciones",
+      "startTime": 34.5,
+      "endTime": 42,
+      "notes": "Figura en cinco estados. Al entrar: una superclase con ocho entidades, sin subclases. Primer avance, disjunta y total: las subclases no se tocan y nadie queda fuera. Segundo, disjunta y parcial: dos entidades quedan fuera. Tercero, traslapada y total: las subclases se cruzan y todas las entidades están en alguna. Cuarto, traslapada y parcial: se cruzan y algunas quedan fuera. A la derecha cambian la letra del círculo y la línea.",
+      "fragments": [
+        36.5,
+        37.5,
+        38.5,
+        39.5,
+        40.5
+      ]
+    },
+    {
+      "sceneId": "diagrama",
+      "startTime": 42,
+      "endTime": 49.5,
+      "notes": "Es la Figura 2 de la página 6.2, construida paso a paso. Primer avance: USUARIO se especializa con la d y la línea doble: nadie es dos tipos y todo usuario es de alguno; junto a la línea, el atributo que la define, tipo_vínculo. Segundo avance: ESTUDIANTE tiene su propia especialización con la o y línea sencilla. Tercer avance: un estudiante puede ser monitor y becario, o ninguno. Cuarto: la definición de monitor la hace el usuario, la biblioteca designa a los monitores.",
+      "fragments": [
+        44,
+        45,
+        46,
+        47,
+        48
+      ]
+    },
+    {
+      "sceneId": "frases",
+      "startTime": 49.5,
+      "endTime": 57,
+      "notes": "La tabla de la página 6.2. Revelar fila por fila pidiendo la letra y la línea antes de mostrarlas. Es el razonamiento que pide la tabla de especializaciones del taller PE-2.2.",
+      "fragments": [
+        51.5,
+        52.5,
+        53.5,
+        54.5,
+        55.5
+      ]
+    },
+    {
+      "sceneId": "reglas",
+      "startTime": 57,
+      "endTime": 60.5,
+      "notes": "De las restricciones salen reglas de inserción y eliminación: eliminar de la superclase elimina de todas las subclases; insertar en la superclase de una especialización total obliga a insertar en al menos una subclase. Eso da casos de prueba, como en la semana 4: un usuario registrado sin tipo de vínculo."
+    },
+    {
+      "sceneId": "categoria",
+      "startTime": 60.5,
+      "endTime": 68,
+      "notes": "Es la Figura 1 de la página 6.3, paso a paso. Primer avance: tres entidades con tres claves distintas, cédula, código y RUC. Segundo: se unen en un círculo con la U. Tercero: de ahí baja la categoría SOLICITANTE, un subconjunto de la unión; la línea sencilla hacia la categoría dice que es parcial. Cuarto: la categoría se relaciona con PRÉSTAMO sin importar de cuál de las tres viene. Cada solicitante es de una sola de las tres.",
+      "fragments": [
+        62.5,
+        63.5,
+        64.5,
+        65.5,
+        66.5
+      ]
+    },
+    {
+      "sceneId": "union-interseccion",
+      "startTime": 68,
+      "endTime": 73.5,
+      "notes": "La confusión más frecuente. Las dos tienen varias superclases. Primer avance: la subclase compartida es intersección: el ayudante de cátedra es empleado y estudiante, y hereda de los dos. Segundo avance: la categoría es unión: el solicitante es usuario o departamento o biblioteca, y hereda solo de la que le corresponde.",
+      "fragments": [
+        70,
+        71,
+        72
+      ]
+    },
+    {
+      "sceneId": "uml",
+      "startTime": 73.5,
+      "endTime": 80,
+      "notes": "Es la Figura 2 de la página 6.3: los mismos usuarios en UML. Primer avance: triángulo en blanco, disjunta. Segundo: triángulo relleno, traslapada. Tercer avance: lo que no dice. Pedir que busquen en el diagrama dónde dice que todo usuario es de algún tipo. No lo dice; tampoco hay símbolo para la categoría.",
+      "fragments": [
+        75.5,
+        76.5,
+        77.5,
+        78.5
+      ]
+    },
+    {
+      "sceneId": "perdidas",
+      "startTime": 80,
+      "endTime": 86.5,
+      "notes": "La tabla de la página 6.3, reducida. La notación básica de UML que presenta el texto base distingue disjunta de traslapada, pero no total de parcial, y no tiene símbolo para la categoría. Lo que se pierde viaja en una nota. UML no es peor: tiene operaciones, que el EER no representa.",
+      "fragments": [
+        82,
+        83,
+        84,
+        85
+      ]
+    },
+    {
+      "sceneId": "debate",
+      "startTime": 86.5,
+      "endTime": 90,
+      "notes": "Pregunta de cierre de la página 6.3, para discutir en parejas con posición, concepto y hecho, como en la evaluación del parcial. No hay una única respuesta: importa el argumento. Es el mismo razonamiento que pide la recomendación de TA-2.2."
+    },
+    {
+      "sceneId": "actividades",
+      "startTime": 90,
+      "endTime": 94.5,
+      "notes": "PE-2.2 se hace en clase con el caso ILE: dos especializaciones de EMPLEADO y la categoría de sus clientes. TA-2.2 es autónomo, con la farmacia: dibujar el EER, traducirlo a UML, listar lo que se pierde y recomendar un diagrama para cada lector. Las dos plantillas están en Canvas.",
+      "fragments": [
+        92,
+        93
+      ]
+    },
+    {
+      "sceneId": "cierre",
+      "startTime": 94.5,
+      "endTime": 98,
+      "notes": "Cerrar con la idea de la semana y anticipar la siguiente: el diagrama EER se convierte en tablas, y cada decisión de hoy cambia cuántas tablas salen."
+    }
+  ],
+  "slideSequences": []
+}
+    </script>
+    </hyperframes-slideshow>
+  </body>
+</html>

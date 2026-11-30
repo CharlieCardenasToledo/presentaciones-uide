@@ -24,6 +24,11 @@
         "n": 4,
         "slug": "bd-semana-04",
         "tema": "Relaciones, restricciones estructurales y entidades débiles"
+      },
+      {
+        "n": 6,
+        "slug": "bd-semana-06",
+        "tema": "Restricciones de especialización y categorías de unión"
       }
     ]
   },
