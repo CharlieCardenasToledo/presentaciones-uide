@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Las cuatro actividades de la ingeniería de requisitos</title>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Diagrama de secuencia: cobrar una reserva</title>
 <style>
 :root{--wine:#910048;--wine-deep:#6d0036;--gold:#e8a920;--teal:#0c6b62;--amber:#7a5200;--ink:#1f1a1d;--muted:#5a5257;--tint:#f6f1f3;--red:#b3261e}
 *{box-sizing:border-box}
@@ -13,17 +13,20 @@ html,body{margin:0;height:100%;background:transparent;font-family:system-ui,"Seg
 
 </style></head><body>
 <div id="st">
-<div id="a0" class="b" style="left:30px;top:50px;width:360px;height:330px;opacity:0;background:#f6f1f3;font-size:34px;padding:18px"><span style="color:var(--wine);font-size:48px">1</span><span>Estudio de factibilidad</span><small style="font-weight:600;margin-top:12px">¿Vale la pena construirlo y es viable en plazo y tecnología?</small></div>
-<div id="a1" class="b" style="left:420px;top:50px;width:360px;height:330px;opacity:0;background:#f6f1f3;font-size:34px;padding:18px"><span style="color:var(--wine);font-size:48px">2</span><span>Adquisición y análisis</span><small style="font-weight:600;margin-top:12px">Descubrir, organizar, priorizar y negociar lo que se necesita</small></div>
-<div id="a2" class="b" style="left:810px;top:50px;width:360px;height:330px;opacity:0;background:#f6f1f3;font-size:34px;padding:18px"><span style="color:var(--wine);font-size:48px">3</span><span>Especificación</span><small style="font-weight:600;margin-top:12px">Escribir los requisitos del usuario y del sistema</small></div>
-<div id="a3" class="b" style="left:1200px;top:50px;width:360px;height:330px;opacity:0;background:#f6f1f3;font-size:34px;padding:18px"><span style="color:var(--wine);font-size:48px">4</span><span>Validación</span><small style="font-weight:600;margin-top:12px">Comprobar que describen el sistema que quiere el cliente</small></div>
-<div id="doc" class="b" style="left:30px;top:420px;width:1050px;height:110px;opacity:0;background:var(--wine);color:#fff;font-size:34px">Documento de requisitos del sistema: sale de cada vuelta con más detalle</div>
-<div id="lp" class="b" style="left:1110px;top:420px;width:420px;height:110px;opacity:0;background:#fcefc9;color:var(--amber);font-size:34px">Se repite en vueltas</div>
-<div id="k0" class="t" style="left:30px;top:600px;width:1500px;opacity:0;color:var(--wine-deep);font-size:32px">Primero se pregunta si vale la pena y si se puede</div>
-<div id="k1" class="t" style="left:30px;top:600px;width:1500px;opacity:0;color:var(--wine-deep);font-size:32px">Se descubre lo que necesitan los participantes y se negocia lo que choca</div>
-<div id="k2" class="t" style="left:30px;top:600px;width:1500px;opacity:0;color:var(--wine-deep);font-size:32px">Lo acordado se escribe en un documento estándar</div>
-<div id="k3" class="t" style="left:30px;top:600px;width:1500px;opacity:0;color:var(--wine-deep);font-size:32px">Se valida con el cliente antes de construir</div>
-<div id="k4" class="t" style="left:30px;top:600px;width:1500px;opacity:0;color:var(--teal);font-size:32px">No es una fila: es un ciclo, y el documento gana detalle en cada vuelta</div>
+<div id="hj" class="b" style="left:80px;top:20px;width:300px;height:70px;opacity:0;background:var(--wine);color:#fff;font-size:32px;opacity:1">Jugador</div>
+<div id="hr" class="b" style="left:630px;top:20px;width:300px;height:70px;opacity:0;background:var(--wine);color:#fff;font-size:32px;opacity:1">Reservas</div>
+<div id="hp" class="b" style="left:1180px;top:20px;width:300px;height:70px;opacity:0;background:var(--wine);color:#fff;font-size:32px;opacity:1">Pagos</div>
+<div id="tm0" class="t" style="left:245px;top:124px;width:520px;opacity:0;text-align:center;color:var(--ink);font-size:30px">reservar(cancha, horario)</div>
+<div id="tm1" class="t" style="left:795px;top:214px;width:520px;opacity:0;text-align:center;color:var(--ink);font-size:30px">cobrar(monto)</div>
+<div id="tm2" class="t" style="left:795px;top:304px;width:520px;opacity:0;text-align:center;color:var(--ink);font-size:30px">pagoConfirmado</div>
+<div id="tm3" class="t" style="left:245px;top:394px;width:520px;opacity:0;text-align:center;color:var(--ink);font-size:30px">reservaConfirmada</div>
+<svg id="sv" style="position:absolute;left:0;top:0;width:1560px;height:720px;overflow:visible;pointer-events:none;" viewBox="0 0 1560 720"><defs><marker id="ah" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 z" fill="#1f1a1d"/></marker></defs><line x1="230" y1="90" x2="230" y2="560" stroke="#b9aeb3" stroke-width="3" stroke-dasharray="10 8"/><line x1="780" y1="90" x2="780" y2="560" stroke="#b9aeb3" stroke-width="3" stroke-dasharray="10 8"/><line x1="1330" y1="90" x2="1330" y2="560" stroke="#b9aeb3" stroke-width="3" stroke-dasharray="10 8"/><line id="m0" x1="244" y1="170" x2="766" y2="170" stroke="#1f1a1d" stroke-width="3" marker-end="url(#ah)" style="opacity:0"/><line id="m1" x1="794" y1="260" x2="1316" y2="260" stroke="#1f1a1d" stroke-width="3" marker-end="url(#ah)" style="opacity:0"/><line id="m2" x1="1316" y1="350" x2="794" y2="350" stroke="#1f1a1d" stroke-width="3" stroke-dasharray="10 8" marker-end="url(#ah)" style="opacity:0"/><line id="m3" x1="766" y1="440" x2="244" y2="440" stroke="#1f1a1d" stroke-width="3" stroke-dasharray="10 8" marker-end="url(#ah)" style="opacity:0"/></svg>
+<div id="nota" class="b" style="left:840px;top:480px;width:660px;height:90px;opacity:0;background:#fcefc9;color:var(--amber);font-size:30px">Reservas solo conoce cobrar(monto); no abre las tablas de Pagos</div>
+<div id="k0" class="t" style="left:30px;top:596px;width:1500px;opacity:0;color:var(--wine-deep);font-size:32px">Tres participantes; cada línea punteada es su vida durante la conversación</div>
+<div id="k1" class="t" style="left:30px;top:596px;width:1500px;opacity:0;color:var(--wine-deep);font-size:32px">El jugador pide reservar una cancha en un horario</div>
+<div id="k2" class="t" style="left:30px;top:596px;width:1500px;opacity:0;color:var(--wine-deep);font-size:32px">Reservas le pide a Pagos que cobre, por su interfaz</div>
+<div id="k3" class="t" style="left:30px;top:596px;width:1500px;opacity:0;color:var(--wine-deep);font-size:32px">Pagos responde y Reservas confirma al jugador</div>
+<div id="k4" class="t" style="left:30px;top:596px;width:1500px;opacity:0;color:var(--teal);font-size:32px">Esa interfaz es el límite entre módulos: sin ella no se puede separar</div>
 </div>
 <script>
 const N = 4;
@@ -46,9 +49,11 @@ function show(el, a, dy) { put(el, 0, (1 - a) * (dy === undefined ? 24 : dy), a)
 let u = 0, target = 0, frame = 0, timer = 0, last = 0;
 function draw() { 
 const s = u * N;
-show($("#a0"), 1, 0);
-for (let i = 1; i < 4; i++) show($("#a" + i), win(s, i - 1, i));
-show($("#doc"), win(s, 3, 4)); show($("#lp"), win(s, 3, 4));
+show($("#m0"), win(s, 0, 1), 0); show($("#tm0"), win(s, 0, 1));
+show($("#m1"), win(s, 1, 2), 0); show($("#tm1"), win(s, 1, 2));
+show($("#m2"), win(s, 2, 3), 0); show($("#tm2"), win(s, 2, 3));
+show($("#m3"), win(s, 2.4, 3), 0); show($("#tm3"), win(s, 2.4, 3));
+show($("#nota"), win(s, 3, 4));
 caps(s, 4, "k");
  }
 function loop() {

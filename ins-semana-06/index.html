@@ -29,146 +29,224 @@
       "sceneId": "portada",
       "startTime": 0,
       "endTime": 3.5,
-      "notes": "Abrir con una pregunta sin definir nada: si le piden a su grupo que el sistema sea rápido y fácil de usar, cuántas formas distintas de entenderlo habría. Anotar dos o tres respuestas. La clase de hoy trata de escribir lo que el sistema debe hacer de forma que todos entiendan lo mismo, de decidir dónde termina y de dejar por escrito las decisiones de arquitectura."
+      "notes": "Abrir sin definir nada y pasar directo a la pregunta de la diapositiva siguiente. La clase de hoy tiene tres momentos: escribir requisitos que se puedan probar, dibujar dónde termina el sistema con UML y dejar por escrito las decisiones de arquitectura. Al final de la clase cada grupo entrega la PE-2.1 con el proyecto integrador que ya conoce."
     },
     {
-      "sceneId": "ruta",
+      "sceneId": "pregunta",
       "startTime": 3.5,
-      "endTime": 7,
-      "notes": "Presentar la ruta en un minuto. Se parte de lo que el sistema debe hacer y de lo que debe cumplir. Luego cómo se escribe de forma medible, el proceso de cuatro actividades y la plantilla estructurada. Después el modelo de contexto: dónde termina el sistema. Por último, el registro de decisiones y la elección entre monolito modular y microservicios. El ejemplo resuelto de toda la clase es la app de reservas de canchas de un municipio; el Marketplace Agrícola queda para las actividades."
-    },
-    {
-      "sceneId": "funcional-no-funcional",
-      "startTime": 7,
-      "endTime": 12.5,
-      "notes": "Dos grupos de requisitos. Primer avance, los funcionales: enunciados de los servicios que el sistema debe proveer, de cómo reacciona a entradas particulares y de cómo se comporta en situaciones específicas; en la app de reservas, el jugador reserva una cancha libre. Segundo avance, los no funcionales: limitaciones sobre los servicios o funciones, como restricciones de tiempo, del proceso de desarrollo o impuestas por estándares, y suelen aplicarse al sistema como un todo; en la app, la lista de horarios carga en menos de 3 segundos. Sommerville dice que los usuarios pueden trabajar alrededor de una función que no cubre todo, pero que si falla un no funcional crítico, todo el sistema puede volverse inútil. Preguntar cuál de las dos clases olvidan más los equipos. Fuente: Sommerville (2011), capítulo 4, sección 4.1.",
+      "endTime": 11,
+      "notes": "Antes de mostrar cada tarjeta, pedir a la clase que adivine qué entiende ese rol por rápido y fácil de usar (dos minutos en total). La idea es que las tres lecturas son razonables y distintas: el sistema que construya cada uno cumple su propia lectura y falla en las demás. Cerrar con la pregunta: cómo evitamos que todos crean tener razón. La respuesta de la clase es escribir el requisito de forma que se pueda probar.",
       "fragments": [
-        9,
-        10,
-        11
+        5.5,
+        6.5,
+        7.5,
+        8.5,
+        9.5
       ]
     },
     {
-      "sceneId": "tipos-rnf",
-      "startTime": 12.5,
-      "endTime": 19,
-      "notes": "Sommerville agrupa los no funcionales según su origen. Primer avance, del producto: especifican o restringen el comportamiento del software, como el rendimiento, la fiabilidad, la seguridad o la usabilidad. Segundo avance, de la organización: se derivan de políticas y procedimientos del cliente o del desarrollador, por ejemplo el lenguaje de programación o el entorno de operación. Tercer avance, externos: vienen de factores ajenos al sistema y a su desarrollo, como regulación, legislación o requisitos éticos; por ejemplo la protección de datos personales. Pedir que clasifiquen tres requisitos que digan ustedes. Fuente: Sommerville (2011), sección 4.1.2.",
+      "sceneId": "objetivos",
+      "startTime": 11,
+      "endTime": 14.5,
+      "notes": "Presentar los tres logros de la clase y dejar claro cómo se evidencian: el primero con el ejercicio de reescribir un requisito, el segundo con la PE-2.1 de hoy y el tercero con el ADR de la TA-2.1. El ejemplo resuelto de toda la clase es la app de reservas de canchas de un municipio; las actividades se hacen con el proyecto integrador de cada grupo."
+    },
+    {
+      "sceneId": "clasifica",
+      "startTime": 14.5,
+      "endTime": 23,
+      "notes": "Ejercicio de clasificación. Leer cada enunciado, dar diez segundos para que la clase decida y revelar la respuesta con el avance. Los funcionales son enunciados de los servicios que el sistema debe proveer y de cómo reacciona a entradas particulares. Los no funcionales son limitaciones sobre esos servicios y se agrupan por origen, según Sommerville: del producto (rendimiento, seguridad, usabilidad), de la organización (políticas y procesos, como el lenguaje de programación) y externos (ley, regulación, ética). Si la clase se equivoca en el cuarto, aclarar que la ley es un factor ajeno al sistema y a su desarrollo. Fuente: Sommerville (2011), capítulo 4, sección 4.1.",
       "fragments": [
-        14.5,
-        15.5,
         16.5,
-        17.5
+        17.5,
+        18.5,
+        19.5,
+        20.5,
+        21.5
       ]
     },
     {
       "sceneId": "vago-medible",
-      "startTime": 19,
-      "endTime": 25.5,
-      "notes": "Un problema común: los clientes piden los no funcionales como metas generales, como facilidad de uso o rapidez de respuesta. Sommerville explica que dejan espacio para la interpretación y la disputa una vez entregado el sistema. Antes de avanzar, preguntar qué entenderían tres personas distintas por rápida y fácil. Primer avance, la rapidez se mide con tiempo de respuesta por evento, con una cifra y con unas condiciones. Segundo avance, la facilidad de uso se mide con tiempo de capacitación y con errores. Tercer avance, la prueba que se escribiría para cada una. Un requisito es verificable cuando se puede escribir un conjunto de pruebas que demuestre que el sistema lo cumple. Las cifras son un ejemplo de cómo se escribe, no las que debe usar cada equipo. Es la sección de métricas de GA-2.1. Fuente: Sommerville (2011), secciones 4.1.2 y 4.6.",
+      "startTime": 23,
+      "endTime": 29.5,
+      "notes": "Volver a la pregunta del inicio. Sommerville explica que los no funcionales suelen pedirse como metas generales y que dejan espacio a la interpretación y a la disputa una vez entregado el sistema. Primer avance: la rapidez se mide con un tiempo de respuesta, una cifra y unas condiciones. Segundo avance: la facilidad de uso se mide con tiempo de capacitación y con errores. Tercer avance: la prueba que se escribiría para cada una. Un requisito es verificable cuando se puede escribir un conjunto de pruebas que demuestre que el sistema lo cumple. Las cifras son un ejemplo de cómo se escribe, no las que debe usar cada equipo. Fuente: Sommerville (2011), secciones 4.1.2 y 4.6.",
       "fragments": [
-        21,
-        22,
-        23,
-        24
+        25,
+        26,
+        27,
+        28
       ]
     },
     {
-      "sceneId": "espiral",
-      "startTime": 25.5,
-      "endTime": 33,
-      "notes": "El proceso de ingeniería de requisitos tiene cuatro actividades de alto nivel. Primer avance, el estudio de factibilidad: si el sistema contribuye a los objetivos, si se puede con el presupuesto, el plazo y la tecnología, y si se integra con otros sistemas. Segundo avance, adquisición y análisis: descubrir, clasificar y organizar, priorizar y negociar; la negociación existe porque los participantes entran en conflicto. Tercer avance, especificación: escribir los requisitos del usuario y del sistema en un documento. Cuarto avance, validación, y el ciclo: en la práctica es iterativo y las actividades se entrelazan en una espiral; el documento gana detalle en cada vuelta. Por qué validar: arreglar un error de requisitos tarde cuesta mucho más que un error de código. Fuente: Sommerville (2011), capítulo 4, secciones 4.4 a 4.6.",
+      "sceneId": "tu-turno",
+      "startTime": 29.5,
+      "endTime": 36,
+      "notes": "Ejercicio de aplicación. Mostrar la frase y dar dos minutos para que cada grupo la reescriba en su cuaderno. Después revelar: primero las tres preguntas que ayudan a medir, luego una versión medible y por último la prueba. Pedir que dos grupos lean su versión y comparar con la del ejemplo: no es la única respuesta correcta, pero todas deben tener una cifra y una condición. Fuente: Sommerville (2011), capítulo 4.",
       "fragments": [
-        27.5,
-        28.5,
-        29.5,
-        30.5,
-        31.5
+        31.5,
+        32.5,
+        33.5,
+        34.5
+      ]
+    },
+    {
+      "sceneId": "proceso",
+      "startTime": 36,
+      "endTime": 43.5,
+      "notes": "El diagrama de actividades de UML muestra un proceso: el círculo negro es el inicio, los rectángulos redondeados son actividades, el rombo es una decisión con condiciones entre corchetes y el círculo con anillo es el final. Primer avance, el estudio de factibilidad: si el sistema contribuye a los objetivos, si se puede con el presupuesto, el plazo y la tecnología. Segundo avance, adquisición y análisis: descubrir, organizar, priorizar y negociar. Tercer avance, especificación, que produce el documento de requisitos. Cuarto avance, validación, con el rombo: si los requisitos no son válidos se vuelve a adquirir y analizar. Por eso se habla de vueltas y no de una fila. Arreglar un error de requisitos tarde cuesta mucho más que un error de código. Fuente: Sommerville (2011), capítulo 4, secciones 4.4 a 4.6.",
+      "fragments": [
+        38,
+        39,
+        40,
+        41,
+        42
       ]
     },
     {
       "sceneId": "plantilla",
-      "startTime": 33,
-      "endTime": 38.5,
-      "notes": "Dos niveles y dos formas de escribir. Los requisitos del usuario se escriben en lenguaje natural, sin jerga; los del sistema añaden detalle. Primer avance, el lenguaje natural: expresivo, intuitivo y universal, pero puede ser vago y ambiguo; se recomienda un formato estándar con razón y fuente, distinguir obligatorio de deseable con el verbo, y evitar la jerga. Segundo avance, el lenguaje natural estructurado: una plantilla con un campo por aspecto, que conserva la expresividad y asegura uniformidad; los campos de condición previa y efecto posterior obligan a pensar en lo que el lenguaje natural suele omitir. El ejemplo de la plantilla es una cancelación de reserva. Es la sección de la plantilla estructurada de GA-2.1. Fuente: Sommerville (2011), sección 4.3.",
+      "startTime": 43.5,
+      "endTime": 49,
+      "notes": "Dos formas de escribir un requisito. Primer avance, el lenguaje natural: expresivo, intuitivo y universal, pero vago y ambiguo; se recomienda un formato estándar con razón y fuente. Segundo avance, la plantilla estructurada: un campo por aspecto, que conserva la expresividad y asegura uniformidad. Los campos de condición previa y efecto posterior obligan a pensar en lo que la frase libre suele omitir. Es la sección de la plantilla estructurada de GA-2.1. Fuente: Sommerville (2011), sección 4.3.",
       "fragments": [
-        35,
-        36,
-        37
+        45.5,
+        46.5,
+        47.5
+      ]
+    },
+    {
+      "sceneId": "detecta",
+      "startTime": 49,
+      "endTime": 55.5,
+      "notes": "Ejercicio de revisión. Mostrar el requisito y dar un minuto para que encuentren defectos antes de revelarlos. Hay tres: la palabra rápidamente no se mide, no dice cuándo se puede cancelar y no dice qué ocurre después. Los dos últimos son exactamente los campos que la plantilla de la diapositiva anterior pide y que la frase libre omitió. Pedir que reescriban el requisito completo con la plantilla.",
+      "fragments": [
+        51,
+        52,
+        53,
+        54
       ]
     },
     {
       "sceneId": "contexto",
-      "startTime": 38.5,
-      "endTime": 42,
-      "notes": "Cambio de tema: hasta aquí qué debe hacer el sistema; ahora, dónde termina. Preguntar si el cobro con tarjeta de una app lo hace la app o un banco. Esa duda es decidir la frontera del sistema. Fuente: Sommerville (2011), capítulo 5, sección 5.1."
+      "startTime": 55.5,
+      "endTime": 59,
+      "notes": "Cambio de tema: hasta aquí qué debe hacer el sistema; ahora, dónde termina. Preguntar si el cobro con tarjeta de una app lo hace la app o un banco. Esa duda es decidir la frontera del sistema, y se decide antes de diseñar. Fuente: Sommerville (2011), capítulo 5, sección 5.1."
     },
     {
-      "sceneId": "modelo-contexto",
-      "startTime": 42,
-      "endTime": 48.5,
-      "notes": "Un modelo de contexto muestra cómo se ubica el sistema en su entorno con respecto a otros sistemas y procesos, y ayuda a definir sus fronteras. Primer avance: la frontera encierra lo que construimos. Segundo avance: los actores usan el sistema desde fuera. Tercer avance, los sistemas externos prestan servicios, como cobrar y avisar, y cada flecha lleva el dato que viaja. Sommerville advierte que la frontera no es un juicio libre de valor: factores sociales y organizacionales pueden determinar dónde se coloca. Un modelo de contexto no muestra el tipo de relación, por eso se usa junto con otros modelos. Preguntar qué costo tiene depender de la pasarela de pagos: si no está disponible, ese cobro tampoco. Es la base de PE-2.1, que se entrega hoy al terminar la clase. Fuente: Sommerville (2011), sección 5.1.",
+      "sceneId": "casos-uso",
+      "startTime": 59,
+      "endTime": 65.5,
+      "notes": "El modelo de contexto muestra cómo se ubica el sistema en su entorno y ayuda a definir sus fronteras. En UML se dibuja con un diagrama de casos de uso: el rectángulo es la frontera y su nombre es el del sistema. Primer avance, los actores fuera de la frontera: quienes usan el sistema, el jugador y el administrador. Segundo avance, las elipses dentro: cada una es algo que un actor logra, y cada línea dice quién participa. Tercer avance, los sistemas que nos prestan servicios, como la pasarela de pagos y el servicio de mensajería, también son actores y se marcan con el estereotipo sistema. Sommerville advierte que dónde se coloca la frontera puede depender de factores sociales y organizacionales. Este es el diagrama que cada grupo dibuja en PE-2.1 con su proyecto integrador. Fuente: Sommerville (2011), capítulo 5, secciones 5.1 y 5.2.",
       "fragments": [
-        44,
-        45,
-        46,
-        47
+        61,
+        62,
+        63,
+        64
+      ]
+    },
+    {
+      "sceneId": "notacion",
+      "startTime": 65.5,
+      "endTime": 73,
+      "notes": "Los cuatro símbolos que necesitan para leer y dibujar el diagrama. Actor: la figura humana, aunque represente a otro sistema; siempre queda fuera de la frontera. Caso de uso: la elipse, con un verbo, algo que el actor logra. Frontera: el rectángulo, lo que construye el equipo. Asociación: la línea que une al actor con lo que hace. Aclarar que UML no dibuja el dato que viaja en cada flujo: por eso la PE-2.1 pide además una tabla de flujos con origen, destino y dato.",
+      "fragments": [
+        67.5,
+        68.5,
+        69.5,
+        70.5,
+        71.5
+      ]
+    },
+    {
+      "sceneId": "error-caso-uso",
+      "startTime": 73,
+      "endTime": 79.5,
+      "notes": "El error más frecuente al dibujar el contexto es meter en las elipses pantallas, tablas o módulos. Primer avance, lo que no es un caso de uso: una pantalla de inicio de sesión es una forma de hacerlo, una base de datos es una pieza interna y un módulo de pagos es una decisión de diseño. Segundo avance, lo que sí: un verbo y un logro del actor. Tercer avance, la regla para revisar el propio diagrama. Pedir que revisen el diagrama de su grupo con esta regla antes de entregar PE-2.1.",
+      "fragments": [
+        75,
+        76,
+        77,
+        78
+      ]
+    },
+    {
+      "sceneId": "secuencia",
+      "startTime": 79.5,
+      "endTime": 87,
+      "notes": "El diagrama de secuencia de UML muestra una conversación en el tiempo: cada participante tiene una línea de vida punteada y cada flecha es un mensaje, de arriba hacia abajo en el orden en que ocurre; la flecha punteada es la respuesta. Primer avance, el jugador pide reservar. Segundo avance, Reservas le pide a Pagos que cobre, con una operación y un dato. Tercer avance, Pagos responde y Reservas confirma al jugador. Cuarto avance, la idea clave: Reservas solo conoce la operación cobrar, nunca abre las tablas de Pagos. Esa operación es la interfaz del módulo y es lo que hace posible separarlo después. Fuente: Sommerville (2011), capítulo 5, sección 5.2.",
+      "fragments": [
+        81.5,
+        82.5,
+        83.5,
+        84.5,
+        85.5
       ]
     },
     {
       "sceneId": "adr-seccion",
-      "startTime": 48.5,
-      "endTime": 52,
-      "notes": "Cambio de tema: una decisión de arquitectura que no se escribe se olvida. Preguntar quién recuerda por qué su grupo eligió una herramienta hace dos meses. Fuente: Pressman y Maxim (2020), sobre el registro de decisiones arquitectónicas."
+      "startTime": 87,
+      "endTime": 90.5,
+      "notes": "Cambio de tema: una decisión de arquitectura que no se escribe se olvida. Preguntar quién recuerda por qué su grupo eligió una herramienta hace dos meses. Un ADR deja la razón por escrito, con lo que se gana y con lo que se pierde. Fuente: Pressman y Maxim (2020), sobre el registro de decisiones arquitectónicas."
     },
     {
       "sceneId": "adr",
-      "startTime": 52,
-      "endTime": 60.5,
-      "notes": "Un registro ligero de decisión arquitectónica tiene cinco partes, y el estado suma una más a la lectura. Revelar una por avance y preguntar qué esperan encontrar en cada una. Título, que nombra la decisión; estado, que dice si es propuesto, aceptado o rechazado; contexto, con supuestos y restricciones; decisión, la resolución en una o dos frases; consecuencias, con lo que se gana y lo que cuesta. Decir con claridad que un ADR que solo enumera ventajas no sirve para decidir. Cuando cambian las condiciones, un nuevo ADR reemplaza al anterior y el anterior queda con estado reemplazado. Es la estructura de TA-2.1. Fuente: Pressman y Maxim (2020).",
+      "startTime": 90.5,
+      "endTime": 99,
+      "notes": "Un registro ligero de decisión arquitectónica tiene un título, un estado, un contexto, la decisión y sus consecuencias. Revelar una parte por avance y preguntar qué esperan encontrar en cada una. El título nombra la decisión; el estado dice si es propuesto, aceptado o reemplazado; el contexto, con supuestos y restricciones; la decisión, en una o dos frases; las consecuencias, con lo que se gana y lo que cuesta. Un ADR que solo enumera ventajas no sirve para decidir. Cuando cambian las condiciones, un nuevo ADR reemplaza al anterior. Es la estructura de TA-2.1. Fuente: Pressman y Maxim (2020).",
       "fragments": [
-        54,
-        55,
-        56,
-        57,
-        58,
-        59
+        92.5,
+        93.5,
+        94.5,
+        95.5,
+        96.5,
+        97.5
       ]
     },
     {
-      "sceneId": "monolito",
-      "startTime": 60.5,
-      "endTime": 67,
-      "notes": "La decisión de la semana. Primer avance: un monolito modular es un solo programa con módulos que no se mezclan, un solo despliegue y una sola base de datos. Sommerville recomienda normalmente un monolito para el prototipo y quizá para la primera versión: al experimentar es más fácil con un solo programa, sin identificar servicios ni administrar muchas bases de datos. Segundo avance: con datos de uso reales se ve qué cambia más y qué necesita escalar; Sommerville recomienda microservicios cuando distintas partes deben actualizarse en momentos diferentes o cuando hay que escalar una parte aunque las demás no cambien. Tercer avance: solo el módulo que lo pide pasa a servicio propio, y la decisión queda en un ADR. El DevOps Handbook agrega que los monolitos no son malos por naturaleza y suelen ser la mejor opción al inicio. Es el primer ADR de TA-2.1. Fuente: Sommerville (2020), capítulos 5 y 6; Kim et al. (2016).",
+      "sceneId": "adr-defectuoso",
+      "startTime": 99,
+      "endTime": 105.5,
+      "notes": "Ejercicio de revisión. Mostrar el ADR de la izquierda y dar un minuto para que encuentren qué le falta. Tiene título y estado, pero el contexto está vacío, la razón es una moda y no dice qué cuesta ni cuándo se revisaría. Revelar cada defecto con el avance y pedir que digan cómo lo corregirían. Es el criterio de consecuencias de la rúbrica de TA-2.1.",
       "fragments": [
-        62.5,
-        63.5,
-        64.5,
-        65.5
+        101,
+        102,
+        103,
+        104
       ]
     },
     {
-      "sceneId": "contextos",
-      "startTime": 67,
-      "endTime": 73.5,
-      "notes": "Para poder separar después, los módulos deben dibujarse bien desde el inicio. Los contextos delimitados, idea que el DevOps Handbook toma de Eric Evans, dicen que un desarrollador debe poder entender y modificar un servicio sin conocer el interior de los demás. Primer avance: cada módulo es dueño de sus datos. Segundo avance: los módulos se comunican por una interfaz y no leen las tablas de otro. Tercer avance: no comparten estructuras de datos ni esquemas de base de datos. Aclarar que los libros del curso no desarrollan el diseño guiado por el dominio completo; aquí se usa solo esta idea. Es la lista de contextos delimitados de TA-2.1. Fuente: Kim et al. (2016), capítulo 7.",
+      "sceneId": "componentes",
+      "startTime": 105.5,
+      "endTime": 112,
+      "notes": "El diagrama de componentes de UML muestra las piezas de un sistema y sus interfaces: el círculo es lo que un componente ofrece y el semicírculo es lo que otro necesita. Primer avance, un monolito modular: componentes separados, un solo despliegue y una sola base de datos. Segundo avance, Reservas necesita la interfaz de cobro que Pagos ofrece. Tercer avance, con datos de uso reales, solo Pagos pasa a un servicio propio con su propia base de datos, y la interfaz sigue igual. Sommerville recomienda normalmente un monolito para el prototipo y quizá para la primera versión, y microservicios cuando distintas partes deben actualizarse en momentos diferentes o escalar por separado. El DevOps Handbook agrega que los monolitos no son malos por naturaleza. La decisión se registra en un ADR. Es el primer ADR de TA-2.1. Fuente: Sommerville (2020); Kim et al. (2016), capítulo 7.",
       "fragments": [
-        69,
-        70,
-        71,
-        72
+        107.5,
+        108.5,
+        109.5,
+        110.5
       ]
     },
     {
       "sceneId": "actividades",
-      "startTime": 73.5,
-      "endTime": 77,
-      "notes": "Las consignas completas, las plantillas y las rúbricas están en Canvas. PE-2.1 vale 2 puntos, es individual y se entrega al terminar la clase de hoy, lunes 30 de noviembre a las 17:00. GA-2.1 vale 1 punto y TA-2.1 vale 2 puntos; las dos cierran el domingo 6 de diciembre a las 23:59. El módulo 4 del curso ASU Inclusive Mindset se completa aparte, con su quiz, y su resultado se suma a la nota de TA-2.1. Las tres son sobre el Marketplace Agrícola. Para PE-2.1 conviene abrir draw.io desde ya."
+      "startTime": 112,
+      "endTime": 115.5,
+      "notes": "Las consignas completas, las plantillas y las rúbricas están en Canvas. PE-2.1 y TA-2.1 son en grupo, con los grupos del conjunto Proyectos, y se hacen sobre el proyecto integrador de cada grupo; se entrega una sola vez por grupo. PE-2.1 vale 2 puntos y cierra hoy, lunes 30 de noviembre, a las 23:59. TA-2.1 vale 2 puntos y cierra el domingo 6 de diciembre a las 23:59; cada integrante completa por su cuenta el módulo 4 del curso ASU Inclusive Mindset, que se suma a su nota individual. GA-2.1 vale 1 punto; su consigna está en Canvas. Para PE-2.1 conviene abrir draw.io desde ya."
+    },
+    {
+      "sceneId": "autoevaluacion",
+      "startTime": 115.5,
+      "endTime": 122,
+      "notes": "Cierre con tres preguntas de autoevaluación, una por logro de la clase. Revelar una por avance y pedir que cada grupo responda sí o no con su propio trabajo en la mano. Si alguna respuesta es no, ese es el punto que deben corregir antes de entregar PE-2.1.",
+      "fragments": [
+        117.5,
+        118.5,
+        119.5,
+        120.5
+      ]
     },
     {
       "sceneId": "cierre",
-      "startTime": 77,
-      "endTime": 80.5,
-      "notes": "Cerrar volviendo a la pregunta del inicio: ahora saben cómo convertir una frase vaga en un requisito que se prueba, cómo marcar la frontera de un sistema y cómo dejar por escrito una decisión con sus costos. Pedir que escriban en una frase un requisito no funcional de su proyecto con una cifra. Recordar que PE-2.1 se entrega hoy al terminar la clase."
+      "startTime": 122,
+      "endTime": 125.5,
+      "notes": "Cerrar volviendo a la pregunta del inicio: ahora saben convertir una frase vaga en un requisito que se prueba, marcar la frontera de un sistema con UML y dejar por escrito una decisión con sus costos. Recordar que PE-2.1 se entrega hoy hasta las 23:59."
     }
   ],
   "slideSequences": []

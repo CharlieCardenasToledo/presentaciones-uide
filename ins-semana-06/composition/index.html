@@ -28,6 +28,7 @@
       .course { font-size: 34px; font-weight: 600; color: var(--gold); margin-bottom: 30px; }
       .claim { font-family: ui-serif, serif; font-weight: 700; font-size: 74px; line-height: 1.08; letter-spacing: -0.015em; max-width: 1480px; margin-bottom: 44px; }
       .claim.long { font-size: 62px; max-width: 1640px; }
+      .claim.mid { font-size: 62px; max-width: 1480px; }
       .claim.xl { font-size: 96px; max-width: 1500px; }
       .lead { font-size: 48px; line-height: 1.25; color: #ffffff; max-width: 1400px; }
       .lead.dark-ink { color: var(--muted); margin-top: -14px; margin-bottom: 40px; }
@@ -96,6 +97,26 @@
 
       iframe.fig { flex: none; width: 1560px; height: 720px; border: 0; background: transparent; align-self: center; margin-top: -24px; }
 
+      .quiz { display: grid; gap: 18px; }
+      .quiz.tight { margin-top: 30px; }
+      .qrow { display: grid; grid-template-columns: 1fr 640px; gap: 30px; align-items: center; background: var(--tint); border-radius: 18px; padding: 16px 30px; font-size: 40px; line-height: 1.2; }
+      .qrow.single { grid-template-columns: 1fr; }
+      .qrow.single b { color: var(--wine); }
+      .ans { font-size: 34px; font-weight: 800; padding: 12px 22px; border-radius: 12px; text-align: center; }
+      .ans.f { background: var(--teal-soft); color: var(--teal); }
+      .ans.n { background: var(--amber-soft); color: var(--amber); }
+      .bigquote { font-family: ui-serif, serif; font-size: 60px; font-weight: 700; background: var(--tint); border-radius: 22px; padding: 34px 44px; max-width: 1500px; }
+      .card.good { background: var(--teal-soft); }
+      .card.good .tag { color: var(--teal); }
+      .panel.bad { background: #f9dedc; }
+      .panel.bad .tag { color: #b3261e; }
+      .card.ico { flex-direction: row; align-items: center; gap: 30px; }
+      .ico svg { flex: none; width: 130px; height: 110px; }
+      .ico > div { display: flex; flex-direction: column; gap: 12px; }
+      .box.warn { background: var(--amber-soft); color: var(--amber); font-weight: 700; }
+      .panel.adr .box b { color: var(--wine); margin-right: 12px; }
+      .panel.found { background: transparent; padding: 0; gap: 22px; justify-content: center; }
+
       /* Transiciones solo al presentar en vivo: el reproductor salta entre
          puntos de la línea de tiempo y el navegador suaviza el cambio. */
       html.live .frame { transition: opacity 0.45s ease; }
@@ -111,226 +132,320 @@
       "sceneId": "portada",
       "startTime": 0,
       "endTime": 3.5,
-      "notes": "Abrir con una pregunta sin definir nada: si le piden a su grupo que el sistema sea rápido y fácil de usar, cuántas formas distintas de entenderlo habría. Anotar dos o tres respuestas. La clase de hoy trata de escribir lo que el sistema debe hacer de forma que todos entiendan lo mismo, de decidir dónde termina y de dejar por escrito las decisiones de arquitectura."
+      "notes": "Abrir sin definir nada y pasar directo a la pregunta de la diapositiva siguiente. La clase de hoy tiene tres momentos: escribir requisitos que se puedan probar, dibujar dónde termina el sistema con UML y dejar por escrito las decisiones de arquitectura. Al final de la clase cada grupo entrega la PE-2.1 con el proyecto integrador que ya conoce."
     },
     {
-      "sceneId": "ruta",
+      "sceneId": "pregunta",
       "startTime": 3.5,
-      "endTime": 7,
-      "notes": "Presentar la ruta en un minuto. Se parte de lo que el sistema debe hacer y de lo que debe cumplir. Luego cómo se escribe de forma medible, el proceso de cuatro actividades y la plantilla estructurada. Después el modelo de contexto: dónde termina el sistema. Por último, el registro de decisiones y la elección entre monolito modular y microservicios. El ejemplo resuelto de toda la clase es la app de reservas de canchas de un municipio; el Marketplace Agrícola queda para las actividades."
-    },
-    {
-      "sceneId": "funcional-no-funcional",
-      "startTime": 7,
-      "endTime": 12.5,
-      "notes": "Dos grupos de requisitos. Primer avance, los funcionales: enunciados de los servicios que el sistema debe proveer, de cómo reacciona a entradas particulares y de cómo se comporta en situaciones específicas; en la app de reservas, el jugador reserva una cancha libre. Segundo avance, los no funcionales: limitaciones sobre los servicios o funciones, como restricciones de tiempo, del proceso de desarrollo o impuestas por estándares, y suelen aplicarse al sistema como un todo; en la app, la lista de horarios carga en menos de 3 segundos. Sommerville dice que los usuarios pueden trabajar alrededor de una función que no cubre todo, pero que si falla un no funcional crítico, todo el sistema puede volverse inútil. Preguntar cuál de las dos clases olvidan más los equipos. Fuente: Sommerville (2011), capítulo 4, sección 4.1.",
+      "endTime": 11,
+      "notes": "Antes de mostrar cada tarjeta, pedir a la clase que adivine qué entiende ese rol por rápido y fácil de usar (dos minutos en total). La idea es que las tres lecturas son razonables y distintas: el sistema que construya cada uno cumple su propia lectura y falla en las demás. Cerrar con la pregunta: cómo evitamos que todos crean tener razón. La respuesta de la clase es escribir el requisito de forma que se pueda probar.",
       "fragments": [
-        9,
-        10,
-        11
+        5.5,
+        6.5,
+        7.5,
+        8.5,
+        9.5
       ]
     },
     {
-      "sceneId": "tipos-rnf",
-      "startTime": 12.5,
-      "endTime": 19,
-      "notes": "Sommerville agrupa los no funcionales según su origen. Primer avance, del producto: especifican o restringen el comportamiento del software, como el rendimiento, la fiabilidad, la seguridad o la usabilidad. Segundo avance, de la organización: se derivan de políticas y procedimientos del cliente o del desarrollador, por ejemplo el lenguaje de programación o el entorno de operación. Tercer avance, externos: vienen de factores ajenos al sistema y a su desarrollo, como regulación, legislación o requisitos éticos; por ejemplo la protección de datos personales. Pedir que clasifiquen tres requisitos que digan ustedes. Fuente: Sommerville (2011), sección 4.1.2.",
+      "sceneId": "objetivos",
+      "startTime": 11,
+      "endTime": 14.5,
+      "notes": "Presentar los tres logros de la clase y dejar claro cómo se evidencian: el primero con el ejercicio de reescribir un requisito, el segundo con la PE-2.1 de hoy y el tercero con el ADR de la TA-2.1. El ejemplo resuelto de toda la clase es la app de reservas de canchas de un municipio; las actividades se hacen con el proyecto integrador de cada grupo."
+    },
+    {
+      "sceneId": "clasifica",
+      "startTime": 14.5,
+      "endTime": 23,
+      "notes": "Ejercicio de clasificación. Leer cada enunciado, dar diez segundos para que la clase decida y revelar la respuesta con el avance. Los funcionales son enunciados de los servicios que el sistema debe proveer y de cómo reacciona a entradas particulares. Los no funcionales son limitaciones sobre esos servicios y se agrupan por origen, según Sommerville: del producto (rendimiento, seguridad, usabilidad), de la organización (políticas y procesos, como el lenguaje de programación) y externos (ley, regulación, ética). Si la clase se equivoca en el cuarto, aclarar que la ley es un factor ajeno al sistema y a su desarrollo. Fuente: Sommerville (2011), capítulo 4, sección 4.1.",
       "fragments": [
-        14.5,
-        15.5,
         16.5,
-        17.5
+        17.5,
+        18.5,
+        19.5,
+        20.5,
+        21.5
       ]
     },
     {
       "sceneId": "vago-medible",
-      "startTime": 19,
-      "endTime": 25.5,
-      "notes": "Un problema común: los clientes piden los no funcionales como metas generales, como facilidad de uso o rapidez de respuesta. Sommerville explica que dejan espacio para la interpretación y la disputa una vez entregado el sistema. Antes de avanzar, preguntar qué entenderían tres personas distintas por rápida y fácil. Primer avance, la rapidez se mide con tiempo de respuesta por evento, con una cifra y con unas condiciones. Segundo avance, la facilidad de uso se mide con tiempo de capacitación y con errores. Tercer avance, la prueba que se escribiría para cada una. Un requisito es verificable cuando se puede escribir un conjunto de pruebas que demuestre que el sistema lo cumple. Las cifras son un ejemplo de cómo se escribe, no las que debe usar cada equipo. Es la sección de métricas de GA-2.1. Fuente: Sommerville (2011), secciones 4.1.2 y 4.6.",
+      "startTime": 23,
+      "endTime": 29.5,
+      "notes": "Volver a la pregunta del inicio. Sommerville explica que los no funcionales suelen pedirse como metas generales y que dejan espacio a la interpretación y a la disputa una vez entregado el sistema. Primer avance: la rapidez se mide con un tiempo de respuesta, una cifra y unas condiciones. Segundo avance: la facilidad de uso se mide con tiempo de capacitación y con errores. Tercer avance: la prueba que se escribiría para cada una. Un requisito es verificable cuando se puede escribir un conjunto de pruebas que demuestre que el sistema lo cumple. Las cifras son un ejemplo de cómo se escribe, no las que debe usar cada equipo. Fuente: Sommerville (2011), secciones 4.1.2 y 4.6.",
       "fragments": [
-        21,
-        22,
-        23,
-        24
+        25,
+        26,
+        27,
+        28
       ]
     },
     {
-      "sceneId": "espiral",
-      "startTime": 25.5,
-      "endTime": 33,
-      "notes": "El proceso de ingeniería de requisitos tiene cuatro actividades de alto nivel. Primer avance, el estudio de factibilidad: si el sistema contribuye a los objetivos, si se puede con el presupuesto, el plazo y la tecnología, y si se integra con otros sistemas. Segundo avance, adquisición y análisis: descubrir, clasificar y organizar, priorizar y negociar; la negociación existe porque los participantes entran en conflicto. Tercer avance, especificación: escribir los requisitos del usuario y del sistema en un documento. Cuarto avance, validación, y el ciclo: en la práctica es iterativo y las actividades se entrelazan en una espiral; el documento gana detalle en cada vuelta. Por qué validar: arreglar un error de requisitos tarde cuesta mucho más que un error de código. Fuente: Sommerville (2011), capítulo 4, secciones 4.4 a 4.6.",
+      "sceneId": "tu-turno",
+      "startTime": 29.5,
+      "endTime": 36,
+      "notes": "Ejercicio de aplicación. Mostrar la frase y dar dos minutos para que cada grupo la reescriba en su cuaderno. Después revelar: primero las tres preguntas que ayudan a medir, luego una versión medible y por último la prueba. Pedir que dos grupos lean su versión y comparar con la del ejemplo: no es la única respuesta correcta, pero todas deben tener una cifra y una condición. Fuente: Sommerville (2011), capítulo 4.",
       "fragments": [
-        27.5,
-        28.5,
-        29.5,
-        30.5,
-        31.5
+        31.5,
+        32.5,
+        33.5,
+        34.5
+      ]
+    },
+    {
+      "sceneId": "proceso",
+      "startTime": 36,
+      "endTime": 43.5,
+      "notes": "El diagrama de actividades de UML muestra un proceso: el círculo negro es el inicio, los rectángulos redondeados son actividades, el rombo es una decisión con condiciones entre corchetes y el círculo con anillo es el final. Primer avance, el estudio de factibilidad: si el sistema contribuye a los objetivos, si se puede con el presupuesto, el plazo y la tecnología. Segundo avance, adquisición y análisis: descubrir, organizar, priorizar y negociar. Tercer avance, especificación, que produce el documento de requisitos. Cuarto avance, validación, con el rombo: si los requisitos no son válidos se vuelve a adquirir y analizar. Por eso se habla de vueltas y no de una fila. Arreglar un error de requisitos tarde cuesta mucho más que un error de código. Fuente: Sommerville (2011), capítulo 4, secciones 4.4 a 4.6.",
+      "fragments": [
+        38,
+        39,
+        40,
+        41,
+        42
       ]
     },
     {
       "sceneId": "plantilla",
-      "startTime": 33,
-      "endTime": 38.5,
-      "notes": "Dos niveles y dos formas de escribir. Los requisitos del usuario se escriben en lenguaje natural, sin jerga; los del sistema añaden detalle. Primer avance, el lenguaje natural: expresivo, intuitivo y universal, pero puede ser vago y ambiguo; se recomienda un formato estándar con razón y fuente, distinguir obligatorio de deseable con el verbo, y evitar la jerga. Segundo avance, el lenguaje natural estructurado: una plantilla con un campo por aspecto, que conserva la expresividad y asegura uniformidad; los campos de condición previa y efecto posterior obligan a pensar en lo que el lenguaje natural suele omitir. El ejemplo de la plantilla es una cancelación de reserva. Es la sección de la plantilla estructurada de GA-2.1. Fuente: Sommerville (2011), sección 4.3.",
+      "startTime": 43.5,
+      "endTime": 49,
+      "notes": "Dos formas de escribir un requisito. Primer avance, el lenguaje natural: expresivo, intuitivo y universal, pero vago y ambiguo; se recomienda un formato estándar con razón y fuente. Segundo avance, la plantilla estructurada: un campo por aspecto, que conserva la expresividad y asegura uniformidad. Los campos de condición previa y efecto posterior obligan a pensar en lo que la frase libre suele omitir. Es la sección de la plantilla estructurada de GA-2.1. Fuente: Sommerville (2011), sección 4.3.",
       "fragments": [
-        35,
-        36,
-        37
+        45.5,
+        46.5,
+        47.5
+      ]
+    },
+    {
+      "sceneId": "detecta",
+      "startTime": 49,
+      "endTime": 55.5,
+      "notes": "Ejercicio de revisión. Mostrar el requisito y dar un minuto para que encuentren defectos antes de revelarlos. Hay tres: la palabra rápidamente no se mide, no dice cuándo se puede cancelar y no dice qué ocurre después. Los dos últimos son exactamente los campos que la plantilla de la diapositiva anterior pide y que la frase libre omitió. Pedir que reescriban el requisito completo con la plantilla.",
+      "fragments": [
+        51,
+        52,
+        53,
+        54
       ]
     },
     {
       "sceneId": "contexto",
-      "startTime": 38.5,
-      "endTime": 42,
-      "notes": "Cambio de tema: hasta aquí qué debe hacer el sistema; ahora, dónde termina. Preguntar si el cobro con tarjeta de una app lo hace la app o un banco. Esa duda es decidir la frontera del sistema. Fuente: Sommerville (2011), capítulo 5, sección 5.1."
+      "startTime": 55.5,
+      "endTime": 59,
+      "notes": "Cambio de tema: hasta aquí qué debe hacer el sistema; ahora, dónde termina. Preguntar si el cobro con tarjeta de una app lo hace la app o un banco. Esa duda es decidir la frontera del sistema, y se decide antes de diseñar. Fuente: Sommerville (2011), capítulo 5, sección 5.1."
     },
     {
-      "sceneId": "modelo-contexto",
-      "startTime": 42,
-      "endTime": 48.5,
-      "notes": "Un modelo de contexto muestra cómo se ubica el sistema en su entorno con respecto a otros sistemas y procesos, y ayuda a definir sus fronteras. Primer avance: la frontera encierra lo que construimos. Segundo avance: los actores usan el sistema desde fuera. Tercer avance, los sistemas externos prestan servicios, como cobrar y avisar, y cada flecha lleva el dato que viaja. Sommerville advierte que la frontera no es un juicio libre de valor: factores sociales y organizacionales pueden determinar dónde se coloca. Un modelo de contexto no muestra el tipo de relación, por eso se usa junto con otros modelos. Preguntar qué costo tiene depender de la pasarela de pagos: si no está disponible, ese cobro tampoco. Es la base de PE-2.1, que se entrega hoy al terminar la clase. Fuente: Sommerville (2011), sección 5.1.",
+      "sceneId": "casos-uso",
+      "startTime": 59,
+      "endTime": 65.5,
+      "notes": "El modelo de contexto muestra cómo se ubica el sistema en su entorno y ayuda a definir sus fronteras. En UML se dibuja con un diagrama de casos de uso: el rectángulo es la frontera y su nombre es el del sistema. Primer avance, los actores fuera de la frontera: quienes usan el sistema, el jugador y el administrador. Segundo avance, las elipses dentro: cada una es algo que un actor logra, y cada línea dice quién participa. Tercer avance, los sistemas que nos prestan servicios, como la pasarela de pagos y el servicio de mensajería, también son actores y se marcan con el estereotipo sistema. Sommerville advierte que dónde se coloca la frontera puede depender de factores sociales y organizacionales. Este es el diagrama que cada grupo dibuja en PE-2.1 con su proyecto integrador. Fuente: Sommerville (2011), capítulo 5, secciones 5.1 y 5.2.",
       "fragments": [
-        44,
-        45,
-        46,
-        47
+        61,
+        62,
+        63,
+        64
+      ]
+    },
+    {
+      "sceneId": "notacion",
+      "startTime": 65.5,
+      "endTime": 73,
+      "notes": "Los cuatro símbolos que necesitan para leer y dibujar el diagrama. Actor: la figura humana, aunque represente a otro sistema; siempre queda fuera de la frontera. Caso de uso: la elipse, con un verbo, algo que el actor logra. Frontera: el rectángulo, lo que construye el equipo. Asociación: la línea que une al actor con lo que hace. Aclarar que UML no dibuja el dato que viaja en cada flujo: por eso la PE-2.1 pide además una tabla de flujos con origen, destino y dato.",
+      "fragments": [
+        67.5,
+        68.5,
+        69.5,
+        70.5,
+        71.5
+      ]
+    },
+    {
+      "sceneId": "error-caso-uso",
+      "startTime": 73,
+      "endTime": 79.5,
+      "notes": "El error más frecuente al dibujar el contexto es meter en las elipses pantallas, tablas o módulos. Primer avance, lo que no es un caso de uso: una pantalla de inicio de sesión es una forma de hacerlo, una base de datos es una pieza interna y un módulo de pagos es una decisión de diseño. Segundo avance, lo que sí: un verbo y un logro del actor. Tercer avance, la regla para revisar el propio diagrama. Pedir que revisen el diagrama de su grupo con esta regla antes de entregar PE-2.1.",
+      "fragments": [
+        75,
+        76,
+        77,
+        78
+      ]
+    },
+    {
+      "sceneId": "secuencia",
+      "startTime": 79.5,
+      "endTime": 87,
+      "notes": "El diagrama de secuencia de UML muestra una conversación en el tiempo: cada participante tiene una línea de vida punteada y cada flecha es un mensaje, de arriba hacia abajo en el orden en que ocurre; la flecha punteada es la respuesta. Primer avance, el jugador pide reservar. Segundo avance, Reservas le pide a Pagos que cobre, con una operación y un dato. Tercer avance, Pagos responde y Reservas confirma al jugador. Cuarto avance, la idea clave: Reservas solo conoce la operación cobrar, nunca abre las tablas de Pagos. Esa operación es la interfaz del módulo y es lo que hace posible separarlo después. Fuente: Sommerville (2011), capítulo 5, sección 5.2.",
+      "fragments": [
+        81.5,
+        82.5,
+        83.5,
+        84.5,
+        85.5
       ]
     },
     {
       "sceneId": "adr-seccion",
-      "startTime": 48.5,
-      "endTime": 52,
-      "notes": "Cambio de tema: una decisión de arquitectura que no se escribe se olvida. Preguntar quién recuerda por qué su grupo eligió una herramienta hace dos meses. Fuente: Pressman y Maxim (2020), sobre el registro de decisiones arquitectónicas."
+      "startTime": 87,
+      "endTime": 90.5,
+      "notes": "Cambio de tema: una decisión de arquitectura que no se escribe se olvida. Preguntar quién recuerda por qué su grupo eligió una herramienta hace dos meses. Un ADR deja la razón por escrito, con lo que se gana y con lo que se pierde. Fuente: Pressman y Maxim (2020), sobre el registro de decisiones arquitectónicas."
     },
     {
       "sceneId": "adr",
-      "startTime": 52,
-      "endTime": 60.5,
-      "notes": "Un registro ligero de decisión arquitectónica tiene cinco partes, y el estado suma una más a la lectura. Revelar una por avance y preguntar qué esperan encontrar en cada una. Título, que nombra la decisión; estado, que dice si es propuesto, aceptado o rechazado; contexto, con supuestos y restricciones; decisión, la resolución en una o dos frases; consecuencias, con lo que se gana y lo que cuesta. Decir con claridad que un ADR que solo enumera ventajas no sirve para decidir. Cuando cambian las condiciones, un nuevo ADR reemplaza al anterior y el anterior queda con estado reemplazado. Es la estructura de TA-2.1. Fuente: Pressman y Maxim (2020).",
+      "startTime": 90.5,
+      "endTime": 99,
+      "notes": "Un registro ligero de decisión arquitectónica tiene un título, un estado, un contexto, la decisión y sus consecuencias. Revelar una parte por avance y preguntar qué esperan encontrar en cada una. El título nombra la decisión; el estado dice si es propuesto, aceptado o reemplazado; el contexto, con supuestos y restricciones; la decisión, en una o dos frases; las consecuencias, con lo que se gana y lo que cuesta. Un ADR que solo enumera ventajas no sirve para decidir. Cuando cambian las condiciones, un nuevo ADR reemplaza al anterior. Es la estructura de TA-2.1. Fuente: Pressman y Maxim (2020).",
       "fragments": [
-        54,
-        55,
-        56,
-        57,
-        58,
-        59
+        92.5,
+        93.5,
+        94.5,
+        95.5,
+        96.5,
+        97.5
       ]
     },
     {
-      "sceneId": "monolito",
-      "startTime": 60.5,
-      "endTime": 67,
-      "notes": "La decisión de la semana. Primer avance: un monolito modular es un solo programa con módulos que no se mezclan, un solo despliegue y una sola base de datos. Sommerville recomienda normalmente un monolito para el prototipo y quizá para la primera versión: al experimentar es más fácil con un solo programa, sin identificar servicios ni administrar muchas bases de datos. Segundo avance: con datos de uso reales se ve qué cambia más y qué necesita escalar; Sommerville recomienda microservicios cuando distintas partes deben actualizarse en momentos diferentes o cuando hay que escalar una parte aunque las demás no cambien. Tercer avance: solo el módulo que lo pide pasa a servicio propio, y la decisión queda en un ADR. El DevOps Handbook agrega que los monolitos no son malos por naturaleza y suelen ser la mejor opción al inicio. Es el primer ADR de TA-2.1. Fuente: Sommerville (2020), capítulos 5 y 6; Kim et al. (2016).",
+      "sceneId": "adr-defectuoso",
+      "startTime": 99,
+      "endTime": 105.5,
+      "notes": "Ejercicio de revisión. Mostrar el ADR de la izquierda y dar un minuto para que encuentren qué le falta. Tiene título y estado, pero el contexto está vacío, la razón es una moda y no dice qué cuesta ni cuándo se revisaría. Revelar cada defecto con el avance y pedir que digan cómo lo corregirían. Es el criterio de consecuencias de la rúbrica de TA-2.1.",
       "fragments": [
-        62.5,
-        63.5,
-        64.5,
-        65.5
+        101,
+        102,
+        103,
+        104
       ]
     },
     {
-      "sceneId": "contextos",
-      "startTime": 67,
-      "endTime": 73.5,
-      "notes": "Para poder separar después, los módulos deben dibujarse bien desde el inicio. Los contextos delimitados, idea que el DevOps Handbook toma de Eric Evans, dicen que un desarrollador debe poder entender y modificar un servicio sin conocer el interior de los demás. Primer avance: cada módulo es dueño de sus datos. Segundo avance: los módulos se comunican por una interfaz y no leen las tablas de otro. Tercer avance: no comparten estructuras de datos ni esquemas de base de datos. Aclarar que los libros del curso no desarrollan el diseño guiado por el dominio completo; aquí se usa solo esta idea. Es la lista de contextos delimitados de TA-2.1. Fuente: Kim et al. (2016), capítulo 7.",
+      "sceneId": "componentes",
+      "startTime": 105.5,
+      "endTime": 112,
+      "notes": "El diagrama de componentes de UML muestra las piezas de un sistema y sus interfaces: el círculo es lo que un componente ofrece y el semicírculo es lo que otro necesita. Primer avance, un monolito modular: componentes separados, un solo despliegue y una sola base de datos. Segundo avance, Reservas necesita la interfaz de cobro que Pagos ofrece. Tercer avance, con datos de uso reales, solo Pagos pasa a un servicio propio con su propia base de datos, y la interfaz sigue igual. Sommerville recomienda normalmente un monolito para el prototipo y quizá para la primera versión, y microservicios cuando distintas partes deben actualizarse en momentos diferentes o escalar por separado. El DevOps Handbook agrega que los monolitos no son malos por naturaleza. La decisión se registra en un ADR. Es el primer ADR de TA-2.1. Fuente: Sommerville (2020); Kim et al. (2016), capítulo 7.",
       "fragments": [
-        69,
-        70,
-        71,
-        72
+        107.5,
+        108.5,
+        109.5,
+        110.5
       ]
     },
     {
       "sceneId": "actividades",
-      "startTime": 73.5,
-      "endTime": 77,
-      "notes": "Las consignas completas, las plantillas y las rúbricas están en Canvas. PE-2.1 vale 2 puntos, es individual y se entrega al terminar la clase de hoy, lunes 30 de noviembre a las 17:00. GA-2.1 vale 1 punto y TA-2.1 vale 2 puntos; las dos cierran el domingo 6 de diciembre a las 23:59. El módulo 4 del curso ASU Inclusive Mindset se completa aparte, con su quiz, y su resultado se suma a la nota de TA-2.1. Las tres son sobre el Marketplace Agrícola. Para PE-2.1 conviene abrir draw.io desde ya."
+      "startTime": 112,
+      "endTime": 115.5,
+      "notes": "Las consignas completas, las plantillas y las rúbricas están en Canvas. PE-2.1 y TA-2.1 son en grupo, con los grupos del conjunto Proyectos, y se hacen sobre el proyecto integrador de cada grupo; se entrega una sola vez por grupo. PE-2.1 vale 2 puntos y cierra hoy, lunes 30 de noviembre, a las 23:59. TA-2.1 vale 2 puntos y cierra el domingo 6 de diciembre a las 23:59; cada integrante completa por su cuenta el módulo 4 del curso ASU Inclusive Mindset, que se suma a su nota individual. GA-2.1 vale 1 punto; su consigna está en Canvas. Para PE-2.1 conviene abrir draw.io desde ya."
+    },
+    {
+      "sceneId": "autoevaluacion",
+      "startTime": 115.5,
+      "endTime": 122,
+      "notes": "Cierre con tres preguntas de autoevaluación, una por logro de la clase. Revelar una por avance y pedir que cada grupo responda sí o no con su propio trabajo en la mano. Si alguna respuesta es no, ese es el punto que deben corregir antes de entregar PE-2.1.",
+      "fragments": [
+        117.5,
+        118.5,
+        119.5,
+        120.5
+      ]
     },
     {
       "sceneId": "cierre",
-      "startTime": 77,
-      "endTime": 80.5,
-      "notes": "Cerrar volviendo a la pregunta del inicio: ahora saben cómo convertir una frase vaga en un requisito que se prueba, cómo marcar la frontera de un sistema y cómo dejar por escrito una decisión con sus costos. Pedir que escriban en una frase un requisito no funcional de su proyecto con una cifra. Recordar que PE-2.1 se entrega hoy al terminar la clase."
+      "startTime": 122,
+      "endTime": 125.5,
+      "notes": "Cerrar volviendo a la pregunta del inicio: ahora saben convertir una frase vaga en un requisito que se prueba, marcar la frontera de un sistema con UML y dejar por escrito una decisión con sus costos. Recordar que PE-2.1 se entrega hoy hasta las 23:59."
     }
   ],
   "slideSequences": []
 }
     </script>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="80.5" data-width="1920" data-height="1080">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="125.5" data-width="1920" data-height="1080">
 
       <section id="portada" class="clip slide dark" data-start="0" data-duration="3.5" data-track-index="0" data-label="Portada" data-frags="0">
         <div class="frame" id="portada-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">01 / 15</span>
+          <span class="num">01 / 21</span>
       <p class="course" data-in="0" style="--i:0">LTI_05A_INS · Semana 6</p>
       <h1 class="claim xl" data-in="1" style="--i:1">Un buen requisito se puede probar y una buena decisión se puede revisar</h1>
-      <p class="lead" data-in="2" style="--i:2">Requisitos, modelo de contexto y ADR</p>
+      <p class="lead" data-in="2" style="--i:2">Requisitos, modelo de contexto y registro de decisiones</p>
       <p class="byline" data-in="3" style="--i:3">Ingeniería del Software · Charlie Cárdenas Toledo</p>
         </div>
       </section>
 
-      <section id="ruta" class="clip slide" data-start="3.5" data-duration="3.5" data-track-index="0" data-label="Ruta de la clase" data-frags="0">
-        <div class="frame" id="ruta-frame">
+      <section id="pregunta" class="clip slide" data-start="3.5" data-duration="7.5" data-track-index="0" data-label="Pregunta inicial" data-frags="4">
+        <div class="frame" id="pregunta-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">02 / 15</span>
-      <h1 class="claim" data-in="0" style="--i:0">La clase va de lo que el sistema debe hacer a cómo se organiza</h1>
-      <ol class="steps">
-        <li data-in="1" style="--i:1"><b>1</b><span>Requisitos funcionales y no funcionales</span></li>
-        <li data-in="2" style="--i:2"><b>2</b><span>De una meta a una métrica que se puede probar</span></li>
-        <li data-in="3" style="--i:3"><b>3</b><span>El proceso y la plantilla para especificar</span></li>
-        <li data-in="4" style="--i:4"><b>4</b><span>Modelo de contexto: dónde termina el sistema</span></li>
-        <li data-in="5" style="--i:5"><b>5</b><span>ADR, monolito modular y microservicios</span></li>
-      </ol>
-        </div>
-      </section>
-
-      <section id="funcional-no-funcional" class="clip slide" data-start="7" data-duration="5.5" data-track-index="0" data-label="Funcional y no funcional" data-frags="2">
-        <div class="frame" id="funcional-no-funcional-frame">
-          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">03 / 15</span>
-      <h1 class="claim" data-in="0" style="--i:0">Lo funcional dice qué hace el sistema; lo no funcional, qué tan bien</h1>
-      <div class="cards two tall">
-        <div class="card" data-f="1"><span class="tag">Funcional</span><strong>Un servicio que el sistema ofrece</strong><em>El jugador reserva una cancha libre en un horario</em></div>
-        <div class="card" data-f="2"><span class="tag">No funcional</span><strong>Una limitación sobre ese servicio</strong><em>La lista de horarios carga en menos de 3 segundos</em></div>
-      </div>
-        </div>
-      </section>
-
-      <section id="tipos-rnf" class="clip slide" data-start="12.5" data-duration="6.5" data-track-index="0" data-label="Tres tipos de no funcional" data-frags="3">
-        <div class="frame" id="tipos-rnf-frame">
-          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">04 / 15</span>
-      <h1 class="claim" data-in="0" style="--i:0">Un no funcional puede venir del producto, de la organización o de fuera</h1>
+          <span class="num">02 / 21</span>
+      <h1 class="claim" data-in="0" style="--i:0">Si el cliente pide un sistema rápido y fácil de usar, ¿qué entiende cada quien?</h1>
       <div class="cards three tall">
-        <div class="card" data-f="1"><span class="tag">Del producto</span><strong>Rendimiento, seguridad, usabilidad</strong><em>El 95 % de las consultas responde en menos de 2 segundos</em></div>
-        <div class="card" data-f="2"><span class="tag">De la organización</span><strong>Políticas y procesos</strong><em>El sistema se desarrolla en un lenguaje que el equipo ya domina</em></div>
-        <div class="card" data-f="3"><span class="tag">Externo</span><strong>Ley, regulación, ética</strong><em>Los datos personales se tratan según la ley de protección de datos</em></div>
+        <div class="card" data-f="1"><span class="tag">El jugador</span><strong>Reservar en pocos toques</strong><em>Para mí, fácil es no tener que pensar</em></div>
+        <div class="card" data-f="2"><span class="tag">El administrador</span><strong>Cargar la semana en un minuto</strong><em>Para mí, rápido es no repetir datos</em></div>
+        <div class="card" data-f="3"><span class="tag">Quien programa</span><strong>Responder en menos de un segundo</strong><em>Para mí, rápido es el tiempo del servidor</em></div>
+      </div>
+      <p class="punch" data-f="4">Tres personas, tres sistemas distintos y todas creen tener razón</p>
+        </div>
+      </section>
+
+      <section id="objetivos" class="clip slide" data-start="11" data-duration="3.5" data-track-index="0" data-label="Qué lograrás hoy" data-frags="0">
+        <div class="frame" id="objetivos-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">03 / 21</span>
+      <h1 class="claim" data-in="0" style="--i:0">Al terminar la clase podrás hacer tres cosas</h1>
+      <ol class="steps">
+        <li data-in="1" style="--i:1"><b>1</b><span>Convertir una frase vaga en un requisito que se puede probar</span></li>
+        <li data-in="2" style="--i:2"><b>2</b><span>Dibujar con UML dónde termina un sistema y con quién se comunica</span></li>
+        <li data-in="3" style="--i:3"><b>3</b><span>Registrar una decisión de arquitectura con lo que gana y lo que cuesta</span></li>
+      </ol>
+      <p class="source" data-in="4" style="--i:4">Hoy, en grupo: el modelo de contexto del proyecto integrador de tu grupo</p>
+        </div>
+      </section>
+
+      <section id="clasifica" class="clip slide" data-start="14.5" data-duration="8.5" data-track-index="0" data-label="Clasifica los requisitos" data-frags="5">
+        <div class="frame" id="clasifica-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">04 / 21</span>
+      <h1 class="claim" data-in="0" style="--i:0">Clasifica: ¿funcional o no funcional?</h1>
+      <div class="quiz">
+        <div class="qrow" data-in="1" style="--i:1"><span>El jugador cancela una reserva desde su celular</span><b class="ans f" data-f="1">Funcional</b></div>
+        <div class="qrow" data-in="2" style="--i:2"><span>La lista de horarios carga en menos de 3 segundos</span><b class="ans n" data-f="2">No funcional, del producto</b></div>
+        <div class="qrow" data-in="3" style="--i:3"><span>El equipo programa en Java, que ya domina</span><b class="ans n" data-f="3">No funcional, de la organización</b></div>
+        <div class="qrow" data-in="4" style="--i:4"><span>Los datos personales se tratan según la ley de protección de datos</span><b class="ans n" data-f="4">No funcional, externo</b></div>
+        <div class="qrow" data-in="5" style="--i:5"><span>El administrador exporta el reporte del mes</span><b class="ans f" data-f="5">Funcional</b></div>
       </div>
         </div>
       </section>
 
-      <section id="vago-medible" class="clip slide" data-start="19" data-duration="6.5" data-track-index="0" data-label="De la meta a la métrica" data-frags="3">
+      <section id="vago-medible" class="clip slide" data-start="23" data-duration="6.5" data-track-index="0" data-label="De la meta a la métrica" data-frags="3">
         <div class="frame" id="vago-medible-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">05 / 15</span>
+          <span class="num">05 / 21</span>
       <h1 class="claim" data-in="0" style="--i:0">Una cifra convierte un deseo en algo que se puede probar</h1>
       <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/vago-medible/vago-medible.html?embed" title="Un requisito vago, una pantalla rápida y fácil de usar, se reescribe con dos métricas, tiempo de respuesta y tiempo y errores de uso, y cada una con su prueba." loading="eager"></iframe>
         </div>
       </section>
 
-      <section id="espiral" class="clip slide" data-start="25.5" data-duration="7.5" data-track-index="0" data-label="Cuatro actividades" data-frags="4">
-        <div class="frame" id="espiral-frame">
+      <section id="tu-turno" class="clip slide" data-start="29.5" data-duration="6.5" data-track-index="0" data-label="Tu turno: reescribe" data-frags="3">
+        <div class="frame" id="tu-turno-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">06 / 15</span>
-      <h1 class="claim" data-in="0" style="--i:0">Los requisitos se descubren, se escriben y se validan en vueltas</h1>
-      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/espiral-requisitos/espiral-requisitos.html?embed" title="Cuatro actividades, estudio de factibilidad, adquisición y análisis, especificación y validación, que forman un ciclo y producen el documento de requisitos del sistema." loading="eager"></iframe>
+          <span class="num">06 / 21</span>
+      <h1 class="claim mid" data-in="0" style="--i:0">Tu turno: convierte "el sistema debe ser seguro" en algo que se pueda probar</h1>
+      <div class="cards three tall">
+        <div class="card" data-f="1"><span class="tag">Pregúntate</span><strong>Qué, contra qué y cuánto</strong><em>¿Qué se protege? ¿De qué ataque? ¿Cuánto es suficiente?</em></div>
+        <div class="card good" data-f="2"><span class="tag">Una versión medible</span><strong>Con una cifra y una condición</strong><em>Tras 5 intentos fallidos, la cuenta se bloquea 15 minutos y llega un aviso al correo en menos de 1 minuto</em></div>
+        <div class="card" data-f="3"><span class="tag">La prueba</span><strong>Algo que se puede ejecutar</strong><em>Fallar el acceso 5 veces y comprobar el bloqueo y el aviso</em></div>
+      </div>
         </div>
       </section>
 
-      <section id="plantilla" class="clip slide" data-start="33" data-duration="5.5" data-track-index="0" data-label="Lenguaje natural y plantilla" data-frags="2">
+      <section id="proceso" class="clip slide" data-start="36" data-duration="7.5" data-track-index="0" data-label="El proceso de requisitos" data-frags="4">
+        <div class="frame" id="proceso-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">07 / 21</span>
+      <h1 class="claim" data-in="0" style="--i:0">Los requisitos se descubren, se escriben y se validan en vueltas</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/actividad-requisitos/actividad-requisitos.html?embed" title="Diagrama de actividades con inicio, estudio de factibilidad, adquisición y análisis, especificación, validación, una decisión que vuelve a adquirir y analizar si no son válidos, y un nodo final." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="plantilla" class="clip slide" data-start="43.5" data-duration="5.5" data-track-index="0" data-label="Lenguaje natural y plantilla" data-frags="2">
         <div class="frame" id="plantilla-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">07 / 15</span>
+          <span class="num">08 / 21</span>
       <h1 class="claim" data-in="0" style="--i:0">La plantilla obliga a pensar en lo que la frase libre omite</h1>
       <div class="split">
         <div class="panel" data-f="1"><span class="tag">Lenguaje natural</span><div class="box">El sistema permitirá al jugador cancelar una reserva.</div><div class="box">Razón: liberar la cancha para otras personas.</div><div class="box">Fuente: entrevista con el administrador.</div></div>
@@ -339,83 +454,149 @@
         </div>
       </section>
 
-      <section id="contexto" class="clip slide dark" data-start="38.5" data-duration="3.5" data-track-index="0" data-label="Contexto" data-frags="0">
+      <section id="detecta" class="clip slide" data-start="49" data-duration="6.5" data-track-index="0" data-label="Detecta los defectos" data-frags="3">
+        <div class="frame" id="detecta-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">09 / 21</span>
+      <h1 class="claim" data-in="0" style="--i:0">Este requisito tiene tres defectos: encuéntralos</h1>
+      <div class="bigquote" data-in="1" style="--i:1">El sistema permitirá cancelar reservas rápidamente.</div>
+      <div class="quiz tight">
+        <div class="qrow single" data-f="1"><span><b>Rápidamente</b> no se mide: ¿1 segundo o 1 minuto?</span></div>
+        <div class="qrow single" data-f="2"><span>No dice <b>cuándo</b> se puede cancelar: falta la condición previa</span></div>
+        <div class="qrow single" data-f="3"><span>No dice <b>qué pasa</b> con el horario: falta el efecto posterior</span></div>
+      </div>
+        </div>
+      </section>
+
+      <section id="contexto" class="clip slide dark" data-start="55.5" data-duration="3.5" data-track-index="0" data-label="Contexto" data-frags="0">
         <div class="frame" id="contexto-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">08 / 15</span>
-      <h1 class="claim xl" data-in="0" style="--i:0">Antes de diseñar hay que decidir dónde termina el sistema</h1>
-      <p class="lead" data-in="1" style="--i:1">El modelo de contexto muestra qué queda dentro y con quién intercambia datos</p>
+          <span class="num">10 / 21</span>
+      <h1 class="claim xl" data-in="0" style="--i:0">¿Qué construimos nosotros y qué nos prestan otros?</h1>
+      <p class="lead" data-in="1" style="--i:1">El modelo de contexto lo decide antes de diseñar</p>
         </div>
       </section>
 
-      <section id="modelo-contexto" class="clip slide" data-start="42" data-duration="6.5" data-track-index="0" data-label="Modelo de contexto" data-frags="3">
-        <div class="frame" id="modelo-contexto-frame">
+      <section id="casos-uso" class="clip slide" data-start="59" data-duration="6.5" data-track-index="0" data-label="Contexto con casos de uso" data-frags="3">
+        <div class="frame" id="casos-uso-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">09 / 15</span>
-      <h1 class="claim" data-in="0" style="--i:0">El contexto muestra al sistema, a quien lo usa y a quien le presta servicios</h1>
-      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/contexto-reservas/contexto-reservas.html?embed" title="Una app de reservas dentro de una frontera punteada, con dos actores a la izquierda y dos sistemas externos a la derecha, cada flecha con el dato que viaja." loading="eager"></iframe>
+          <span class="num">11 / 21</span>
+      <h1 class="claim" data-in="0" style="--i:0">El contexto se dibuja con casos de uso: quién usa el sistema y qué logra</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/casos-uso-contexto/casos-uso-contexto.html?embed" title="Diagrama UML de casos de uso de una app de reservas: dos actores a la izquierda, cuatro casos de uso dentro de la frontera y dos sistemas externos a la derecha." loading="eager"></iframe>
         </div>
       </section>
 
-      <section id="adr-seccion" class="clip slide dark" data-start="48.5" data-duration="3.5" data-track-index="0" data-label="Decisiones" data-frags="0">
+      <section id="notacion" class="clip slide" data-start="65.5" data-duration="7.5" data-track-index="0" data-label="Cómo leer la notación" data-frags="4">
+        <div class="frame" id="notacion-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">12 / 21</span>
+      <h1 class="claim" data-in="0" style="--i:0">Cuatro símbolos bastan para leer el diagrama</h1>
+      <div class="cards grid2">
+        <div class="card ico" data-f="1"><svg viewBox="0 0 80 110"><circle cx="40" cy="16" r="13" fill="#fff" stroke="#910048" stroke-width="5"/><path d="M40 29V68M12 44H68M40 68L16 104M40 68L64 104" stroke="#910048" stroke-width="5" fill="none"/></svg><div><span class="tag">Actor</span><strong>Quien usa el sistema o le presta un servicio</strong><em>Siempre fuera de la frontera</em></div></div>
+        <div class="card ico" data-f="2"><svg viewBox="0 0 120 80"><ellipse cx="60" cy="40" rx="54" ry="32" fill="#fff" stroke="#910048" stroke-width="5"/></svg><div><span class="tag">Caso de uso</span><strong>Algo que el actor logra</strong><em>Reservar cancha, no pantalla de reservas</em></div></div>
+        <div class="card ico" data-f="3"><svg viewBox="0 0 120 90"><rect x="8" y="8" width="104" height="74" rx="8" fill="#fff" stroke="#910048" stroke-width="5"/></svg><div><span class="tag">Frontera</span><strong>Lo que construye el equipo</strong><em>Lo de dentro lo controlamos nosotros</em></div></div>
+        <div class="card ico" data-f="4"><svg viewBox="0 0 120 40"><path d="M6 20H114" stroke="#1f1a1d" stroke-width="5"/></svg><div><span class="tag">Asociación</span><strong>Quién participa en qué</strong><em>El dato que viaja va en una tabla aparte</em></div></div>
+      </div>
+        </div>
+      </section>
+
+      <section id="error-caso-uso" class="clip slide" data-start="73" data-duration="6.5" data-track-index="0" data-label="Error común" data-frags="3">
+        <div class="frame" id="error-caso-uso-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">13 / 21</span>
+      <h1 class="claim" data-in="0" style="--i:0">Un caso de uso no es una pantalla ni un módulo</h1>
+      <div class="split">
+        <div class="panel bad" data-f="1"><span class="tag">Así no</span><div class="box">Pantalla de inicio de sesión</div><div class="box">Base de datos de reservas</div><div class="box">Módulo de pagos</div></div>
+        <div class="panel good" data-f="2"><span class="tag">Así sí</span><div class="box new">Ver horarios</div><div class="box new">Reservar cancha</div><div class="box new">Cancelar reserva</div></div>
+      </div>
+      <p class="punch good" data-f="3">Empieza con un verbo y dice qué logra el actor</p>
+        </div>
+      </section>
+
+      <section id="secuencia" class="clip slide" data-start="79.5" data-duration="7.5" data-track-index="0" data-label="Cómo se hablan los módulos" data-frags="4">
+        <div class="frame" id="secuencia-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">14 / 21</span>
+      <h1 class="claim" data-in="0" style="--i:0">El diagrama de secuencia muestra cómo se hablan los módulos</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/secuencia-cobro/secuencia-cobro.html?embed" title="Diagrama UML de secuencia con tres participantes, Jugador, Reservas y Pagos, y cuatro mensajes en orden, reservar, cobrar, pago confirmado y reserva confirmada." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="adr-seccion" class="clip slide dark" data-start="87" data-duration="3.5" data-track-index="0" data-label="Decisiones" data-frags="0">
         <div class="frame" id="adr-seccion-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">10 / 15</span>
+          <span class="num">15 / 21</span>
       <h1 class="claim xl" data-in="0" style="--i:0">Una decisión que no se escribe se olvida</h1>
       <p class="lead" data-in="1" style="--i:1">Un ADR deja la razón por escrito, con lo que se gana y lo que se pierde</p>
         </div>
       </section>
 
-      <section id="adr" class="clip slide" data-start="52" data-duration="8.5" data-track-index="0" data-label="Partes de un ADR" data-frags="5">
+      <section id="adr" class="clip slide" data-start="90.5" data-duration="8.5" data-track-index="0" data-label="Partes de un ADR" data-frags="5">
         <div class="frame" id="adr-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">11 / 15</span>
+          <span class="num">16 / 21</span>
       <h1 class="claim" data-in="0" style="--i:0">Un ADR dice qué se decidió, por qué y a qué costo</h1>
       <iframe class="fig" data-in="1" style="--i:1" data-fig="5" src="figuras/adr-partes/adr-partes.html?embed" title="Un registro de decisión de la app de reservas con seis filas, título, estado, contexto, decisión, consecuencias a favor y consecuencias en contra." loading="eager"></iframe>
         </div>
       </section>
 
-      <section id="monolito" class="clip slide" data-start="60.5" data-duration="6.5" data-track-index="0" data-label="Monolito modular o servicios" data-frags="3">
-        <div class="frame" id="monolito-frame">
+      <section id="adr-defectuoso" class="clip slide" data-start="99" data-duration="6.5" data-track-index="0" data-label="¿Qué le falta a este ADR?" data-frags="3">
+        <div class="frame" id="adr-defectuoso-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">12 / 15</span>
-      <h1 class="claim" data-in="0" style="--i:0">Se empieza modular y se separa lo que los datos de uso piden</h1>
-      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/monolito-servicio/monolito-servicio.html?embed" title="Un monolito modular con cuatro módulos y una sola base de datos; con datos de uso real el módulo de pagos pasa a un servicio propio con su base de datos." loading="eager"></iframe>
+          <span class="num">17 / 21</span>
+      <h1 class="claim" data-in="0" style="--i:0">Este ADR no sirve para decidir: ¿qué le falta?</h1>
+      <div class="split">
+        <div class="panel adr" data-in="1" style="--i:1"><span class="tag">ADR-004</span><div class="box"><b>Título</b> Usar microservicios</div><div class="box"><b>Estado</b> Aceptado</div><div class="box"><b>Contexto</b> (vacío)</div><div class="box"><b>Decisión</b> Usaremos microservicios porque son modernos</div><div class="box"><b>Consecuencias</b> (vacío)</div></div>
+        <div class="panel found">
+          <div class="box warn" data-f="1">Falta el contexto: equipo, plazo y datos de uso</div>
+          <div class="box warn" data-f="2">La razón es una moda, no un argumento</div>
+          <div class="box warn" data-f="3">No dice qué cuesta ni cuándo se revisaría</div>
         </div>
-      </section>
-
-      <section id="contextos" class="clip slide" data-start="67" data-duration="6.5" data-track-index="0" data-label="Contextos delimitados" data-frags="3">
-        <div class="frame" id="contextos-frame">
-          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">13 / 15</span>
-      <h1 class="claim" data-in="0" style="--i:0">Cada módulo es dueño de sus datos y se ofrece por una interfaz</h1>
-      <div class="cards three tall">
-        <div class="card" data-f="1"><span class="tag">Dueño de sus datos</span><strong>Reservas, Pagos, Avisos</strong><em>Cada módulo guarda y cambia solo lo suyo</em></div>
-        <div class="card" data-f="2"><span class="tag">Una interfaz</span><strong>Cobrar un monto</strong><em>Reservas le pide a Pagos cobrar; no lee sus tablas</em></div>
-        <div class="card" data-f="3"><span class="tag">Sin compartir esquemas</span><strong>Separar es posible</strong><em>Si Pagos crece, se puede llevar a un servicio propio</em></div>
       </div>
         </div>
       </section>
 
-      <section id="actividades" class="clip slide" data-start="73.5" data-duration="3.5" data-track-index="0" data-label="Actividades" data-frags="0">
+      <section id="componentes" class="clip slide" data-start="105.5" data-duration="6.5" data-track-index="0" data-label="Separar un módulo" data-frags="3">
+        <div class="frame" id="componentes-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">18 / 21</span>
+      <h1 class="claim" data-in="0" style="--i:0">Si las interfaces están bien, separar un módulo no rompe al resto</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/componentes-modulos/componentes-modulos.html?embed" title="Diagrama UML de componentes: un monolito modular con Reservas, Pagos, Avisos y Cuentas y una sola base de datos, y luego Pagos separado como servicio con su propia base de datos, con la misma interfaz de cobro." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="actividades" class="clip slide" data-start="112" data-duration="3.5" data-track-index="0" data-label="Actividades en grupo" data-frags="0">
         <div class="frame" id="actividades-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">14 / 15</span>
-      <h1 class="claim" data-in="0" style="--i:0">Tres actividades son sobre el Marketplace Agrícola</h1>
+          <span class="num">19 / 21</span>
+      <h1 class="claim" data-in="0" style="--i:0">Hoy y esta semana trabajan con el proyecto integrador de su grupo</h1>
       <div class="cards three tall">
-        <div class="card" data-in="1" style="--i:1"><span class="tag">PE-2.1 · 2 puntos</span><strong>Modelo de contexto</strong><em>Diagrama en draw.io y lista de dentro y fuera, hoy en clase</em></div>
-        <div class="card" data-in="2" style="--i:2"><span class="tag">TA-2.1 · 2 puntos</span><strong>ADR del proyecto</strong><em>Dos ADR y los contextos delimitados, más el módulo 4 de ASU</em></div>
-        <div class="card" data-in="3" style="--i:3"><span class="tag">GA-2.1 · 1 punto</span><strong>Requisitos del sistema</strong><em>Tres funcionales, tres no funcionales y una plantilla</em></div>
+        <div class="card" data-in="1" style="--i:1"><span class="tag">PE-2.1 · en grupo · 2 puntos</span><strong>Modelo de contexto</strong><em>Casos de uso en draw.io y lista de dentro y fuera, hasta las 23:59 de hoy</em></div>
+        <div class="card" data-in="2" style="--i:2"><span class="tag">TA-2.1 · en grupo · 2 puntos</span><strong>ADR del proyecto</strong><em>Dos ADR y los contextos delimitados, hasta el domingo 6 de diciembre</em></div>
+        <div class="card" data-in="3" style="--i:3"><span class="tag">GA-2.1 · 1 punto</span><strong>Requisitos del sistema</strong><em>Tres funcionales, tres no funcionales y una plantilla, según su consigna en Canvas</em></div>
       </div>
         </div>
       </section>
 
-      <section id="cierre" class="clip slide dark" data-start="77" data-duration="3.5" data-track-index="0" data-label="Cierre" data-frags="0">
+      <section id="autoevaluacion" class="clip slide" data-start="115.5" data-duration="6.5" data-track-index="0" data-label="Comprueba lo aprendido" data-frags="3">
+        <div class="frame" id="autoevaluacion-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">20 / 21</span>
+      <h1 class="claim" data-in="0" style="--i:0">Antes de irte, revisa tu propio trabajo con tres preguntas</h1>
+      <div class="quiz">
+        <div class="qrow single" data-f="1"><span><b>1</b> ¿Puedo escribir la prueba que dirá si mi requisito se cumplió?</span></div>
+        <div class="qrow single" data-f="2"><span><b>2</b> ¿Cada actor está fuera de la frontera y cada caso de uso dentro?</span></div>
+        <div class="qrow single" data-f="3"><span><b>3</b> ¿Mi ADR dice qué cuesta la decisión y cuándo se revisa?</span></div>
+      </div>
+        </div>
+      </section>
+
+      <section id="cierre" class="clip slide dark" data-start="122" data-duration="3.5" data-track-index="0" data-label="Cierre" data-frags="0">
         <div class="frame" id="cierre-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">15 / 15</span>
+          <span class="num">21 / 21</span>
       <h1 class="claim xl" data-in="0" style="--i:0">Si se puede probar, delimitar y registrar, hay menos discusiones después</h1>
-      <p class="lead" data-in="1" style="--i:1">Las actividades usan el Marketplace Agrícola de tu equipo</p>
+      <p class="lead" data-in="1" style="--i:1">Las actividades usan el proyecto integrador de tu grupo</p>
       <p class="byline" data-in="2" style="--i:2">Fuentes: Sommerville (2011, 2020) · Pressman y Maxim (2020) · Kim et al. (2016)</p>
         </div>
       </section>
@@ -475,7 +656,7 @@
 
       const ENTER = 2;
       const tl = gsap.timeline({ paused: true });
-      tl.to({}, { duration: 80.5 }, 0);
+      tl.to({}, { duration: 125.5 }, 0);
 
       const figSyncs = [];
       const slides = Array.from(document.querySelectorAll(".slide"));
