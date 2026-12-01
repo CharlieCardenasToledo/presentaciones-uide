@@ -29,6 +29,14 @@
       .claim { font-family: ui-serif, serif; font-weight: 700; font-size: 74px; line-height: 1.08; letter-spacing: -0.015em; max-width: 1480px; margin-bottom: 44px; }
       .claim.long { font-size: 62px; max-width: 1640px; }
       .claim.xl { font-size: 96px; max-width: 1500px; }
+      .claim.fig { font-size: 62px; max-width: 1600px; margin-bottom: 8px; }
+      .route { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; margin-top: 70px; max-width: 1680px; }
+      .route::before { content: ""; position: absolute; left: 60px; right: 60px; top: 44px; height: 10px; background: var(--wine); border-radius: 5px; }
+      .stop { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; }
+      .stop b { width: 96px; height: 96px; border-radius: 50%; background: var(--wine); color: #fff; display: grid; place-items: center; font-size: 52px; border: 8px solid #fff; box-sizing: content-box; margin-top: -8px; }
+      .stop:last-child b { background: var(--teal); }
+      .stop strong { font-size: 40px; line-height: 1.12; margin-top: 12px; }
+      .stop em { font-style: normal; font-size: 32px; line-height: 1.2; color: var(--muted); }
       .lead { font-size: 48px; line-height: 1.25; color: #ffffff; max-width: 1400px; }
       .lead.dark-ink { color: var(--muted); margin-top: -14px; margin-bottom: 40px; }
       .byline { font-size: 32px; color: #f6dfe9; margin-top: 70px; }
@@ -111,305 +119,321 @@
       "sceneId": "portada",
       "startTime": 0,
       "endTime": 3.5,
-      "notes": "Abrir con una pregunta sin teoría: la última vez que le hablaron a su celular, cuántas veces tuvieron que repetirlo y por qué. Anotar dos o tres respuestas. La clase de hoy trata de lo que cada forma de dar una orden hace bien y mal, de cómo elegir según el contexto y de qué debe hacer un sistema cuando no entiende. Hoy se entrega PE-2.1 al terminar la clase."
+      "notes": "Abrir con una pregunta sin teoría: la última vez que le hablaron a su celular, cuántas veces tuvieron que repetirlo y por qué. Anotar dos o tres respuestas. Hoy seguimos a Sebastián, que sigue una receta en el celular con las manos llenas de masa. Su problema recorre toda la clase: qué forma de dar una orden le sirve en cada lugar, cómo se elige y qué debe hacer el sistema cuando no entiende. Al final de la clase ustedes construyen la solución en PE-2.1, que se entrega hoy."
     },
     {
       "sceneId": "ruta",
       "startTime": 3.5,
-      "endTime": 7,
-      "notes": "Presentar la ruta en un minuto. Primero un caso cotidiano, la receta con las manos mojadas. Luego lo que permite y lo que falla en cada modalidad, con dos ejemplos a fondo: la pantalla táctil y el retraso. Después cómo se compara con cuatro criterios y se decide con una matriz. Por último, cómo se combinan dos modalidades en una orden y qué hace el sistema cuando algo sale mal. La práctica de hoy, PE-2.1, es una prueba de concepto en una página web que ya corre."
-    },
-    {
-      "sceneId": "caso",
-      "startTime": 7,
-      "endTime": 13.5,
-      "notes": "Paula cocina con las manos llenas de masa y quiere avanzar la receta del celular. Antes de avanzar, preguntar qué modalidad usarían ustedes. Primer avance: toca la pantalla con el dorso de la mano y no pasa nada; el toque necesita dedos limpios y precisos. Segundo avance: le habla y el extractor hace que el celular entienda otra cosa; la voz sufre con el ruido. Tercer avance: en el autobús la voz tampoco sirve, porque los demás escucharían el mensaje. La misma persona, el mismo celular, tres contextos, tres modalidades distintas. Fuente: Wickens y Carswell (2006), sobre voz frente a control manual.",
+      "endTime": 12,
+      "notes": "La clase es un solo camino con cinco paradas y cada una responde la pregunta que dejó la anterior. Primera parada: qué puede y qué no puede cada modalidad. Segunda: con eso, cuál elijo para cada lugar. Tercera: si ninguna sirve sola, qué pasa si ofrezco dos. Cuarta: qué hace el sistema cuando se equivoca. Quinta: construirlo hoy. Las paradas 1 y 2 son la base de TA-2.1 y las paradas 3 y 4 son la base de PE-2.1. Presentar el mapa en un minuto y no más.",
       "fragments": [
-        9,
-        10,
-        11,
-        12
+        5.5,
+        6.5,
+        7.5,
+        8.5,
+        9.5,
+        10.5
       ]
     },
     {
-      "sceneId": "modalidades",
-      "startTime": 13.5,
-      "endTime": 21,
-      "notes": "Cinco modalidades, cada una con una fortaleza y un límite. Primer avance, la pantalla táctil: responde donde se toca, pero el dedo tapa el objetivo. Segundo avance, la voz: libera las manos, pero el ruido la confunde; es buena para órdenes categóricas como izquierda o derecha y mala para valores continuos como un poco más a la izquierda. Tercer avance, la mirada: apunta sin manos, pero los ojos son sensores y señalar con ellos exige fijaciones deliberadas. Cuarto avance, el cerebro-computador: control sin músculos, pero señales débiles si no es invasivo y cirugía si lo es. Ninguna gana en todo. Fuentes: MacKenzie (2013), capítulos 2 y 3; Wickens y Carswell (2006), sección 6.6; Maiseli et al. (2023).",
+      "sceneId": "lugares",
+      "startTime": 12,
+      "endTime": 18.5,
+      "notes": "Sebastián sigue una receta en el celular y cambia de lugar. Primer avance, la cocina: tiene las manos con masa, toca la pantalla con el dorso de la mano y no pasa nada; el toque necesita dedos limpios y precisos. Segundo avance: enciende el extractor, le habla al celular y este entiende otra cosa; la voz sufre con el ruido. Tercer avance, el autobús: la voz funciona, pero todos oyen lo que dicta; ahí decide la privacidad y no la precisión. Preguntar al grupo qué usarían ustedes en cada lugar antes de avanzar. Misma persona, mismo celular, tres lugares, tres modalidades distintas. Puente: para entender por qué falla cada una, primero hay que ver cómo funciona un canal. Fuente: Wickens y Carswell (2006), sobre voz frente a control manual.",
       "fragments": [
-        15.5,
-        16.5,
-        17.5,
-        18.5,
-        19.5
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    {
+      "sceneId": "canal",
+      "startTime": 18.5,
+      "endTime": 25,
+      "notes": "Una modalidad es un canal: lo que la persona hace para dar una orden es la entrada y lo que percibe como respuesta es la salida. Primer avance, la pantalla táctil: entra con un toque y responde en el mismo punto, es una entrada directa. Segundo avance, la voz: entra por la boca y la respuesta llega por el oído. Tercer avance, el tacto y la háptica: la persona presiona un botón con relieve y siente una vibración; la retroalimentación táctil guía sin mirar. Cada canal usa un sentido o una parte del cuerpo distinta, y de ahí salen sus virtudes y sus límites. Puente: veamos primero el límite del toque, aun con las manos limpias. Fuente: MacKenzie (2013), capítulos 2 y 3.",
+      "fragments": [
+        20.5,
+        21.5,
+        22.5,
+        23.5
       ]
     },
     {
       "sceneId": "dedo",
-      "startTime": 21,
-      "endTime": 27.5,
-      "notes": "Un ejemplo a fondo de límite y de reparación. Primer avance: en una pantalla táctil, tres botones juntos de un cajero. Segundo avance: el dedo tapa el botón y el contacto forma un área, no un punto; MacKenzie lo llama el problema del dedo gordo. Preguntar cuál botón apretó la persona. Tercer avance: una animación desplazada sobre el dedo muestra cuál está tentativamente elegido, y la persona puede deslizar a otro botón antes de soltar; se llama selección al levantar el dedo. Cierre: el error no fue de la persona; el diseño no tuvo en cuenta cómo es un dedo. Fuente: MacKenzie (2013), sección 3.7, p. 107.",
+      "startTime": 25,
+      "endTime": 31.5,
+      "notes": "Aun con las manos limpias el toque tiene un límite. Primer avance: tres botones juntos de un cajero. Segundo avance: el dedo tapa el botón y el contacto forma un área, no un punto; MacKenzie lo llama el problema del dedo gordo. Preguntar cuál botón apretó la persona. Tercer avance: una animación desplazada sobre el dedo muestra cuál está tentativamente elegido y la persona puede deslizar a otro antes de soltar, la selección al levantar el dedo. Cierre: el error no fue de la persona, el diseño no tuvo en cuenta cómo es un dedo. Esto es un problema de precisión, el primer criterio que veremos. Puente: ahora el límite de la voz. Fuente: MacKenzie (2013), sección 3.7, p. 107.",
       "fragments": [
-        23,
-        24,
-        25,
-        26
+        27,
+        28,
+        29,
+        30
       ]
     },
     {
       "sceneId": "voz",
-      "startTime": 27.5,
-      "endTime": 34,
-      "notes": "La voz tiene un perfil muy claro. Primer avance: es buena para información simbólica o verbal y para órdenes categóricas, como izquierda y derecha; en un estudio de entrada de texto en el celular se midieron 18 palabras por minuto sentado. Segundo avance: es mala para información continua, como un poco más a la izquierda; y baja a 13 palabras por minuto caminando. Tercer avance: es valiosa cuando los ojos y sobre todo las manos están ocupados, pero problemática cuando hay mucha actividad verbal cerca, porque el reconocedor se confunde. Preguntar dónde usarían voz y dónde no. Fuentes: MacKenzie (2013), p. 42; Wickens y Carswell (2006), pp. 138 y 139.",
+      "startTime": 31.5,
+      "endTime": 38,
+      "notes": "Volvemos al extractor de Sebastián. Primer avance: una orden corta y categórica, como siguiente, izquierda o derecha, se reconoce bien; en un estudio de entrada de texto en el celular se midieron 18 palabras por minuto sentado. Segundo avance: un valor continuo, como un poco más a la izquierda, no tiene una cantidad que el sistema pueda interpretar; además baja a 13 palabras por minuto caminando. Tercer avance: con ruido o con mucha actividad verbal alrededor el reconocedor entiende otra cosa. La voz es valiosa cuando ojos y manos están ocupados, y problemática con ruido. Preguntar dónde usarían voz y dónde no. Puente: ya vimos qué falla en cada canal; ¿cómo ponerlo en una comparación? Fuentes: MacKenzie (2013), p. 42; Wickens y Carswell (2006), pp. 138 y 139.",
       "fragments": [
-        29.5,
-        30.5,
-        31.5,
-        32.5
+        33.5,
+        34.5,
+        35.5,
+        36.5
       ]
     },
     {
       "sceneId": "criterios",
-      "startTime": 34,
-      "endTime": 41.5,
-      "notes": "Elegir no es cuestión de gusto: se compara con criterios. Primer avance, precisión: cuánto se equivoca la modalidad. Segundo avance, carga física: el esfuerzo del cuerpo; los músculos de la mano y los dedos están muy representados frente a los del codo y el hombro, y un gesto en el aire con el brazo extendido carga justo los de menor representación; además, aunque una tarea se haga rápido y sin errores, la fatiga y la incomodidad importan. Tercer avance, privacidad: cuánto queda expuesto; hablar en voz alta revela lo que dices. Cuarto avance, latencia: el retraso entre la acción y la respuesta, que veremos con datos. Los criterios pesan distinto según el contexto. Fuentes: MacKenzie (2013), pp. 39 y 131; Wickens y Carswell (2006); Maiseli et al. (2023), p. 8.",
+      "startTime": 38,
+      "endTime": 45.5,
+      "notes": "Elegir no es cuestión de gusto: se compara con criterios, y los cuatro de hoy salen de lo que le falló a Sebastián. Primer avance, precisión: cuánto se equivoca la modalidad, como el dedo que tapa el botón. Segundo avance, carga física: el esfuerzo del cuerpo; los músculos de la mano y los dedos están muy representados frente a los del codo y el hombro, y un gesto en el aire con el brazo extendido carga justo los de menor representación; aunque una tarea salga rápido y sin errores, la fatiga y la incomodidad importan. Tercer avance, privacidad: cuánto queda expuesto, como lo que se dicta en el autobús. Cuarto avance, latencia: el retraso entre la acción y la respuesta, que ahora vemos con datos. Los criterios pesan distinto según el lugar. Fuentes: MacKenzie (2013), pp. 39 y 131; Wickens y Carswell (2006); Maiseli et al. (2023), p. 8.",
       "fragments": [
-        36,
-        37,
-        38,
-        39,
-        40
+        40,
+        41,
+        42,
+        43,
+        44
       ]
     },
     {
       "sceneId": "latencia",
-      "startTime": 41.5,
-      "endTime": 48,
-      "notes": "Un dato concreto. MacKenzie y Ware introdujeron latencia de forma sistemática en una tarea simple de apuntar y seleccionar. Primer avance: la tarea y las dos medidas, tiempo de movimiento y tasa de error. Segundo avance: con 75 milisegundos de retraso, el tiempo subió 16 por ciento y los errores 36 por ciento. Tercer avance: con 225 milisegundos, el tiempo subió 64 por ciento y los errores 214 por ciento. Cuarto mensaje, en la figura: una modalidad que sigue un gesto en el espacio sufre más con el retraso. Preguntar qué pasaría con un gesto en el aire si la pantalla responde un cuarto de segundo tarde. Fuente: MacKenzie (2013), sección 3.2.3, p. 84.",
+      "startTime": 45.5,
+      "endTime": 52,
+      "notes": "El cuarto criterio con un dato concreto. MacKenzie y Ware introdujeron latencia de forma sistemática en una tarea simple de apuntar y seleccionar. Primer avance: la tarea y las dos medidas, tiempo de movimiento y tasa de error. Segundo avance: con 75 milisegundos de retraso el tiempo subió 16 por ciento y los errores 36 por ciento. Tercer avance: con 225 milisegundos el tiempo subió 64 por ciento y los errores 214 por ciento. Preguntar qué pasaría con un gesto en el aire si la pantalla responde un cuarto de segundo tarde. Puente: con los cuatro criterios ya se puede decidir por lugar. Fuente: MacKenzie (2013), sección 3.2.3, p. 84.",
       "fragments": [
-        43.5,
-        44.5,
-        45.5,
-        46.5
+        47.5,
+        48.5,
+        49.5,
+        50.5
       ]
     },
     {
       "sceneId": "matriz",
-      "startTime": 48,
-      "endTime": 55.5,
-      "notes": "La matriz junta los cuatro criterios. Contexto: un conductor que quiere cambiar la canción en una avenida con tráfico. Primer avance, la pantalla táctil: precisión baja porque hay que mirar, se descarta. Segundo avance, la voz: libera manos y ojos, pero el motor la ensucia; queda de respaldo. Tercer avance, el botón del volante: se encuentra sin mirar. Cuarto avance, la decisión: el criterio que más pesó fue que los ojos y las manos ya están ocupados. La razón es la teoría de recursos múltiples: dos tareas simultáneas se hacen mejor si usan recursos separados. Es la estructura de TA-2.1, con tres contextos que se dan. Fuente: Wickens y Carswell (2006), sección 7.2.3, p. 141.",
+      "startTime": 52,
+      "endTime": 59.5,
+      "notes": "La matriz junta los criterios y vuelve a las tres escenas del inicio. Primer avance, la cocina: el toque falla por la masa, la voz sirve porque libera las manos y el gesto cansa el brazo; gana la voz y pesó que las manos están ocupadas. Segundo avance, con el extractor: el toque sigue fallando y la voz también por el ruido; queda el gesto, que no usa sonido ni dedos; pesó la precisión. Tercer avance, el autobús: la voz expone, el toque es privado; gana el toque y pesó la privacidad. Cuarto avance: en cada lugar decidió un criterio distinto y por eso no hay una modalidad ganadora. Es exactamente la estructura de TA-2.1, con tres contextos que se dan. La razón de fondo es la teoría de recursos múltiples: dos tareas simultáneas se hacen mejor si usan recursos separados. Puente: si ninguna sirve sola, ¿qué pasa si el sistema ofrece dos? Fuente: Wickens y Carswell (2006), sección 7.2.3, p. 141.",
       "fragments": [
-        50,
-        51,
-        52,
-        53,
-        54
+        54,
+        55,
+        56,
+        57,
+        58
       ]
     },
     {
       "sceneId": "multimodal",
-      "startTime": 55.5,
-      "endTime": 63,
-      "notes": "Una interacción multimodal acepta la misma orden por más de un canal. Primer avance: la acción es lo único que importa. Segundo avance: la voz o el texto pasan por una función que los interpreta; el reconocimiento de voz del navegador entrega texto y de ahí en adelante la función es la misma; ese reconocimiento no está en los libros del curso y se usa solo como herramienta. Tercer avance: el toque del botón produce la acción directamente. Cuarto avance: el sistema confirma por varios canales a la vez. Una sola lógica ejecuta la acción. La teoría de recursos múltiples respalda combinar canales: dos tareas simultáneas se hacen mejor con recursos separados, como respuesta vocal y manual. Es el diseño de PE-2.1. Fuente: Wickens y Carswell (2006), p. 141.",
+      "startTime": 59.5,
+      "endTime": 67,
+      "notes": "Como ninguna modalidad sirvió en los tres lugares, el reproductor de música de PE-2.1 acepta la misma orden por dos canales. Primer avance: la voz o el texto pasan por una función que los interpreta; el reconocimiento de voz del navegador entrega texto y de ahí la función es la misma; ese reconocimiento no está en los libros del curso y se usa solo como herramienta. Segundo avance: el toque del botón produce la acción directamente. Tercer avance: las dos llegan a la misma acción. Cuarto avance: el reproductor cambia de canción y el sistema confirma lo que hizo. Una sola lógica ejecuta la acción. La teoría de recursos múltiples respalda combinar canales. Puente: ¿y si la orden no se entiende? Fuente: Wickens y Carswell (2006), p. 141.",
       "fragments": [
-        57.5,
-        58.5,
-        59.5,
-        60.5,
-        61.5
+        61.5,
+        62.5,
+        63.5,
+        64.5,
+        65.5
       ]
     },
     {
       "sceneId": "errores",
-      "startTime": 63,
-      "endTime": 69.5,
-      "notes": "Un sistema multimodal se equivoca; la pregunta es qué hace entonces. Primer avance: si se entendió, se ejecuta y se confirma nombrando la acción, no solo diciendo listo. Segundo avance: si es ambigua, porque coincide con dos acciones, no se ejecuta nada y se pregunta cuál se quiso decir. Tercer avance: si no se reconoció, se explica qué órdenes sí entiende, sin culpar a la persona. MacKenzie observa que muchos errores que se atribuyen al usuario son errores inducidos por el diseño. Preguntar qué mensaje mostrarían ustedes ante frase desconocida. Es la sección de errores de PE-2.1. Fuente: MacKenzie (2013), sección 3.8, p. 116.",
+      "startTime": 67,
+      "endTime": 73.5,
+      "notes": "Sebastián prueba tres órdenes en su reproductor. Primer avance: se entendió, se ejecuta y se confirma nombrando la acción, no solo diciendo listo. Segundo avance: dijo pausa y siguiente, que coincide con dos acciones; no se ejecuta nada y se pregunta cuál se quiso decir. Tercer avance: dijo cámbiala de lista, que el sistema no conoce; se explica qué órdenes sí entiende, sin culpar a la persona. MacKenzie observa que muchos errores que se atribuyen al usuario son errores inducidos por el diseño. Preguntar qué mensaje mostrarían ustedes ante una frase desconocida. Es la sección de errores de PE-2.1. Puente: en los tres casos hay algo que cierra el ciclo, la confirmación. Fuente: MacKenzie (2013), sección 3.8, p. 116.",
       "fragments": [
-        65,
-        66,
-        67,
-        68
+        69,
+        70,
+        71,
+        72
       ]
     },
     {
       "sceneId": "retro",
-      "startTime": 69.5,
-      "endTime": 76,
-      "notes": "La confirmación cierra el ciclo. Wickens y Carswell dicen que una retroalimentación clara, saliente e inmediata, como una luz visible o un clic auditivo o táctil, remedia en parte los problemas de respuestas poco discriminables. Primer avance, el canal visual: un mensaje que nombra la acción ejecutada. Segundo avance, el canal sonoro: un pitido corto. Tercer avance, el canal háptico: una vibración de unos 60 milisegundos si el dispositivo la tiene. Dos canales como mínimo: si uno falla, el otro compensa. Es la sección de retroalimentación de PE-2.1. Fuente: Wickens y Carswell (2006), sección 6.8, p. 139.",
+      "startTime": 73.5,
+      "endTime": 80,
+      "notes": "La confirmación cierra el ciclo. Wickens y Carswell dicen que una retroalimentación clara, saliente e inmediata, como una luz visible o un clic auditivo o táctil, remedia en parte los problemas de respuestas poco discriminables. Primer avance, el canal visual: un mensaje que nombra la acción ejecutada. Segundo avance, el canal sonoro: un pitido corto, que funciona aunque Sebastián no mire la pantalla. Tercer avance, el canal háptico: una vibración de unos 60 milisegundos si el dispositivo la tiene. Dos canales como mínimo: si uno falla, el otro compensa. Es la sección de retroalimentación de PE-2.1. Puente: volvamos a la cocina de Sebastián. Fuente: Wickens y Carswell (2006), sección 6.8, p. 139.",
       "fragments": [
-        71.5,
-        72.5,
-        73.5,
-        74.5
+        75.5,
+        76.5,
+        77.5,
+        78.5
+      ]
+    },
+    {
+      "sceneId": "vuelta",
+      "startTime": 80,
+      "endTime": 86.5,
+      "notes": "Cerramos el hilo con las mismas tres escenas del inicio. Primer avance, la cocina: voz, porque las manos están ocupadas. Segundo avance, con el extractor: un gesto, porque no depende del sonido ni de los dedos. Tercer avance, el autobús: toque, porque nadie lo oye. Lo que hizo la diferencia no fue la modalidad más moderna sino mirar el contexto con los cuatro criterios, y diseñar para cuando falla con mensajes claros y confirmación por más de un canal. Preguntar a una persona del grupo en qué lugar de su día cambiaría de modalidad. Puente: ahora ustedes lo construyen.",
+      "fragments": [
+        82,
+        83,
+        84,
+        85
       ]
     },
     {
       "sceneId": "actividades",
-      "startTime": 76,
-      "endTime": 79.5,
-      "notes": "Las consignas completas, las plantillas y las rúbricas están en Canvas. PE-2.1 vale 2,25 puntos, es individual y se entrega al terminar la clase de hoy, martes 1 de diciembre a las 18:00. Parten del archivo multimodal_inicio.html, que ya corre: completan el mapa de órdenes, los mensajes de error y la confirmación, y registran diez intentos con su tasa de error. TA-2.1 vale 2,25 puntos y cierra el domingo 6 de diciembre a las 23:59: una matriz de cuatro modalidades en tres contextos, con evidencia de las lecturas. Recordar abrir la página de partida en Chrome o Edge y permitir el micrófono si usan voz."
+      "startTime": 86.5,
+      "endTime": 92,
+      "notes": "Las consignas completas, las plantillas y las rúbricas están en Canvas. PE-2.1 vale 2,25 puntos, es individual y se entrega al terminar la clase de hoy, martes 1 de diciembre a las 18:00. Es la parada 3 y la parada 4: parten del archivo multimodal_inicio.html, que ya corre, completan el mapa de órdenes, los mensajes de error y la confirmación, y registran diez intentos con su tasa de error. TA-2.1 vale 2,25 puntos y cierra el domingo 6 de diciembre a las 23:59. Es la parada 1 y la parada 2: una matriz de cuatro modalidades en tres contextos, con evidencia de las lecturas, igual que la de Sebastián. Recordar abrir la página de partida en Chrome o Edge y permitir el micrófono si usan voz.",
+      "fragments": [
+        88.5,
+        89.5,
+        90.5
+      ]
     },
     {
       "sceneId": "cierre",
-      "startTime": 79.5,
-      "endTime": 83,
+      "startTime": 92,
+      "endTime": 95.5,
       "notes": "Cerrar volviendo a la pregunta del inicio: ahora saben por qué un celular entiende mal en una cocina con ruido y qué cambiar en el diseño. Pedir que escriban en una frase una situación donde la voz sería mala y otra donde sería buena. Recordar abrir multimodal_inicio.html para empezar PE-2.1."
     }
   ],
   "slideSequences": []
 }
     </script>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="83" data-width="1920" data-height="1080">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="95.5" data-width="1920" data-height="1080">
 
       <section id="portada" class="clip slide dark" data-start="0" data-duration="3.5" data-track-index="0" data-label="Portada" data-frags="0">
         <div class="frame" id="portada-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">01 / 14</span>
+          <span class="num">01 / 15</span>
       <p class="course" data-in="0" style="--i:0">LTI_05U_IHC · Semana 6</p>
-      <h1 class="claim xl" data-in="1" style="--i:1">Cada modalidad hace algo bien y algo mal, y se elige según el contexto</h1>
+      <h1 class="claim xl" data-in="1" style="--i:1">¿Cómo le da Sebastián una orden a su celular con las manos con masa?</h1>
       <p class="lead" data-in="2" style="--i:2">Voz, toque, gestos, háptica y combinación de modalidades</p>
       <p class="byline" data-in="3" style="--i:3">Interacción Hombre Computadora · Charlie Cárdenas Toledo</p>
         </div>
       </section>
 
-      <section id="ruta" class="clip slide" data-start="3.5" data-duration="3.5" data-track-index="0" data-label="Ruta de la clase" data-frags="0">
+      <section id="ruta" class="clip slide" data-start="3.5" data-duration="8.5" data-track-index="0" data-label="Ruta de la clase" data-frags="5">
         <div class="frame" id="ruta-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">02 / 14</span>
-      <h1 class="claim" data-in="0" style="--i:0">La clase va de la modalidad al contexto y de ahí a la prueba</h1>
-      <ol class="steps">
-        <li data-in="1" style="--i:1"><b>1</b><span>Qué permite y qué falla en cada modalidad</span></li>
-        <li data-in="2" style="--i:2"><b>2</b><span>Cuatro criterios y una matriz de selección</span></li>
-        <li data-in="3" style="--i:3"><b>3</b><span>Dos modalidades que llegan a la misma acción</span></li>
-        <li data-in="4" style="--i:4"><b>4</b><span>Errores y confirmación: qué hace el sistema si falla</span></li>
-        <li data-in="5" style="--i:5"><b>5</b><span>La prueba de concepto de hoy</span></li>
-      </ol>
-        </div>
-      </section>
-
-      <section id="caso" class="clip slide" data-start="7" data-duration="6.5" data-track-index="0" data-label="La receta" data-frags="3">
-        <div class="frame" id="caso-frame">
-          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">03 / 14</span>
-      <h1 class="claim" data-in="0" style="--i:0">La misma persona necesita una modalidad distinta en cada lugar</h1>
-      <div class="cards three tall">
-        <div class="card" data-f="1"><span class="tag">En la cocina</span><strong>El toque falla</strong><em>Las manos están mojadas y con masa</em></div>
-        <div class="card" data-f="2"><span class="tag">Con el extractor</span><strong>La voz falla</strong><em>El ruido confunde al reconocedor</em></div>
-        <div class="card" data-f="3"><span class="tag">En el autobús</span><strong>Hablar revela lo que dictas</strong><em>La privacidad decide, no la precisión</em></div>
+          <span class="num">02 / 15</span>
+      <h1 class="claim fig" data-in="0" style="--i:0">Cinco paradas: cada una responde la pregunta de la anterior</h1>
+      <div class="route">
+        <div class="stop" data-f="1"><b>1</b><strong>Qué hace cada modalidad</strong><em>¿Por qué le falló a Sebastián?</em></div>
+        <div class="stop" data-f="2"><b>2</b><strong>Cuál elijo</strong><em>¿Cómo decido por lugar?</em></div>
+        <div class="stop" data-f="3"><b>3</b><strong>Dos modalidades</strong><em>¿Y si ofrezco las dos?</em></div>
+        <div class="stop" data-f="4"><b>4</b><strong>Cuando falla</strong><em>¿Qué hace el sistema?</em></div>
+        <div class="stop" data-f="5"><b>5</b><strong>Lo construyes hoy</strong><em>PE-2.1 y TA-2.1</em></div>
       </div>
         </div>
       </section>
 
-      <section id="modalidades" class="clip slide" data-start="13.5" data-duration="7.5" data-track-index="0" data-label="Cinco modalidades" data-frags="4">
-        <div class="frame" id="modalidades-frame">
+      <section id="lugares" class="clip slide" data-start="12" data-duration="6.5" data-track-index="0" data-label="Sebastián en tres lugares" data-frags="3">
+        <div class="frame" id="lugares-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">04 / 14</span>
-      <h1 class="claim" data-in="0" style="--i:0">Ninguna modalidad gana en todo: cada una tiene su límite</h1>
-      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/modalidades-cinco/modalidades-cinco.html?embed" title="Cinco modalidades, tacto y háptica, pantalla táctil, voz, mirada y cerebro-computador, cada una con lo que hace bien y dónde falla." loading="eager"></iframe>
+          <span class="num">03 / 15</span>
+      <h1 class="claim fig" data-in="0" style="--i:0">Sebastián necesita una modalidad distinta en cada lugar</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/tres-lugares/tres-lugares.html?embed" title="Tres escenas de Sebastián: en la cocina el toque falla por la masa, con el extractor la voz falla por el ruido y en el autobús la voz expone lo que dicta." loading="eager"></iframe>
         </div>
       </section>
 
-      <section id="dedo" class="clip slide" data-start="21" data-duration="6.5" data-track-index="0" data-label="El dedo gordo" data-frags="3">
+      <section id="canal" class="clip slide" data-start="18.5" data-duration="6.5" data-track-index="0" data-label="Entrada y salida" data-frags="3">
+        <div class="frame" id="canal-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">04 / 15</span>
+      <h1 class="claim fig" data-in="0" style="--i:0">Cada modalidad tiene un canal de entrada y uno de salida</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/modalidades-canal/modalidades-canal.html?embed" title="Tres modalidades, pantalla táctil, voz y tacto con háptica, con lo que Sebastián hace como entrada y lo que percibe como salida." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="dedo" class="clip slide" data-start="25" data-duration="6.5" data-track-index="0" data-label="El dedo gordo" data-frags="3">
         <div class="frame" id="dedo-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">05 / 14</span>
-      <h1 class="claim" data-in="0" style="--i:0">El dedo tapa lo que toca, y el diseño debe compensarlo</h1>
+          <span class="num">05 / 15</span>
+      <h1 class="claim fig" data-in="0" style="--i:0">Aun con las manos limpias, el dedo tapa lo que toca</h1>
       <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/dedo-gordo/dedo-gordo.html?embed" title="Tres botones de un cajero y un dedo que tapa dos a la vez; una animación sobre el dedo muestra cuál botón está tentativamente elegido." loading="eager"></iframe>
         </div>
       </section>
 
-      <section id="voz" class="clip slide" data-start="27.5" data-duration="6.5" data-track-index="0" data-label="Voz" data-frags="3">
+      <section id="voz" class="clip slide" data-start="31.5" data-duration="6.5" data-track-index="0" data-label="Voz" data-frags="3">
         <div class="frame" id="voz-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">06 / 14</span>
-      <h1 class="claim" data-in="0" style="--i:0">La voz sirve para órdenes cortas y falla donde hay ruido</h1>
-      <div class="cards three tall">
-        <div class="card" data-f="1"><span class="tag">Buena para</span><strong>Órdenes categóricas</strong><em>Izquierda, derecha, siguiente; 18 palabras por minuto sentado</em></div>
-        <div class="card warn" data-f="2"><span class="tag">Mala para</span><strong>Valores continuos</strong><em>Un poco más a la izquierda; baja a 13 palabras por minuto caminando</em></div>
-        <div class="card warn" data-f="3"><span class="tag">Problemática con</span><strong>Ruido y conversación</strong><em>El reconocedor se confunde con otras voces</em></div>
-      </div>
+          <span class="num">06 / 15</span>
+      <h1 class="claim fig" data-in="0" style="--i:0">La voz sirve para órdenes cortas y en silencio</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/voz-ondas/voz-ondas.html?embed" title="Tres ondas de voz: una orden corta que se reconoce, un valor continuo que no se puede interpretar y una orden con ruido que se entiende mal." loading="eager"></iframe>
         </div>
       </section>
 
-      <section id="criterios" class="clip slide" data-start="34" data-duration="7.5" data-track-index="0" data-label="Cuatro criterios" data-frags="4">
+      <section id="criterios" class="clip slide" data-start="38" data-duration="7.5" data-track-index="0" data-label="Cuatro criterios" data-frags="4">
         <div class="frame" id="criterios-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">07 / 14</span>
-      <h1 class="claim" data-in="0" style="--i:0">Se compara con cuatro criterios que pesan distinto en cada contexto</h1>
-      <div class="cards four tall">
-        <div class="card" data-f="1"><span class="tag">Precisión</span><strong>Cuánto se equivoca</strong><em>El ruido y el dedo gordo</em></div>
-        <div class="card" data-f="2"><span class="tag">Carga física</span><strong>Qué esfuerzo pide</strong><em>El brazo extendido cansa</em></div>
-        <div class="card" data-f="3"><span class="tag">Privacidad</span><strong>Qué queda expuesto</strong><em>Dictar en voz alta lo revela</em></div>
-        <div class="card" data-f="4"><span class="tag">Latencia</span><strong>Cuánto tarda</strong><em>El retraso daña la interacción</em></div>
-      </div>
+          <span class="num">07 / 15</span>
+      <h1 class="claim fig" data-in="0" style="--i:0">Los cuatro criterios salen de lo que le falló a Sebastián</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/criterios-origen/criterios-origen.html?embed" title="Cuatro criterios, precisión, carga física, privacidad y latencia, cada uno con el caso de Sebastián donde se vio." loading="eager"></iframe>
         </div>
       </section>
 
-      <section id="latencia" class="clip slide" data-start="41.5" data-duration="6.5" data-track-index="0" data-label="Latencia" data-frags="3">
+      <section id="latencia" class="clip slide" data-start="45.5" data-duration="6.5" data-track-index="0" data-label="Latencia" data-frags="3">
         <div class="frame" id="latencia-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">08 / 14</span>
-      <h1 class="claim" data-in="0" style="--i:0">Un retraso pequeño duplica o triplica los errores</h1>
+          <span class="num">08 / 15</span>
+      <h1 class="claim fig" data-in="0" style="--i:0">Un retraso pequeño multiplica los errores</h1>
       <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/latencia-barras/latencia-barras.html?embed" title="Dos grupos de barras. Con 75 milisegundos de retraso el tiempo sube 16 por ciento y los errores 36. Con 225 milisegundos el tiempo sube 64 por ciento y los errores 214." loading="eager"></iframe>
         </div>
       </section>
 
-      <section id="matriz" class="clip slide" data-start="48" data-duration="7.5" data-track-index="0" data-label="Matriz de selección" data-frags="4">
+      <section id="matriz" class="clip slide" data-start="52" data-duration="7.5" data-track-index="0" data-label="Matriz de selección" data-frags="4">
         <div class="frame" id="matriz-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">09 / 14</span>
-      <h1 class="claim" data-in="0" style="--i:0">La matriz termina con una decisión y el criterio que más pesó</h1>
-      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/matriz-conductor/matriz-conductor.html?embed" title="Una matriz de tres modalidades para un conductor, comparadas en precisión, carga física, privacidad y latencia. El botón en el volante es la modalidad elegida." loading="eager"></iframe>
+          <span class="num">09 / 15</span>
+      <h1 class="claim fig" data-in="0" style="--i:0">Cada lugar lo decide un criterio distinto</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/matriz-sebastian/matriz-sebastian.html?embed" title="Una matriz con tres lugares de Sebastián y tres modalidades. En la cocina gana la voz, con el extractor gana el gesto y en el autobús gana el toque, con el criterio que más pesó en cada caso." loading="eager"></iframe>
         </div>
       </section>
 
-      <section id="multimodal" class="clip slide" data-start="55.5" data-duration="7.5" data-track-index="0" data-label="Dos modalidades, una acción" data-frags="4">
+      <section id="multimodal" class="clip slide" data-start="59.5" data-duration="7.5" data-track-index="0" data-label="Dos modalidades, una acción" data-frags="4">
         <div class="frame" id="multimodal-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">10 / 14</span>
-      <h1 class="claim" data-in="0" style="--i:0">Voz y toque llegan a la misma acción con una sola lógica</h1>
-      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/multimodal-flujo/multimodal-flujo.html?embed" title="La voz o el texto pasan por la función interpretar y el toque produce la acción directamente. Las dos llegan a la acción siguiente, que se confirma con un mensaje, un pitido y una vibración." loading="eager"></iframe>
+          <span class="num">10 / 15</span>
+      <h1 class="claim fig" data-in="0" style="--i:0">Como ninguna sirve sola, el reproductor acepta voz y toque</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/reproductor-flujo/reproductor-flujo.html?embed" title="La voz o el texto pasan por la función interpretar y el toque produce la acción directamente. Las dos llegan a la acción siguiente, que cambia la canción del reproductor y se confirma con un mensaje." loading="eager"></iframe>
         </div>
       </section>
 
-      <section id="errores" class="clip slide" data-start="63" data-duration="6.5" data-track-index="0" data-label="Errores" data-frags="3">
+      <section id="errores" class="clip slide" data-start="67" data-duration="6.5" data-track-index="0" data-label="Errores" data-frags="3">
         <div class="frame" id="errores-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">11 / 14</span>
-      <h1 class="claim" data-in="0" style="--i:0">Ante un error el sistema explica y ofrece una salida, no culpa</h1>
-      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/tres-resultados/tres-resultados.html?embed" title="Una orden interpretada tiene tres resultados: entendida, que se ejecuta y se confirma; ambigua, que pregunta sin ejecutar; y no reconocida, que explica qué órdenes sí entiende." loading="eager"></iframe>
+          <span class="num">11 / 15</span>
+      <h1 class="claim fig" data-in="0" style="--i:0">Ante un error el sistema explica y ofrece una salida, no culpa</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/pantallas-error/pantallas-error.html?embed" title="Tres pantallas del reproductor: orden entendida que se ejecuta y se confirma, orden ambigua que pregunta sin ejecutar y orden no reconocida que explica qué órdenes sí entiende." loading="eager"></iframe>
         </div>
       </section>
 
-      <section id="retro" class="clip slide" data-start="69.5" data-duration="6.5" data-track-index="0" data-label="Retroalimentación" data-frags="3">
+      <section id="retro" class="clip slide" data-start="73.5" data-duration="6.5" data-track-index="0" data-label="Retroalimentación" data-frags="3">
         <div class="frame" id="retro-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">12 / 14</span>
-      <h1 class="claim" data-in="0" style="--i:0">Una buena confirmación nombra lo que hizo y usa más de un canal</h1>
-      <div class="cards three tall">
-        <div class="card" data-f="1"><span class="tag">Visual</span><strong>Hecho: pasé a la siguiente</strong><em>Nombra la acción; no solo dice listo</em></div>
-        <div class="card" data-f="2"><span class="tag">Sonoro</span><strong>Un pitido corto</strong><em>Funciona aunque no mires la pantalla</em></div>
-        <div class="card" data-f="3"><span class="tag">Háptico</span><strong>Una vibración de 60 ms</strong><em>Si el dispositivo la tiene</em></div>
-      </div>
+          <span class="num">12 / 15</span>
+      <h1 class="claim fig" data-in="0" style="--i:0">Una buena confirmación nombra lo que hizo y usa más de un canal</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/confirmacion-canales/confirmacion-canales.html?embed" title="Un celular con el mensaje Hecho: pasé a la siguiente y tres canales de confirmación, visual, sonoro y háptico." loading="eager"></iframe>
         </div>
       </section>
 
-      <section id="actividades" class="clip slide" data-start="76" data-duration="3.5" data-track-index="0" data-label="Actividades" data-frags="0">
+      <section id="vuelta" class="clip slide" data-start="80" data-duration="6.5" data-track-index="0" data-label="Sebastián vuelve a la cocina" data-frags="3">
+        <div class="frame" id="vuelta-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">13 / 15</span>
+      <h1 class="claim fig" data-in="0" style="--i:0">Sebastián vuelve a la cocina con una modalidad para cada lugar</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/tres-lugares-final/tres-lugares-final.html?embed" title="Las tres escenas del inicio con la modalidad elegida: voz en la cocina, gesto con el extractor y toque en el autobús." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="actividades" class="clip slide" data-start="86.5" data-duration="5.5" data-track-index="0" data-label="Actividades" data-frags="2">
         <div class="frame" id="actividades-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">13 / 14</span>
-      <h1 class="claim" data-in="0" style="--i:0">Una práctica con una página que corre y una matriz con evidencia</h1>
+          <span class="num">14 / 15</span>
+      <h1 class="claim fig" data-in="0" style="--i:0">Hoy construyes lo que Sebastián necesitó</h1>
       <div class="cards two tall">
-        <div class="card" data-in="1" style="--i:1"><span class="tag">PE-2.1 · 2,25 puntos · hoy</span><strong>Prueba de concepto multimodal</strong><em>Completar la página, mensajes de error y diez intentos con su tasa de error</em></div>
-        <div class="card" data-in="2" style="--i:2"><span class="tag">TA-2.1 · 2,25 puntos · dom 6 dic</span><strong>Matriz de selección</strong><em>Cuatro modalidades en tres contextos, con evidencia de las lecturas</em></div>
+        <div class="card" data-f="1"><span class="tag">PE-2.1 · paradas 3 y 4 · 2,25 puntos · hoy</span><strong>El reproductor con voz y toque</strong><em>Completa la página, los mensajes de error y diez intentos con su tasa de error</em></div>
+        <div class="card" data-f="2"><span class="tag">TA-2.1 · paradas 1 y 2 · 2,25 puntos · dom 6 dic</span><strong>La matriz de selección</strong><em>Cuatro modalidades en tres contextos, con evidencia de las lecturas</em></div>
       </div>
         </div>
       </section>
 
-      <section id="cierre" class="clip slide dark" data-start="79.5" data-duration="3.5" data-track-index="0" data-label="Cierre" data-frags="0">
+      <section id="cierre" class="clip slide dark" data-start="92" data-duration="3.5" data-track-index="0" data-label="Cierre" data-frags="0">
         <div class="frame" id="cierre-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">14 / 14</span>
+          <span class="num">15 / 15</span>
       <h1 class="claim xl" data-in="0" style="--i:0">Se elige por el contexto y se diseña para cuando falla</h1>
       <p class="lead" data-in="1" style="--i:1">PE-2.1 parte de una página que ya corre: ábrela y empieza</p>
       <p class="byline" data-in="2" style="--i:2">Fuentes: MacKenzie (2013) · Wickens y Carswell (2006) · Maiseli et al. (2023)</p>
@@ -471,7 +495,7 @@
 
       const ENTER = 2;
       const tl = gsap.timeline({ paused: true });
-      tl.to({}, { duration: 83 }, 0);
+      tl.to({}, { duration: 95.5 }, 0);
 
       const figSyncs = [];
       const slides = Array.from(document.querySelectorAll(".slide"));
