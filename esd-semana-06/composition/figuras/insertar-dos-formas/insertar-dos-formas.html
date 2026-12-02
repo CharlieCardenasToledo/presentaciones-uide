@@ -31,11 +31,11 @@ html,body{margin:0;height:100%;background:transparent;font-family:system-ui,"Seg
 <div id="n2" class="b" style="left:1290px;top:154px;width:150px;height:92px;background:#f6f1f3;font-size:46px;border-radius:12px">C</div>
 <div id="nx" class="b" style="left:940px;top:380px;width:150px;height:92px;background:#e8a920;font-size:46px;border-radius:12px;opacity:0">X</div>
 <div id="ca" class="t" style="left:40px;top:330px;width:700px;font-size:40px;color:#b3261e;font-weight:800;text-align:left;opacity:0;white-space:pre">2 elementos movidos</div>
-<div id="cb" class="t" style="left:820px;top:520px;width:720px;font-size:30px;color:#0c6b62;font-weight:800;text-align:left;opacity:0;white-space:pre">2 referencias cambiadas,<br>ningún elemento movido</div>
+<div id="cb" class="t" style="left:820px;top:500px;width:720px;font-size:30px;color:#0c6b62;font-weight:800;text-align:left;opacity:0;white-space:pre">2 referencias cambiadas,<br>ningún elemento movido<br><span style='color:#7a5200'>pero llegar al nodo A exigió recorrer</span></div>
 <div id="cp0" class="t" style="left:40px;top:620px;width:1500px;opacity:0;color:var(--wine-deep);font-size:34px">Insertar X en la posición 1 de la lista A, B, C</div>
 <div id="cp1" class="t" style="left:40px;top:620px;width:1500px;opacity:0;color:var(--wine-deep);font-size:34px">El arreglo corre C y B a la derecha; la enlazada crea el nodo X</div>
 <div id="cp2" class="t" style="left:40px;top:620px;width:1500px;opacity:0;color:#0c6b62;font-size:34px">La enlazada cambia dos referencias: A apunta a X y X apunta a B</div>
-<div id="cp3" class="t" style="left:40px;top:620px;width:1500px;opacity:0;color:#0c6b62;font-size:34px">Las dos listas quedan en A, X, B, C</div>
+<div id="cp3" class="t" style="left:40px;top:652px;width:1500px;opacity:0;color:#0c6b62;font-size:34px">Las dos quedan en A, X, B, C: una movió datos, la otra recorrió</div>
 </div>
 <script>
 const N = 3;

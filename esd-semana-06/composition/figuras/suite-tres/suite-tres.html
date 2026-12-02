@@ -41,7 +41,7 @@ html,body{margin:0;height:100%;background:transparent;font-family:system-ui,"Seg
 <div id="res" class="b" style="left:560px;top:612px;width:980px;height:96px;background:#f6d5d2;color:#b3261e;font-size:28px;font-weight:700;font-family:ui-monospace,Consolas,monospace;align-items:flex-start;text-align:left;padding:8px 16px;border-radius:14px;opacity:0"><div style="width:100%;line-height:1.25">AssertionError: 2 != 1<br><small>en test_eliminar_devuelve_y_quita: tamanio() sigue en 2</small></div></div>
 <div id="cp1" class="t" style="left:20px;top:618px;width:520px;opacity:0;color:#0c6b62;font-size:30px">ListaArreglo pasa todas</div>
 <div id="cp2" class="t" style="left:20px;top:618px;width:520px;opacity:0;color:#0c6b62;font-size:30px">ListaEnlazada pasa todas</div>
-<div id="cp3" class="t" style="left:20px;top:618px;width:520px;opacity:0;color:#b3261e;font-size:30px">La defectuosa falla una</div>
+<div id="cp3" class="t" style="left:20px;top:618px;width:520px;opacity:0;color:#b3261e;font-size:30px">ListaDefectuosa falla la prueba 4</div>
 </div>
 <script>
 const N = 4;
@@ -80,6 +80,7 @@ for (let r = 0; r < 3; r++) {
     e.textContent = t > 0.5 ? (bad ? "✗" : "✓") : "";
   }
 }
+$("#tn3").style.color = mix("#1f1a1d", "#b3261e", win(s, 2.6, 3.2)); $("#tn3").style.fontWeight = "800";
 show("res", win(s, 3.2, 4));
  }
 function loop() {

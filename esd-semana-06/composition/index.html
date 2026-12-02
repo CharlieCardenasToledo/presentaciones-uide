@@ -56,9 +56,12 @@
       .card.warn strong { color: var(--amber); }
       .card.pill { align-items: center; text-align: center; padding: 30px 20px; }
       .card.pill b { width: 68px; height: 68px; border-radius: 50%; background: var(--wine); color: #fff; display: grid; place-items: center; font-size: 38px; }
-      .cards.tall .card { min-height: 380px; }
+      .cards.tall .card { min-height: 520px; }
       .cards.tall .card strong { font-size: 58px; }
       .cards.tall .card em { font-size: 46px; }
+      .card code { font-family: ui-monospace, Consolas, monospace; font-size: 34px; line-height: 1.4; background: #ffffff; border-radius: 12px; padding: 16px 20px; color: var(--ink); white-space: pre; font-weight: 600; }
+      .card .res { font-size: 40px; color: var(--teal); }
+      .card .res.bad { color: #b3261e; }
       .verdict { margin-top: auto; padding: 14px 18px; border-radius: 12px; background: #fbe3a6; color: var(--amber) !important; font-weight: 700; }
       .verdict.good { background: #cfe9e5; color: var(--teal) !important; }
 
@@ -251,27 +254,33 @@
       ]
     },
     {
-      "sceneId": "actividades",
+      "sceneId": "resumen",
       "startTime": 78,
       "endTime": 81.5,
+      "notes": "Recuperación en voz alta antes de las actividades. Cubrir cada fila y pedir que un estudiante la explique con sus palabras: qué es un contrato, qué hace Python si falta un método abstracto, qué cambia en Lista[T] al pasar de str a int, quién llama a __next__ y cuándo termina el for, y por qué una misma suite sirve para tres implementaciones. Cada fila corresponde a un paso de la ruta del inicio."
+    },
+    {
+      "sceneId": "actividades",
+      "startTime": 81.5,
+      "endTime": 85,
       "notes": "PE-2.1 se arma en clase con el archivo de partida PE-2.1_lista_modular_inicio.py, que ya trae la interfaz Lista; completan ListaArreglo, ListaEnlazada, los dos iteradores y la función de demostración, y entregan el módulo y la plantilla al final de la clase. TA-2.1 es el trabajo autónomo: una suite unittest escrita solo contra la interfaz, ejecutada sobre sus dos implementaciones y sobre una tercera con un defecto escondido, con una tabla de resultados y el hallazgo. Fechas y plantillas, en Canvas."
     },
     {
       "sceneId": "cierre",
-      "startTime": 81.5,
-      "endTime": 85,
+      "startTime": 85,
+      "endTime": 88.5,
       "notes": "Volver a la pregunta inicial: lo que se acuerda entre los dos equipos es la interfaz, con sus operaciones y lo que devuelven; lo demás puede cambiar. Tarea para casa: la recuperación sin apuntes de la página 6.3 y las tres situaciones para transferir."
     }
   ],
   "slideSequences": []
 }
     </script>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="85" data-width="1920" data-height="1080">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="88.5" data-width="1920" data-height="1080">
 
       <section id="portada" class="clip slide dark" data-start="0" data-duration="3.5" data-track-index="0" data-label="Portada" data-frags="0">
         <div class="frame" id="portada-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">01 / 16</span>
+          <span class="num">01 / 17</span>
       <p class="course" data-in="0" style="--i:0">Estructura de Datos · Semana 6</p>
       <h1 class="claim xl" data-in="1" style="--i:1">Cambiar cómo se guardan los datos no debería romper a quien los usa</h1>
       <p class="lead" data-in="2" style="--i:2">Interfaces, genéricos, iteradores y pruebas de caja negra</p>
@@ -282,7 +291,7 @@
       <section id="ruta" class="clip slide" data-start="3.5" data-duration="3.5" data-track-index="0" data-label="Ruta de la clase" data-frags="0">
         <div class="frame" id="ruta-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">02 / 16</span>
+          <span class="num">02 / 17</span>
       <h1 class="claim" data-in="0" style="--i:0">La clase va de un contrato a las pruebas que lo comprueban</h1>
       <ol class="steps">
         <li data-in="1" style="--i:1"><b>1</b><span>Separar la interfaz de la implementación</span></li>
@@ -297,7 +306,7 @@
       <section id="contrato" class="clip slide" data-start="7" data-duration="6.5" data-track-index="0" data-label="El caso de la pantalla" data-frags="3">
         <div class="frame" id="contrato-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">03 / 16</span>
+          <span class="num">03 / 17</span>
       <h1 class="claim" data-in="0" style="--i:0">Cambiar la forma de guardar no debería romper la pantalla</h1>
       <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/contrato/contrato.html?embed" title="A la izquierda, la pantalla principal. Primero lee directamente un arreglo. Al cambiar a nodos enlazados, esa lectura se rompe. Después aparece una interfaz Lista entre la pantalla y las dos implementaciones, y la pantalla funciona con cualquiera de ellas." loading="eager"></iframe>
         </div>
@@ -306,7 +315,7 @@
       <section id="idea" class="clip slide dark" data-start="13.5" data-duration="3.5" data-track-index="0" data-label="La idea" data-frags="0">
         <div class="frame" id="idea-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">04 / 16</span>
+          <span class="num">04 / 17</span>
       <h1 class="claim xl" data-in="0" style="--i:0">Una interfaz es un contrato; la implementación decide cómo cumplirlo</h1>
       <p class="lead" data-in="1" style="--i:1">Quien usa la lista conoce las operaciones, no su interior.</p>
         </div>
@@ -315,7 +324,7 @@
       <section id="abc-error" class="clip slide" data-start="17" data-duration="6.5" data-track-index="0" data-label="Clase abstracta" data-frags="3">
         <div class="frame" id="abc-error-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">05 / 16</span>
+          <span class="num">05 / 17</span>
       <h1 class="claim" data-in="0" style="--i:0">Una clase abstracta incompleta no se puede instanciar</h1>
       <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/abc-error/abc-error.html?embed" title="A la izquierda, el código de MedioDePago con dos métodos abstractos y de Efectivo, que escribe solo pagar. A la derecha, al crear Efectivo, Python lanza TypeError porque falta el método abstracto nombre. Al agregar nombre, el objeto se crea." loading="eager"></iframe>
         </div>
@@ -324,7 +333,7 @@
       <section id="genericos" class="clip slide" data-start="23.5" data-duration="6.5" data-track-index="0" data-label="Genéricos" data-frags="3">
         <div class="frame" id="genericos-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">06 / 16</span>
+          <span class="num">06 / 17</span>
       <h1 class="claim" data-in="0" style="--i:0">Lista[T] vale para cualquier tipo, pero Python no verifica T</h1>
       <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/genericos/genericos.html?embed" title="Lista de T se instancia como Lista de str y como Lista de int. Al agregar el número 5 a la lista de str, Python lo ejecuta sin error, y solo un verificador de tipos marca el problema." loading="eager"></iframe>
         </div>
@@ -333,7 +342,7 @@
       <section id="interfaz-impl" class="clip slide" data-start="30" data-duration="6.5" data-track-index="0" data-label="Una interfaz, dos implementaciones" data-frags="3">
         <div class="frame" id="interfaz-impl-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">07 / 16</span>
+          <span class="num">07 / 17</span>
       <h1 class="claim" data-in="0" style="--i:0">Una interfaz, dos implementaciones</h1>
       <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/interfaz-impl/interfaz-impl.html?embed" title="A la izquierda, la interfaz Lista de T con seis operaciones. A la derecha, dos recuadros que heredan de ella: ListaArreglo, con cuatro celdas, y ListaEnlazada, con tres nodos enlazados. Al final, los dos recuadros se resaltan: el mismo código cliente sirve para ambos." loading="eager"></iframe>
         </div>
@@ -342,7 +351,7 @@
       <section id="insertar" class="clip slide" data-start="36.5" data-duration="6.5" data-track-index="0" data-label="Insertar en el medio" data-frags="3">
         <div class="frame" id="insertar-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">08 / 16</span>
+          <span class="num">08 / 17</span>
       <h1 class="claim" data-in="0" style="--i:0">Insertar en el medio: mover elementos o cambiar referencias</h1>
       <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/insertar-dos-formas/insertar-dos-formas.html?embed" title="A la izquierda, un arreglo con A, B y C: para insertar X en la posición 1, C y B se corren a la derecha, dos elementos movidos. A la derecha, una lista de nodos A, B y C: se crea el nodo X y se cambian dos referencias, sin mover ningún elemento." loading="eager"></iframe>
         </div>
@@ -351,21 +360,21 @@
       <section id="costos" class="clip slide" data-start="43" data-duration="6.5" data-track-index="0" data-label="Costos" data-frags="3">
         <div class="frame" id="costos-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">09 / 16</span>
+          <span class="num">09 / 17</span>
       <h1 class="claim" data-in="0" style="--i:0">Ninguna implementación gana en todo</h1>
       <div class="cards three tall">
-        <div class="card" data-f="1"><strong>Insertar en el medio</strong><em>O(n) en las dos</em></div>
-        <div class="card" data-f="2"><strong>Insertar al inicio</strong><em>Lista enlazada: O(1)<br>Arreglo: O(n)</em></div>
-        <div class="card" data-f="3"><strong>Indexar</strong><em>Arreglo: O(1)<br>Lista enlazada: O(n)</em></div>
+        <div class="card" data-f="1"><strong>Insertar en el medio</strong><em>O(n) en las dos: el arreglo desplaza, la enlazada recorre</em></div>
+        <div class="card" data-f="2"><strong>Insertar al inicio</strong><em>Lista enlazada: O(1)<br>Arreglo: O(n), desplaza todo</em></div>
+        <div class="card" data-f="3"><strong>Indexar</strong><em>Arreglo: O(1)<br>Lista enlazada: O(n), recorre nodos</em></div>
       </div>
-      <p class="source" data-in="1" style="--i:1">Karumanchi (2017), sección 3.5</p>
+      <p class="source" data-in="1" style="--i:1">n es la cantidad de elementos. Karumanchi (2017), sección 3.5</p>
         </div>
       </section>
 
       <section id="idea-iterador" class="clip slide dark" data-start="49.5" data-duration="3.5" data-track-index="0" data-label="Iteradores" data-frags="0">
         <div class="frame" id="idea-iterador-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">10 / 16</span>
+          <span class="num">10 / 17</span>
       <h1 class="claim xl" data-in="0" style="--i:0">¿Cómo recorre la pantalla la lista sin saber cómo está guardada?</h1>
       <p class="lead" data-in="1" style="--i:1">Con un iterador: una clase es iterable si define __iter__.</p>
         </div>
@@ -374,7 +383,7 @@
       <section id="iterador" class="clip slide" data-start="53" data-duration="7.5" data-track-index="0" data-label="El iterador paso a paso" data-frags="4">
         <div class="frame" id="iterador-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">11 / 16</span>
+          <span class="num">11 / 17</span>
       <h1 class="claim" data-in="0" style="--i:0">El for llama a __next__ hasta que aparece StopIteration</h1>
       <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/iterador/iterador.html?embed" title="Una lista enlazada con los nodos A, B y C y None. Un marcador llamado actual avanza nodo por nodo. Las tres primeras llamadas a __next__ entregan A, B y C, que el for va imprimiendo. La cuarta encuentra None y lanza StopIteration, y el for termina sin error." loading="eager"></iframe>
         </div>
@@ -383,7 +392,7 @@
       <section id="idea-pruebas" class="clip slide dark" data-start="60.5" data-duration="3.5" data-track-index="0" data-label="Caja negra" data-frags="0">
         <div class="frame" id="idea-pruebas-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">12 / 16</span>
+          <span class="num">12 / 17</span>
       <h1 class="claim xl" data-in="0" style="--i:0">¿Cómo comprobamos que cada implementación cumple el contrato?</h1>
       <p class="lead" data-in="1" style="--i:1">Con pruebas de caja negra: solo conocen la interfaz, así que la misma suite sirve para todas.</p>
         </div>
@@ -392,12 +401,15 @@
       <section id="casos" class="clip slide" data-start="64" data-duration="6.5" data-track-index="0" data-label="Tipos de caso" data-frags="3">
         <div class="frame" id="casos-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">13 / 16</span>
+          <span class="num">13 / 17</span>
       <h1 class="claim" data-in="0" style="--i:0">Una buena suite tiene casos normales, de borde y de error</h1>
       <div class="cards three tall">
-        <div class="card" data-f="1"><strong>Normal</strong><em>Agregar a, b y c y recorrer devuelve a, b y c</em></div>
-        <div class="card" data-f="2"><strong>De borde</strong><em>Lista vacía, posición 0 y última posición</em></div>
-        <div class="card" data-f="3"><strong>De error</strong><em>obtener fuera de rango lanza IndexError</em></div>
+        <div class="card" data-f="1"><strong>Normal</strong><em>Agregar dos y recorrer</em><code>lista.agregar("a")
+lista.agregar("b")
+list(lista)</code><b class="res">devuelve ["a", "b"]</b></div>
+        <div class="card" data-f="2"><strong>De borde</strong><em>La lista vacía</em><code>lista = crear()
+lista.tamanio()</code><b class="res">devuelve 0</b></div>
+        <div class="card" data-f="3"><strong>De error</strong><em>Una posición que no existe</em><code>lista.obtener(5)</code><b class="res bad">lanza IndexError</b></div>
       </div>
         </div>
       </section>
@@ -405,28 +417,43 @@
       <section id="suite" class="clip slide" data-start="70.5" data-duration="7.5" data-track-index="0" data-label="Una suite, tres implementaciones" data-frags="4">
         <div class="frame" id="suite-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">14 / 16</span>
+          <span class="num">14 / 17</span>
       <h1 class="claim" data-in="0" style="--i:0">La misma suite se ejecuta sobre cada implementación</h1>
       <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/suite-tres/suite-tres.html?embed" title="A la izquierda, una suite de cinco pruebas escrita contra la interfaz. A la derecha, tres filas: ListaArreglo y ListaEnlazada pasan las cinco pruebas, y ListaDefectuosa falla la cuarta, con el mensaje AssertionError: 2 es distinto de 1." loading="eager"></iframe>
         </div>
       </section>
 
-      <section id="actividades" class="clip slide" data-start="78" data-duration="3.5" data-track-index="0" data-label="Actividades" data-frags="0">
+      <section id="resumen" class="clip slide" data-start="78" data-duration="3.5" data-track-index="0" data-label="Lo que ya puedes hacer" data-frags="0">
+        <div class="frame" id="resumen-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">15 / 17</span>
+      <h1 class="claim" data-in="0" style="--i:0">Lo que ya puedes hacer</h1>
+      <ol class="steps">
+        <li data-in="1" style="--i:1"><b>1</b><span>Explicar interfaz e implementación como un contrato</span></li>
+        <li data-in="2" style="--i:2"><b>2</b><span>Exigir el contrato con una clase abstracta</span></li>
+        <li data-in="3" style="--i:3"><b>3</b><span>Escribir Lista[T] con dos implementaciones</span></li>
+        <li data-in="4" style="--i:4"><b>4</b><span>Recorrerla con for gracias a __iter__ y __next__</span></li>
+        <li data-in="5" style="--i:5"><b>5</b><span>Probar cada una con la misma suite de caja negra</span></li>
+      </ol>
+        </div>
+      </section>
+
+      <section id="actividades" class="clip slide" data-start="81.5" data-duration="3.5" data-track-index="0" data-label="Actividades" data-frags="0">
         <div class="frame" id="actividades-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">15 / 16</span>
+          <span class="num">16 / 17</span>
       <h1 class="claim" data-in="0" style="--i:0">Dos actividades cierran la semana</h1>
       <div class="cards two tall">
-        <div class="card" data-in="1" style="--i:1"><strong>PE-2.1 · 2,25 puntos</strong><em>Módulo con una lista genérica, dos implementaciones y un iterador. Se entrega al final de la clase.</em></div>
-        <div class="card" data-in="2" style="--i:2"><strong>TA-2.1 · 2,25 puntos</strong><em>Suite de pruebas de caja negra sobre tres implementaciones. Se entrega el domingo 6 de diciembre.</em></div>
+        <div class="card" data-in="1" style="--i:1"><strong>PE-2.1 · 2,25 puntos</strong><em>Aplica interfaz, genéricos e iterador: un módulo con una lista genérica y dos implementaciones. Se entrega al final de la clase.</em></div>
+        <div class="card" data-in="2" style="--i:2"><strong>TA-2.1 · 2,25 puntos</strong><em>Aplica la caja negra: una suite de pruebas sobre tres implementaciones. Se entrega el domingo 6 de diciembre.</em></div>
       </div>
         </div>
       </section>
 
-      <section id="cierre" class="clip slide dark" data-start="81.5" data-duration="3.5" data-track-index="0" data-label="Cierre" data-frags="0">
+      <section id="cierre" class="clip slide dark" data-start="85" data-duration="3.5" data-track-index="0" data-label="Cierre" data-frags="0">
         <div class="frame" id="cierre-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">16 / 16</span>
+          <span class="num">17 / 17</span>
       <h1 class="claim xl" data-in="0" style="--i:0">Quien usa tu estructura no debería necesitar saber cómo está hecha por dentro</h1>
       <p class="lead" data-in="1" style="--i:1">Tarea: recuperación sin apuntes</p>
       <p class="byline" data-in="2" style="--i:2">Fuentes: Karumanchi (2017) · Joyanes (2008) · Documentación de Python</p>
@@ -442,7 +469,7 @@
 
       const ENTER = 2;
       const tl = gsap.timeline({ paused: true });
-      tl.to({}, { duration: 85 }, 0);
+      tl.to({}, { duration: 88.5 }, 0);
 
       const figSyncs = [];
       const slides = Array.from(document.querySelectorAll(".slide"));
