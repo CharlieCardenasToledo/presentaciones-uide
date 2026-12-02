@@ -59,7 +59,7 @@
       "sceneId": "abc-error",
       "startTime": 17,
       "endTime": 23.5,
-      "notes": "Pregunta puente: ¿cómo hace Python para que el contrato se cumpla? Es el ejemplo resuelto de la página 6.1, con otro dominio: los medios de pago de una tienda en línea. Al entrar se resaltan las líneas de la interfaz: MedioDePago hereda de ABC y tiene dos métodos abstractos, pagar y nombre. Primer avance: Efectivo hereda de MedioDePago y escribe pagar, pero no nombre. Segundo avance: al ejecutar pago = Efectivo(), Python lanza TypeError; el mensaje es real y dice que falta el método abstracto nombre. Preguntar cuándo se descubre el hueco: al crear el objeto, no al llamar el método. Tercer avance: se agrega nombre y el objeto se crea. En la práctica esto les pasa cuando olvidan un método de Lista.",
+      "notes": "Pregunta puente: ¿cómo hace Java para que el contrato se cumpla? Es el ejemplo resuelto de la página 6.1, con otro dominio: los medios de pago de una tienda en línea. Al entrar se resaltan las líneas de la interfaz: MedioDePago declara dos métodos, pagar y nombre, sin cuerpo. Primer avance: Efectivo implements MedioDePago y escribe pagar, pero no nombre. Segundo avance: al compilar, javac rechaza la clase con el error Efectivo is not abstract and does not override abstract method nombre() in MedioDePago. Preguntar cuándo se descubre el hueco: al compilar, antes de ejecutar nada, y el IDE lo marca en rojo mientras se escribe. Tercer avance: se agrega nombre y la clase compila. Los métodos de una interfaz son públicos, por eso las implementaciones los declaran public. En la práctica esto les pasa cuando olvidan un método de Lista.",
       "fragments": [
         19,
         20,
@@ -71,7 +71,7 @@
       "sceneId": "genericos",
       "startTime": 23.5,
       "endTime": 30,
-      "notes": "Es la página 6.2. Al entrar: Lista[T], donde T es un parámetro de tipo, el nombre formal; str o int, que se da al usarla, es el argumento de tipo. Primer avance: se crean Lista[str] y Lista[int]. Segundo avance: se agrega el número 5 a una Lista[str]; Python lo ejecuta sin quejarse, porque el intérprete no impone las anotaciones de tipo. Tercer avance: solo un verificador de tipos o el editor marca el error. La diferencia con Java es que allí el compilador sí verifica. En la práctica declaran Lista[T] con TypeVar y Generic.",
+      "notes": "Es la página 6.2. Al entrar: Lista de T, donde T es un parámetro de tipo, el nombre formal; String o Integer, que se da al usarla, es el argumento de tipo. Primer avance: se crean una Lista de String y una Lista de Integer; T no puede ser un tipo primitivo, por eso se usa Integer y no int. Segundo avance: se intenta agregar el número 5 a la Lista de String. Tercer avance: el compilador lo rechaza con el error incompatible types: int cannot be converted to String; el problema aparece antes de ejecutar el programa, no cuando alguien lo usa.",
       "fragments": [
         25.5,
         26.5,
@@ -83,7 +83,7 @@
       "sceneId": "interfaz-impl",
       "startTime": 30,
       "endTime": 36.5,
-      "notes": "Es la Figura 1 de la página 6.1, ya con la T explicada. Al entrar: la interfaz Lista[T] con sus seis operaciones; no dice nada de arreglos ni de nodos, solo nombres, parámetros y resultados, y qué pasa con una posición inválida: IndexError. Primer avance: ListaArreglo hereda de la interfaz y guarda los datos en un arreglo. Segundo avance: ListaEnlazada hereda de la misma y guarda los datos en nodos. Tercer avance: el código cliente que usa Lista funciona con las dos. Las posiciones empiezan en 0.",
+      "notes": "Es la Figura 1 de la página 6.1, ya con la T explicada. Al entrar: la interfaz Lista de T con sus seis operaciones; no dice nada de arreglos ni de nodos, solo nombres, parámetros y resultados, y qué pasa con una posición inválida: IndexOutOfBoundsException. Primer avance: ListaArreglo implementa la interfaz y guarda los datos en un arreglo. Segundo avance: ListaEnlazada implementa la misma y guarda los datos en nodos. Tercer avance: el código cliente que usa Lista funciona con las dos. Las posiciones empiezan en 0.",
       "fragments": [
         32,
         33,
@@ -107,7 +107,7 @@
       "sceneId": "costos",
       "startTime": 43,
       "endTime": 49.5,
-      "notes": "Es la tabla de Karumanchi, sección 3.5, resumida en tres filas. Se parte de lo que acaban de ver. Primer avance: insertar en el medio cuesta O(n) en las dos, el arreglo por desplazar y la enlazada por recorrer hasta el nodo anterior. Segundo avance: insertar al inicio cuesta O(1) en la lista enlazada y O(n) en el arreglo, por el desplazamiento. Tercer avance: indexar cuesta O(1) en el arreglo y O(n) en la lista enlazada, porque hay que recorrer los nodos. Ninguna implementación gana en todo; por eso importa la interfaz: el código cliente puede elegir la que le conviene sin reescribirse. En este curso la lista de Python hace de arreglo, y eso es una decisión del curso.",
+      "notes": "Es la tabla de Karumanchi, sección 3.5, resumida en tres filas. Se parte de lo que acaban de ver. Primer avance: insertar en el medio cuesta O(n) en las dos, el arreglo por desplazar y la enlazada por recorrer hasta el nodo anterior. Segundo avance: insertar al inicio cuesta O(1) en la lista enlazada y O(n) en el arreglo, por el desplazamiento. Tercer avance: indexar cuesta O(1) en el arreglo y O(n) en la lista enlazada, porque hay que recorrer los nodos. Ninguna implementación gana en todo; por eso importa la interfaz: el código cliente puede elegir la que le conviene sin reescribirse. En este curso, ListaArreglo guarda los datos en un arreglo de Java.",
       "fragments": [
         45,
         46,
@@ -119,13 +119,13 @@
       "sceneId": "idea-iterador",
       "startTime": 49.5,
       "endTime": 53,
-      "notes": "Volver al caso: la pantalla necesita mostrar todas las canciones. Preguntar cómo lo haría sin saber si hay un arreglo o nodos. Para recorrer la lista con un bucle for, la lista debe ser iterable. En Python, una clase es iterable si define __iter__, que devuelve un iterador; el iterador define __next__, que entrega el siguiente elemento y lanza StopIteration cuando no quedan (tutorial de Python, sección 9.8; collections.abc)."
+      "notes": "Volver al caso: la pantalla necesita mostrar todas las canciones. Preguntar cómo lo haría sin saber si hay un arreglo o nodos. Para recorrer la lista con un for-each, la lista debe ser iterable. En Java, una clase es iterable si implementa Iterable de T, cuyo método iterator() devuelve un Iterator de T; el iterador define hasNext(), que dice si quedan elementos, y next(), que entrega el siguiente (documentación de Java: java.lang.Iterable y java.util.Iterator)."
     },
     {
       "sceneId": "iterador",
       "startTime": 53,
       "endTime": 60.5,
-      "notes": "Es la Figura 2 de la página 6.2, con una lista enlazada de tres canciones. El iterador guarda en qué nodo va. Primer avance: la llamada 1 a __next__ entrega A y el iterador avanza a B. Segundo avance: entrega B. Tercer avance: entrega C y actual pasa a None. Cuarto avance: la llamada 4 encuentra None y lanza StopIteration; el for lo recibe y termina sin error. Antes de cada avance, preguntar qué entrega la siguiente llamada. En el iterador de ListaArreglo se guarda un índice y se compara con el tamaño.",
+      "notes": "Es la Figura 2 de la página 6.2, con una lista enlazada de tres canciones. El iterador guarda en qué nodo va. Primer avance: en la vuelta 1, el for-each pregunta hasNext(), que da true, y next() entrega A; el iterador avanza a B. Segundo avance: entrega B. Tercer avance: entrega C y actual pasa a null. Cuarto avance: hasNext() da false y el for-each termina sin error. Antes de cada avance, preguntar qué entrega la siguiente llamada. En el iterador de ListaArreglo se guarda un índice y hasNext() lo compara con el tamaño. Si alguien llamara a next() sin comprobar hasNext(), la implementación estándar lanza NoSuchElementException.",
       "fragments": [
         55,
         56,
@@ -144,7 +144,7 @@
       "sceneId": "casos",
       "startTime": 64,
       "endTime": 70.5,
-      "notes": "Joyanes recomienda comprobar el programa con datos válidos que conducen a una solución conocida, con los valores de los extremos de un rango y con datos no válidos para comprobar que se detectan los errores (secciones 18.6 y 18.13). Aplicado a la lista: primer avance, un caso normal; segundo avance, casos de borde; tercer avance, casos de error con assertRaises. Pedirles que propongan un caso de cada tipo para eliminar antes de avanzar. Cada prueba debe conocer la salida correcta antes de ejecutarse.",
+      "notes": "Joyanes recomienda comprobar el programa con datos válidos que conducen a una solución conocida, con los valores de los extremos de un rango y con datos no válidos para comprobar que se detectan los errores (secciones 18.6 y 18.13). Aplicado a la lista: primer avance, un caso normal; segundo avance, casos de borde; tercer avance, casos de error con assertThrows de JUnit. Pedirles que propongan un caso de cada tipo para eliminar antes de avanzar. Cada prueba debe conocer la salida correcta antes de ejecutarse.",
       "fragments": [
         66,
         67,
@@ -156,7 +156,7 @@
       "sceneId": "suite",
       "startTime": 70.5,
       "endTime": 78,
-      "notes": "Es la Figura 3 de la página 6.3 y anticipa TA-2.1. Se aplican los tipos de caso recién vistos. A la izquierda, una suite de pruebas escrita solo contra la interfaz. Primer avance: se ejecuta sobre ListaArreglo y todas pasan. Segundo avance: sobre ListaEnlazada, todas pasan. Tercer avance: sobre la tercera implementación, la defectuosa, la cuarta prueba falla. Cuarto avance: el mensaje real de unittest es AssertionError: 2 != 1; el defecto es que tamanio() no baja al eliminar el último elemento, y se ve desde fuera sin leer el código. Una suite que pasa no demuestra que no haya errores (Joyanes, sección 18.6.2): demuestra que los casos elegidos no los encontraron.",
+      "notes": "Es la Figura 3 de la página 6.3 y anticipa TA-2.1. Se aplican los tipos de caso recién vistos. A la izquierda, una suite de pruebas escrita solo contra la interfaz. Primer avance: se ejecuta sobre ListaArreglo y todas pasan. Segundo avance: sobre ListaEnlazada, todas pasan. Tercer avance: sobre la tercera implementación, la defectuosa, la cuarta prueba falla. Cuarto avance: el mensaje de JUnit dice que se esperaba 1 y se obtuvo 2; el defecto es que tamanio() no baja al eliminar el último elemento, y se ve desde fuera sin leer el código. Una suite que pasa no demuestra que no haya errores (Joyanes, sección 18.6.2): demuestra que los casos elegidos no los encontraron.",
       "fragments": [
         72.5,
         73.5,
@@ -169,13 +169,13 @@
       "sceneId": "resumen",
       "startTime": 78,
       "endTime": 81.5,
-      "notes": "Recuperación en voz alta antes de las actividades. Cubrir cada fila y pedir que un estudiante la explique con sus palabras: qué es un contrato, qué hace Python si falta un método abstracto, qué cambia en Lista[T] al pasar de str a int, quién llama a __next__ y cuándo termina el for, y por qué una misma suite sirve para tres implementaciones. Cada fila corresponde a un paso de la ruta del inicio."
+      "notes": "Recuperación en voz alta antes de las actividades. Cubrir cada fila y pedir que un estudiante la explique con sus palabras: qué es un contrato, qué hace Java si a una clase le falta un método de la interfaz, qué cambia en Lista de T al pasar de String a Integer, quién llama a hasNext y a next y cuándo termina el for-each, y por qué una misma suite sirve para tres implementaciones. Cada fila corresponde a un paso de la ruta del inicio."
     },
     {
       "sceneId": "actividades",
       "startTime": 81.5,
       "endTime": 85,
-      "notes": "PE-2.1 se arma en clase con el archivo de partida PE-2.1_lista_modular_inicio.py, que ya trae la interfaz Lista; completan ListaArreglo, ListaEnlazada, los dos iteradores y la función de demostración, y entregan el módulo y la plantilla al final de la clase. TA-2.1 es el trabajo autónomo: una suite unittest escrita solo contra la interfaz, ejecutada sobre sus dos implementaciones y sobre una tercera con un defecto escondido, con una tabla de resultados y el hallazgo. Fechas y plantillas, en Canvas."
+      "notes": "PE-2.1 se arma en clase con el archivo de partida, que ya trae la interfaz Lista; completan ListaArreglo, ListaEnlazada, los dos iteradores y el método de demostración, y entregan el módulo y la plantilla al final de la clase. TA-2.1 es el trabajo autónomo: una suite de JUnit escrita solo contra la interfaz, ejecutada sobre sus dos implementaciones y sobre una tercera con un defecto escondido, con una tabla de resultados y el hallazgo. Fechas y plantillas, en Canvas."
     },
     {
       "sceneId": "cierre",

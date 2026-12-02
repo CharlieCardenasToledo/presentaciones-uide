@@ -15,11 +15,11 @@ html,body{margin:0;height:100%;background:transparent;font-family:system-ui,"Seg
 <div id="st">
 <div id="ps" class="b" style="left:20px;top:30px;width:480px;height:560px;background:#f6f1f3;border-radius:18px"></div>
 <div id="pst" class="t" style="left:44px;top:50px;width:440px;font-size:34px;color:var(--wine-deep);font-weight:800;text-align:left;opacity:1;white-space:pre">Suite contra la interfaz</div>
-<div id="tn0" class="t" style="left:44px;top:120px;width:440px;font-size:24px;color:#1f1a1d;font-weight:600;font-family:ui-monospace,Consolas,monospace;text-align:left;opacity:1;white-space:pre">test_vacia</div>
-<div id="tn1" class="t" style="left:44px;top:204px;width:440px;font-size:24px;color:#1f1a1d;font-weight:600;font-family:ui-monospace,Consolas,monospace;text-align:left;opacity:1;white-space:pre">test_agregar_conserva_el_orden</div>
-<div id="tn2" class="t" style="left:44px;top:288px;width:440px;font-size:24px;color:#1f1a1d;font-weight:600;font-family:ui-monospace,Consolas,monospace;text-align:left;opacity:1;white-space:pre">test_insertar_inicio_medio_final</div>
-<div id="tn3" class="t" style="left:44px;top:372px;width:440px;font-size:24px;color:#1f1a1d;font-weight:600;font-family:ui-monospace,Consolas,monospace;text-align:left;opacity:1;white-space:pre">test_eliminar_devuelve_y_quita</div>
-<div id="tn4" class="t" style="left:44px;top:456px;width:440px;font-size:24px;color:#1f1a1d;font-weight:600;font-family:ui-monospace,Consolas,monospace;text-align:left;opacity:1;white-space:pre">test_posiciones_invalidas</div>
+<div id="tn0" class="t" style="left:44px;top:120px;width:440px;font-size:24px;color:#1f1a1d;font-weight:600;font-family:ui-monospace,Consolas,monospace;text-align:left;opacity:1;white-space:pre">vacia</div>
+<div id="tn1" class="t" style="left:44px;top:204px;width:440px;font-size:24px;color:#1f1a1d;font-weight:600;font-family:ui-monospace,Consolas,monospace;text-align:left;opacity:1;white-space:pre">agregarConservaElOrden</div>
+<div id="tn2" class="t" style="left:44px;top:288px;width:440px;font-size:24px;color:#1f1a1d;font-weight:600;font-family:ui-monospace,Consolas,monospace;text-align:left;opacity:1;white-space:pre">insertarInicioMedioFinal</div>
+<div id="tn3" class="t" style="left:44px;top:372px;width:440px;font-size:24px;color:#1f1a1d;font-weight:600;font-family:ui-monospace,Consolas,monospace;text-align:left;opacity:1;white-space:pre">eliminarDevuelveYQuita</div>
+<div id="tn4" class="t" style="left:44px;top:456px;width:440px;font-size:24px;color:#1f1a1d;font-weight:600;font-family:ui-monospace,Consolas,monospace;text-align:left;opacity:1;white-space:pre">posicionesInvalidas</div>
 <div id="nm0" class="b" style="left:560px;top:40px;width:330px;height:150px;background:#f6f1f3;font-size:34px;border-radius:14px">ListaArreglo</div>
 <div id="q0_0" class="b" style="left:920px;top:65px;width:100px;height:100px;background:#e2dcdf;font-size:50px;border-radius:12px;color:#fff"></div>
 <div id="q0_1" class="b" style="left:1040px;top:65px;width:100px;height:100px;background:#e2dcdf;font-size:50px;border-radius:12px;color:#fff"></div>
@@ -38,7 +38,7 @@ html,body{margin:0;height:100%;background:transparent;font-family:system-ui,"Seg
 <div id="q2_2" class="b" style="left:1160px;top:445px;width:100px;height:100px;background:#e2dcdf;font-size:50px;border-radius:12px;color:#fff"></div>
 <div id="q2_3" class="b" style="left:1280px;top:445px;width:100px;height:100px;background:#e2dcdf;font-size:50px;border-radius:12px;color:#fff"></div>
 <div id="q2_4" class="b" style="left:1400px;top:445px;width:100px;height:100px;background:#e2dcdf;font-size:50px;border-radius:12px;color:#fff"></div>
-<div id="res" class="b" style="left:560px;top:612px;width:980px;height:96px;background:#f6d5d2;color:#b3261e;font-size:28px;font-weight:700;font-family:ui-monospace,Consolas,monospace;align-items:flex-start;text-align:left;padding:8px 16px;border-radius:14px;opacity:0"><div style="width:100%;line-height:1.25">AssertionError: 2 != 1<br><small>en test_eliminar_devuelve_y_quita: tamanio() sigue en 2</small></div></div>
+<div id="res" class="b" style="left:560px;top:612px;width:980px;height:96px;background:#f6d5d2;color:#b3261e;font-size:28px;font-weight:700;font-family:ui-monospace,Consolas,monospace;align-items:flex-start;text-align:left;padding:8px 16px;border-radius:14px;opacity:0"><div style="width:100%;line-height:1.25">AssertionFailedError: expected: &lt;1&gt; but was: &lt;2&gt;<br><small>en eliminarDevuelveYQuita: tamanio() sigue en 2</small></div></div>
 <div id="cp1" class="t" style="left:20px;top:618px;width:520px;opacity:0;color:#0c6b62;font-size:30px">ListaArreglo pasa todas</div>
 <div id="cp2" class="t" style="left:20px;top:618px;width:520px;opacity:0;color:#0c6b62;font-size:30px">ListaEnlazada pasa todas</div>
 <div id="cp3" class="t" style="left:20px;top:618px;width:520px;opacity:0;color:#b3261e;font-size:30px">ListaDefectuosa falla la prueba 4</div>

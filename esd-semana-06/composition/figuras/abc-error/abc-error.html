@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Una clase abstracta incompleta no se instancia</title>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Una clase que no cumple la interfaz no compila</title>
 <style>
 :root{--wine:#910048;--wine-deep:#6d0036;--gold:#e8a920;--teal:#0c6b62;--amber:#7a5200;--ink:#1f1a1d;--muted:#5a5257;--tint:#f6f1f3;--red:#b3261e}
 *{box-sizing:border-box}
@@ -14,29 +14,28 @@ html,body{margin:0;height:100%;background:transparent;font-family:system-ui,"Seg
 </style></head><body>
 <div id="st">
 <div id="panel" class="b" style="left:20px;top:20px;width:860px;height:620px;background:#f6f1f3;border-radius:18px"></div>
-<div id="c0" class="b" style="left:36px;top:30px;width:828px;height:40px;border-radius:8px;align-items:flex-start;padding:0 10px;font-family:ui-monospace,Consolas,monospace;font-size:27px;font-weight:600;text-align:left;background:transparent;color:#1f1a1d;opacity:1">from&nbsp;abc&nbsp;import&nbsp;ABC,&nbsp;abstractmethod</div>
-<div id="c1" class="b" style="left:36px;top:73px;width:828px;height:40px;border-radius:8px;align-items:flex-start;padding:0 10px;font-family:ui-monospace,Consolas,monospace;font-size:27px;font-weight:600;text-align:left;background:transparent;color:#1f1a1d;opacity:1">class&nbsp;MedioDePago(ABC):</div>
-<div id="c2" class="b" style="left:36px;top:116px;width:828px;height:40px;border-radius:8px;align-items:flex-start;padding:0 10px;font-family:ui-monospace,Consolas,monospace;font-size:27px;font-weight:600;text-align:left;background:transparent;color:#1f1a1d;opacity:1">&nbsp;&nbsp;&nbsp;&nbsp;@abstractmethod</div>
-<div id="c3" class="b" style="left:36px;top:159px;width:828px;height:40px;border-radius:8px;align-items:flex-start;padding:0 10px;font-family:ui-monospace,Consolas,monospace;font-size:27px;font-weight:600;text-align:left;background:transparent;color:#1f1a1d;opacity:1">&nbsp;&nbsp;&nbsp;&nbsp;def&nbsp;pagar(self,&nbsp;monto):&nbsp;...</div>
-<div id="c4" class="b" style="left:36px;top:202px;width:828px;height:40px;border-radius:8px;align-items:flex-start;padding:0 10px;font-family:ui-monospace,Consolas,monospace;font-size:27px;font-weight:600;text-align:left;background:transparent;color:#1f1a1d;opacity:1">&nbsp;&nbsp;&nbsp;&nbsp;@abstractmethod</div>
-<div id="c5" class="b" style="left:36px;top:245px;width:828px;height:40px;border-radius:8px;align-items:flex-start;padding:0 10px;font-family:ui-monospace,Consolas,monospace;font-size:27px;font-weight:600;text-align:left;background:transparent;color:#1f1a1d;opacity:1">&nbsp;&nbsp;&nbsp;&nbsp;def&nbsp;nombre(self):&nbsp;...</div>
-<div id="c6" class="b" style="left:36px;top:288px;width:828px;height:40px;border-radius:8px;align-items:flex-start;padding:0 10px;font-family:ui-monospace,Consolas,monospace;font-size:27px;font-weight:600;text-align:left;background:transparent;color:#1f1a1d;opacity:1"></div>
-<div id="c7" class="b" style="left:36px;top:331px;width:828px;height:40px;border-radius:8px;align-items:flex-start;padding:0 10px;font-family:ui-monospace,Consolas,monospace;font-size:27px;font-weight:600;text-align:left;background:transparent;color:#1f1a1d;opacity:1">class&nbsp;Efectivo(MedioDePago):</div>
-<div id="c8" class="b" style="left:36px;top:374px;width:828px;height:40px;border-radius:8px;align-items:flex-start;padding:0 10px;font-family:ui-monospace,Consolas,monospace;font-size:27px;font-weight:600;text-align:left;background:transparent;color:#1f1a1d;opacity:1">&nbsp;&nbsp;&nbsp;&nbsp;def&nbsp;pagar(self,&nbsp;monto):</div>
-<div id="c9" class="b" style="left:36px;top:417px;width:828px;height:40px;border-radius:8px;align-items:flex-start;padding:0 10px;font-family:ui-monospace,Consolas,monospace;font-size:27px;font-weight:600;text-align:left;background:transparent;color:#1f1a1d;opacity:1">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;True</div>
-<div id="c10" class="b" style="left:36px;top:460px;width:828px;height:40px;border-radius:8px;align-items:flex-start;padding:0 10px;font-family:ui-monospace,Consolas,monospace;font-size:27px;font-weight:600;text-align:left;background:transparent;color:#1f1a1d;opacity:0">&nbsp;&nbsp;&nbsp;&nbsp;def&nbsp;nombre(self):</div>
-<div id="c11" class="b" style="left:36px;top:503px;width:828px;height:40px;border-radius:8px;align-items:flex-start;padding:0 10px;font-family:ui-monospace,Consolas,monospace;font-size:27px;font-weight:600;text-align:left;background:transparent;color:#1f1a1d;opacity:0">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;"efectivo"</div>
-<div id="c12" class="b" style="left:36px;top:546px;width:828px;height:40px;border-radius:8px;align-items:flex-start;padding:0 10px;font-family:ui-monospace,Consolas,monospace;font-size:27px;font-weight:600;text-align:left;background:transparent;color:#1f1a1d;opacity:1"></div>
-<div id="c13" class="b" style="left:36px;top:589px;width:828px;height:40px;border-radius:8px;align-items:flex-start;padding:0 10px;font-family:ui-monospace,Consolas,monospace;font-size:27px;font-weight:600;text-align:left;background:transparent;color:#1f1a1d;opacity:1">pago&nbsp;=&nbsp;Efectivo()</div>
-<div id="mt" class="t" style="left:920px;top:20px;width:620px;font-size:30px;color:#5a5257;font-weight:700;text-align:left;opacity:1;white-space:pre">Métodos abstractos de MedioDePago</div>
+<div id="c0" class="b" style="left:36px;top:30px;width:828px;height:42px;border-radius:8px;align-items:flex-start;padding:0 10px;font-family:ui-monospace,Consolas,monospace;font-size:27px;font-weight:600;text-align:left;background:transparent;color:#1f1a1d;opacity:1">interface&nbsp;MedioDePago&nbsp;{</div>
+<div id="c1" class="b" style="left:36px;top:76px;width:828px;height:42px;border-radius:8px;align-items:flex-start;padding:0 10px;font-family:ui-monospace,Consolas,monospace;font-size:27px;font-weight:600;text-align:left;background:transparent;color:#1f1a1d;opacity:1">&nbsp;&nbsp;&nbsp;&nbsp;boolean&nbsp;pagar(double&nbsp;monto);</div>
+<div id="c2" class="b" style="left:36px;top:122px;width:828px;height:42px;border-radius:8px;align-items:flex-start;padding:0 10px;font-family:ui-monospace,Consolas,monospace;font-size:27px;font-weight:600;text-align:left;background:transparent;color:#1f1a1d;opacity:1">&nbsp;&nbsp;&nbsp;&nbsp;String&nbsp;nombre();</div>
+<div id="c3" class="b" style="left:36px;top:168px;width:828px;height:42px;border-radius:8px;align-items:flex-start;padding:0 10px;font-family:ui-monospace,Consolas,monospace;font-size:27px;font-weight:600;text-align:left;background:transparent;color:#1f1a1d;opacity:1">}</div>
+<div id="c4" class="b" style="left:36px;top:214px;width:828px;height:42px;border-radius:8px;align-items:flex-start;padding:0 10px;font-family:ui-monospace,Consolas,monospace;font-size:27px;font-weight:600;text-align:left;background:transparent;color:#1f1a1d;opacity:1"></div>
+<div id="c5" class="b" style="left:36px;top:260px;width:828px;height:42px;border-radius:8px;align-items:flex-start;padding:0 10px;font-family:ui-monospace,Consolas,monospace;font-size:27px;font-weight:600;text-align:left;background:transparent;color:#1f1a1d;opacity:1">class&nbsp;Efectivo&nbsp;implements&nbsp;MedioDePago&nbsp;{</div>
+<div id="c6" class="b" style="left:36px;top:306px;width:828px;height:42px;border-radius:8px;align-items:flex-start;padding:0 10px;font-family:ui-monospace,Consolas,monospace;font-size:27px;font-weight:600;text-align:left;background:transparent;color:#1f1a1d;opacity:1">&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;boolean&nbsp;pagar(double&nbsp;monto)&nbsp;{</div>
+<div id="c7" class="b" style="left:36px;top:352px;width:828px;height:42px;border-radius:8px;align-items:flex-start;padding:0 10px;font-family:ui-monospace,Consolas,monospace;font-size:27px;font-weight:600;text-align:left;background:transparent;color:#1f1a1d;opacity:1">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;true;</div>
+<div id="c8" class="b" style="left:36px;top:398px;width:828px;height:42px;border-radius:8px;align-items:flex-start;padding:0 10px;font-family:ui-monospace,Consolas,monospace;font-size:27px;font-weight:600;text-align:left;background:transparent;color:#1f1a1d;opacity:1">&nbsp;&nbsp;&nbsp;&nbsp;}</div>
+<div id="c9" class="b" style="left:36px;top:444px;width:828px;height:42px;border-radius:8px;align-items:flex-start;padding:0 10px;font-family:ui-monospace,Consolas,monospace;font-size:27px;font-weight:600;text-align:left;background:transparent;color:#1f1a1d;opacity:0">&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;String&nbsp;nombre()&nbsp;{</div>
+<div id="c10" class="b" style="left:36px;top:490px;width:828px;height:42px;border-radius:8px;align-items:flex-start;padding:0 10px;font-family:ui-monospace,Consolas,monospace;font-size:27px;font-weight:600;text-align:left;background:transparent;color:#1f1a1d;opacity:0">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;"efectivo";</div>
+<div id="c11" class="b" style="left:36px;top:536px;width:828px;height:42px;border-radius:8px;align-items:flex-start;padding:0 10px;font-family:ui-monospace,Consolas,monospace;font-size:27px;font-weight:600;text-align:left;background:transparent;color:#1f1a1d;opacity:0">&nbsp;&nbsp;&nbsp;&nbsp;}</div>
+<div id="c12" class="b" style="left:36px;top:582px;width:828px;height:42px;border-radius:8px;align-items:flex-start;padding:0 10px;font-family:ui-monospace,Consolas,monospace;font-size:27px;font-weight:600;text-align:left;background:transparent;color:#1f1a1d;opacity:1">}</div>
+<div id="mt" class="t" style="left:920px;top:20px;width:620px;font-size:30px;color:#5a5257;font-weight:700;text-align:left;opacity:1;white-space:pre">Métodos de la interfaz MedioDePago</div>
 <div id="m1" class="b" style="left:920px;top:70px;width:290px;height:74px;background:#fcefc9;color:#7a5200;font-family:ui-monospace,Consolas,monospace;font-size:32px;border-radius:14px">pagar()</div>
 <div id="m2" class="b" style="left:1240px;top:70px;width:290px;height:74px;background:#fcefc9;color:#7a5200;font-family:ui-monospace,Consolas,monospace;font-size:32px;border-radius:14px">nombre()</div>
-<div id="err" class="b" style="left:920px;top:200px;width:620px;height:230px;background:#f6d5d2;color:#1f1a1d;font-size:28px;font-weight:600;font-family:ui-monospace,Consolas,monospace;align-items:flex-start;text-align:left;padding:8px 16px;border-radius:14px;opacity:0"><div style="width:100%;line-height:1.25"><b style='color:#b3261e'>TypeError</b><br>Can't instantiate abstract class Efectivo without an implementation for abstract method 'nombre'</div></div>
-<div id="ok" class="b" style="left:920px;top:200px;width:620px;height:230px;background:#e3f2f0;color:#1f1a1d;font-size:30px;font-weight:700;font-family:ui-monospace,Consolas,monospace;align-items:flex-start;text-align:left;padding:8px 16px;border-radius:14px;opacity:0"><div style="width:100%;line-height:1.25">pago = Efectivo()<br><b style='color:#0c6b62'>El objeto se crea</b>: la clase ya cumple el contrato</div></div>
-<div id="cp0" class="t" style="left:920px;top:480px;width:620px;opacity:0;color:var(--wine-deep);font-size:36px">Los métodos abstractos son el contrato</div>
+<div id="err" class="b" style="left:920px;top:200px;width:620px;height:240px;background:#f6d5d2;color:#1f1a1d;font-size:28px;font-weight:600;font-family:ui-monospace,Consolas,monospace;align-items:flex-start;text-align:left;padding:8px 16px;border-radius:14px;opacity:0"><div style="width:100%;line-height:1.25"><b style='color:#b3261e'>error de compilación</b><br>Efectivo is not abstract and does not override abstract method nombre() in MedioDePago</div></div>
+<div id="ok" class="b" style="left:920px;top:200px;width:620px;height:240px;background:#e3f2f0;color:#1f1a1d;font-size:28px;font-weight:700;font-family:ui-monospace,Consolas,monospace;align-items:flex-start;text-align:left;padding:8px 16px;border-radius:14px;opacity:0"><div style="width:100%;line-height:1.25"><b style='color:#0c6b62'>Compila</b><br>Efectivo ya cumple el contrato: se puede usar new Efectivo()</div></div>
+<div id="cp0" class="t" style="left:920px;top:480px;width:620px;opacity:0;color:var(--wine-deep);font-size:36px">Los métodos de la interfaz son el contrato</div>
 <div id="cp1" class="t" style="left:920px;top:480px;width:620px;opacity:0;color:var(--wine-deep);font-size:36px">Efectivo cumple una parte: escribió pagar y falta nombre</div>
-<div id="cp2" class="t" style="left:920px;top:480px;width:620px;opacity:0;color:#b3261e;font-size:36px">Python no deja crear un objeto incompleto</div>
-<div id="cp3" class="t" style="left:920px;top:480px;width:620px;opacity:0;color:#0c6b62;font-size:36px">Con los dos métodos, el objeto se crea</div>
+<div id="cp2" class="t" style="left:920px;top:480px;width:620px;opacity:0;color:#b3261e;font-size:36px">Java no compila una clase incompleta</div>
+<div id="cp3" class="t" style="left:920px;top:480px;width:620px;opacity:0;color:#0c6b62;font-size:36px">Con los dos métodos, la clase compila</div>
 </div>
 <script>
 const N = 3;
@@ -62,18 +61,18 @@ const fmt = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a
 const tri = (s, k, n) => win(s, k - 0.5, k) * (k < n ? 1 - win(s, k, k + 0.5) : 1);
 const lerpArr = (arr, s) => { const t = clamp(s, 0, arr.length - 1); const i = Math.min(arr.length - 2, Math.floor(t)); const f = ease(t - i); return arr[i] + (arr[i + 1] - arr[i]) * f; };
 
-const LINEAS = [[0, 1, 2, 3, 4, 5], [7, 8, 9], [13], [10, 11]];
+const LINEAS = [[0, 1, 2, 3], [5, 6, 7, 8], [5], [9, 10, 11]];
 
 let u = 0, target = 0, frame = 0, timer = 0, last = 0;
 function draw() { 
 const s = u * N;
 caps(s, N, "cp");
-for (let i = 0; i < 14; i++) {
+for (let i = 0; i < 13; i++) {
   let h = 0;
   for (let k = 0; k <= N; k++) if (LINEAS[k] && LINEAS[k].indexOf(i) >= 0) h = Math.max(h, tri(s, k, N));
   $("#c" + i).style.background = mix("#f6f1f3", "#fbe3a6", h);
 }
-show("c10", win(s, 2.5, 3)); show("c11", win(s, 2.5, 3));
+show("c9", win(s, 2.5, 3)); show("c10", win(s, 2.5, 3)); show("c11", win(s, 2.5, 3));
 lit($("#m1"), "#fcefc9", "#0c6b62", win(s, 0.5, 1), "#7a5200", "#ffffff");
 lit($("#m2"), "#fcefc9", "#0c6b62", win(s, 2.6, 3), "#7a5200", "#ffffff");
 show("err", win(s, 1.6, 2) * (1 - win(s, 2.4, 2.8)));
