@@ -104,83 +104,136 @@
       ]
     },
     {
-      "sceneId": "costos",
+      "sceneId": "depurar-arreglo",
       "startTime": 43,
-      "endTime": 49.5,
-      "notes": "Es la tabla de Karumanchi, sección 3.5, resumida en tres filas. Se parte de lo que acaban de ver. Primer avance: insertar en el medio cuesta O(n) en las dos, el arreglo por desplazar y la enlazada por recorrer hasta el nodo anterior. Segundo avance: insertar al inicio cuesta O(1) en la lista enlazada y O(n) en el arreglo, por el desplazamiento. Tercer avance: indexar cuesta O(1) en el arreglo y O(n) en la lista enlazada, porque hay que recorrer los nodos. Ninguna implementación gana en todo; por eso importa la interfaz: el código cliente puede elegir la que le conviene sin reescribirse. En este curso, ListaArreglo guarda los datos en un arreglo de Java.",
+      "endTime": 55.5,
+      "notes": "Es el mismo insertar de la lista con arreglo, ejecutado como en un depurador. Cada avance ejecuta una línea: la barra amarilla marca la línea actual y el panel de la derecha muestra el valor de cada variable. Antes de cada avance, preguntar qué creen que hará la siguiente línea. Se inserta X en la posición 1 de A, B, C. Se valida el rango, crecer() no hace nada porque el arreglo tiene cuatro espacios, y el for corre C y luego B una casilla a la derecha empezando por k igual a 3. Cuando k baja a 1 la condición k mayor que posicion es falsa y el for termina; entonces datos de posicion recibe X y n sube a 4. Se movieron dos elementos, por eso insertar en el medio cuesta O(n).",
       "fragments": [
         45,
         46,
         47,
-        48
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54
+      ]
+    },
+    {
+      "sceneId": "depurar-enlazada",
+      "startTime": 55.5,
+      "endTime": 65,
+      "notes": "Mismo insertar, ahora en la lista enlazada, ejecutado línea por línea. Se valida el rango y posicion igual a 0 es falso, así que corre el else. nodoEn de cero recorre desde primero hasta A, que queda en previo. La línea siguiente tiene dos partes: primero se evalúa la derecha, new Nodo, que crea X y lo hace apuntar a B; todavía nadie apunta a X. Después se asigna a previo.siguiente, y A pasa a apuntar a X. No se movió ningún elemento, solo cambiaron dos referencias. Por último n sube a 4. Comparar con el arreglo: aquí el costo está en llegar al nodo anterior.",
+      "fragments": [
+        57.5,
+        58.5,
+        59.5,
+        60.5,
+        61.5,
+        62.5,
+        63.5
+      ]
+    },
+    {
+      "sceneId": "costos",
+      "startTime": 65,
+      "endTime": 71.5,
+      "notes": "Es la tabla de Karumanchi, sección 3.5, resumida en tres filas. Se parte de lo que acaban de ver. Primer avance: insertar en el medio cuesta O(n) en las dos, el arreglo por desplazar y la enlazada por recorrer hasta el nodo anterior. Segundo avance: insertar al inicio cuesta O(1) en la lista enlazada y O(n) en el arreglo, por el desplazamiento. Tercer avance: indexar cuesta O(1) en el arreglo y O(n) en la lista enlazada, porque hay que recorrer los nodos. Ninguna implementación gana en todo; por eso importa la interfaz: el código cliente puede elegir la que le conviene sin reescribirse. En este curso, ListaArreglo guarda los datos en un arreglo de Java.",
+      "fragments": [
+        67,
+        68,
+        69,
+        70
       ]
     },
     {
       "sceneId": "idea-iterador",
-      "startTime": 49.5,
-      "endTime": 53,
+      "startTime": 71.5,
+      "endTime": 75,
       "notes": "Volver al caso: la pantalla necesita mostrar todas las canciones. Preguntar cómo lo haría sin saber si hay un arreglo o nodos. Para recorrer la lista con un for-each, la lista debe ser iterable. En Java, una clase es iterable si implementa Iterable de T, cuyo método iterator() devuelve un Iterator de T; el iterador define hasNext(), que dice si quedan elementos, y next(), que entrega el siguiente (documentación de Java: java.lang.Iterable y java.util.Iterator)."
     },
     {
       "sceneId": "iterador",
-      "startTime": 53,
-      "endTime": 60.5,
+      "startTime": 75,
+      "endTime": 82.5,
       "notes": "Es la Figura 2 de la página 6.2, con una lista enlazada de tres canciones. El iterador guarda en qué nodo va. Primer avance: en la vuelta 1, el for-each pregunta hasNext(), que da true, y next() entrega A; el iterador avanza a B. Segundo avance: entrega B. Tercer avance: entrega C y actual pasa a null. Cuarto avance: hasNext() da false y el for-each termina sin error. Antes de cada avance, preguntar qué entrega la siguiente llamada. En el iterador de ListaArreglo se guarda un índice y hasNext() lo compara con el tamaño. Si alguien llamara a next() sin comprobar hasNext(), la implementación estándar lanza NoSuchElementException.",
       "fragments": [
-        55,
-        56,
-        57,
-        58,
-        59
+        77,
+        78,
+        79,
+        80,
+        81
+      ]
+    },
+    {
+      "sceneId": "depurar-iterador",
+      "startTime": 82.5,
+      "endTime": 97,
+      "notes": "Aquí se ve lo que hace un for-each por dentro, con la lista enlazada A, B. Cada avance ejecuta una línea. La lista entrega un iterador y actual apunta a A. hasNext() compara actual con null y da true. Después se entra a next(): guarda el dato de A, avanza actual a B y devuelve A, que queda en c; println lo imprime. La segunda vuelta repite lo mismo con B y deja actual en null. La tercera vez que se pregunta, hasNext() da false y el while termina sin error. Pedir que anticipen el valor de actual y de dato antes de cada avance.",
+      "fragments": [
+        84.5,
+        85.5,
+        86.5,
+        87.5,
+        88.5,
+        89.5,
+        90.5,
+        91.5,
+        92.5,
+        93.5,
+        94.5,
+        95.5
       ]
     },
     {
       "sceneId": "idea-pruebas",
-      "startTime": 60.5,
-      "endTime": 64,
+      "startTime": 97,
+      "endTime": 100.5,
       "notes": "Las pruebas de caja negra se aplican a la interfaz: no se conocen los detalles internos, solo las funciones para las que se diseñó el módulo, y se evalúa que se ejecute correctamente (Joyanes, sección 18.6.2). La ventaja práctica es que una prueba escrita contra Lista no depende de si hay un arreglo o nodos, así que sirve para las dos implementaciones."
     },
     {
       "sceneId": "casos",
-      "startTime": 64,
-      "endTime": 70.5,
+      "startTime": 100.5,
+      "endTime": 107,
       "notes": "Joyanes recomienda comprobar el programa con datos válidos que conducen a una solución conocida, con los valores de los extremos de un rango y con datos no válidos para comprobar que se detectan los errores (secciones 18.6 y 18.13). Aplicado a la lista: primer avance, un caso normal; segundo avance, casos de borde; tercer avance, casos de error con assertThrows de JUnit. Pedirles que propongan un caso de cada tipo para eliminar antes de avanzar. Cada prueba debe conocer la salida correcta antes de ejecutarse.",
       "fragments": [
-        66,
-        67,
-        68,
-        69
+        102.5,
+        103.5,
+        104.5,
+        105.5
       ]
     },
     {
       "sceneId": "suite",
-      "startTime": 70.5,
-      "endTime": 78,
+      "startTime": 107,
+      "endTime": 114.5,
       "notes": "Es la Figura 3 de la página 6.3 y anticipa TA-2.1. Se aplican los tipos de caso recién vistos. A la izquierda, una suite de pruebas escrita solo contra la interfaz. Primer avance: se ejecuta sobre ListaArreglo y todas pasan. Segundo avance: sobre ListaEnlazada, todas pasan. Tercer avance: sobre la tercera implementación, la defectuosa, la cuarta prueba falla. Cuarto avance: el mensaje de JUnit dice que se esperaba 1 y se obtuvo 2; el defecto es que tamanio() no baja al eliminar el último elemento, y se ve desde fuera sin leer el código. Una suite que pasa no demuestra que no haya errores (Joyanes, sección 18.6.2): demuestra que los casos elegidos no los encontraron.",
       "fragments": [
-        72.5,
-        73.5,
-        74.5,
-        75.5,
-        76.5
+        109,
+        110,
+        111,
+        112,
+        113
       ]
     },
     {
       "sceneId": "resumen",
-      "startTime": 78,
-      "endTime": 81.5,
+      "startTime": 114.5,
+      "endTime": 118,
       "notes": "Recuperación en voz alta antes de las actividades. Cubrir cada fila y pedir que un estudiante la explique con sus palabras: qué es un contrato, qué hace Java si a una clase le falta un método de la interfaz, qué cambia en Lista de T al pasar de String a Integer, quién llama a hasNext y a next y cuándo termina el for-each, y por qué una misma suite sirve para tres implementaciones. Cada fila corresponde a un paso de la ruta del inicio."
     },
     {
       "sceneId": "actividades",
-      "startTime": 81.5,
-      "endTime": 85,
+      "startTime": 118,
+      "endTime": 121.5,
       "notes": "PE-2.1 se arma en clase con el archivo de partida, que ya trae la interfaz Lista; completan ListaArreglo, ListaEnlazada, los dos iteradores y el método de demostración, y entregan el módulo y la plantilla al final de la clase. TA-2.1 es el trabajo autónomo: una suite de JUnit escrita solo contra la interfaz, ejecutada sobre sus dos implementaciones y sobre una tercera con un defecto escondido, con una tabla de resultados y el hallazgo. Fechas y plantillas, en Canvas."
     },
     {
       "sceneId": "cierre",
-      "startTime": 85,
-      "endTime": 88.5,
+      "startTime": 121.5,
+      "endTime": 125,
       "notes": "Volver a la pregunta inicial: lo que se acuerda entre los dos equipos es la interfaz, con sus operaciones y lo que devuelven; lo demás puede cambiar. Tarea para casa: la recuperación sin apuntes de la página 6.3 y las tres situaciones para transferir."
     }
   ],
