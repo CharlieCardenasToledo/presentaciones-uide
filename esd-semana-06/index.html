@@ -141,24 +141,24 @@
       "notes": "Las pruebas de caja negra se aplican a la interfaz: no se conocen los detalles internos, solo las funciones para las que se diseñó el módulo, y se evalúa que se ejecute correctamente (Joyanes, sección 18.6.2). La ventaja práctica es que una prueba escrita contra Lista no depende de si hay un arreglo o nodos, así que sirve para las dos implementaciones."
     },
     {
-      "sceneId": "suite",
+      "sceneId": "casos",
       "startTime": 64,
-      "endTime": 71.5,
-      "notes": "Es la Figura 3 de la página 6.3 y anticipa TA-2.1. A la izquierda, una suite de pruebas escrita solo contra la interfaz. Primer avance: se ejecuta sobre ListaArreglo y todas pasan. Segundo avance: sobre ListaEnlazada, todas pasan. Tercer avance: sobre la tercera implementación, la defectuosa, la cuarta prueba falla. Cuarto avance: el mensaje real de unittest es AssertionError: 2 != 1; el defecto es que tamanio() no baja al eliminar el último elemento, y se ve desde fuera sin leer el código. Una suite que pasa no demuestra que no haya errores (Joyanes, sección 18.6.2): demuestra que los casos elegidos no los encontraron.",
+      "endTime": 70.5,
+      "notes": "Joyanes recomienda comprobar el programa con datos válidos que conducen a una solución conocida, con los valores de los extremos de un rango y con datos no válidos para comprobar que se detectan los errores (secciones 18.6 y 18.13). Aplicado a la lista: primer avance, un caso normal; segundo avance, casos de borde; tercer avance, casos de error con assertRaises. Pedirles que propongan un caso de cada tipo para eliminar antes de avanzar. Cada prueba debe conocer la salida correcta antes de ejecutarse.",
       "fragments": [
         66,
         67,
         68,
-        69,
-        70
+        69
       ]
     },
     {
-      "sceneId": "casos",
-      "startTime": 71.5,
+      "sceneId": "suite",
+      "startTime": 70.5,
       "endTime": 78,
-      "notes": "Joyanes recomienda comprobar el programa con datos válidos que conducen a una solución conocida, con los valores de los extremos de un rango y con datos no válidos para comprobar que se detectan los errores (secciones 18.6 y 18.13). Aplicado a la lista: primer avance, un caso normal; segundo avance, casos de borde; tercer avance, casos de error con assertRaises. Pedirles que propongan un caso de cada tipo para eliminar antes de avanzar. Cada prueba debe conocer la salida correcta antes de ejecutarse.",
+      "notes": "Es la Figura 3 de la página 6.3 y anticipa TA-2.1. Se aplican los tipos de caso recién vistos. A la izquierda, una suite de pruebas escrita solo contra la interfaz. Primer avance: se ejecuta sobre ListaArreglo y todas pasan. Segundo avance: sobre ListaEnlazada, todas pasan. Tercer avance: sobre la tercera implementación, la defectuosa, la cuarta prueba falla. Cuarto avance: el mensaje real de unittest es AssertionError: 2 != 1; el defecto es que tamanio() no baja al eliminar el último elemento, y se ve desde fuera sin leer el código. Una suite que pasa no demuestra que no haya errores (Joyanes, sección 18.6.2): demuestra que los casos elegidos no los encontraron.",
       "fragments": [
+        72.5,
         73.5,
         74.5,
         75.5,
