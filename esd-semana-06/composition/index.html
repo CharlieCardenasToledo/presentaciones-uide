@@ -139,10 +139,10 @@
       "notes": "Aquí aparecen los nombres técnicos. Una interfaz es un contrato que dice cómo interactúa el software entre grupos de programadores, sin que cada grupo conozca el código del otro (tutorial de Oracle). La implementación es el código que cumple ese contrato de una manera concreta. Joyanes lo llama tratar una estructura como una caja negra: se conoce su vista externa."
     },
     {
-      "sceneId": "interfaz-impl",
+      "sceneId": "abc-error",
       "startTime": 17,
       "endTime": 23.5,
-      "notes": "Es la Figura 1 de la página 6.1. Al entrar: la interfaz Lista[T] con sus seis operaciones; no dice nada de arreglos ni de nodos, solo nombres, parámetros y resultados, y qué pasa con una posición inválida: IndexError. Primer avance: ListaArreglo hereda de la interfaz y guarda los datos en un arreglo. Segundo avance: ListaEnlazada hereda de la misma y guarda los datos en nodos. Tercer avance: el código cliente que usa Lista funciona con las dos. Las posiciones empiezan en 0.",
+      "notes": "Pregunta puente: ¿cómo hace Python para que el contrato se cumpla? Es el ejemplo resuelto de la página 6.1, con otro dominio: los medios de pago de una tienda en línea. Al entrar se resaltan las líneas de la interfaz: MedioDePago hereda de ABC y tiene dos métodos abstractos, pagar y nombre. Primer avance: Efectivo hereda de MedioDePago y escribe pagar, pero no nombre. Segundo avance: al ejecutar pago = Efectivo(), Python lanza TypeError; el mensaje es real y dice que falta el método abstracto nombre. Preguntar cuándo se descubre el hueco: al crear el objeto, no al llamar el método. Tercer avance: se agrega nombre y el objeto se crea. En la práctica esto les pasa cuando olvidan un método de Lista.",
       "fragments": [
         19,
         20,
@@ -151,10 +151,10 @@
       ]
     },
     {
-      "sceneId": "abc-error",
+      "sceneId": "genericos",
       "startTime": 23.5,
       "endTime": 30,
-      "notes": "Es el ejemplo resuelto de la página 6.1, con otro dominio: los medios de pago de una tienda en línea. Al entrar se resaltan las líneas de la interfaz: MedioDePago hereda de ABC y tiene dos métodos abstractos, pagar y nombre. Primer avance: Efectivo hereda de MedioDePago y escribe pagar, pero no nombre. Segundo avance: al ejecutar pago = Efectivo(), Python lanza TypeError; el mensaje es real y dice que falta el método abstracto nombre. Preguntar cuándo se descubre el hueco: al crear el objeto, no al llamar el método. Tercer avance: se agrega nombre y el objeto se crea. En la práctica esto les pasa cuando olvidan un método de Lista.",
+      "notes": "Es la página 6.2. Al entrar: Lista[T], donde T es un parámetro de tipo, el nombre formal; str o int, que se da al usarla, es el argumento de tipo. Primer avance: se crean Lista[str] y Lista[int]. Segundo avance: se agrega el número 5 a una Lista[str]; Python lo ejecuta sin quejarse, porque el intérprete no impone las anotaciones de tipo. Tercer avance: solo un verificador de tipos o el editor marca el error. La diferencia con Java es que allí el compilador sí verifica. En la práctica declaran Lista[T] con TypeVar y Generic.",
       "fragments": [
         25.5,
         26.5,
@@ -163,10 +163,10 @@
       ]
     },
     {
-      "sceneId": "genericos",
+      "sceneId": "interfaz-impl",
       "startTime": 30,
       "endTime": 36.5,
-      "notes": "Es la página 6.2. Al entrar: Lista[T], donde T es un parámetro de tipo, el nombre formal; str o int, que se da al usarla, es el argumento de tipo. Primer avance: se crean Lista[str] y Lista[int]. Segundo avance: se agrega el número 5 a una Lista[str]; Python lo ejecuta sin quejarse, porque el intérprete no impone las anotaciones de tipo. Tercer avance: solo un verificador de tipos o el editor marca el error. La diferencia con Java es que allí el compilador sí verifica. En la práctica declaran Lista[T] con TypeVar y Generic.",
+      "notes": "Es la Figura 1 de la página 6.1, ya con la T explicada. Al entrar: la interfaz Lista[T] con sus seis operaciones; no dice nada de arreglos ni de nodos, solo nombres, parámetros y resultados, y qué pasa con una posición inválida: IndexError. Primer avance: ListaArreglo hereda de la interfaz y guarda los datos en un arreglo. Segundo avance: ListaEnlazada hereda de la misma y guarda los datos en nodos. Tercer avance: el código cliente que usa Lista funciona con las dos. Las posiciones empiezan en 0.",
       "fragments": [
         32,
         33,
@@ -190,7 +190,7 @@
       "sceneId": "costos",
       "startTime": 43,
       "endTime": 49.5,
-      "notes": "Es la tabla de Karumanchi, sección 3.5, resumida en tres filas. Primer avance: indexar cuesta O(1) en el arreglo y O(n) en la lista enlazada. Segundo avance: insertar al inicio cuesta O(1) en la lista enlazada y O(n) en el arreglo, por el desplazamiento. Tercer avance: insertar en el medio cuesta O(n) en las dos. Ninguna implementación gana en todo; por eso importa la interfaz: el código cliente puede elegir la que le conviene sin reescribirse. En este curso la lista de Python hace de arreglo, y eso es una decisión del curso.",
+      "notes": "Es la tabla de Karumanchi, sección 3.5, resumida en tres filas. Se parte de lo que acaban de ver. Primer avance: insertar en el medio cuesta O(n) en las dos, el arreglo por desplazar y la enlazada por recorrer hasta el nodo anterior. Segundo avance: insertar al inicio cuesta O(1) en la lista enlazada y O(n) en el arreglo, por el desplazamiento. Tercer avance: indexar cuesta O(1) en el arreglo y O(n) en la lista enlazada, porque hay que recorrer los nodos. Ninguna implementación gana en todo; por eso importa la interfaz: el código cliente puede elegir la que le conviene sin reescribirse. En este curso la lista de Python hace de arreglo, y eso es una decisión del curso.",
       "fragments": [
         45,
         46,
@@ -202,7 +202,7 @@
       "sceneId": "idea-iterador",
       "startTime": 49.5,
       "endTime": 53,
-      "notes": "Para que el equipo de la pantalla recorra la lista con un bucle for sin saber si hay un arreglo o nodos, la lista debe ser iterable. En Python, una clase es iterable si define __iter__, que devuelve un iterador; el iterador define __next__, que entrega el siguiente elemento y lanza StopIteration cuando no quedan (tutorial de Python, sección 9.8; collections.abc)."
+      "notes": "Volver al caso: la pantalla necesita mostrar todas las canciones. Preguntar cómo lo haría sin saber si hay un arreglo o nodos. Para recorrer la lista con un bucle for, la lista debe ser iterable. En Python, una clase es iterable si define __iter__, que devuelve un iterador; el iterador define __next__, que entrega el siguiente elemento y lanza StopIteration cuando no quedan (tutorial de Python, sección 9.8; collections.abc)."
     },
     {
       "sceneId": "iterador",
@@ -310,30 +310,30 @@
         </div>
       </section>
 
-      <section id="interfaz-impl" class="clip slide" data-start="17" data-duration="6.5" data-track-index="0" data-label="Una interfaz, dos implementaciones" data-frags="3">
-        <div class="frame" id="interfaz-impl-frame">
-          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">05 / 16</span>
-      <h1 class="claim" data-in="0" style="--i:0">Una interfaz, dos implementaciones</h1>
-      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/interfaz-impl/interfaz-impl.html?embed" title="A la izquierda, la interfaz Lista de T con seis operaciones. A la derecha, dos recuadros que heredan de ella: ListaArreglo, con cuatro celdas, y ListaEnlazada, con tres nodos enlazados. Al final, los dos recuadros se resaltan: el mismo código cliente sirve para ambos." loading="eager"></iframe>
-        </div>
-      </section>
-
-      <section id="abc-error" class="clip slide" data-start="23.5" data-duration="6.5" data-track-index="0" data-label="Clase abstracta" data-frags="3">
+      <section id="abc-error" class="clip slide" data-start="17" data-duration="6.5" data-track-index="0" data-label="Clase abstracta" data-frags="3">
         <div class="frame" id="abc-error-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">06 / 16</span>
+          <span class="num">05 / 16</span>
       <h1 class="claim" data-in="0" style="--i:0">Una clase abstracta incompleta no se puede instanciar</h1>
       <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/abc-error/abc-error.html?embed" title="A la izquierda, el código de MedioDePago con dos métodos abstractos y de Efectivo, que escribe solo pagar. A la derecha, al crear Efectivo, Python lanza TypeError porque falta el método abstracto nombre. Al agregar nombre, el objeto se crea." loading="eager"></iframe>
         </div>
       </section>
 
-      <section id="genericos" class="clip slide" data-start="30" data-duration="6.5" data-track-index="0" data-label="Genéricos" data-frags="3">
+      <section id="genericos" class="clip slide" data-start="23.5" data-duration="6.5" data-track-index="0" data-label="Genéricos" data-frags="3">
         <div class="frame" id="genericos-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">07 / 16</span>
+          <span class="num">06 / 16</span>
       <h1 class="claim" data-in="0" style="--i:0">Lista[T] vale para cualquier tipo, pero Python no verifica T</h1>
       <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/genericos/genericos.html?embed" title="Lista de T se instancia como Lista de str y como Lista de int. Al agregar el número 5 a la lista de str, Python lo ejecuta sin error, y solo un verificador de tipos marca el problema." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="interfaz-impl" class="clip slide" data-start="30" data-duration="6.5" data-track-index="0" data-label="Una interfaz, dos implementaciones" data-frags="3">
+        <div class="frame" id="interfaz-impl-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">07 / 16</span>
+      <h1 class="claim" data-in="0" style="--i:0">Una interfaz, dos implementaciones</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/interfaz-impl/interfaz-impl.html?embed" title="A la izquierda, la interfaz Lista de T con seis operaciones. A la derecha, dos recuadros que heredan de ella: ListaArreglo, con cuatro celdas, y ListaEnlazada, con tres nodos enlazados. Al final, los dos recuadros se resaltan: el mismo código cliente sirve para ambos." loading="eager"></iframe>
         </div>
       </section>
 
@@ -352,9 +352,9 @@
           <span class="num">09 / 16</span>
       <h1 class="claim" data-in="0" style="--i:0">Ninguna implementación gana en todo</h1>
       <div class="cards three tall">
-        <div class="card" data-f="1"><strong>Indexar</strong><em>Arreglo: O(1)<br>Lista enlazada: O(n)</em></div>
+        <div class="card" data-f="1"><strong>Insertar en el medio</strong><em>O(n) en las dos</em></div>
         <div class="card" data-f="2"><strong>Insertar al inicio</strong><em>Lista enlazada: O(1)<br>Arreglo: O(n)</em></div>
-        <div class="card" data-f="3"><strong>Insertar en el medio</strong><em>O(n) en las dos</em></div>
+        <div class="card" data-f="3"><strong>Indexar</strong><em>Arreglo: O(1)<br>Lista enlazada: O(n)</em></div>
       </div>
       <p class="source" data-in="1" style="--i:1">Karumanchi (2017), sección 3.5</p>
         </div>
@@ -364,8 +364,8 @@
         <div class="frame" id="idea-iterador-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
           <span class="num">10 / 16</span>
-      <h1 class="claim xl" data-in="0" style="--i:0">El for pide un iterador y llama a __next__ hasta recibir StopIteration</h1>
-      <p class="lead" data-in="1" style="--i:1">Una clase es iterable si define __iter__.</p>
+      <h1 class="claim xl" data-in="0" style="--i:0">¿Cómo recorre la pantalla la lista sin saber cómo está guardada?</h1>
+      <p class="lead" data-in="1" style="--i:1">Con un iterador: una clase es iterable si define __iter__.</p>
         </div>
       </section>
 
@@ -382,8 +382,8 @@
         <div class="frame" id="idea-pruebas-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
           <span class="num">12 / 16</span>
-      <h1 class="claim xl" data-in="0" style="--i:0">Una prueba de caja negra solo conoce la interfaz</h1>
-      <p class="lead" data-in="1" style="--i:1">La misma suite sirve para todas las implementaciones.</p>
+      <h1 class="claim xl" data-in="0" style="--i:0">¿Cómo comprobamos que cada implementación cumple el contrato?</h1>
+      <p class="lead" data-in="1" style="--i:1">Con pruebas de caja negra: solo conocen la interfaz, así que la misma suite sirve para todas.</p>
         </div>
       </section>
 
