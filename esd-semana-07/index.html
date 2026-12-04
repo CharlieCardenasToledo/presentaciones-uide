@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LTI_05U_ESD · Semana 7: Estructura de Datos</title>
+    <script>
+      // El modo público se distingue en la pestaña del navegador.
+      if (new URLSearchParams(location.search).get("mode") === "audience") {
+        document.title = "LTI_05U_ESD · Semana 7: Estructura de Datos" + " (pantalla del público)";
+      }
+    </script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { height: 100%; background: #0a0a0a; overflow: hidden; }
+      hyperframes-slideshow { display: block; position: relative; width: 100vw; height: 100vh; }
+      hyperframes-player { position: absolute; inset: 0; }
+    </style>
+    <script src="../vendor/hyperframes-player.global.js"></script>
+    <script src="../vendor/hyperframes-slideshow.global.js"></script>
+  </head>
+  <body>
+    <hyperframes-slideshow tabindex="0" notes-storage-key="esd-semana-07">
+      <hyperframes-player interactive src="composition/index.html"></hyperframes-player>
+      <script type="application/hyperframes-slideshow+json">
+{
+  "slides": [
+    {
+      "sceneId": "portada",
+      "startTime": 0,
+      "endTime": 3.5,
+      "notes": "Abrir con una situación que todos conocen: Aurora escucha su lista de reproducción y pulsa el botón de la canción anterior. Preguntar cómo creen que la aplicación sabe cuál es la anterior, y si tendría que empezar desde la primera canción cada vez. La semana pasada hicimos listas enlazadas simples, donde cada nodo solo sabe quién viene después. Hoy el nodo aprende también quién viene antes. Dejar la pregunta abierta: se responde en la última diapositiva."
+    },
+    {
+      "sceneId": "ruta",
+      "startTime": 3.5,
+      "endTime": 7,
+      "notes": "Presentar la ruta en un minuto. Es la secuencia de las páginas del módulo de la semana 7: primero el caso y el nodo con dos enlaces, después insertar y eliminar, que es donde se concentran los errores, luego invertir y recorrer hacia atrás, y al final las pruebas de casos borde. La práctica PE-2.2 se arma en clase con el archivo de partida; la TA-2.2 es el trabajo autónomo sobre las pruebas."
+    },
+    {
+      "sceneId": "caso",
+      "startTime": 7,
+      "endTime": 12.5,
+      "notes": "Es el caso de la página 7.1. Primer estado: la lista de Aurora tiene cuatro canciones y suena la C. Primer avance: Aurora pulsa siguiente. En la lista simple, el nodo C guarda quién viene después, así que llegar a D cuesta un paso. Segundo avance: Aurora pulsa anterior estando en D. El nodo D no guarda quién está antes, así que la aplicación tiene que volver al inicio y recorrer A, B, C hasta encontrar el nodo anterior al actual. Con cuatro canciones no se nota; con cuatro mil, sí. Preguntar: qué le faltaría al nodo para saber la respuesta sin recorrer nada.",
+      "fragments": [
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "sceneId": "idea",
+      "startTime": 12.5,
+      "endTime": 16,
+      "notes": "Aquí aparece el nombre técnico. Una lista doblemente enlazada es una lista donde cada nodo guarda dos referencias: una al nodo siguiente y otra al nodo anterior (Karumanchi, capítulo 3; Joyanes, capítulo 12). El precio es memoria extra por nodo y más referencias que mantener al insertar y eliminar. Lo que se gana es poder moverse en los dos sentidos desde cualquier nodo. Eso es lo que hace que el botón anterior cueste un paso."
+    },
+    {
+      "sceneId": "lista-doble",
+      "startTime": 16,
+      "endTime": 22.5,
+      "notes": "Es la figura de la página 7.1. Al entrar: cuatro nodos y los dos extremos que guarda la lista, primero y ultimo. Primer avance: las referencias siguiente, en color vino, de cada nodo al que viene después; el último apunta a null. Segundo avance: las referencias anterior, en verde, en sentido contrario; el primero apunta a null. Tercer avance: parados en C, B queda a un paso hacia atrás y D a un paso hacia adelante. Subrayar que los extremos apuntan a null: esos dos null son los que después hay que tratar con cuidado al insertar y eliminar.",
+      "fragments": [
+        18,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "sceneId": "nodo-java",
+      "startTime": 22.5,
+      "endTime": 26,
+      "notes": "Es el código de ListaDobleEnlazada.java, el archivo de solución de PE-2.2, que ya compila y pasa las pruebas. NodoDoble tiene tres campos: el dato y las dos referencias. La lista guarda primero, ultimo y n. La diferencia práctica con la semana pasada es ultimo: como la lista sabe dónde termina, agregar al final no recorre nada. Y como cada nodo sabe quién está antes, se puede eliminar un nodo sin buscar a su anterior desde el inicio. Los estudiantes escriben esta misma estructura en la PE-2.2 a partir del archivo de partida."
+    },
+    {
+      "sceneId": "extremo-cercano",
+      "startTime": 26,
+      "endTime": 32.5,
+      "notes": "Antes de insertar o eliminar por posición hay que llegar al nodo. Con dos enlaces ya no hace falta empezar siempre en primero: nodoEn compara la posición con n dividido entre dos y parte del extremo más cercano. Aquí n es 6, así que n entre 2 vale 3. Primer avance: la posición 1 es menor que 3, se parte de primero y se llega en un paso. Segundo avance: la posición 4 no es menor que 3, se parte de ultimo y se retrocede un paso. Tercer avance: la posición 3 también parte de ultimo y retrocede dos pasos. Nunca se hacen más de n entre 2 pasos. Sigue siendo O(n), pero con la mitad del recorrido.",
+      "fragments": [
+        28,
+        29,
+        30,
+        31
+      ]
+    },
+    {
+      "sceneId": "depurar-insertar-medio",
+      "startTime": 32.5,
+      "endTime": 44,
+      "notes": "Es el insertar de ListaDobleEnlazada, ejecutado como en un depurador, solo con la rama del medio. Cada avance ejecuta una línea; la barra amarilla marca la línea actual y el panel de la derecha muestra las variables. Antes de cada avance, preguntar qué creen que va a pasar. Se llama insertar de 2 con X sobre A, B, C, D. Se crea el nodo X sin enlaces. nodoEn de 2 parte de ultimo, porque 2 no es menor que 2, y retrocede hasta C. Antes es B. Luego cuatro asignaciones: X apunta a B y a C, y después B y C apuntan a X. Notar que despues y antes guardan los dos vecinos antes de tocar nada, y por eso el orden de las cuatro asignaciones no pierde ningún nodo: primero los dos enlaces del nodo nuevo, después los de los vecinos. Al final n vale 5 y no se movió ningún elemento.",
+      "fragments": [
+        34.5,
+        35.5,
+        36.5,
+        37.5,
+        38.5,
+        39.5,
+        40.5,
+        41.5,
+        42.5
+      ]
+    },
+    {
+      "sceneId": "cuatro-casos",
+      "startTime": 44,
+      "endTime": 51.5,
+      "notes": "Es la figura de las cuatro situaciones de la página 7.2. Para eliminar un nodo x hay solo dos preguntas independientes: si x tiene anterior y si x tiene siguiente. Nodo único: no tiene ninguno de los dos, así que primero y ultimo pasan a null. Primero: no tiene anterior, entonces primero avanza al siguiente y el nuevo primero queda sin anterior. Último: no tiene siguiente, entonces ultimo retrocede al anterior y ese nodo queda sin siguiente. Intermedio: tiene los dos, y los vecinos se enlazan entre sí. Los cuatro casos salen de dos if independientes, no de cuatro ramas. Insistir en que un nodo único es a la vez primero y último, y por eso el segundo if no puede ser un else del primero.",
+      "fragments": [
+        46,
+        47,
+        48,
+        49,
+        50
+      ]
+    },
+    {
+      "sceneId": "depurar-desenlazar",
+      "startTime": 51.5,
+      "endTime": 61,
+      "notes": "Es el método desenlazar de ListaDobleEnlazada, con el caso que más se olvida: el último nodo. La lista es A, B, C, D y x es D. Primera pregunta: D tiene anterior, así que se ejecuta el else y C deja de apuntar a D. Segunda pregunta: D no tiene siguiente, entonces era el último y la lista tiene que mover ultimo a C. Esa línea es la que ListaDobleDefectuosa no tiene: sin ella, la lista sigue creyendo que el último es D, un nodo que ya no pertenece a la lista. Eso lo van a descubrir con las pruebas de TA-2.2. Al final n baja a 3 y se devuelve el dato. Pedir que, antes de avanzar a la línea de ultimo, un estudiante diga qué se rompería si se omite.",
+      "fragments": [
+        53.5,
+        54.5,
+        55.5,
+        56.5,
+        57.5,
+        58.5,
+        59.5
+      ]
+    },
+    {
+      "sceneId": "costos",
+      "startTime": 61,
+      "endTime": 68.5,
+      "notes": "Resumir lo que se ganó con el segundo enlace, apoyados en Karumanchi, capítulo 3. Insertar al final es O(1): ultimo apunta al último nodo y no hay que recorrer. Eliminar un nodo que ya se tiene en la mano también es O(1): como el nodo sabe quién está antes, no hay que buscarlo recorriendo desde el inicio, que es lo que pasaba en la lista simple. Llegar a una posición sigue siendo O(n), pero se recorre como máximo la mitad. Y eliminar por valor es O(n) porque hay que buscar la primera aparición desde primero. Dos referencias por nodo cuestan memoria: la ventaja no es gratis.",
+      "fragments": [
+        63,
+        64,
+        65,
+        66,
+        67
+      ]
+    },
+    {
+      "sceneId": "depurar-invertir",
+      "startTime": 68.5,
+      "endTime": 92,
+      "notes": "Es el método invertir de ListaDobleEnlazada sobre A, B, C. La idea: cada nodo guarda un siguiente y un anterior; invertir la lista es intercambiar esos dos enlaces en cada nodo y, al final, intercambiar primero con ultimo. Primera vuelta con x igual a A: sig guarda B ANTES de tocar los enlaces, porque después de la asignación siguiente ya no se podría llegar a B. Luego A.siguiente toma el anterior, que es null, y A.anterior toma sig, que es B. Avanzar con calma en esta vuelta. La segunda y la tercera vuelta repiten lo mismo con B y con C; se pueden recorrer más rápido y fijarse solo en los textos que están debajo de cada nodo, que se resaltan cuando cambian. Al salir del ciclo los nodos ya están al revés, pero primero y ultimo siguen igual: las tres últimas líneas los intercambian. ListaDobleDefectuosa omite justo ese intercambio de extremos, y por eso su lista invertida solo muestra un elemento.",
+      "fragments": [
+        70.5,
+        71.5,
+        72.5,
+        73.5,
+        74.5,
+        75.5,
+        76.5,
+        77.5,
+        78.5,
+        79.5,
+        80.5,
+        81.5,
+        82.5,
+        83.5,
+        84.5,
+        85.5,
+        86.5,
+        87.5,
+        88.5,
+        89.5,
+        90.5
+      ]
+    },
+    {
+      "sceneId": "depurar-iterador-inverso",
+      "startTime": 92,
+      "endTime": 111.5,
+      "notes": "Falta recorrer la lista hacia atrás. La interfaz ListaDoble agrega iteradorInverso, que devuelve un Iterator igual que el for-each de la semana pasada, pero que empieza en ultimo y retrocede por anterior. Se ve el while con hasNext y next, y por dentro el next de IteradorInverso. Primer elemento: actual apunta a C, next guarda el dato, retrocede a B y devuelve C. Se imprime C. Después B y después A, y al retroceder desde A, actual vale null y hasNext da false. La salida es C, B, A: la lista al revés sin haberla invertido. Notar que el for-each normal usa IteradorDirecto y que este recorrido inverso solo se escribe con while, porque el for-each no puede pedir el iterador inverso.",
+      "fragments": [
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110
+      ]
+    },
+    {
+      "sceneId": "casos-borde",
+      "startTime": 111.5,
+      "endTime": 115,
+      "notes": "Joyanes recomienda comprobar el programa con datos válidos, con los valores de los extremos de un rango y con datos no válidos (secciones 18.6 y 18.13). Aplicado a la lista doble, los casos borde son justo donde los dos null y los dos extremos se tocan: la lista vacía, un solo elemento, eliminar el primero, el último y uno del medio, un valor repetido y uno ausente, invertir dos y tres elementos, e invertir dos veces para volver al original. Y siempre comprobar los dos recorridos, hacia adelante y hacia atrás: un enlace anterior mal puesto solo se ve al retroceder. Estas son las pruebas que se piden en la TA-2.2."
+    },
+    {
+      "sceneId": "suite",
+      "startTime": 115,
+      "endTime": 121.5,
+      "notes": "Son las pruebas reales de PruebasListaDoble, ejecutadas con JUnit sobre las dos implementaciones. La suite está escrita solo contra la interfaz ListaDoble: no mira nodos, ni primero, ni ultimo. Primer avance: ListaDobleEnlazada pasa las 13. Segundo avance: ListaDobleDefectuosa pasa 6 y falla 7. Tercer avance: dos mensajes. El de un solo elemento: se esperaba la lista vacía y salió A, porque ultimo seguía apuntando al nodo eliminado. El de invertir tres elementos: se esperaba A, B, C y salió solo C, porque no se intercambiaron primero y ultimo. Dos defectos, siete pruebas rojas. Lo importante: la suite los encontró sin leer el código, que es exactamente lo que se pide en la TA-2.2.",
+      "fragments": [
+        117,
+        118,
+        119,
+        120
+      ]
+    },
+    {
+      "sceneId": "resumen",
+      "startTime": 121.5,
+      "endTime": 125,
+      "notes": "Recuperación en voz alta antes de las actividades. Cubrir cada fila y pedir que un estudiante la explique con sus palabras: para qué sirve el enlace anterior, qué cuatro referencias cambian al insertar en el medio, por qué desenlazar se resuelve con dos preguntas independientes, qué hace invertir con cada nodo y con los extremos, y qué casos borde probarían primero."
+    },
+    {
+      "sceneId": "actividades",
+      "startTime": 125,
+      "endTime": 128.5,
+      "notes": "PE-2.2 se arma en clase, el miércoles, con el archivo de partida; completan ListaDobleEnlazada, los dos iteradores y la demostración con su salida. TA-2.2 es el trabajo autónomo: escriben su propia suite de pruebas de casos borde, la ejecutan sobre su lista y sobre la defectuosa, y analizan qué descubrió cada prueba. Cada actividad vale 2,25 puntos. Las fechas de entrega las confirmo antes de la clase y las anoto aquí; por ahora quedan como marcador en la diapositiva."
+    },
+    {
+      "sceneId": "cierre",
+      "startTime": 128.5,
+      "endTime": 132,
+      "notes": "Volver a la pregunta inicial: el reproductor vuelve a la canción anterior en un paso porque cada nodo guarda un enlace a quien lo precede, y no tiene que recorrer la lista desde el principio. El precio es mantener hasta cuatro referencias y los dos extremos en cada inserción o eliminación, y por eso las pruebas de casos borde importan tanto: un solo enlace olvidado, como ultimo al eliminar, o primero y ultimo al invertir, y la lista se rompe sin que nadie lo vea hasta que alguien retrocede. Cerrar con las actividades y recordar que las fechas se confirman."
+    }
+  ],
+  "slideSequences": []
+}
+    </script>
+    </hyperframes-slideshow>
+  </body>
+</html>

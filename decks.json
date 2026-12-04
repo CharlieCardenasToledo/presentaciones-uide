@@ -67,6 +67,11 @@
         "n": 6,
         "slug": "esd-semana-06",
         "tema": "Interfaces y clases abstractas, genéricos, iteradores y pruebas de caja negra"
+      },
+      {
+        "n": 7,
+        "slug": "esd-semana-07",
+        "tema": "Listas doblemente enlazadas: insertar, eliminar, invertir y recorrer en los dos sentidos"
       }
     ]
   },

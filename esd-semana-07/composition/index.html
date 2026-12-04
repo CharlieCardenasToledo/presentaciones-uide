@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Semana 7 · Listas doblemente enlazadas</title>
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      :root {
+        /* Colores tomados del logotipo UIDE: vino #910048 y dorado #E8A920. Sin degradados. */
+        --paper: #ffffff; --ink: #1f1a1d; --muted: #5a5257; --wine: #910048; --wine-deep: #6d0036; --gold: #e8a920;
+        --teal: #0c6b62; --teal-soft: #e3f2f0; --amber: #7a5200; --amber-soft: #fcefc9; --card: #ffffff; --line: #e2dcdf; --tint: #f6f1f3;
+      }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--paper); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: system-ui, sans-serif; color: var(--ink); }
+      .slide { position: absolute; inset: 0; }
+      .frame { position: absolute; inset: 0; padding: 92px 120px 150px; display: flex; flex-direction: column; justify-content: center; opacity: 0; background: var(--paper); }
+      .frame::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 22px; background: var(--wine); }
+      .frame::after { content: ""; position: absolute; left: 22px; top: 0; bottom: 0; width: 8px; background: var(--gold); }
+      .dark .frame { background: var(--wine); color: #fff; }
+      .dark .frame::before { background: var(--gold); }
+      .dark .frame::after { display: none; }
+      .logo { position: absolute; top: 44px; right: 96px; height: 92px; width: auto; }
+      .dark .logo { top: 0; right: 96px; height: 150px; padding: 26px 30px 22px; background: #fff; border-radius: 0 0 18px 18px; box-sizing: border-box; }
+      .num { position: absolute; bottom: 52px; left: 120px; font-size: 26px; letter-spacing: 0.14em; color: var(--muted); font-variant-numeric: tabular-nums; }
+      .dark .num { color: #f1d3e0; }
+      .course { font-size: 34px; font-weight: 600; color: var(--gold); margin-bottom: 30px; }
+      .claim { font-family: ui-serif, serif; font-weight: 700; font-size: 74px; line-height: 1.08; letter-spacing: -0.015em; max-width: 1480px; margin-bottom: 44px; }
+      .claim.long { font-size: 62px; max-width: 1640px; }
+      .claim.xl { font-size: 96px; max-width: 1500px; }
+      .lead { font-size: 48px; line-height: 1.25; color: #ffffff; max-width: 1400px; }
+      .lead.dark-ink { color: var(--muted); margin-top: -14px; margin-bottom: 40px; }
+      .byline { font-size: 32px; color: #f6dfe9; margin-top: 70px; }
+      .source { font-size: 30px; color: var(--muted); margin-top: 34px; }
+      .punch { font-family: ui-serif, serif; font-size: 56px; font-weight: 700; color: var(--wine); margin-top: 44px; }
+      .punch.soft { color: var(--ink); font-size: 46px; margin-top: 18px; }
+      .punch.good { color: var(--teal); }
+
+      .steps { list-style: none; display: grid; gap: 18px; max-width: 1500px; }
+      .steps li { display: flex; align-items: center; gap: 30px; font-size: 46px; background: var(--tint); border-radius: 18px; padding: 18px 30px; }
+      .steps b { flex: none; width: 72px; height: 72px; border-radius: 50%; background: var(--wine); color: #fff; display: grid; place-items: center; font-size: 40px; }
+
+      .cards { display: grid; gap: 30px; }
+      .cards.three { grid-template-columns: repeat(3, 1fr); }
+      .cards.two { grid-template-columns: repeat(2, 1fr); }
+      .cards.four { grid-template-columns: repeat(4, 1fr); }
+      .cards.grid2 { grid-template-columns: repeat(2, 1fr); gap: 26px; }
+      .cards.tight { margin-top: 30px; }
+      .card { background: var(--tint); border-radius: 22px; padding: 36px 40px; display: flex; flex-direction: column; gap: 14px; }
+      .card strong { font-size: 48px; line-height: 1.12; font-weight: 800; }
+      .card em { font-style: normal; font-size: 40px; line-height: 1.2; color: var(--muted); }
+      .card .tag, .panel .tag { align-self: flex-start; font-size: 34px; font-weight: 600; color: var(--wine); }
+      .card.file strong { font-family: ui-monospace, monospace; font-size: 46px; }
+      .card.empty, .card.warn { background: var(--amber-soft); }
+      .card.warn strong { color: var(--amber); }
+      .card.pill { align-items: center; text-align: center; padding: 30px 20px; }
+      .card.pill b { width: 68px; height: 68px; border-radius: 50%; background: var(--wine); color: #fff; display: grid; place-items: center; font-size: 38px; }
+      .cards.tall .card { min-height: 520px; }
+      .cards.tall .card strong { font-size: 58px; }
+      .cards.tall .card em { font-size: 46px; }
+      .card code { font-family: ui-monospace, Consolas, monospace; font-size: 34px; line-height: 1.4; background: #ffffff; border-radius: 12px; padding: 16px 20px; color: var(--ink); white-space: pre; font-weight: 600; }
+      .card .res { font-size: 40px; color: var(--teal); }
+      .card .res.bad { color: #b3261e; }
+      .verdict { margin-top: auto; padding: 14px 18px; border-radius: 12px; background: #fbe3a6; color: var(--amber) !important; font-weight: 700; }
+      .verdict.good { background: #cfe9e5; color: var(--teal) !important; }
+
+      table.data { border-collapse: collapse; width: 100%; background: var(--tint); border-radius: 20px; overflow: hidden; }
+      table.data th { text-align: left; font-size: 30px; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; background: var(--wine-deep); padding: 20px 28px; }
+      table.data td { font-size: 42px; padding: 22px 28px; border-top: 3px solid #ffffff; font-variant-numeric: tabular-nums; }
+      table.data.matrix td { font-size: 40px; padding: 24px 28px; }
+      table.data.matrix b { color: var(--wine); }
+      .chips { display: flex; gap: 22px; margin-top: 36px; flex-wrap: wrap; }
+      .chip { font-size: 40px; font-weight: 700; padding: 16px 28px; border-radius: 999px; background: var(--amber-soft); color: var(--amber); }
+
+      .split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+      .panel { background: var(--tint); border-radius: 22px; padding: 30px 34px; display: flex; flex-direction: column; gap: 18px; }
+      .panel.good { background: var(--teal-soft); }
+      .panel.good .tag { color: var(--teal); }
+      .box { font-size: 40px; padding: 18px 24px; border-radius: 14px; background: #ffffff; }
+      .box i { font-style: normal; color: var(--amber); font-weight: 700; }
+      .box.strong { background: var(--teal); color: #fff; font-weight: 700; }
+      .box.new { background: var(--teal-soft); color: var(--teal); font-weight: 700; }
+      .schema { font-family: ui-monospace, monospace; font-size: 44px; font-weight: 700; padding: 26px 32px; border-radius: 18px; background: var(--tint); }
+      .schema.main { font-size: 50px; background: var(--wine-deep); color: #fff; }
+      .schema.small { font-size: 40px; background: #ffffff; }
+      .schema u { text-decoration-thickness: 5px; text-underline-offset: 8px; }
+
+      .layers { display: grid; gap: 22px; max-width: 1500px; }
+      .layer { display: flex; align-items: baseline; gap: 34px; padding: 30px 38px; border-radius: 20px; background: var(--wine); color: #fff; }
+      .layer.mid { background: #7f003f; margin-left: 70px; }
+      .layer.low { background: var(--wine-deep); margin-left: 140px; }
+      .layer strong { font-size: 50px; flex: none; width: 430px; }
+      .layer em { font-style: normal; font-size: 40px; color: #ffffff; }
+
+      .timeline { display: grid; gap: 14px; }
+      .timeline .row { display: grid; grid-template-columns: 170px 560px 1fr; align-items: center; gap: 30px; background: var(--tint); border-radius: 16px; padding: 14px 28px; }
+      .timeline b { font-family: ui-serif, serif; font-size: 52px; color: var(--wine); font-variant-numeric: tabular-nums; }
+      .timeline strong { font-size: 42px; }
+      .timeline em { font-style: normal; font-size: 40px; color: var(--muted); }
+
+      img.shot { flex: none; height: 640px; width: auto; align-self: center; margin-top: -10px; }
+      iframe.fig { flex: none; width: 1560px; height: 720px; border: 0; background: transparent; align-self: center; margin-top: -24px; }
+
+      .code { font-family: ui-monospace, Consolas, monospace; font-size: 40px; line-height: 1.5; background: var(--tint); border-radius: 22px; padding: 34px 48px; white-space: pre; color: var(--ink); font-weight: 600; }
+      .code i { color: var(--muted); font-style: italic; font-weight: 500; }
+      .code b { color: var(--wine); font-weight: 800; }
+      .mrow { display: grid; align-items: center; gap: 28px; background: var(--tint); border-radius: 16px; padding: 22px 32px; font-size: 40px; line-height: 1.2; margin-top: 14px; }
+      .mrow.head { background: var(--wine-deep); color: #fff; font-size: 28px; letter-spacing: 0.08em; text-transform: uppercase; padding: 16px 32px; }
+      .mrow b { color: var(--wine); font-size: 54px; font-variant-numeric: tabular-nums; }
+      .mrow strong { font-size: 42px; }
+      .mrow em { font-style: normal; color: var(--muted); font-size: 38px; }
+
+      /* Transiciones solo al presentar en vivo: el reproductor salta entre
+         puntos de la línea de tiempo y el navegador suaviza el cambio. */
+      html.live .frame { transition: opacity 0.45s ease; }
+      html.live [data-in], html.live [data-f] { transition: opacity 0.5s ease, transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: calc(var(--i, 0) * 70ms); }
+      html.live [data-hl] { transition: background-color 0.4s ease, color 0.4s ease; }
+    </style>
+  </head>
+  <body>
+    <script type="application/hyperframes-slideshow+json">
+{
+  "slides": [
+    {
+      "sceneId": "portada",
+      "startTime": 0,
+      "endTime": 3.5,
+      "notes": "Abrir con una situación que todos conocen: Aurora escucha su lista de reproducción y pulsa el botón de la canción anterior. Preguntar cómo creen que la aplicación sabe cuál es la anterior, y si tendría que empezar desde la primera canción cada vez. La semana pasada hicimos listas enlazadas simples, donde cada nodo solo sabe quién viene después. Hoy el nodo aprende también quién viene antes. Dejar la pregunta abierta: se responde en la última diapositiva."
+    },
+    {
+      "sceneId": "ruta",
+      "startTime": 3.5,
+      "endTime": 7,
+      "notes": "Presentar la ruta en un minuto. Es la secuencia de las páginas del módulo de la semana 7: primero el caso y el nodo con dos enlaces, después insertar y eliminar, que es donde se concentran los errores, luego invertir y recorrer hacia atrás, y al final las pruebas de casos borde. La práctica PE-2.2 se arma en clase con el archivo de partida; la TA-2.2 es el trabajo autónomo sobre las pruebas."
+    },
+    {
+      "sceneId": "caso",
+      "startTime": 7,
+      "endTime": 12.5,
+      "notes": "Es el caso de la página 7.1. Primer estado: la lista de Aurora tiene cuatro canciones y suena la C. Primer avance: Aurora pulsa siguiente. En la lista simple, el nodo C guarda quién viene después, así que llegar a D cuesta un paso. Segundo avance: Aurora pulsa anterior estando en D. El nodo D no guarda quién está antes, así que la aplicación tiene que volver al inicio y recorrer A, B, C hasta encontrar el nodo anterior al actual. Con cuatro canciones no se nota; con cuatro mil, sí. Preguntar: qué le faltaría al nodo para saber la respuesta sin recorrer nada.",
+      "fragments": [
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "sceneId": "idea",
+      "startTime": 12.5,
+      "endTime": 16,
+      "notes": "Aquí aparece el nombre técnico. Una lista doblemente enlazada es una lista donde cada nodo guarda dos referencias: una al nodo siguiente y otra al nodo anterior (Karumanchi, capítulo 3; Joyanes, capítulo 12). El precio es memoria extra por nodo y más referencias que mantener al insertar y eliminar. Lo que se gana es poder moverse en los dos sentidos desde cualquier nodo. Eso es lo que hace que el botón anterior cueste un paso."
+    },
+    {
+      "sceneId": "lista-doble",
+      "startTime": 16,
+      "endTime": 22.5,
+      "notes": "Es la figura de la página 7.1. Al entrar: cuatro nodos y los dos extremos que guarda la lista, primero y ultimo. Primer avance: las referencias siguiente, en color vino, de cada nodo al que viene después; el último apunta a null. Segundo avance: las referencias anterior, en verde, en sentido contrario; el primero apunta a null. Tercer avance: parados en C, B queda a un paso hacia atrás y D a un paso hacia adelante. Subrayar que los extremos apuntan a null: esos dos null son los que después hay que tratar con cuidado al insertar y eliminar.",
+      "fragments": [
+        18,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "sceneId": "nodo-java",
+      "startTime": 22.5,
+      "endTime": 26,
+      "notes": "Es el código de ListaDobleEnlazada.java, el archivo de solución de PE-2.2, que ya compila y pasa las pruebas. NodoDoble tiene tres campos: el dato y las dos referencias. La lista guarda primero, ultimo y n. La diferencia práctica con la semana pasada es ultimo: como la lista sabe dónde termina, agregar al final no recorre nada. Y como cada nodo sabe quién está antes, se puede eliminar un nodo sin buscar a su anterior desde el inicio. Los estudiantes escriben esta misma estructura en la PE-2.2 a partir del archivo de partida."
+    },
+    {
+      "sceneId": "extremo-cercano",
+      "startTime": 26,
+      "endTime": 32.5,
+      "notes": "Antes de insertar o eliminar por posición hay que llegar al nodo. Con dos enlaces ya no hace falta empezar siempre en primero: nodoEn compara la posición con n dividido entre dos y parte del extremo más cercano. Aquí n es 6, así que n entre 2 vale 3. Primer avance: la posición 1 es menor que 3, se parte de primero y se llega en un paso. Segundo avance: la posición 4 no es menor que 3, se parte de ultimo y se retrocede un paso. Tercer avance: la posición 3 también parte de ultimo y retrocede dos pasos. Nunca se hacen más de n entre 2 pasos. Sigue siendo O(n), pero con la mitad del recorrido.",
+      "fragments": [
+        28,
+        29,
+        30,
+        31
+      ]
+    },
+    {
+      "sceneId": "depurar-insertar-medio",
+      "startTime": 32.5,
+      "endTime": 44,
+      "notes": "Es el insertar de ListaDobleEnlazada, ejecutado como en un depurador, solo con la rama del medio. Cada avance ejecuta una línea; la barra amarilla marca la línea actual y el panel de la derecha muestra las variables. Antes de cada avance, preguntar qué creen que va a pasar. Se llama insertar de 2 con X sobre A, B, C, D. Se crea el nodo X sin enlaces. nodoEn de 2 parte de ultimo, porque 2 no es menor que 2, y retrocede hasta C. Antes es B. Luego cuatro asignaciones: X apunta a B y a C, y después B y C apuntan a X. Notar que despues y antes guardan los dos vecinos antes de tocar nada, y por eso el orden de las cuatro asignaciones no pierde ningún nodo: primero los dos enlaces del nodo nuevo, después los de los vecinos. Al final n vale 5 y no se movió ningún elemento.",
+      "fragments": [
+        34.5,
+        35.5,
+        36.5,
+        37.5,
+        38.5,
+        39.5,
+        40.5,
+        41.5,
+        42.5
+      ]
+    },
+    {
+      "sceneId": "cuatro-casos",
+      "startTime": 44,
+      "endTime": 51.5,
+      "notes": "Es la figura de las cuatro situaciones de la página 7.2. Para eliminar un nodo x hay solo dos preguntas independientes: si x tiene anterior y si x tiene siguiente. Nodo único: no tiene ninguno de los dos, así que primero y ultimo pasan a null. Primero: no tiene anterior, entonces primero avanza al siguiente y el nuevo primero queda sin anterior. Último: no tiene siguiente, entonces ultimo retrocede al anterior y ese nodo queda sin siguiente. Intermedio: tiene los dos, y los vecinos se enlazan entre sí. Los cuatro casos salen de dos if independientes, no de cuatro ramas. Insistir en que un nodo único es a la vez primero y último, y por eso el segundo if no puede ser un else del primero.",
+      "fragments": [
+        46,
+        47,
+        48,
+        49,
+        50
+      ]
+    },
+    {
+      "sceneId": "depurar-desenlazar",
+      "startTime": 51.5,
+      "endTime": 61,
+      "notes": "Es el método desenlazar de ListaDobleEnlazada, con el caso que más se olvida: el último nodo. La lista es A, B, C, D y x es D. Primera pregunta: D tiene anterior, así que se ejecuta el else y C deja de apuntar a D. Segunda pregunta: D no tiene siguiente, entonces era el último y la lista tiene que mover ultimo a C. Esa línea es la que ListaDobleDefectuosa no tiene: sin ella, la lista sigue creyendo que el último es D, un nodo que ya no pertenece a la lista. Eso lo van a descubrir con las pruebas de TA-2.2. Al final n baja a 3 y se devuelve el dato. Pedir que, antes de avanzar a la línea de ultimo, un estudiante diga qué se rompería si se omite.",
+      "fragments": [
+        53.5,
+        54.5,
+        55.5,
+        56.5,
+        57.5,
+        58.5,
+        59.5
+      ]
+    },
+    {
+      "sceneId": "costos",
+      "startTime": 61,
+      "endTime": 68.5,
+      "notes": "Resumir lo que se ganó con el segundo enlace, apoyados en Karumanchi, capítulo 3. Insertar al final es O(1): ultimo apunta al último nodo y no hay que recorrer. Eliminar un nodo que ya se tiene en la mano también es O(1): como el nodo sabe quién está antes, no hay que buscarlo recorriendo desde el inicio, que es lo que pasaba en la lista simple. Llegar a una posición sigue siendo O(n), pero se recorre como máximo la mitad. Y eliminar por valor es O(n) porque hay que buscar la primera aparición desde primero. Dos referencias por nodo cuestan memoria: la ventaja no es gratis.",
+      "fragments": [
+        63,
+        64,
+        65,
+        66,
+        67
+      ]
+    },
+    {
+      "sceneId": "depurar-invertir",
+      "startTime": 68.5,
+      "endTime": 92,
+      "notes": "Es el método invertir de ListaDobleEnlazada sobre A, B, C. La idea: cada nodo guarda un siguiente y un anterior; invertir la lista es intercambiar esos dos enlaces en cada nodo y, al final, intercambiar primero con ultimo. Primera vuelta con x igual a A: sig guarda B ANTES de tocar los enlaces, porque después de la asignación siguiente ya no se podría llegar a B. Luego A.siguiente toma el anterior, que es null, y A.anterior toma sig, que es B. Avanzar con calma en esta vuelta. La segunda y la tercera vuelta repiten lo mismo con B y con C; se pueden recorrer más rápido y fijarse solo en los textos que están debajo de cada nodo, que se resaltan cuando cambian. Al salir del ciclo los nodos ya están al revés, pero primero y ultimo siguen igual: las tres últimas líneas los intercambian. ListaDobleDefectuosa omite justo ese intercambio de extremos, y por eso su lista invertida solo muestra un elemento.",
+      "fragments": [
+        70.5,
+        71.5,
+        72.5,
+        73.5,
+        74.5,
+        75.5,
+        76.5,
+        77.5,
+        78.5,
+        79.5,
+        80.5,
+        81.5,
+        82.5,
+        83.5,
+        84.5,
+        85.5,
+        86.5,
+        87.5,
+        88.5,
+        89.5,
+        90.5
+      ]
+    },
+    {
+      "sceneId": "depurar-iterador-inverso",
+      "startTime": 92,
+      "endTime": 111.5,
+      "notes": "Falta recorrer la lista hacia atrás. La interfaz ListaDoble agrega iteradorInverso, que devuelve un Iterator igual que el for-each de la semana pasada, pero que empieza en ultimo y retrocede por anterior. Se ve el while con hasNext y next, y por dentro el next de IteradorInverso. Primer elemento: actual apunta a C, next guarda el dato, retrocede a B y devuelve C. Se imprime C. Después B y después A, y al retroceder desde A, actual vale null y hasNext da false. La salida es C, B, A: la lista al revés sin haberla invertido. Notar que el for-each normal usa IteradorDirecto y que este recorrido inverso solo se escribe con while, porque el for-each no puede pedir el iterador inverso.",
+      "fragments": [
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110
+      ]
+    },
+    {
+      "sceneId": "casos-borde",
+      "startTime": 111.5,
+      "endTime": 115,
+      "notes": "Joyanes recomienda comprobar el programa con datos válidos, con los valores de los extremos de un rango y con datos no válidos (secciones 18.6 y 18.13). Aplicado a la lista doble, los casos borde son justo donde los dos null y los dos extremos se tocan: la lista vacía, un solo elemento, eliminar el primero, el último y uno del medio, un valor repetido y uno ausente, invertir dos y tres elementos, e invertir dos veces para volver al original. Y siempre comprobar los dos recorridos, hacia adelante y hacia atrás: un enlace anterior mal puesto solo se ve al retroceder. Estas son las pruebas que se piden en la TA-2.2."
+    },
+    {
+      "sceneId": "suite",
+      "startTime": 115,
+      "endTime": 121.5,
+      "notes": "Son las pruebas reales de PruebasListaDoble, ejecutadas con JUnit sobre las dos implementaciones. La suite está escrita solo contra la interfaz ListaDoble: no mira nodos, ni primero, ni ultimo. Primer avance: ListaDobleEnlazada pasa las 13. Segundo avance: ListaDobleDefectuosa pasa 6 y falla 7. Tercer avance: dos mensajes. El de un solo elemento: se esperaba la lista vacía y salió A, porque ultimo seguía apuntando al nodo eliminado. El de invertir tres elementos: se esperaba A, B, C y salió solo C, porque no se intercambiaron primero y ultimo. Dos defectos, siete pruebas rojas. Lo importante: la suite los encontró sin leer el código, que es exactamente lo que se pide en la TA-2.2.",
+      "fragments": [
+        117,
+        118,
+        119,
+        120
+      ]
+    },
+    {
+      "sceneId": "resumen",
+      "startTime": 121.5,
+      "endTime": 125,
+      "notes": "Recuperación en voz alta antes de las actividades. Cubrir cada fila y pedir que un estudiante la explique con sus palabras: para qué sirve el enlace anterior, qué cuatro referencias cambian al insertar en el medio, por qué desenlazar se resuelve con dos preguntas independientes, qué hace invertir con cada nodo y con los extremos, y qué casos borde probarían primero."
+    },
+    {
+      "sceneId": "actividades",
+      "startTime": 125,
+      "endTime": 128.5,
+      "notes": "PE-2.2 se arma en clase, el miércoles, con el archivo de partida; completan ListaDobleEnlazada, los dos iteradores y la demostración con su salida. TA-2.2 es el trabajo autónomo: escriben su propia suite de pruebas de casos borde, la ejecutan sobre su lista y sobre la defectuosa, y analizan qué descubrió cada prueba. Cada actividad vale 2,25 puntos. Las fechas de entrega las confirmo antes de la clase y las anoto aquí; por ahora quedan como marcador en la diapositiva."
+    },
+    {
+      "sceneId": "cierre",
+      "startTime": 128.5,
+      "endTime": 132,
+      "notes": "Volver a la pregunta inicial: el reproductor vuelve a la canción anterior en un paso porque cada nodo guarda un enlace a quien lo precede, y no tiene que recorrer la lista desde el principio. El precio es mantener hasta cuatro referencias y los dos extremos en cada inserción o eliminación, y por eso las pruebas de casos borde importan tanto: un solo enlace olvidado, como ultimo al eliminar, o primero y ultimo al invertir, y la lista se rompe sin que nadie lo vea hasta que alguien retrocede. Cerrar con las actividades y recordar que las fechas se confirman."
+    }
+  ],
+  "slideSequences": []
+}
+    </script>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="132" data-width="1920" data-height="1080">
+
+      <section id="portada" class="clip slide dark" data-start="0" data-duration="3.5" data-track-index="0" data-label="Portada" data-frags="0">
+        <div class="frame" id="portada-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">01 / 18</span>
+      <p class="course" data-in="0" style="--i:0">Estructura de Datos · Semana 7</p>
+      <h1 class="claim xl" data-in="1" style="--i:1">¿Cómo vuelve el reproductor a la canción anterior sin recorrer toda la lista?</h1>
+      <p class="lead" data-in="2" style="--i:2">Listas doblemente enlazadas: insertar, eliminar, invertir y recorrer en los dos sentidos</p>
+      <p class="byline" data-in="3" style="--i:3">Estructura de Datos · Charlie Cárdenas Toledo</p>
+        </div>
+      </section>
+
+      <section id="ruta" class="clip slide" data-start="3.5" data-duration="3.5" data-track-index="0" data-label="Ruta de la clase" data-frags="0">
+        <div class="frame" id="ruta-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">02 / 18</span>
+      <h1 class="claim" data-in="0" style="--i:0">La clase va del botón anterior a las pruebas que descubren errores</h1>
+      <ol class="steps">
+        <li data-in="1" style="--i:1"><b>1</b><span>Darle a cada nodo un enlace hacia atrás</span></li>
+        <li data-in="2" style="--i:2"><b>2</b><span>Insertar en el medio sin perder ningún enlace</span></li>
+        <li data-in="3" style="--i:3"><b>3</b><span>Eliminar los cuatro tipos de nodo</span></li>
+        <li data-in="4" style="--i:4"><b>4</b><span>Invertir la lista y recorrerla hacia atrás</span></li>
+        <li data-in="5" style="--i:5"><b>5</b><span>Probar los casos borde con una suite</span></li>
+      </ol>
+        </div>
+      </section>
+
+      <section id="caso" class="clip slide" data-start="7" data-duration="5.5" data-track-index="0" data-label="El caso del reproductor" data-frags="2">
+        <div class="frame" id="caso-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">03 / 18</span>
+      <h1 class="claim" data-in="0" style="--i:0">En una lista simple, ir a la canción anterior obliga a empezar de nuevo</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="2" src="figuras/reproductor-simple/reproductor-simple.html?embed" title="Una lista simple con las canciones A, B, C y D. Suena la C. Al pulsar siguiente se llega a D en un paso. Al pulsar anterior desde D, hay que volver a A y recorrer A, B, C: tres pasos."></iframe>
+        </div>
+      </section>
+
+      <section id="idea" class="clip slide dark" data-start="12.5" data-duration="3.5" data-track-index="0" data-label="La idea" data-frags="0">
+        <div class="frame" id="idea-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">04 / 18</span>
+      <h1 class="claim xl" data-in="0" style="--i:0">Si cada nodo guarda también quién va antes, el botón anterior cuesta un paso</h1>
+      <p class="lead" data-in="1" style="--i:1">Eso es una lista doblemente enlazada: dos referencias por nodo.</p>
+        </div>
+      </section>
+
+      <section id="lista-doble" class="clip slide" data-start="16" data-duration="6.5" data-track-index="0" data-label="Dos enlaces por nodo" data-frags="3">
+        <div class="frame" id="lista-doble-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">05 / 18</span>
+      <h1 class="claim" data-in="0" style="--i:0">Cada nodo guarda dos enlaces: siguiente y anterior</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/lista-doble/lista-doble.html?embed" title="Cuatro nodos A, B, C y D. La lista guarda primero y ultimo. Primero aparecen las referencias siguiente de cada nodo al que viene después y la del último a null. Luego las referencias anterior en sentido contrario y la del primero a null. Por último, desde C se puede ir a B hacia atrás y a D hacia adelante."></iframe>
+        </div>
+      </section>
+
+      <section id="nodo-java" class="clip slide" data-start="22.5" data-duration="3.5" data-track-index="0" data-label="El nodo y la lista en Java" data-frags="0">
+        <div class="frame" id="nodo-java-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">06 / 18</span>
+      <h1 class="claim" data-in="0" style="--i:0">Un nodo con dos referencias y una lista con dos extremos</h1>
+      <pre class="code" data-in="1" style="--i:1"><b>class</b> NodoDoble&lt;T&gt; {
+    T dato;
+    NodoDoble&lt;T&gt; anterior;    <i>// null en el primer nodo</i>
+    NodoDoble&lt;T&gt; siguiente;   <i>// null en el ultimo nodo</i>
+}
+
+<b>class</b> ListaDobleEnlazada&lt;T&gt; <b>implements</b> ListaDoble&lt;T&gt; {
+    <b>private</b> NodoDoble&lt;T&gt; primero = <b>null</b>;
+    <b>private</b> NodoDoble&lt;T&gt; ultimo = <b>null</b>;
+    <b>private int</b> n = 0;</pre>
+      <p class="source" data-in="2" style="--i:2">Archivo ListaDobleEnlazada.java de la semana 7. La interfaz ListaDoble extiende la Lista de la semana 6.</p>
+        </div>
+      </section>
+
+      <section id="extremo-cercano" class="clip slide" data-start="26" data-duration="6.5" data-track-index="0" data-label="nodoEn desde el extremo cercano" data-frags="3">
+        <div class="frame" id="extremo-cercano-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">07 / 18</span>
+      <h1 class="claim" data-in="0" style="--i:0">nodoEn llega al nodo por el extremo más cercano</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/extremo-cercano/extremo-cercano.html?embed" title="Una lista de seis nodos con posiciones de 0 a 5. Para la posición 1 se parte de primero y se avanza un paso. Para la posición 4 se parte de ultimo y se retrocede un paso. Para la posición 3 se parte de ultimo y se retrocede dos pasos."></iframe>
+        </div>
+      </section>
+
+      <section id="depurar-insertar-medio" class="clip slide" data-start="32.5" data-duration="11.5" data-track-index="0" data-label="Depurando insertar en el medio" data-frags="8">
+        <div class="frame" id="depurar-insertar-medio-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">08 / 18</span>
+      <h1 class="claim" data-in="0" style="--i:0">Insertar en el medio cambia cuatro referencias</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="8" src="figuras/depurar-insertar-medio/depurar-insertar-medio.html?embed" title="A la izquierda, el código de insertar en el medio con la línea que se ejecuta resaltada. A la derecha, las variables posicion, nuevo, despues, antes y n, y los nodos A, B, C y D con el nodo X que se enlaza entre B y C paso a paso."></iframe>
+        </div>
+      </section>
+
+      <section id="cuatro-casos" class="clip slide" data-start="44" data-duration="7.5" data-track-index="0" data-label="Cuatro situaciones al eliminar" data-frags="4">
+        <div class="frame" id="cuatro-casos-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">09 / 18</span>
+      <h1 class="claim" data-in="0" style="--i:0">Eliminar tiene cuatro situaciones y se resuelven con dos preguntas</h1>
+      <div class="mrow head" style="grid-template-columns: 330px 240px 260px 1fr" data-in="1" style="--i:1"><span>Nodo</span><span>¿Anterior?</span><span>¿Siguiente?</span><span>Qué cambia</span></div>
+      <div class="mrow" style="grid-template-columns: 330px 240px 260px 1fr" data-f="1"><strong>El único</strong><span>no</span><span>no</span><span>primero y ultimo quedan en null</span></div>
+      <div class="mrow" style="grid-template-columns: 330px 240px 260px 1fr" data-f="2"><strong>El primero</strong><span>no</span><span>sí</span><span>primero avanza; el nuevo primero sin anterior</span></div>
+      <div class="mrow" style="grid-template-columns: 330px 240px 260px 1fr" data-f="3"><strong>El último</strong><span>sí</span><span>no</span><span>ultimo retrocede; el nuevo último sin siguiente</span></div>
+      <div class="mrow" style="grid-template-columns: 330px 240px 260px 1fr" data-f="4"><strong>Uno del medio</strong><span>sí</span><span>sí</span><span>los dos vecinos se enlazan entre sí</span></div>
+        </div>
+      </section>
+
+      <section id="depurar-desenlazar" class="clip slide" data-start="51.5" data-duration="9.5" data-track-index="0" data-label="Depurando desenlazar" data-frags="6">
+        <div class="frame" id="depurar-desenlazar-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">10 / 18</span>
+      <h1 class="claim" data-in="0" style="--i:0">Eliminar el último nodo: ultimo también tiene que retroceder</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="6" src="figuras/depurar-desenlazar/depurar-desenlazar.html?embed" title="A la izquierda, el código del método desenlazar con la línea que se ejecuta resaltada. A la derecha, las variables x, primero, ultimo y n, y los nodos A, B, C y D. C deja de apuntar a D, ultimo retrocede a C y D queda fuera de la lista."></iframe>
+        </div>
+      </section>
+
+      <section id="costos" class="clip slide" data-start="61" data-duration="7.5" data-track-index="0" data-label="Costos" data-frags="4">
+        <div class="frame" id="costos-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">11 / 18</span>
+      <h1 class="claim" data-in="0" style="--i:0">Lo que ganamos con el segundo enlace</h1>
+      <div class="mrow" style="grid-template-columns: 190px 560px 1fr" data-f="1"><b>O(1)</b><strong>Insertar al final</strong><em>ultimo apunta al último nodo</em></div>
+      <div class="mrow" style="grid-template-columns: 190px 560px 1fr" data-f="2"><b>O(1)</b><strong>Eliminar un nodo conocido</strong><em>el nodo ya sabe quién está antes</em></div>
+      <div class="mrow" style="grid-template-columns: 190px 560px 1fr" data-f="3"><b>O(n)</b><strong>Llegar a una posición</strong><em>como máximo n / 2 pasos</em></div>
+      <div class="mrow" style="grid-template-columns: 190px 560px 1fr" data-f="4"><b>O(n)</b><strong>eliminarValor</strong><em>busca desde primero la primera aparición</em></div>
+      <p class="source" data-in="1" style="--i:1">n es la cantidad de elementos. Karumanchi (2017), capítulo 3</p>
+        </div>
+      </section>
+
+      <section id="depurar-invertir" class="clip slide" data-start="68.5" data-duration="23.5" data-track-index="0" data-label="Depurando invertir" data-frags="20">
+        <div class="frame" id="depurar-invertir-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">12 / 18</span>
+      <h1 class="claim" data-in="0" style="--i:0">Invertir es intercambiar anterior y siguiente en cada nodo, y luego los extremos</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="20" src="figuras/depurar-invertir/depurar-invertir.html?embed" title="A la izquierda, el código del método invertir con la línea que se ejecuta resaltada. A la derecha, las variables x, sig, primero, ultimo y viejoPrimero, tres nodos A, B y C cuyos enlaces siguiente y anterior se intercambian uno por uno, y al final primero y ultimo se intercambian."></iframe>
+        </div>
+      </section>
+
+      <section id="depurar-iterador-inverso" class="clip slide" data-start="92" data-duration="19.5" data-track-index="0" data-label="El iterador inverso" data-frags="16">
+        <div class="frame" id="depurar-iterador-inverso-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">13 / 18</span>
+      <h1 class="claim" data-in="0" style="--i:0">El iterador inverso empieza en ultimo y retrocede por anterior</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="16" src="figuras/depurar-iterador-inverso/depurar-iterador-inverso.html?embed" title="A la izquierda, el código del while con hasNext y next, y el método next de IteradorInverso, con la línea que se ejecuta resaltada. A la derecha, las variables actual, dato y c, los nodos A, B y C con un marcador actual que retrocede de C hasta null, y la salida C, B, A."></iframe>
+        </div>
+      </section>
+
+      <section id="casos-borde" class="clip slide" data-start="111.5" data-duration="3.5" data-track-index="0" data-label="Casos borde" data-frags="0">
+        <div class="frame" id="casos-borde-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">14 / 18</span>
+      <h1 class="claim" data-in="0" style="--i:0">Los casos borde son donde se tocan los extremos y los null</h1>
+      <ol class="steps">
+        <li data-in="1" style="--i:1"><b>1</b><span>La lista vacía, recorrida en los dos sentidos</span></li>
+        <li data-in="2" style="--i:2"><b>2</b><span>Un solo elemento y su eliminación</span></li>
+        <li data-in="3" style="--i:3"><b>3</b><span>Eliminar el primero, el último y uno del medio</span></li>
+        <li data-in="4" style="--i:4"><b>4</b><span>Un valor repetido y un valor ausente</span></li>
+        <li data-in="5" style="--i:5"><b>5</b><span>Invertir dos elementos, tres, y dos veces</span></li>
+      </ol>
+        </div>
+      </section>
+
+      <section id="suite" class="clip slide" data-start="115" data-duration="6.5" data-track-index="0" data-label="Una suite, dos implementaciones" data-frags="3">
+        <div class="frame" id="suite-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">15 / 18</span>
+      <h1 class="claim" data-in="0" style="--i:0">Una suite escrita solo contra la interfaz señala la lista defectuosa</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/suite-defectuosa/suite-defectuosa.html?embed" title="Trece pruebas en filas. ListaDobleEnlazada pasa las trece. ListaDobleDefectuosa pasa seis y falla siete. Dos mensajes de error: un solo elemento deja el último nodo eliminado y invertir tres elementos devuelve solo C."></iframe>
+        </div>
+      </section>
+
+      <section id="resumen" class="clip slide" data-start="121.5" data-duration="3.5" data-track-index="0" data-label="Lo que ya puedes hacer" data-frags="0">
+        <div class="frame" id="resumen-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">16 / 18</span>
+      <h1 class="claim" data-in="0" style="--i:0">Lo que ya puedes hacer</h1>
+      <ol class="steps">
+        <li data-in="1" style="--i:1"><b>1</b><span>Explicar para qué sirve el enlace anterior</span></li>
+        <li data-in="2" style="--i:2"><b>2</b><span>Insertar en los cuatro casos sin perder enlaces</span></li>
+        <li data-in="3" style="--i:3"><b>3</b><span>Desenlazar un nodo sin perder primero ni ultimo</span></li>
+        <li data-in="4" style="--i:4"><b>4</b><span>Invertir la lista y recorrerla en los dos sentidos</span></li>
+        <li data-in="5" style="--i:5"><b>5</b><span>Diseñar casos borde que revelen defectos</span></li>
+      </ol>
+        </div>
+      </section>
+
+      <section id="actividades" class="clip slide" data-start="125" data-duration="3.5" data-track-index="0" data-label="Actividades" data-frags="0">
+        <div class="frame" id="actividades-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">17 / 18</span>
+      <h1 class="claim" data-in="0" style="--i:0">Dos actividades cierran la semana</h1>
+      <div class="mrow" style="grid-template-columns: 290px 1fr" data-in="1" style="--i:1"><strong>PE-2.2 · 2,25 puntos</strong><span>Una ListaDobleEnlazada en Java que cumple la interfaz, con iterador directo e inverso y una demostración. Entrega: miércoles 9 de diciembre, 16:00</span></div>
+      <div class="mrow" style="grid-template-columns: 290px 1fr" data-in="2" style="--i:2"><strong>TA-2.2 · 2,25 puntos</strong><span>Una suite JUnit de casos borde que se ejecuta sobre tu lista y sobre la defectuosa, con el análisis de lo que descubrió cada prueba. Entrega: domingo 13 de diciembre, 23:59</span></div>
+        </div>
+      </section>
+
+      <section id="cierre" class="clip slide dark" data-start="128.5" data-duration="3.5" data-track-index="0" data-label="Cierre" data-frags="0">
+        <div class="frame" id="cierre-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">18 / 18</span>
+      <h1 class="claim xl" data-in="0" style="--i:0">Cada nodo sabe quién va antes, por eso el botón anterior cuesta un paso</h1>
+      <p class="lead" data-in="1" style="--i:1">A cambio, cada inserción o eliminación debe cuidar los enlaces y los dos extremos.</p>
+      <p class="byline" data-in="2" style="--i:2">Fuentes: Karumanchi (2017) · Joyanes (2008) · Documentación de Java</p>
+        </div>
+      </section>
+    </div>
+    <script>
+      // Con el motor de HyperFrames (check, Studio) el registro ya existe.
+      // Al presentar, el reproductor mueve esta línea de tiempo directamente.
+      const engineHosted = Object.prototype.hasOwnProperty.call(window, "__timelines");
+      window.__timelines = window.__timelines || {};
+      if (!engineHosted) document.documentElement.classList.add("live");
+
+      const ENTER = 2;
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 132 }, 0);
+
+      const figSyncs = [];
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      slides.forEach((slide, index) => {
+        const start = Number(slide.dataset.start);
+        const end = start + Number(slide.dataset.duration);
+        const frame = slide.querySelector(".frame");
+        tl.set(frame, { opacity: 1 }, start);
+        if (index < slides.length - 1) tl.set(frame, { opacity: 0 }, end);
+
+        slide.querySelectorAll("[data-in]").forEach((el) => {
+          const i = Number(el.dataset.in);
+          tl.fromTo(el, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, start + 0.12 + i * 0.07);
+        });
+        slide.querySelectorAll("[data-f]").forEach((el) => {
+          const hold = start + ENTER + Number(el.dataset.f);
+          tl.fromTo(el, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, hold - 0.6);
+        });
+        slide.querySelectorAll("iframe[data-fig]").forEach((el) => {
+          // La figura corre en su propio documento: en vivo anima sola hacia el estado pedido;
+          // con el motor (check, Studio) sigue la línea de tiempo cuadro a cuadro.
+          // El estado se calcula desde el tiempo de la línea de tiempo, así responde igual
+          // al avanzar, al retroceder y al saltar entre diapositivas.
+          const steps = Number(el.dataset.fig);
+          let sent = -1;
+          const wanted = () => {
+            const t = tl.time();
+            let u = 0;
+            for (let step = 1; step <= steps; step++) u += Math.min(1, Math.max(0, (t - (start + ENTER + step - 0.6)) / 0.6));
+            return engineHosted ? u / steps : Math.round(u) / steps;
+          };
+          const send = (force) => {
+            const value = wanted();
+            if (!el.contentWindow || (!force && value === sent)) return;
+            sent = value;
+            el.contentWindow.postMessage({ type: "fig", mode: engineHosted ? "set" : "go", value }, "*");
+          };
+          figSyncs.push(send);
+          el.addEventListener("load", () => send(true));
+        });
+        slide.querySelectorAll("[data-hl]").forEach((el) => {
+          const hold = start + ENTER + Number(el.dataset.hl);
+          tl.to(el, { backgroundColor: "#fbe3a6", color: "#5c3d00", duration: 0.4 }, hold - 0.5);
+        });
+      });
+
+      tl.eventCallback("onUpdate", () => figSyncs.forEach((sync) => sync()));
+      // En vivo el reproductor puede mover la línea de tiempo sin emitir eventos: se revisa en cada tic de GSAP.
+      if (!engineHosted) gsap.ticker.add(() => figSyncs.forEach((sync) => sync()));
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

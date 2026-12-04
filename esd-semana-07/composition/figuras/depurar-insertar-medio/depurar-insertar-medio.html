@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Insertar en el medio de la lista doble, paso a paso</title>
+<style>
+:root{--wine:#910048;--wine-deep:#6d0036;--gold:#e8a920;--teal:#0c6b62;--amber:#7a5200;--ink:#1f1a1d;--muted:#5a5257;--tint:#f6f1f3;--red:#b3261e}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:transparent;font-family:system-ui,"Segoe UI",sans-serif;color:var(--ink);overflow:hidden}
+#st{position:absolute;left:0;top:0;width:1560px;height:720px;transform-origin:0 0}
+.b{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:16px;padding:6px 14px;font-weight:700;font-size:32px;line-height:1.15;background:var(--tint);color:var(--ink)}
+.b small{display:block;font-size:24px;font-weight:600;margin-top:4px}
+.t{position:absolute;font-size:34px;font-weight:700;line-height:1.2}
+.pill{position:absolute;display:flex;align-items:center;justify-content:center;height:52px;padding:0 20px;border-radius:26px;color:#fff;font:800 24px/1 ui-monospace,Consolas,monospace;white-space:nowrap;opacity:0;z-index:5}
+.ln{position:absolute;background:#cfc6ca}
+
+</style></head><body>
+<div id="st">
+<div style="position:absolute;left:20px;top:10px;width:870px;height:626px;background:#f6f1f3;border-radius:18px"></div>
+<div id="bar" style="position:absolute;left:30px;top:24px;width:850px;height:46px;background:#fbe3a6;border-radius:10px"></div>
+<div style="position:absolute;left:44px;top:24px;height:46px;line-height:46px;font:600 22px/46px ui-monospace,Consolas,monospace;white-space:pre;color:#1f1a1d"><span style="color:#910048;font-weight:800">public</span> <span style="color:#910048;font-weight:800">void</span> insertar(<span style="color:#910048;font-weight:800">int</span> posicion, <span style="color:#910048;font-weight:800">T</span> elemento) {</div>
+<div style="position:absolute;left:44px;top:70px;height:46px;line-height:46px;font:600 22px/46px ui-monospace,Consolas,monospace;white-space:pre;color:#1f1a1d">    <span style="color:#910048;font-weight:800">NodoDoble</span>&lt;<span style="color:#910048;font-weight:800">T</span>&gt; nuevo = <span style="color:#910048;font-weight:800">new</span> <span style="color:#910048;font-weight:800">NodoDoble</span>&lt;&gt;(elemento);</div>
+<div style="position:absolute;left:44px;top:116px;height:46px;line-height:46px;font:600 22px/46px ui-monospace,Consolas,monospace;white-space:pre;color:#1f1a1d">    <span style="color:#5a5257;font-style:italic">// (lista vacía, inicio y final: casos ya vistos)</span></div>
+<div style="position:absolute;left:44px;top:162px;height:46px;line-height:46px;font:600 22px/46px ui-monospace,Consolas,monospace;white-space:pre;color:#1f1a1d">    } <span style="color:#910048;font-weight:800">else</span> {                            <span style="color:#5a5257;font-style:italic">// en el medio</span></div>
+<div style="position:absolute;left:44px;top:208px;height:46px;line-height:46px;font:600 22px/46px ui-monospace,Consolas,monospace;white-space:pre;color:#1f1a1d">        <span style="color:#910048;font-weight:800">NodoDoble</span>&lt;<span style="color:#910048;font-weight:800">T</span>&gt; despues = nodoEn(posicion);</div>
+<div style="position:absolute;left:44px;top:254px;height:46px;line-height:46px;font:600 22px/46px ui-monospace,Consolas,monospace;white-space:pre;color:#1f1a1d">        <span style="color:#910048;font-weight:800">NodoDoble</span>&lt;<span style="color:#910048;font-weight:800">T</span>&gt; antes = despues.anterior;</div>
+<div style="position:absolute;left:44px;top:300px;height:46px;line-height:46px;font:600 22px/46px ui-monospace,Consolas,monospace;white-space:pre;color:#1f1a1d">        nuevo.anterior = antes;</div>
+<div style="position:absolute;left:44px;top:346px;height:46px;line-height:46px;font:600 22px/46px ui-monospace,Consolas,monospace;white-space:pre;color:#1f1a1d">        nuevo.siguiente = despues;</div>
+<div style="position:absolute;left:44px;top:392px;height:46px;line-height:46px;font:600 22px/46px ui-monospace,Consolas,monospace;white-space:pre;color:#1f1a1d">        antes.siguiente = nuevo;</div>
+<div style="position:absolute;left:44px;top:438px;height:46px;line-height:46px;font:600 22px/46px ui-monospace,Consolas,monospace;white-space:pre;color:#1f1a1d">        despues.anterior = nuevo;</div>
+<div style="position:absolute;left:44px;top:484px;height:46px;line-height:46px;font:600 22px/46px ui-monospace,Consolas,monospace;white-space:pre;color:#1f1a1d">    }</div>
+<div style="position:absolute;left:44px;top:530px;height:46px;line-height:46px;font:600 22px/46px ui-monospace,Consolas,monospace;white-space:pre;color:#1f1a1d">    n++;</div>
+<div style="position:absolute;left:44px;top:576px;height:46px;line-height:46px;font:600 22px/46px ui-monospace,Consolas,monospace;white-space:pre;color:#1f1a1d">}</div>
+<div style="position:absolute;left:930px;top:10px;width:610px;height:320px;background:#f6f1f3;border-radius:18px"></div>
+<div id="vr0" style="position:absolute;left:944px;top:26px;width:582px;height:52px;border-radius:10px;opacity:0"></div>
+<div id="vn0" style="position:absolute;left:960px;top:26px;height:52px;font:700 28px/52px ui-monospace,Consolas,monospace;color:#5a5257;opacity:0;white-space:pre">posicion</div>
+<div id="vv0" style="position:absolute;left:1180px;top:26px;width:330px;height:52px;font:800 28px/52px ui-monospace,Consolas,monospace;color:#1f1a1d;opacity:0;white-space:pre;overflow:hidden"></div>
+<div id="vr1" style="position:absolute;left:944px;top:84px;width:582px;height:52px;border-radius:10px;opacity:0"></div>
+<div id="vn1" style="position:absolute;left:960px;top:84px;height:52px;font:700 28px/52px ui-monospace,Consolas,monospace;color:#5a5257;opacity:0;white-space:pre">nuevo</div>
+<div id="vv1" style="position:absolute;left:1180px;top:84px;width:330px;height:52px;font:800 28px/52px ui-monospace,Consolas,monospace;color:#1f1a1d;opacity:0;white-space:pre;overflow:hidden"></div>
+<div id="vr2" style="position:absolute;left:944px;top:142px;width:582px;height:52px;border-radius:10px;opacity:0"></div>
+<div id="vn2" style="position:absolute;left:960px;top:142px;height:52px;font:700 28px/52px ui-monospace,Consolas,monospace;color:#5a5257;opacity:0;white-space:pre">despues</div>
+<div id="vv2" style="position:absolute;left:1180px;top:142px;width:330px;height:52px;font:800 28px/52px ui-monospace,Consolas,monospace;color:#1f1a1d;opacity:0;white-space:pre;overflow:hidden"></div>
+<div id="vr3" style="position:absolute;left:944px;top:200px;width:582px;height:52px;border-radius:10px;opacity:0"></div>
+<div id="vn3" style="position:absolute;left:960px;top:200px;height:52px;font:700 28px/52px ui-monospace,Consolas,monospace;color:#5a5257;opacity:0;white-space:pre">antes</div>
+<div id="vv3" style="position:absolute;left:1180px;top:200px;width:330px;height:52px;font:800 28px/52px ui-monospace,Consolas,monospace;color:#1f1a1d;opacity:0;white-space:pre;overflow:hidden"></div>
+<div id="vr4" style="position:absolute;left:944px;top:258px;width:582px;height:52px;border-radius:10px;opacity:0"></div>
+<div id="vn4" style="position:absolute;left:960px;top:258px;height:52px;font:700 28px/52px ui-monospace,Consolas,monospace;color:#5a5257;opacity:0;white-space:pre">n</div>
+<div id="vv4" style="position:absolute;left:1180px;top:258px;width:330px;height:52px;font:800 28px/52px ui-monospace,Consolas,monospace;color:#1f1a1d;opacity:0;white-space:pre;overflow:hidden"></div>
+<svg style="position:absolute;left:0;top:0;width:1560px;height:720px;pointer-events:none" viewBox="0 0 1560 720" xmlns="http://www.w3.org/2000/svg"><defs><marker id="pw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6d0036"/></marker><marker id="pk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0c6b62"/></marker><marker id="pg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8c8288"/></marker></defs><line id="a_ab" x1="1043" y1="410" x2="1081" y2="410" stroke="#6d0036" stroke-width="4" marker-end="url(#pw)" opacity="1"/><line id="a_ba" x1="1082" y1="440" x2="1042" y2="440" stroke="#0c6b62" stroke-width="4" marker-end="url(#pk)" opacity="1"/><line id="a_cd" x1="1353" y1="410" x2="1391" y2="410" stroke="#6d0036" stroke-width="4" marker-end="url(#pw)" opacity="1"/><line id="a_dc" x1="1392" y1="440" x2="1352" y2="440" stroke="#0c6b62" stroke-width="4" marker-end="url(#pk)" opacity="1"/><line id="o_bc" x1="1198" y1="410" x2="1236" y2="410" stroke="#6d0036" stroke-width="4" marker-end="url(#pw)" opacity="1"/><line id="o_cb" x1="1237" y1="440" x2="1197" y2="440" stroke="#0c6b62" stroke-width="4" marker-end="url(#pk)" opacity="1"/><line id="n_bx" x1="1155" y1="467" x2="1178" y2="538" stroke="#6d0036" stroke-width="4" marker-end="url(#pw)" opacity="0"/><line id="n_xb" x1="1198" y1="538" x2="1180" y2="467" stroke="#0c6b62" stroke-width="4" marker-end="url(#pk)" opacity="0"/><line id="n_cx" x1="1280" y1="467" x2="1256" y2="538" stroke="#0c6b62" stroke-width="4" marker-end="url(#pk)" opacity="0"/><line id="n_xc" x1="1242" y1="538" x2="1265" y2="467" stroke="#6d0036" stroke-width="4" marker-end="url(#pw)" opacity="0"/></svg>
+<div id="nd0" style="position:absolute;left:930px;top:385px;width:110px;height:80px;border-radius:12px;background:#f6f1f3;display:flex;align-items:center;justify-content:center;font:800 44px/1 system-ui,sans-serif;color:#1f1a1d;">A</div>
+<div id="nd1" style="position:absolute;left:1085px;top:385px;width:110px;height:80px;border-radius:12px;background:#f6f1f3;display:flex;align-items:center;justify-content:center;font:800 44px/1 system-ui,sans-serif;color:#1f1a1d;">B</div>
+<div id="nd2" style="position:absolute;left:1240px;top:385px;width:110px;height:80px;border-radius:12px;background:#f6f1f3;display:flex;align-items:center;justify-content:center;font:800 44px/1 system-ui,sans-serif;color:#1f1a1d;">C</div>
+<div id="nd3" style="position:absolute;left:1395px;top:385px;width:110px;height:80px;border-radius:12px;background:#f6f1f3;display:flex;align-items:center;justify-content:center;font:800 44px/1 system-ui,sans-serif;color:#1f1a1d;">D</div>
+<div id="ndx" style="position:absolute;left:1162px;top:540px;width:110px;height:70px;border-radius:12px;background:#fbe3a6;display:flex;align-items:center;justify-content:center;font:800 44px/1 system-ui,sans-serif;color:#1f1a1d;opacity:0">X</div>
+<div id="mk_d" style="position:absolute;left:1220px;top:341px;width:150px;text-align:center;font:800 26px/1.1 ui-monospace,Consolas,monospace;color:#910048;opacity:0">despues ▼</div>
+<div id="mk_a" style="position:absolute;left:1065px;top:341px;width:150px;text-align:center;font:800 26px/1.1 ui-monospace,Consolas,monospace;color:#0c6b62;opacity:0">antes ▼</div>
+<div id="say" style="position:absolute;left:20px;top:640px;width:1520px;font:700 30px/1.25 system-ui,'Segoe UI',sans-serif;color:#6d0036;opacity:0"></div>
+</div>
+<script>
+const N = 8;
+const st = document.getElementById("st");
+function fit() { const k = Math.min(innerWidth / 1560, innerHeight / 720); st.style.transform = "scale(" + k + ")"; }
+fit(); addEventListener("resize", fit);
+const $ = (s) => document.querySelector(s);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const ease = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+const win = (s, a, b) => ease((s - a) / (b - a));
+const hex = (h) => h[0] === "r" ? h.match(/[0-9.]+/g).slice(0, 3).map(Number) : [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const mix = (a, b, t) => { const x = hex(a), y = hex(b); return "rgb(" + x.map((v, i) => Math.round(v + (y[i] - v) * t)).join(",") + ")"; };
+function lit(el, base, color, t, fg0, fg1) { el.style.background = mix(base, color, t); el.style.color = mix(fg0 || "#1f1a1d", fg1 || "#ffffff", t); }
+function put(el, x, y, a) { el.style.transform = "translate(" + x + "px," + y + "px)"; el.style.opacity = String(a); }
+function route(k, pts) { for (let i = 0; i < pts.length - 1; i++) { if (k <= pts[i + 1][0]) { const t = ease((k - pts[i][0]) / (pts[i + 1][0] - pts[i][0])); return [pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t, pts[i][2] + (pts[i + 1][2] - pts[i][2]) * t]; } } const l = pts[pts.length - 1]; return [l[1], l[2]]; }
+
+const clamp2 = (v, a, b) => Math.min(b, Math.max(a, v));
+const op = (id, v) => { const e = document.getElementById(id); if (e) e.setAttribute("opacity", String(clamp2(v, 0, 1))); };
+const show = (id, v) => { const e = document.getElementById(id); if (e) e.style.opacity = String(clamp2(v, 0, 1)); };
+const interp = (arr, s) => { const t = clamp2(s, 0, arr.length - 1); const i = Math.min(arr.length - 2, Math.floor(t)); const f = ease(t - i); return arr[i] + (arr[i + 1] - arr[i]) * f; };
+const STEPS = [{"l": 0, "v": {"posicion": "2", "n": "4"}, "say": "Se llama insertar(2, \"X\") sobre la lista A, B, C, D: posicion vale 2 y n vale 4. No es el inicio ni el final: es el caso del medio", "xv": 0, "da": 0, "an": 0, "xb": 0, "xc": 0, "bx": 0, "cx": 0, "obc": 1, "ocb": 1}, {"l": 1, "v": {"posicion": "2", "n": "4", "nuevo": "X"}, "say": "Se crea el nodo X. Todavía no está enlazado: sus dos referencias son null", "xv": 1, "da": 0, "an": 0, "xb": 0, "xc": 0, "bx": 0, "cx": 0, "obc": 1, "ocb": 1}, {"l": 4, "v": {"posicion": "2", "n": "4", "nuevo": "X", "despues": "C"}, "say": "nodoEn(2): como 2 no es menor que n / 2, parte desde ultimo y retrocede por anterior: D y luego C. despues es C, el nodo que hoy ocupa la posición 2", "xv": 1, "da": 1, "an": 0, "xb": 0, "xc": 0, "bx": 0, "cx": 0, "obc": 1, "ocb": 1}, {"l": 5, "v": {"posicion": "2", "n": "4", "nuevo": "X", "despues": "C", "antes": "B"}, "say": "antes = despues.anterior: es B. X va a quedar entre B y C", "xv": 1, "da": 1, "an": 1, "xb": 0, "xc": 0, "bx": 0, "cx": 0, "obc": 1, "ocb": 1}, {"l": 6, "v": {"posicion": "2", "n": "4", "nuevo": "X", "despues": "C", "antes": "B"}, "say": "nuevo.anterior = antes: X apunta hacia atrás a B", "xv": 1, "da": 1, "an": 1, "xb": 1, "xc": 0, "bx": 0, "cx": 0, "obc": 1, "ocb": 1}, {"l": 7, "v": {"posicion": "2", "n": "4", "nuevo": "X", "despues": "C", "antes": "B"}, "say": "nuevo.siguiente = despues: X apunta hacia adelante a C", "xv": 1, "da": 1, "an": 1, "xb": 1, "xc": 1, "bx": 0, "cx": 0, "obc": 1, "ocb": 1}, {"l": 8, "v": {"posicion": "2", "n": "4", "nuevo": "X", "despues": "C", "antes": "B"}, "say": "antes.siguiente = nuevo: B apunta hacia adelante a X, y ya no a C", "xv": 1, "da": 1, "an": 1, "xb": 1, "xc": 1, "bx": 1, "cx": 0, "obc": 0, "ocb": 1}, {"l": 9, "v": {"posicion": "2", "n": "4", "nuevo": "X", "despues": "C", "antes": "B"}, "say": "despues.anterior = nuevo: C apunta hacia atrás a X. Cambiaron cuatro referencias y no se movió ningún elemento", "xv": 1, "da": 1, "an": 1, "xb": 1, "xc": 1, "bx": 1, "cx": 1, "obc": 0, "ocb": 0}, {"l": 11, "v": {"posicion": "2", "n": "5", "nuevo": "X", "despues": "C", "antes": "B"}, "say": "n++: ahora hay 5 elementos. La lista es A, B, X, C, D y se recorre igual hacia adelante que hacia atrás", "xv": 1, "da": 1, "an": 1, "xb": 1, "xc": 1, "bx": 1, "cx": 1, "obc": 0, "ocb": 0}];
+const VARS = ["posicion", "nuevo", "despues", "antes", "n"];
+const LH = 46, TOP = 24;
+
+let u = 0, target = 0, frame = 0, timer = 0, last = 0;
+function draw() { 
+const s = u * N;
+const kk = Math.min(N, Math.max(0, Math.round(s)));
+const f = clamp2(s - (kk - 0.5), 0, 1);
+const k0 = Math.min(N - 1, Math.floor(s));
+const lin = STEPS[k0].l + (STEPS[k0 + 1].l - STEPS[k0].l) * win(s, k0 + 0.55, k0 + 1);
+$("#bar").style.transform = "translateY(" + (lin * LH) + "px)";
+const cur = STEPS[kk].v, prev = kk > 0 ? STEPS[kk - 1].v : {};
+const flashT = 1 - win(f, 0.35, 1);
+VARS.forEach((nm, i) => {
+  const val = cur[nm], has = val !== undefined && val !== null;
+  const ch = has && kk > 0 && prev[nm] !== val;
+  $("#vn" + i).style.opacity = has ? "1" : "0";
+  const ev = $("#vv" + i); ev.style.opacity = has ? "1" : "0";
+  if (has && ev.dataset.t !== val) { ev.textContent = val; ev.dataset.t = val; }
+  const rw = $("#vr" + i); rw.style.opacity = has ? "1" : "0";
+  rw.style.background = mix("#f6f1f3", "#fbe3a6", ch ? flashT : 0);
+  ev.style.color = ch ? mix("#1f1a1d", "#910048", flashT) : "#1f1a1d";
+});
+const sy = $("#say"); const tx = STEPS[kk].say;
+if (sy.dataset.t !== tx) { sy.textContent = tx; sy.dataset.t = tx; }
+sy.style.opacity = String(win(f, 0, 0.3) * (1 - win(f, 0.85, 1)));
+
+show("ndx", interp(STEPS.map((p) => p.xv), s));
+show("mk_d", interp(STEPS.map((p) => p.da), s)); show("mk_a", interp(STEPS.map((p) => p.an), s));
+op("n_xb", interp(STEPS.map((p) => p.xb), s)); op("n_xc", interp(STEPS.map((p) => p.xc), s));
+op("n_bx", interp(STEPS.map((p) => p.bx), s)); op("n_cx", interp(STEPS.map((p) => p.cx), s));
+op("o_bc", interp(STEPS.map((p) => p.obc), s)); op("o_cb", interp(STEPS.map((p) => p.ocb), s));
+ }
+function loop() {
+  clearTimeout(timer); cancelAnimationFrame(frame);
+  const now = performance.now();
+  const dt = last ? Math.min((now - last) / 1000, 1) : 1 / 60; last = now;
+  const speed = 1 / (N * 1.6);
+  u = target > u ? Math.min(target, u + dt * speed) : Math.max(target, u - dt * speed * 2);
+  draw();
+  if (u !== target) { frame = requestAnimationFrame(loop); timer = setTimeout(loop, 80); } else { frame = 0; timer = 0; last = 0; }
+}
+const run = () => { if (!frame && !timer) { last = 0; loop(); } };
+const go = (v) => { target = clamp(v, 0, 1); run(); };
+window.__fig = { set(v) { u = target = clamp(v, 0, 1); draw(); }, go, get u() { return u; } };
+addEventListener("message", (e) => { const m = e.data; if (!m || m.type !== "fig") return; if (m.mode === "set") window.__fig.set(Number(m.value)); else go(Number(m.value)); });
+if (window.parent !== window) {
+  const KEYMAP = { ArrowRight: "ArrowRight", PageDown: "ArrowRight", " ": "ArrowRight", Enter: "ArrowRight", ArrowLeft: "ArrowLeft", PageUp: "ArrowLeft", Backspace: "ArrowLeft" };
+  addEventListener("keydown", (e) => { const k = KEYMAP[e.key]; if (!k) return; e.preventDefault(); e.stopImmediatePropagation(); parent.postMessage({ type: "deck-key", key: k }, "*"); }, true);
+} else {
+  addEventListener("click", () => go(target >= 1 ? 0 : Math.min(1, Math.round(target * N + 1) / N)));
+}
+draw();
+</script></body></html>
