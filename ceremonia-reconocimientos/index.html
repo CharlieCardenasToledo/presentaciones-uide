@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ceremonia de entrega de reconocimientos · Escuela de Ciencias de la Computación</title>
+    <script>
+      // El modo público se distingue en la pestaña del navegador.
+      if (new URLSearchParams(location.search).get("mode") === "audience") {
+        document.title = "Ceremonia de entrega de reconocimientos · Escuela de Ciencias de la Computación" + " (pantalla del público)";
+      }
+    </script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { height: 100%; background: #0a0a0a; overflow: hidden; }
+      hyperframes-slideshow { display: block; position: relative; width: 100vw; height: 100vh; }
+      hyperframes-player { position: absolute; inset: 0; }
+    </style>
+    <script src="../vendor/hyperframes-player.global.js"></script>
+    <script src="../vendor/hyperframes-slideshow.global.js"></script>
+  </head>
+  <body>
+    <hyperframes-slideshow tabindex="0" notes-storage-key="ceremonia-reconocimientos">
+      <hyperframes-player interactive src="composition/index.html"></hyperframes-player>
+      <script type="application/hyperframes-slideshow+json">
+{
+  "slides": [
+    {
+      "sceneId": "portada",
+      "startTime": 0,
+      "endTime": 4.4,
+      "notes": "Lámina en pantalla mientras los invitados se ubican. Avanzar al iniciar la ceremonia."
+    },
+    {
+      "sceneId": "sep-promedios",
+      "startTime": 4.4,
+      "endTime": 8.8,
+      "notes": "Entrega de certificados a los estudiantes con los mejores promedios del período Mayo - Agosto 2026, en las carreras de Ingeniería en Sistemas de Información e Ingeniería en Tecnologías de la Información. Se entrega además un presente al mejor promedio de quienes cursan la carrera desde primer semestre."
+    },
+    {
+      "sceneId": "promedio-1",
+      "startTime": 8.8,
+      "endTime": 13.2,
+      "notes": "Llamar a: ROWLAND SANTIAGO GONZALEZ GUZMAN, ciclo 1. Mejores promedios, 1 de 11."
+    },
+    {
+      "sceneId": "promedio-2",
+      "startTime": 13.2,
+      "endTime": 17.6,
+      "notes": "Llamar a: ARIANNA JAELYN ROMERO CUENCA, ciclo 1. Mejores promedios, 2 de 11."
+    },
+    {
+      "sceneId": "promedio-3",
+      "startTime": 17.6,
+      "endTime": 22,
+      "notes": "Llamar a: LADY GUISELLA MAZA FLORES, ciclo 1. Mejores promedios, 3 de 11."
+    },
+    {
+      "sceneId": "promedio-4",
+      "startTime": 22,
+      "endTime": 26.4,
+      "notes": "Llamar a: PAULA ALEJANDRA ROJAS GRANDA, ciclo 4. Mejores promedios, 4 de 11."
+    },
+    {
+      "sceneId": "promedio-5",
+      "startTime": 26.4,
+      "endTime": 30.8,
+      "notes": "Llamar a: STEPHANO DILAN GALVEZ PEREZ, ciclo 4. Mejores promedios, 5 de 11."
+    },
+    {
+      "sceneId": "promedio-6",
+      "startTime": 30.8,
+      "endTime": 35.2,
+      "notes": "Llamar a: JHANDRY ALEXIS JARAMILLO PEÑAFIEL, ciclo 5. Mejores promedios, 6 de 11."
+    },
+    {
+      "sceneId": "promedio-7",
+      "startTime": 35.2,
+      "endTime": 39.6,
+      "notes": "Llamar a: FERNANDO JOSE CASTILLO ARROBO, ciclo 5. Mejores promedios, 7 de 11."
+    },
+    {
+      "sceneId": "promedio-8",
+      "startTime": 39.6,
+      "endTime": 44,
+      "notes": "Llamar a: GABRIEL ALEJANDRO SARANGO ZUMBA, ciclo 5. Mejores promedios, 8 de 11."
+    },
+    {
+      "sceneId": "promedio-9",
+      "startTime": 44,
+      "endTime": 48.4,
+      "notes": "Llamar a: TAIS GUADALUPE CARREÑO PEÑAHERRETA, ciclo 6. Mejores promedios, 9 de 11."
+    },
+    {
+      "sceneId": "promedio-10",
+      "startTime": 48.4,
+      "endTime": 52.8,
+      "notes": "Llamar a: MATEO SEBASTIAN MERCHAN CORONEL, ciclo 6. Mejores promedios, 10 de 11."
+    },
+    {
+      "sceneId": "promedio-11",
+      "startTime": 52.8,
+      "endTime": 57.2,
+      "notes": "Llamar a: DESIREE SIOMARA CORONEL GONZALEZ, ciclo 8. Mejores promedios, 11 de 11."
+    },
+    {
+      "sceneId": "sep-junior",
+      "startTime": 57.2,
+      "endTime": 61.6,
+      "notes": "Entrega de certificados a los 29 estudiantes que aprobaron el programa de formación complementaria Programador Junior. Firman el PhD. Marcelo Moya, Decano de la Facultad de Ingenierías Digitales y Tecnologías Emergentes, y la Mgs. Lorena Conde, Directora de la Carrera de Ingeniería en Sistemas de Información."
+    },
+    {
+      "sceneId": "junior-g1",
+      "startTime": 61.6,
+      "endTime": 66,
+      "notes": "Llamar a: RICARDO DAVID ALVARADO GAONA; ANDERSON MICHAEL CALVA VIVANCO; AIDAN ALEXANDER CARPIO YAGUACHI; TAIS GUADALUPE CARREÑO PEÑAHERRETA. Programador Junior, grupo 1 de 8."
+    },
+    {
+      "sceneId": "junior-g2",
+      "startTime": 66,
+      "endTime": 70.4,
+      "notes": "Llamar a: MATEO DAVID CASTILLO MACHERO; JUAN ESTEBAN FUENTES PLACENCIA; LANDER SANTIAGO GONZALEZ GUAMAN; CAMILA DOMENICA LOARTE AGUILAR. Programador Junior, grupo 2 de 8."
+    },
+    {
+      "sceneId": "junior-g3",
+      "startTime": 70.4,
+      "endTime": 74.8,
+      "notes": "Llamar a: MATEO SEBASTIAN MERCHAN CORONEL; VICTOR MANUEL MONTAÑO LUDEÑA; VIRGINIA ISABEL MORA GUANÍN; ERICK DANIEL MORALES SARANGO. Programador Junior, grupo 3 de 8."
+    },
+    {
+      "sceneId": "junior-g4",
+      "startTime": 74.8,
+      "endTime": 79.2,
+      "notes": "Llamar a: LUIS EDUARDO RAMIREZ ROMERO; CHRISTIAN ALEXANDER SALINAS RAMON; ANTHONY IVAN SANCHEZ GRANDA; MARLON SAVIER TORRES SOTO. Programador Junior, grupo 4 de 8."
+    },
+    {
+      "sceneId": "junior-g5",
+      "startTime": 79.2,
+      "endTime": 83.6,
+      "notes": "Llamar a: EVELYN PATRICIA VALVERDE ERAZO; ALDDRIN DAMIAN VENEGAS CORDERO; JHANDRY DAVID BECERRA LIMA; FERNANDO JOSE CASTILLO ARROBO. Programador Junior, grupo 5 de 8."
+    },
+    {
+      "sceneId": "junior-g6",
+      "startTime": 83.6,
+      "endTime": 88,
+      "notes": "Llamar a: JHANDRY ALEXIS JARAMILLO PEÑAFIEL; OSYUAL YOEL MACAS MONTOYA; MALENA JOVANNA ORBEA URGILES; ANGEL RONALDINHO PALADINES GODOY. Programador Junior, grupo 6 de 8."
+    },
+    {
+      "sceneId": "junior-g7",
+      "startTime": 88,
+      "endTime": 92.4,
+      "notes": "Llamar a: EDUARDO GABRIEL PARDO DÁVILA; LUIS EDUARDO POMA MEDINA; JOSE ANDRES QUIZHPE LEON; JAMES LUIS ROMERO BRAVO. Programador Junior, grupo 7 de 8."
+    },
+    {
+      "sceneId": "junior-g8",
+      "startTime": 92.4,
+      "endTime": 96.8,
+      "notes": "Llamar a: GABRIEL ALEJANDRO SARANGO ZUMBA. Programador Junior, grupo 8 de 8."
+    },
+    {
+      "sceneId": "sep-agiles",
+      "startTime": 96.8,
+      "endTime": 101.2,
+      "notes": "Entrega de certificados a los 19 estudiantes que aprobaron el programa de formación complementaria Metodologías de Desarrollo Ágiles. Firman el PhD. Marcelo Moya, Decano de la Facultad de Ingenierías Digitales y Tecnologías Emergentes, y la Mgs. Lorena Conde, Directora de la Carrera de Ingeniería en Sistemas de Información."
+    },
+    {
+      "sceneId": "agiles-g1",
+      "startTime": 101.2,
+      "endTime": 105.6,
+      "notes": "Llamar a: RICARDO DAVID ALVARADO GAONA; ANDERSON MICHAEL CALVA VIVANCO; AIDAN ALEXANDER CARPIO YAGUACHI; TAIS GUADALUPE CARREÑO PEÑAHERRETA. Metodologías de Desarrollo Ágiles, grupo 1 de 5."
+    },
+    {
+      "sceneId": "agiles-g2",
+      "startTime": 105.6,
+      "endTime": 110,
+      "notes": "Llamar a: MATEO DAVID CASTILLO MACHERO; SEBASTIAN ALEJANDRO CHOCHO SILVA; JUAN ESTEBAN FUENTES PLACENCIA; LANDER SANTIAGO GONZALEZ GUAMAN. Metodologías de Desarrollo Ágiles, grupo 2 de 5."
+    },
+    {
+      "sceneId": "agiles-g3",
+      "startTime": 110,
+      "endTime": 114.4,
+      "notes": "Llamar a: CAMILA DOMENICA LOARTE AGUILAR; MATEO SEBASTIAN MERCHAN CORONEL; VICTOR MANUEL MONTAÑO LUDEÑA; VIRGINIA ISABEL MORA GUANÍN. Metodologías de Desarrollo Ágiles, grupo 3 de 5."
+    },
+    {
+      "sceneId": "agiles-g4",
+      "startTime": 114.4,
+      "endTime": 118.8,
+      "notes": "Llamar a: ERICK DANIEL MORALES SARANGO; LUIS EDUARDO RAMIREZ ROMERO; CHRISTIAN ALEXANDER SALINAS RAMON; ANTHONY IVAN SANCHEZ GRANDA. Metodologías de Desarrollo Ágiles, grupo 4 de 5."
+    },
+    {
+      "sceneId": "agiles-g5",
+      "startTime": 118.8,
+      "endTime": 123.2,
+      "notes": "Llamar a: MARLON SAVIER TORRES SOTO; EVELYN PATRICIA VALVERDE ERAZO; ALDDRIN DAMIAN VENEGAS CORDERO. Metodologías de Desarrollo Ágiles, grupo 5 de 5."
+    },
+    {
+      "sceneId": "sep-semi",
+      "startTime": 123.2,
+      "endTime": 127.6,
+      "notes": "Entrega de certificados a los 9 estudiantes que aprobaron el programa de formación complementaria Programador Semi Senior. Firman el PhD. Marcelo Moya, Decano de la Facultad de Ingenierías Digitales y Tecnologías Emergentes, y la Mgs. Lorena Conde, Directora de la Carrera de Ingeniería en Sistemas de Información."
+    },
+    {
+      "sceneId": "semi-g1",
+      "startTime": 127.6,
+      "endTime": 132,
+      "notes": "Llamar a: FABIAN ISRAEL CAMPOVERDE MUÑOZ; ESTALIN ISMAEL GONZALEZ CASTRO; FREDDY EMANUEL GUAMAN GONZALEZ; MADELEINE YANHELY JIMENEZ GAONA. Programador Semi Senior, grupo 1 de 3."
+    },
+    {
+      "sceneId": "semi-g2",
+      "startTime": 132,
+      "endTime": 136.4,
+      "notes": "Llamar a: MARJORIE LISSETH JIMENEZ JIMENEZ; WILSON RENE MARTINEZ JIMENEZ; CRISTINA LISBETH ORELLANA ESPARZA; IVAN EDUARDO PERALTA CORDOVA. Programador Semi Senior, grupo 2 de 3."
+    },
+    {
+      "sceneId": "semi-g3",
+      "startTime": 136.4,
+      "endTime": 140.8,
+      "notes": "Llamar a: FRANCO RENE QUEZADA ORDOÑEZ. Programador Semi Senior, grupo 3 de 3."
+    },
+    {
+      "sceneId": "sep-senior",
+      "startTime": 140.8,
+      "endTime": 145.2,
+      "notes": "Entrega de certificados a los 15 estudiantes que aprobaron el programa de formación complementaria Programador Senior. Firman el PhD. Marcelo Moya, Decano de la Facultad de Ingenierías Digitales y Tecnologías Emergentes, y la Mgs. Lorena Conde, Directora de la Carrera de Ingeniería en Sistemas de Información."
+    },
+    {
+      "sceneId": "senior-g1",
+      "startTime": 145.2,
+      "endTime": 149.6,
+      "notes": "Llamar a: NICOLE BELEN ABAD MONTESDEOCA; NICOLAS ALEJANDRO CEVALLOS MONTOYA; DESIREE SIOMARA CORONEL GONZALEZ; GABRIEL ALEXANDER DIAZ JIMENEZ. Programador Senior, grupo 1 de 4."
+    },
+    {
+      "sceneId": "senior-g2",
+      "startTime": 149.6,
+      "endTime": 154,
+      "notes": "Llamar a: JUAN PABLO GRANDA ROJAS; DANNY FRANCISCO JARAMILLO GUACHON; JAIR ALEJANDRO MERCHAN CAMBIZACA; ANTHONY BRYAN PEREZ CUENCA. Programador Senior, grupo 2 de 4."
+    },
+    {
+      "sceneId": "senior-g3",
+      "startTime": 154,
+      "endTime": 158.4,
+      "notes": "Llamar a: GABRIEL EDUARDO RIOS FERNANDEZ; RICARDO SEBASTIAN RIOS RIOS; DENNIS LEONARDO RODRIGUEZ JUELA; ANGEL PABLO SARANGO CANGO. Programador Senior, grupo 3 de 4."
+    },
+    {
+      "sceneId": "senior-g4",
+      "startTime": 158.4,
+      "endTime": 162.8,
+      "notes": "Llamar a: DADDY ABEL ACACHO YANGARI; RENATO MARTIN ANDRADE JIMENEZ; BRUNO XAVIER ORTEGA SAITANA. Programador Senior, grupo 4 de 4."
+    },
+    {
+      "sceneId": "felicitacion",
+      "startTime": 162.8,
+      "endTime": 167.2,
+      "notes": "Felicitamos a cada uno por su excelencia académica: 59 estudiantes reconocidos en esta ceremonia. Sus logros reflejan su dedicación y compromiso con su formación. Agradecemos a todos los asistentes por acompañarnos."
+    },
+    {
+      "sceneId": "gracias",
+      "startTime": 167.2,
+      "endTime": 171.6,
+      "notes": "Les deseamos éxitos en sus proyectos futuros y les invitamos a mantener su espíritu de superación. ¡Muchas gracias por su asistencia!"
+    }
+  ],
+  "slideSequences": []
+}
+    </script>
+    </hyperframes-slideshow>
+  </body>
+</html>

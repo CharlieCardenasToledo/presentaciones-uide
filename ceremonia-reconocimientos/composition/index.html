@@ -1,0 +1,1279 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Ceremonia de entrega de reconocimientos · Escuela de Ciencias de la Computación</title>
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      :root {
+        /* Identidad UIDE: vino #910048 y dorado #E8A920 del logotipo. Colores planos. */
+        --wine: #910048; --wine-deep: #6e0037; --gold: #e8a920; --gold-ink: #9a6a0c;
+        --paper: #f3f0eb; --ink: #2b2226; --muted: #5d5257;
+        --serif: "Sitka Text", Sitka, Constantia, Georgia, serif;
+        --din: Bahnschrift, "DIN Alternate", "Arial Narrow", sans-serif;
+      }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--paper); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: var(--serif); color: var(--ink); }
+      .slide { position: absolute; inset: 0; }
+      .frame { position: absolute; inset: 0; opacity: 0; background: var(--paper); }
+
+      .panel { position: absolute; left: 0; top: 0; width: 640px; height: 1080px; }
+      .logo { position: absolute; left: 76px; top: 450px; width: 330px; height: auto; }
+
+      /* Banda superior con el título */
+      .band { position: absolute; left: 300px; right: 0; top: 40px; height: 250px; background: var(--wine); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-left: 300px; padding-right: 80px; text-align: center; }
+      .band-title { font-family: var(--din); font-stretch: 75%; font-size: 100px; font-weight: 700; line-height: 1; }
+      .band-sub { font-size: 44px; line-height: 1.2; }
+
+      /* Banda inferior con la Escuela */
+      .bottom-band { position: absolute; left: 300px; right: 0; bottom: 44px; height: 96px; background: var(--wine); display: flex; align-items: center; justify-content: center; padding-left: 300px; padding-right: 120px; }
+      .bottom-band p { font-size: 46px; color: #fff; }
+      .bottom-band .tab { position: absolute; right: 40px; top: 0; bottom: 0; width: 22px; background: var(--gold); }
+
+      /* Escenario central */
+      .stage { position: absolute; left: 640px; right: 60px; top: 300px; bottom: 150px; }
+      .stage.center { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+      .big-serif { font-family: var(--din); font-stretch: 75%; font-weight: 700; font-size: 104px; line-height: 1.04; color: var(--wine); max-width: 1150px; }
+      .line-gold { width: 420px; height: 4px; background: var(--gold); margin: 34px 0 30px; transform-origin: 50% 50%; }
+      .info { font-size: 44px; line-height: 1.3; color: var(--muted); }
+      .info.small { font-size: 40px; max-width: 1100px; margin-top: 50px; }
+      .info.strong { color: var(--ink); }
+
+      /* Peluche del programa: sentado sobre la banda inferior, a la derecha */
+      .stage.with-mascot { right: 640px; }
+      .stage.with-mascot .big-serif { font-size: 96px; }
+      .mascot { position: absolute; right: 90px; bottom: 140px; height: 590px; width: auto; transform-origin: 50% 100%; }
+      .mascot-agiles { right: 130px; }
+      .video-full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: contain; background: #000; }
+      .din { font-family: var(--din); font-stretch: 75%; }
+      .script { font-family: var(--din); font-stretch: 75%; font-weight: 700; color: var(--ink); }
+      .name-xl { font-size: 116px; line-height: 1.04; max-width: 1150px; }
+      .quote { font-size: 64px; font-style: italic; line-height: 1.25; color: var(--wine); max-width: 1120px; }
+
+      .guests { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+      .guests > div { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+      .guest { font-size: 76px; line-height: 1.05; }
+
+      .agenda { list-style: none; text-align: left; display: grid; gap: 8px; }
+      .agenda li { font-size: 46px; line-height: 1.3; color: var(--ink); }
+      .agenda b { color: var(--wine); font-weight: 600; display: inline-block; width: 60px; }
+
+      /* Estudiante con foto */
+      .laureate { display: flex; align-items: center; justify-content: center; gap: 70px; }
+      .photo { flex: none; width: 400px; height: 520px; border: 6px solid var(--gold); background: var(--wine); display: grid; place-items: center; overflow: hidden; }
+      .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
+      .initials { font-size: 180px; color: #fff; opacity: 0.4; }
+      .who { flex: 1; max-width: 760px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; }
+      .who .name { margin-bottom: 18px; white-space: nowrap; }
+      .name .g { font-size: 68px; line-height: 1.05; color: var(--wine); }
+      .name .s { font-weight: 700; line-height: 1.02; color: var(--ink); }
+
+      /* Grupo de cuatro */
+      .names { list-style: none; display: grid; gap: 4px; }
+      .names li { white-space: nowrap; line-height: 1.12; }
+      .names .g { font-size: 58px; color: var(--wine); margin-right: 0.3em; }
+      .names .s { font-size: 88px; font-weight: 700; color: var(--ink); }
+
+      html.live .frame { transition: opacity 0.5s ease; }
+      html.live [data-fx] {
+        transition-property: opacity, transform, clip-path;
+        transition-duration: var(--t);
+        transition-delay: var(--d);
+        transition-timing-function: cubic-bezier(0.22, 0.8, 0.2, 1);
+      }
+    </style>
+  </head>
+  <body>
+    <script type="application/hyperframes-slideshow+json">
+{
+  "slides": [
+    {
+      "sceneId": "portada",
+      "startTime": 0,
+      "endTime": 4.4,
+      "notes": "Lámina en pantalla mientras los invitados se ubican. Avanzar al iniciar la ceremonia."
+    },
+    {
+      "sceneId": "sep-promedios",
+      "startTime": 4.4,
+      "endTime": 8.8,
+      "notes": "Entrega de certificados a los estudiantes con los mejores promedios del período Mayo - Agosto 2026, en las carreras de Ingeniería en Sistemas de Información e Ingeniería en Tecnologías de la Información. Se entrega además un presente al mejor promedio de quienes cursan la carrera desde primer semestre."
+    },
+    {
+      "sceneId": "promedio-1",
+      "startTime": 8.8,
+      "endTime": 13.2,
+      "notes": "Llamar a: ROWLAND SANTIAGO GONZALEZ GUZMAN, ciclo 1. Mejores promedios, 1 de 11."
+    },
+    {
+      "sceneId": "promedio-2",
+      "startTime": 13.2,
+      "endTime": 17.6,
+      "notes": "Llamar a: ARIANNA JAELYN ROMERO CUENCA, ciclo 1. Mejores promedios, 2 de 11."
+    },
+    {
+      "sceneId": "promedio-3",
+      "startTime": 17.6,
+      "endTime": 22,
+      "notes": "Llamar a: LADY GUISELLA MAZA FLORES, ciclo 1. Mejores promedios, 3 de 11."
+    },
+    {
+      "sceneId": "promedio-4",
+      "startTime": 22,
+      "endTime": 26.4,
+      "notes": "Llamar a: PAULA ALEJANDRA ROJAS GRANDA, ciclo 4. Mejores promedios, 4 de 11."
+    },
+    {
+      "sceneId": "promedio-5",
+      "startTime": 26.4,
+      "endTime": 30.8,
+      "notes": "Llamar a: STEPHANO DILAN GALVEZ PEREZ, ciclo 4. Mejores promedios, 5 de 11."
+    },
+    {
+      "sceneId": "promedio-6",
+      "startTime": 30.8,
+      "endTime": 35.2,
+      "notes": "Llamar a: JHANDRY ALEXIS JARAMILLO PEÑAFIEL, ciclo 5. Mejores promedios, 6 de 11."
+    },
+    {
+      "sceneId": "promedio-7",
+      "startTime": 35.2,
+      "endTime": 39.6,
+      "notes": "Llamar a: FERNANDO JOSE CASTILLO ARROBO, ciclo 5. Mejores promedios, 7 de 11."
+    },
+    {
+      "sceneId": "promedio-8",
+      "startTime": 39.6,
+      "endTime": 44,
+      "notes": "Llamar a: GABRIEL ALEJANDRO SARANGO ZUMBA, ciclo 5. Mejores promedios, 8 de 11."
+    },
+    {
+      "sceneId": "promedio-9",
+      "startTime": 44,
+      "endTime": 48.4,
+      "notes": "Llamar a: TAIS GUADALUPE CARREÑO PEÑAHERRETA, ciclo 6. Mejores promedios, 9 de 11."
+    },
+    {
+      "sceneId": "promedio-10",
+      "startTime": 48.4,
+      "endTime": 52.8,
+      "notes": "Llamar a: MATEO SEBASTIAN MERCHAN CORONEL, ciclo 6. Mejores promedios, 10 de 11."
+    },
+    {
+      "sceneId": "promedio-11",
+      "startTime": 52.8,
+      "endTime": 57.2,
+      "notes": "Llamar a: DESIREE SIOMARA CORONEL GONZALEZ, ciclo 8. Mejores promedios, 11 de 11."
+    },
+    {
+      "sceneId": "sep-junior",
+      "startTime": 57.2,
+      "endTime": 61.6,
+      "notes": "Entrega de certificados a los 29 estudiantes que aprobaron el programa de formación complementaria Programador Junior. Firman el PhD. Marcelo Moya, Decano de la Facultad de Ingenierías Digitales y Tecnologías Emergentes, y la Mgs. Lorena Conde, Directora de la Carrera de Ingeniería en Sistemas de Información."
+    },
+    {
+      "sceneId": "junior-g1",
+      "startTime": 61.6,
+      "endTime": 66,
+      "notes": "Llamar a: RICARDO DAVID ALVARADO GAONA; ANDERSON MICHAEL CALVA VIVANCO; AIDAN ALEXANDER CARPIO YAGUACHI; TAIS GUADALUPE CARREÑO PEÑAHERRETA. Programador Junior, grupo 1 de 8."
+    },
+    {
+      "sceneId": "junior-g2",
+      "startTime": 66,
+      "endTime": 70.4,
+      "notes": "Llamar a: MATEO DAVID CASTILLO MACHERO; JUAN ESTEBAN FUENTES PLACENCIA; LANDER SANTIAGO GONZALEZ GUAMAN; CAMILA DOMENICA LOARTE AGUILAR. Programador Junior, grupo 2 de 8."
+    },
+    {
+      "sceneId": "junior-g3",
+      "startTime": 70.4,
+      "endTime": 74.8,
+      "notes": "Llamar a: MATEO SEBASTIAN MERCHAN CORONEL; VICTOR MANUEL MONTAÑO LUDEÑA; VIRGINIA ISABEL MORA GUANÍN; ERICK DANIEL MORALES SARANGO. Programador Junior, grupo 3 de 8."
+    },
+    {
+      "sceneId": "junior-g4",
+      "startTime": 74.8,
+      "endTime": 79.2,
+      "notes": "Llamar a: LUIS EDUARDO RAMIREZ ROMERO; CHRISTIAN ALEXANDER SALINAS RAMON; ANTHONY IVAN SANCHEZ GRANDA; MARLON SAVIER TORRES SOTO. Programador Junior, grupo 4 de 8."
+    },
+    {
+      "sceneId": "junior-g5",
+      "startTime": 79.2,
+      "endTime": 83.6,
+      "notes": "Llamar a: EVELYN PATRICIA VALVERDE ERAZO; ALDDRIN DAMIAN VENEGAS CORDERO; JHANDRY DAVID BECERRA LIMA; FERNANDO JOSE CASTILLO ARROBO. Programador Junior, grupo 5 de 8."
+    },
+    {
+      "sceneId": "junior-g6",
+      "startTime": 83.6,
+      "endTime": 88,
+      "notes": "Llamar a: JHANDRY ALEXIS JARAMILLO PEÑAFIEL; OSYUAL YOEL MACAS MONTOYA; MALENA JOVANNA ORBEA URGILES; ANGEL RONALDINHO PALADINES GODOY. Programador Junior, grupo 6 de 8."
+    },
+    {
+      "sceneId": "junior-g7",
+      "startTime": 88,
+      "endTime": 92.4,
+      "notes": "Llamar a: EDUARDO GABRIEL PARDO DÁVILA; LUIS EDUARDO POMA MEDINA; JOSE ANDRES QUIZHPE LEON; JAMES LUIS ROMERO BRAVO. Programador Junior, grupo 7 de 8."
+    },
+    {
+      "sceneId": "junior-g8",
+      "startTime": 92.4,
+      "endTime": 96.8,
+      "notes": "Llamar a: GABRIEL ALEJANDRO SARANGO ZUMBA. Programador Junior, grupo 8 de 8."
+    },
+    {
+      "sceneId": "sep-agiles",
+      "startTime": 96.8,
+      "endTime": 101.2,
+      "notes": "Entrega de certificados a los 19 estudiantes que aprobaron el programa de formación complementaria Metodologías de Desarrollo Ágiles. Firman el PhD. Marcelo Moya, Decano de la Facultad de Ingenierías Digitales y Tecnologías Emergentes, y la Mgs. Lorena Conde, Directora de la Carrera de Ingeniería en Sistemas de Información."
+    },
+    {
+      "sceneId": "agiles-g1",
+      "startTime": 101.2,
+      "endTime": 105.6,
+      "notes": "Llamar a: RICARDO DAVID ALVARADO GAONA; ANDERSON MICHAEL CALVA VIVANCO; AIDAN ALEXANDER CARPIO YAGUACHI; TAIS GUADALUPE CARREÑO PEÑAHERRETA. Metodologías de Desarrollo Ágiles, grupo 1 de 5."
+    },
+    {
+      "sceneId": "agiles-g2",
+      "startTime": 105.6,
+      "endTime": 110,
+      "notes": "Llamar a: MATEO DAVID CASTILLO MACHERO; SEBASTIAN ALEJANDRO CHOCHO SILVA; JUAN ESTEBAN FUENTES PLACENCIA; LANDER SANTIAGO GONZALEZ GUAMAN. Metodologías de Desarrollo Ágiles, grupo 2 de 5."
+    },
+    {
+      "sceneId": "agiles-g3",
+      "startTime": 110,
+      "endTime": 114.4,
+      "notes": "Llamar a: CAMILA DOMENICA LOARTE AGUILAR; MATEO SEBASTIAN MERCHAN CORONEL; VICTOR MANUEL MONTAÑO LUDEÑA; VIRGINIA ISABEL MORA GUANÍN. Metodologías de Desarrollo Ágiles, grupo 3 de 5."
+    },
+    {
+      "sceneId": "agiles-g4",
+      "startTime": 114.4,
+      "endTime": 118.8,
+      "notes": "Llamar a: ERICK DANIEL MORALES SARANGO; LUIS EDUARDO RAMIREZ ROMERO; CHRISTIAN ALEXANDER SALINAS RAMON; ANTHONY IVAN SANCHEZ GRANDA. Metodologías de Desarrollo Ágiles, grupo 4 de 5."
+    },
+    {
+      "sceneId": "agiles-g5",
+      "startTime": 118.8,
+      "endTime": 123.2,
+      "notes": "Llamar a: MARLON SAVIER TORRES SOTO; EVELYN PATRICIA VALVERDE ERAZO; ALDDRIN DAMIAN VENEGAS CORDERO. Metodologías de Desarrollo Ágiles, grupo 5 de 5."
+    },
+    {
+      "sceneId": "sep-semi",
+      "startTime": 123.2,
+      "endTime": 127.6,
+      "notes": "Entrega de certificados a los 9 estudiantes que aprobaron el programa de formación complementaria Programador Semi Senior. Firman el PhD. Marcelo Moya, Decano de la Facultad de Ingenierías Digitales y Tecnologías Emergentes, y la Mgs. Lorena Conde, Directora de la Carrera de Ingeniería en Sistemas de Información."
+    },
+    {
+      "sceneId": "semi-g1",
+      "startTime": 127.6,
+      "endTime": 132,
+      "notes": "Llamar a: FABIAN ISRAEL CAMPOVERDE MUÑOZ; ESTALIN ISMAEL GONZALEZ CASTRO; FREDDY EMANUEL GUAMAN GONZALEZ; MADELEINE YANHELY JIMENEZ GAONA. Programador Semi Senior, grupo 1 de 3."
+    },
+    {
+      "sceneId": "semi-g2",
+      "startTime": 132,
+      "endTime": 136.4,
+      "notes": "Llamar a: MARJORIE LISSETH JIMENEZ JIMENEZ; WILSON RENE MARTINEZ JIMENEZ; CRISTINA LISBETH ORELLANA ESPARZA; IVAN EDUARDO PERALTA CORDOVA. Programador Semi Senior, grupo 2 de 3."
+    },
+    {
+      "sceneId": "semi-g3",
+      "startTime": 136.4,
+      "endTime": 140.8,
+      "notes": "Llamar a: FRANCO RENE QUEZADA ORDOÑEZ. Programador Semi Senior, grupo 3 de 3."
+    },
+    {
+      "sceneId": "sep-senior",
+      "startTime": 140.8,
+      "endTime": 145.2,
+      "notes": "Entrega de certificados a los 15 estudiantes que aprobaron el programa de formación complementaria Programador Senior. Firman el PhD. Marcelo Moya, Decano de la Facultad de Ingenierías Digitales y Tecnologías Emergentes, y la Mgs. Lorena Conde, Directora de la Carrera de Ingeniería en Sistemas de Información."
+    },
+    {
+      "sceneId": "senior-g1",
+      "startTime": 145.2,
+      "endTime": 149.6,
+      "notes": "Llamar a: NICOLE BELEN ABAD MONTESDEOCA; NICOLAS ALEJANDRO CEVALLOS MONTOYA; DESIREE SIOMARA CORONEL GONZALEZ; GABRIEL ALEXANDER DIAZ JIMENEZ. Programador Senior, grupo 1 de 4."
+    },
+    {
+      "sceneId": "senior-g2",
+      "startTime": 149.6,
+      "endTime": 154,
+      "notes": "Llamar a: JUAN PABLO GRANDA ROJAS; DANNY FRANCISCO JARAMILLO GUACHON; JAIR ALEJANDRO MERCHAN CAMBIZACA; ANTHONY BRYAN PEREZ CUENCA. Programador Senior, grupo 2 de 4."
+    },
+    {
+      "sceneId": "senior-g3",
+      "startTime": 154,
+      "endTime": 158.4,
+      "notes": "Llamar a: GABRIEL EDUARDO RIOS FERNANDEZ; RICARDO SEBASTIAN RIOS RIOS; DENNIS LEONARDO RODRIGUEZ JUELA; ANGEL PABLO SARANGO CANGO. Programador Senior, grupo 3 de 4."
+    },
+    {
+      "sceneId": "senior-g4",
+      "startTime": 158.4,
+      "endTime": 162.8,
+      "notes": "Llamar a: DADDY ABEL ACACHO YANGARI; RENATO MARTIN ANDRADE JIMENEZ; BRUNO XAVIER ORTEGA SAITANA. Programador Senior, grupo 4 de 4."
+    },
+    {
+      "sceneId": "felicitacion",
+      "startTime": 162.8,
+      "endTime": 167.2,
+      "notes": "Felicitamos a cada uno por su excelencia académica: 59 estudiantes reconocidos en esta ceremonia. Sus logros reflejan su dedicación y compromiso con su formación. Agradecemos a todos los asistentes por acompañarnos."
+    },
+    {
+      "sceneId": "gracias",
+      "startTime": 167.2,
+      "endTime": 171.6,
+      "notes": "Les deseamos éxitos en sus proyectos futuros y les invitamos a mantener su espíritu de superación. ¡Muchas gracias por su asistencia!"
+    }
+  ],
+  "slideSequences": []
+}
+    </script>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="171.6" data-width="1920" data-height="1080">
+
+      <section id="portada" class="clip slide" data-start="0" data-duration="4.4" data-track-index="0" data-label="Portada">
+        <div class="frame" id="portada-frame">
+          <div class="bottom-band"><p>Escuela de Ciencias de la Computación</p><span class="tab"></span></div>
+      <header class="band" data-fx="bandIn" data-d="0" data-t="0.9">
+        <h1 class="band-title" data-fx="fade" data-d="0.35" data-t="0.7">Ceremonia de entrega</h1>
+        <p class="band-sub" data-fx="fade" data-d="0.5" data-t="0.7">de reconocimientos</p>
+      </header>
+      <div class="stage center">
+        <p class="big-serif" data-fx="rise" data-d="0.8" data-t="0.8">Escuela de Ciencias<br />de la Computación</p>
+        <p class="line-gold" data-fx="grow" data-d="1" data-t="0.8"></p>
+        <p class="info" data-fx="fade" data-d="1.2" data-t="0.7">Período académico Mayo - Agosto 2026</p>
+      </div>
+          <svg class="panel" viewBox="0 0 640 1080" aria-hidden="true">
+            <polygon points="0,0 400,0 560,540 400,1080 0,1080" fill="#ffffff" />
+            <polyline points="400,0 560,540 400,1080" fill="none" stroke="#e8a920" stroke-width="10" stroke-linejoin="miter" />
+          </svg>
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+        </div>
+      </section>
+
+      <section id="sep-promedios" class="clip slide" data-start="4.4" data-duration="4.4" data-track-index="0" data-label="Mejores promedios">
+        <div class="frame" id="sep-promedios-frame">
+          <div class="bottom-band"><p>Escuela de Ciencias de la Computación</p><span class="tab"></span></div>
+      <header class="band" data-fx="bandIn" data-d="0" data-t="0.9">
+        <h1 class="band-title" data-fx="fade" data-d="0.35" data-t="0.7">Reconocimiento</h1>
+        <p class="band-sub" data-fx="fade" data-d="0.5" data-t="0.7">a la excelencia académica</p>
+      </header>
+      <div class="stage center">
+        <p class="big-serif" data-fx="rise" data-d="0.8" data-t="0.8">Mejores promedios</p>
+        <p class="line-gold" data-fx="grow" data-d="1" data-t="0.8"></p>
+        <p class="info" data-fx="fade" data-d="1.2" data-t="0.7">Período académico Mayo - Agosto 2026</p>
+      </div>
+          <svg class="panel" viewBox="0 0 640 1080" aria-hidden="true">
+            <polygon points="0,0 400,0 560,540 400,1080 0,1080" fill="#ffffff" />
+            <polyline points="400,0 560,540 400,1080" fill="none" stroke="#e8a920" stroke-width="10" stroke-linejoin="miter" />
+          </svg>
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+        </div>
+      </section>
+
+      <section id="promedio-1" class="clip slide" data-start="8.8" data-duration="4.4" data-track-index="0" data-label="1. ROWLAND SANTIAGO GONZALEZ GUZMAN">
+        <div class="frame" id="promedio-1-frame">
+          <div class="bottom-band"><p>Escuela de Ciencias de la Computación</p><span class="tab"></span></div>
+      <header class="band" data-fx="bandIn" data-d="0" data-t="0.9">
+        <h1 class="band-title" data-fx="fade" data-d="0.35" data-t="0.7">Reconocimiento</h1>
+        <p class="band-sub" data-fx="fade" data-d="0.5" data-t="0.7">a los estudiantes con mejor promedio</p>
+        <p class="band-sub" data-fx="fade" data-d="0.62" data-t="0.7">período académico Mayo - Agosto 2026</p>
+      </header>
+      <div class="stage laureate">
+        <div class="photo" data-fx="photoIn" data-d="0.5" data-t="1"><img src="assets/fotos/rowland-santiago-gonzalez-guzman.jpg" alt="Rowland Santiago Gonzalez Guzman" /></div>
+        <div class="who">
+          <div class="name" data-fx="write" data-d="0.9" data-t="1.1"><p class="din g">Rowland Santiago</p><p class="din s" style="font-size:101px">GONZALEZ GUZMAN</p></div>
+          <p class="info strong" data-fx="rise" data-d="1.5" data-t="0.6">Ciclo 1</p>
+          <p class="info" data-fx="rise" data-d="1.65" data-t="0.6">Facultad de Ingenierías Digitales<br />y Tecnologías Emergentes</p>
+        </div>
+      </div>
+          <svg class="panel" viewBox="0 0 640 1080" aria-hidden="true">
+            <polygon points="0,0 400,0 560,540 400,1080 0,1080" fill="#ffffff" />
+            <polyline points="400,0 560,540 400,1080" fill="none" stroke="#e8a920" stroke-width="10" stroke-linejoin="miter" />
+          </svg>
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+        </div>
+      </section>
+
+      <section id="promedio-2" class="clip slide" data-start="13.2" data-duration="4.4" data-track-index="0" data-label="2. ARIANNA JAELYN ROMERO CUENCA">
+        <div class="frame" id="promedio-2-frame">
+          <div class="bottom-band"><p>Escuela de Ciencias de la Computación</p><span class="tab"></span></div>
+      <header class="band" data-fx="bandIn" data-d="0" data-t="0.9">
+        <h1 class="band-title" data-fx="fade" data-d="0.35" data-t="0.7">Reconocimiento</h1>
+        <p class="band-sub" data-fx="fade" data-d="0.5" data-t="0.7">a los estudiantes con mejor promedio</p>
+        <p class="band-sub" data-fx="fade" data-d="0.62" data-t="0.7">período académico Mayo - Agosto 2026</p>
+      </header>
+      <div class="stage laureate">
+        <div class="photo" data-fx="photoIn" data-d="0.5" data-t="1"><img src="assets/fotos/arianna-jaelyn-romero-cuenca.jpg" alt="Arianna Jaelyn Romero Cuenca" /></div>
+        <div class="who">
+          <div class="name" data-fx="write" data-d="0.9" data-t="1.1"><p class="din g">Arianna Jaelyn</p><p class="din s" style="font-size:116px">ROMERO CUENCA</p></div>
+          <p class="info strong" data-fx="rise" data-d="1.5" data-t="0.6">Ciclo 1</p>
+          <p class="info" data-fx="rise" data-d="1.65" data-t="0.6">Facultad de Ingenierías Digitales<br />y Tecnologías Emergentes</p>
+        </div>
+      </div>
+          <svg class="panel" viewBox="0 0 640 1080" aria-hidden="true">
+            <polygon points="0,0 400,0 560,540 400,1080 0,1080" fill="#ffffff" />
+            <polyline points="400,0 560,540 400,1080" fill="none" stroke="#e8a920" stroke-width="10" stroke-linejoin="miter" />
+          </svg>
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+        </div>
+      </section>
+
+      <section id="promedio-3" class="clip slide" data-start="17.6" data-duration="4.4" data-track-index="0" data-label="3. LADY GUISELLA MAZA FLORES">
+        <div class="frame" id="promedio-3-frame">
+          <div class="bottom-band"><p>Escuela de Ciencias de la Computación</p><span class="tab"></span></div>
+      <header class="band" data-fx="bandIn" data-d="0" data-t="0.9">
+        <h1 class="band-title" data-fx="fade" data-d="0.35" data-t="0.7">Reconocimiento</h1>
+        <p class="band-sub" data-fx="fade" data-d="0.5" data-t="0.7">a los estudiantes con mejor promedio</p>
+        <p class="band-sub" data-fx="fade" data-d="0.62" data-t="0.7">período académico Mayo - Agosto 2026</p>
+      </header>
+      <div class="stage laureate">
+        <div class="photo" data-fx="photoIn" data-d="0.5" data-t="1"><img src="assets/fotos/lady-guisella-maza-flores.jpg" alt="Lady Guisella Maza Flores" /></div>
+        <div class="who">
+          <div class="name" data-fx="write" data-d="0.9" data-t="1.1"><p class="din g">Lady Guisella</p><p class="din s" style="font-size:118px">MAZA FLORES</p></div>
+          <p class="info strong" data-fx="rise" data-d="1.5" data-t="0.6">Ciclo 1</p>
+          <p class="info" data-fx="rise" data-d="1.65" data-t="0.6">Facultad de Ingenierías Digitales<br />y Tecnologías Emergentes</p>
+        </div>
+      </div>
+          <svg class="panel" viewBox="0 0 640 1080" aria-hidden="true">
+            <polygon points="0,0 400,0 560,540 400,1080 0,1080" fill="#ffffff" />
+            <polyline points="400,0 560,540 400,1080" fill="none" stroke="#e8a920" stroke-width="10" stroke-linejoin="miter" />
+          </svg>
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+        </div>
+      </section>
+
+      <section id="promedio-4" class="clip slide" data-start="22" data-duration="4.4" data-track-index="0" data-label="4. PAULA ALEJANDRA ROJAS GRANDA">
+        <div class="frame" id="promedio-4-frame">
+          <div class="bottom-band"><p>Escuela de Ciencias de la Computación</p><span class="tab"></span></div>
+      <header class="band" data-fx="bandIn" data-d="0" data-t="0.9">
+        <h1 class="band-title" data-fx="fade" data-d="0.35" data-t="0.7">Reconocimiento</h1>
+        <p class="band-sub" data-fx="fade" data-d="0.5" data-t="0.7">a los estudiantes con mejor promedio</p>
+        <p class="band-sub" data-fx="fade" data-d="0.62" data-t="0.7">período académico Mayo - Agosto 2026</p>
+      </header>
+      <div class="stage laureate">
+        <div class="photo" data-fx="photoIn" data-d="0.5" data-t="1"><img src="assets/fotos/paula-alejandra-rojas-granda.jpg" alt="Paula Alejandra Rojas Granda" /></div>
+        <div class="who">
+          <div class="name" data-fx="write" data-d="0.9" data-t="1.1"><p class="din g">Paula Alejandra</p><p class="din s" style="font-size:118px">ROJAS GRANDA</p></div>
+          <p class="info strong" data-fx="rise" data-d="1.5" data-t="0.6">Ciclo 4</p>
+          <p class="info" data-fx="rise" data-d="1.65" data-t="0.6">Facultad de Ingenierías Digitales<br />y Tecnologías Emergentes</p>
+        </div>
+      </div>
+          <svg class="panel" viewBox="0 0 640 1080" aria-hidden="true">
+            <polygon points="0,0 400,0 560,540 400,1080 0,1080" fill="#ffffff" />
+            <polyline points="400,0 560,540 400,1080" fill="none" stroke="#e8a920" stroke-width="10" stroke-linejoin="miter" />
+          </svg>
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+        </div>
+      </section>
+
+      <section id="promedio-5" class="clip slide" data-start="26.4" data-duration="4.4" data-track-index="0" data-label="5. STEPHANO DILAN GALVEZ PEREZ">
+        <div class="frame" id="promedio-5-frame">
+          <div class="bottom-band"><p>Escuela de Ciencias de la Computación</p><span class="tab"></span></div>
+      <header class="band" data-fx="bandIn" data-d="0" data-t="0.9">
+        <h1 class="band-title" data-fx="fade" data-d="0.35" data-t="0.7">Reconocimiento</h1>
+        <p class="band-sub" data-fx="fade" data-d="0.5" data-t="0.7">a los estudiantes con mejor promedio</p>
+        <p class="band-sub" data-fx="fade" data-d="0.62" data-t="0.7">período académico Mayo - Agosto 2026</p>
+      </header>
+      <div class="stage laureate">
+        <div class="photo" data-fx="photoIn" data-d="0.5" data-t="1"><img src="assets/fotos/stephano-dilan-galvez-perez.jpg" alt="Stephano Dilan Galvez Perez" /></div>
+        <div class="who">
+          <div class="name" data-fx="write" data-d="0.9" data-t="1.1"><p class="din g">Stephano Dilan</p><p class="din s" style="font-size:118px">GALVEZ PEREZ</p></div>
+          <p class="info strong" data-fx="rise" data-d="1.5" data-t="0.6">Ciclo 4</p>
+          <p class="info" data-fx="rise" data-d="1.65" data-t="0.6">Facultad de Ingenierías Digitales<br />y Tecnologías Emergentes</p>
+        </div>
+      </div>
+          <svg class="panel" viewBox="0 0 640 1080" aria-hidden="true">
+            <polygon points="0,0 400,0 560,540 400,1080 0,1080" fill="#ffffff" />
+            <polyline points="400,0 560,540 400,1080" fill="none" stroke="#e8a920" stroke-width="10" stroke-linejoin="miter" />
+          </svg>
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+        </div>
+      </section>
+
+      <section id="promedio-6" class="clip slide" data-start="30.8" data-duration="4.4" data-track-index="0" data-label="6. JHANDRY ALEXIS JARAMILLO PEÑAFIEL">
+        <div class="frame" id="promedio-6-frame">
+          <div class="bottom-band"><p>Escuela de Ciencias de la Computación</p><span class="tab"></span></div>
+      <header class="band" data-fx="bandIn" data-d="0" data-t="0.9">
+        <h1 class="band-title" data-fx="fade" data-d="0.35" data-t="0.7">Reconocimiento</h1>
+        <p class="band-sub" data-fx="fade" data-d="0.5" data-t="0.7">a los estudiantes con mejor promedio</p>
+        <p class="band-sub" data-fx="fade" data-d="0.62" data-t="0.7">período académico Mayo - Agosto 2026</p>
+      </header>
+      <div class="stage laureate">
+        <div class="photo" data-fx="photoIn" data-d="0.5" data-t="1"><img src="assets/fotos/jhandry-alexis-jaramillo-penafiel.jpg" alt="Jhandry Alexis Jaramillo Peñafiel" /></div>
+        <div class="who">
+          <div class="name" data-fx="write" data-d="0.9" data-t="1.1"><p class="din g">Jhandry Alexis</p><p class="din s" style="font-size:84px">JARAMILLO PEÑAFIEL</p></div>
+          <p class="info strong" data-fx="rise" data-d="1.5" data-t="0.6">Ciclo 5</p>
+          <p class="info" data-fx="rise" data-d="1.65" data-t="0.6">Facultad de Ingenierías Digitales<br />y Tecnologías Emergentes</p>
+        </div>
+      </div>
+          <svg class="panel" viewBox="0 0 640 1080" aria-hidden="true">
+            <polygon points="0,0 400,0 560,540 400,1080 0,1080" fill="#ffffff" />
+            <polyline points="400,0 560,540 400,1080" fill="none" stroke="#e8a920" stroke-width="10" stroke-linejoin="miter" />
+          </svg>
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+        </div>
+      </section>
+
+      <section id="promedio-7" class="clip slide" data-start="35.2" data-duration="4.4" data-track-index="0" data-label="7. FERNANDO JOSE CASTILLO ARROBO">
+        <div class="frame" id="promedio-7-frame">
+          <div class="bottom-band"><p>Escuela de Ciencias de la Computación</p><span class="tab"></span></div>
+      <header class="band" data-fx="bandIn" data-d="0" data-t="0.9">
+        <h1 class="band-title" data-fx="fade" data-d="0.35" data-t="0.7">Reconocimiento</h1>
+        <p class="band-sub" data-fx="fade" data-d="0.5" data-t="0.7">a los estudiantes con mejor promedio</p>
+        <p class="band-sub" data-fx="fade" data-d="0.62" data-t="0.7">período académico Mayo - Agosto 2026</p>
+      </header>
+      <div class="stage laureate">
+        <div class="photo" data-fx="photoIn" data-d="0.5" data-t="1"><img src="assets/fotos/fernando-jose-castillo-arrobo.jpg" alt="Fernando Jose Castillo Arrobo" /></div>
+        <div class="who">
+          <div class="name" data-fx="write" data-d="0.9" data-t="1.1"><p class="din g">Fernando Jose</p><p class="din s" style="font-size:101px">CASTILLO ARROBO</p></div>
+          <p class="info strong" data-fx="rise" data-d="1.5" data-t="0.6">Ciclo 5</p>
+          <p class="info" data-fx="rise" data-d="1.65" data-t="0.6">Facultad de Ingenierías Digitales<br />y Tecnologías Emergentes</p>
+        </div>
+      </div>
+          <svg class="panel" viewBox="0 0 640 1080" aria-hidden="true">
+            <polygon points="0,0 400,0 560,540 400,1080 0,1080" fill="#ffffff" />
+            <polyline points="400,0 560,540 400,1080" fill="none" stroke="#e8a920" stroke-width="10" stroke-linejoin="miter" />
+          </svg>
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+        </div>
+      </section>
+
+      <section id="promedio-8" class="clip slide" data-start="39.6" data-duration="4.4" data-track-index="0" data-label="8. GABRIEL ALEJANDRO SARANGO ZUMBA">
+        <div class="frame" id="promedio-8-frame">
+          <div class="bottom-band"><p>Escuela de Ciencias de la Computación</p><span class="tab"></span></div>
+      <header class="band" data-fx="bandIn" data-d="0" data-t="0.9">
+        <h1 class="band-title" data-fx="fade" data-d="0.35" data-t="0.7">Reconocimiento</h1>
+        <p class="band-sub" data-fx="fade" data-d="0.5" data-t="0.7">a los estudiantes con mejor promedio</p>
+        <p class="band-sub" data-fx="fade" data-d="0.62" data-t="0.7">período académico Mayo - Agosto 2026</p>
+      </header>
+      <div class="stage laureate">
+        <div class="photo" data-fx="photoIn" data-d="0.5" data-t="1"><img src="assets/fotos/gabriel-alejandro-sarango-zumba.jpg" alt="Gabriel Alejandro Sarango Zumba" /></div>
+        <div class="who">
+          <div class="name" data-fx="write" data-d="0.9" data-t="1.1"><p class="din g">Gabriel Alejandro</p><p class="din s" style="font-size:116px">SARANGO ZUMBA</p></div>
+          <p class="info strong" data-fx="rise" data-d="1.5" data-t="0.6">Ciclo 5</p>
+          <p class="info" data-fx="rise" data-d="1.65" data-t="0.6">Facultad de Ingenierías Digitales<br />y Tecnologías Emergentes</p>
+        </div>
+      </div>
+          <svg class="panel" viewBox="0 0 640 1080" aria-hidden="true">
+            <polygon points="0,0 400,0 560,540 400,1080 0,1080" fill="#ffffff" />
+            <polyline points="400,0 560,540 400,1080" fill="none" stroke="#e8a920" stroke-width="10" stroke-linejoin="miter" />
+          </svg>
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+        </div>
+      </section>
+
+      <section id="promedio-9" class="clip slide" data-start="44" data-duration="4.4" data-track-index="0" data-label="9. TAIS GUADALUPE CARREÑO PEÑAHERRETA">
+        <div class="frame" id="promedio-9-frame">
+          <div class="bottom-band"><p>Escuela de Ciencias de la Computación</p><span class="tab"></span></div>
+      <header class="band" data-fx="bandIn" data-d="0" data-t="0.9">
+        <h1 class="band-title" data-fx="fade" data-d="0.35" data-t="0.7">Reconocimiento</h1>
+        <p class="band-sub" data-fx="fade" data-d="0.5" data-t="0.7">a los estudiantes con mejor promedio</p>
+        <p class="band-sub" data-fx="fade" data-d="0.62" data-t="0.7">período académico Mayo - Agosto 2026</p>
+      </header>
+      <div class="stage laureate">
+        <div class="photo" data-fx="photoIn" data-d="0.5" data-t="1"><img src="assets/fotos/tais-guadalupe-carreno-penaherreta.jpg" alt="Tais Guadalupe Carreño Peñaherreta" /></div>
+        <div class="who">
+          <div class="name" data-fx="write" data-d="0.9" data-t="1.1"><p class="din g">Tais Guadalupe</p><p class="din s" style="font-size:80px">CARREÑO PEÑAHERRETA</p></div>
+          <p class="info strong" data-fx="rise" data-d="1.5" data-t="0.6">Ciclo 6</p>
+          <p class="info" data-fx="rise" data-d="1.65" data-t="0.6">Facultad de Ingenierías Digitales<br />y Tecnologías Emergentes</p>
+        </div>
+      </div>
+          <svg class="panel" viewBox="0 0 640 1080" aria-hidden="true">
+            <polygon points="0,0 400,0 560,540 400,1080 0,1080" fill="#ffffff" />
+            <polyline points="400,0 560,540 400,1080" fill="none" stroke="#e8a920" stroke-width="10" stroke-linejoin="miter" />
+          </svg>
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+        </div>
+      </section>
+
+      <section id="promedio-10" class="clip slide" data-start="48.4" data-duration="4.4" data-track-index="0" data-label="10. MATEO SEBASTIAN MERCHAN CORONEL">
+        <div class="frame" id="promedio-10-frame">
+          <div class="bottom-band"><p>Escuela de Ciencias de la Computación</p><span class="tab"></span></div>
+      <header class="band" data-fx="bandIn" data-d="0" data-t="0.9">
+        <h1 class="band-title" data-fx="fade" data-d="0.35" data-t="0.7">Reconocimiento</h1>
+        <p class="band-sub" data-fx="fade" data-d="0.5" data-t="0.7">a los estudiantes con mejor promedio</p>
+        <p class="band-sub" data-fx="fade" data-d="0.62" data-t="0.7">período académico Mayo - Agosto 2026</p>
+      </header>
+      <div class="stage laureate">
+        <div class="photo" data-fx="photoIn" data-d="0.5" data-t="1"><img src="assets/fotos/mateo-sebastian-merchan-coronel.jpg" alt="Mateo Sebastian Merchan Coronel" /></div>
+        <div class="who">
+          <div class="name" data-fx="write" data-d="0.9" data-t="1.1"><p class="din g">Mateo Sebastian</p><p class="din s" style="font-size:101px">MERCHAN CORONEL</p></div>
+          <p class="info strong" data-fx="rise" data-d="1.5" data-t="0.6">Ciclo 6</p>
+          <p class="info" data-fx="rise" data-d="1.65" data-t="0.6">Facultad de Ingenierías Digitales<br />y Tecnologías Emergentes</p>
+        </div>
+      </div>
+          <svg class="panel" viewBox="0 0 640 1080" aria-hidden="true">
+            <polygon points="0,0 400,0 560,540 400,1080 0,1080" fill="#ffffff" />
+            <polyline points="400,0 560,540 400,1080" fill="none" stroke="#e8a920" stroke-width="10" stroke-linejoin="miter" />
+          </svg>
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+        </div>
+      </section>
+
+      <section id="promedio-11" class="clip slide" data-start="52.8" data-duration="4.4" data-track-index="0" data-label="11. DESIREE SIOMARA CORONEL GONZALEZ">
+        <div class="frame" id="promedio-11-frame">
+          <div class="bottom-band"><p>Escuela de Ciencias de la Computación</p><span class="tab"></span></div>
+      <header class="band" data-fx="bandIn" data-d="0" data-t="0.9">
+        <h1 class="band-title" data-fx="fade" data-d="0.35" data-t="0.7">Reconocimiento</h1>
+        <p class="band-sub" data-fx="fade" data-d="0.5" data-t="0.7">a los estudiantes con mejor promedio</p>
+        <p class="band-sub" data-fx="fade" data-d="0.62" data-t="0.7">período académico Mayo - Agosto 2026</p>
+      </header>
+      <div class="stage laureate">
+        <div class="photo" data-fx="photoIn" data-d="0.5" data-t="1"><img src="assets/fotos/desiree-siomara-coronel-gonzalez.jpg" alt="Desiree Siomara Coronel Gonzalez" /></div>
+        <div class="who">
+          <div class="name" data-fx="write" data-d="0.9" data-t="1.1"><p class="din g">Desiree Siomara</p><p class="din s" style="font-size:95px">CORONEL GONZALEZ</p></div>
+          <p class="info strong" data-fx="rise" data-d="1.5" data-t="0.6">Ciclo 8</p>
+          <p class="info" data-fx="rise" data-d="1.65" data-t="0.6">Facultad de Ingenierías Digitales<br />y Tecnologías Emergentes</p>
+        </div>
+      </div>
+          <svg class="panel" viewBox="0 0 640 1080" aria-hidden="true">
+            <polygon points="0,0 400,0 560,540 400,1080 0,1080" fill="#ffffff" />
+            <polyline points="400,0 560,540 400,1080" fill="none" stroke="#e8a920" stroke-width="10" stroke-linejoin="miter" />
+          </svg>
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+        </div>
+      </section>
+
+      <section id="sep-junior" class="clip slide" data-start="57.2" data-duration="4.4" data-track-index="0" data-label="Programador Junior">
+        <div class="frame" id="sep-junior-frame">
+          <div class="bottom-band"><p>Escuela de Ciencias de la Computación</p><span class="tab"></span></div>
+      <header class="band" data-fx="bandIn" data-d="0" data-t="0.9">
+        <h1 class="band-title" data-fx="fade" data-d="0.35" data-t="0.7">Reconocimiento</h1>
+        <p class="band-sub" data-fx="fade" data-d="0.5" data-t="0.7">programa de formación complementaria</p>
+      </header>
+      <div class="stage center with-mascot">
+        <p class="big-serif" data-fx="rise" data-d="0.8" data-t="0.8">Programador Junior</p>
+        <p class="line-gold" data-fx="grow" data-d="1" data-t="0.8"></p>
+        <p class="info" data-fx="fade" data-d="1.2" data-t="0.7">29 estudiantes<br />aprobaron el programa</p>
+      </div>
+      <img class="mascot mascot-junior" src="assets/mascotas/junior.png" alt="" data-fx="mascotIn" data-d="0.4" data-t="1" />
+          <svg class="panel" viewBox="0 0 640 1080" aria-hidden="true">
+            <polygon points="0,0 400,0 560,540 400,1080 0,1080" fill="#ffffff" />
+            <polyline points="400,0 560,540 400,1080" fill="none" stroke="#e8a920" stroke-width="10" stroke-linejoin="miter" />
+          </svg>
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+        </div>
+      </section>
+
+      <section id="junior-g1" class="clip slide" data-start="61.6" data-duration="4.4" data-track-index="0" data-label="Programador Junior · grupo 1 de 8">
+        <div class="frame" id="junior-g1-frame">
+          <div class="bottom-band"><p>Escuela de Ciencias de la Computación</p><span class="tab"></span></div>
+      <header class="band" data-fx="bandIn" data-d="0" data-t="0.9">
+        <h1 class="band-title" data-fx="fade" data-d="0.35" data-t="0.7">Reconocimiento</h1>
+        <p class="band-sub" data-fx="fade" data-d="0.5" data-t="0.7">programa de formación complementaria</p>
+        <p class="band-sub" data-fx="fade" data-d="0.62" data-t="0.7">Programador Junior</p>
+      </header>
+      <div class="stage center">
+        <ul class="names">
+          <li data-fx="write" data-d="0.8" data-t="1"><span class="din g">Ricardo David</span><span class="din s">ALVARADO GAONA</span></li>
+          <li data-fx="write" data-d="1.1" data-t="1"><span class="din g">Anderson Michael</span><span class="din s">CALVA VIVANCO</span></li>
+          <li data-fx="write" data-d="1.4" data-t="1"><span class="din g">Aidan Alexander</span><span class="din s">CARPIO YAGUACHI</span></li>
+          <li data-fx="write" data-d="1.7" data-t="1"><span class="din g">Tais Guadalupe</span><span class="din s">CARREÑO PEÑAHERRETA</span></li>
+        </ul>
+      </div>
+          <svg class="panel" viewBox="0 0 640 1080" aria-hidden="true">
+            <polygon points="0,0 400,0 560,540 400,1080 0,1080" fill="#ffffff" />
+            <polyline points="400,0 560,540 400,1080" fill="none" stroke="#e8a920" stroke-width="10" stroke-linejoin="miter" />
+          </svg>
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+        </div>
+      </section>
+
+      <section id="junior-g2" class="clip slide" data-start="66" data-duration="4.4" data-track-index="0" data-label="Programador Junior · grupo 2 de 8">
+        <div class="frame" id="junior-g2-frame">
+          <div class="bottom-band"><p>Escuela de Ciencias de la Computación</p><span class="tab"></span></div>
+      <header class="band" data-fx="bandIn" data-d="0" data-t="0.9">
+        <h1 class="band-title" data-fx="fade" data-d="0.35" data-t="0.7">Reconocimiento</h1>
+        <p class="band-sub" data-fx="fade" data-d="0.5" data-t="0.7">programa de formación complementaria</p>
+        <p class="band-sub" data-fx="fade" data-d="0.62" data-t="0.7">Programador Junior</p>
+      </header>
+      <div class="stage center">
+        <ul class="names">
+          <li data-fx="write" data-d="0.8" data-t="1"><span class="din g">Mateo David</span><span class="din s">CASTILLO MACHERO</span></li>
+          <li data-fx="write" data-d="1.1" data-t="1"><span class="din g">Juan Esteban</span><span class="din s">FUENTES PLACENCIA</span></li>
+          <li data-fx="write" data-d="1.4" data-t="1"><span class="din g">Lander Santiago</span><span class="din s">GONZALEZ GUAMAN</span></li>
+          <li data-fx="write" data-d="1.7" data-t="1"><span class="din g">Camila Domenica</span><span class="din s">LOARTE AGUILAR</span></li>
+        </ul>
+      </div>
+          <svg class="panel" viewBox="0 0 640 1080" aria-hidden="true">
+            <polygon points="0,0 400,0 560,540 400,1080 0,1080" fill="#ffffff" />
+            <polyline points="400,0 560,540 400,1080" fill="none" stroke="#e8a920" stroke-width="10" stroke-linejoin="miter" />
+          </svg>
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+        </div>
+      </section>
+
+      <section id="junior-g3" class="clip slide" data-start="70.4" data-duration="4.4" data-track-index="0" data-label="Programador Junior · grupo 3 de 8">
+        <div class="frame" id="junior-g3-frame">
+          <div class="bottom-band"><p>Escuela de Ciencias de la Computación</p><span class="tab"></span></div>
+      <header class="band" data-fx="bandIn" data-d="0" data-t="0.9">
+        <h1 class="band-title" data-fx="fade" data-d="0.35" data-t="0.7">Reconocimiento</h1>
+        <p class="band-sub" data-fx="fade" data-d="0.5" data-t="0.7">programa de formación complementaria</p>
+        <p class="band-sub" data-fx="fade" data-d="0.62" data-t="0.7">Programador Junior</p>
+      </header>
+      <div class="stage center">
+        <ul class="names">
+          <li data-fx="write" data-d="0.8" data-t="1"><span class="din g">Mateo Sebastian</span><span class="din s">MERCHAN CORONEL</span></li>
+          <li data-fx="write" data-d="1.1" data-t="1"><span class="din g">Victor Manuel</span><span class="din s">MONTAÑO LUDEÑA</span></li>
+          <li data-fx="write" data-d="1.4" data-t="1"><span class="din g">Virginia Isabel</span><span class="din s">MORA GUANÍN</span></li>
+          <li data-fx="write" data-d="1.7" data-t="1"><span class="din g">Erick Daniel</span><span class="din s">MORALES SARANGO</span></li>
+        </ul>
+      </div>
+          <svg class="panel" viewBox="0 0 640 1080" aria-hidden="true">
+            <polygon points="0,0 400,0 560,540 400,1080 0,1080" fill="#ffffff" />
+            <polyline points="400,0 560,540 400,1080" fill="none" stroke="#e8a920" stroke-width="10" stroke-linejoin="miter" />
+          </svg>
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+        </div>
+      </section>
+
+      <section id="junior-g4" class="clip slide" data-start="74.8" data-duration="4.4" data-track-index="0" data-label="Programador Junior · grupo 4 de 8">
+        <div class="frame" id="junior-g4-frame">
+          <div class="bottom-band"><p>Escuela de Ciencias de la Computación</p><span class="tab"></span></div>
+      <header class="band" data-fx="bandIn" data-d="0" data-t="0.9">
+        <h1 class="band-title" data-fx="fade" data-d="0.35" data-t="0.7">Reconocimiento</h1>
+        <p class="band-sub" data-fx="fade" data-d="0.5" data-t="0.7">programa de formación complementaria</p>
+        <p class="band-sub" data-fx="fade" data-d="0.62" data-t="0.7">Programador Junior</p>
+      </header>
+      <div class="stage center">
+        <ul class="names">
+          <li data-fx="write" data-d="0.8" data-t="1"><span class="din g">Luis Eduardo</span><span class="din s">RAMIREZ ROMERO</span></li>
+          <li data-fx="write" data-d="1.1" data-t="1"><span class="din g">Christian Alexander</span><span class="din s">SALINAS RAMON</span></li>
+          <li data-fx="write" data-d="1.4" data-t="1"><span class="din g">Anthony Ivan</span><span class="din s">SANCHEZ GRANDA</span></li>
+          <li data-fx="write" data-d="1.7" data-t="1"><span class="din g">Marlon Savier</span><span class="din s">TORRES SOTO</span></li>
+        </ul>
+      </div>
+          <svg class="panel" viewBox="0 0 640 1080" aria-hidden="true">
+            <polygon points="0,0 400,0 560,540 400,1080 0,1080" fill="#ffffff" />
+            <polyline points="400,0 560,540 400,1080" fill="none" stroke="#e8a920" stroke-width="10" stroke-linejoin="miter" />
+          </svg>
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+        </div>
+      </section>
+
+      <section id="junior-g5" class="clip slide" data-start="79.2" data-duration="4.4" data-track-index="0" data-label="Programador Junior · grupo 5 de 8">
+        <div class="frame" id="junior-g5-frame">
+          <div class="bottom-band"><p>Escuela de Ciencias de la Computación</p><span class="tab"></span></div>
+      <header class="band" data-fx="bandIn" data-d="0" data-t="0.9">
+        <h1 class="band-title" data-fx="fade" data-d="0.35" data-t="0.7">Reconocimiento</h1>
+        <p class="band-sub" data-fx="fade" data-d="0.5" data-t="0.7">programa de formación complementaria</p>
+        <p class="band-sub" data-fx="fade" data-d="0.62" data-t="0.7">Programador Junior</p>
+      </header>
+      <div class="stage center">
+        <ul class="names">
+          <li data-fx="write" data-d="0.8" data-t="1"><span class="din g">Evelyn Patricia</span><span class="din s">VALVERDE ERAZO</span></li>
+          <li data-fx="write" data-d="1.1" data-t="1"><span class="din g">Alddrin Damian</span><span class="din s">VENEGAS CORDERO</span></li>
+          <li data-fx="write" data-d="1.4" data-t="1"><span class="din g">Jhandry David</span><span class="din s">BECERRA LIMA</span></li>
+          <li data-fx="write" data-d="1.7" data-t="1"><span class="din g">Fernando Jose</span><span class="din s">CASTILLO ARROBO</span></li>
+        </ul>
+      </div>
+          <svg class="panel" viewBox="0 0 640 1080" aria-hidden="true">
+            <polygon points="0,0 400,0 560,540 400,1080 0,1080" fill="#ffffff" />
+            <polyline points="400,0 560,540 400,1080" fill="none" stroke="#e8a920" stroke-width="10" stroke-linejoin="miter" />
+          </svg>
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+        </div>
+      </section>
+
+      <section id="junior-g6" class="clip slide" data-start="83.6" data-duration="4.4" data-track-index="0" data-label="Programador Junior · grupo 6 de 8">
+        <div class="frame" id="junior-g6-frame">
+          <div class="bottom-band"><p>Escuela de Ciencias de la Computación</p><span class="tab"></span></div>
+      <header class="band" data-fx="bandIn" data-d="0" data-t="0.9">
+        <h1 class="band-title" data-fx="fade" data-d="0.35" data-t="0.7">Reconocimiento</h1>
+        <p class="band-sub" data-fx="fade" data-d="0.5" data-t="0.7">programa de formación complementaria</p>
+        <p class="band-sub" data-fx="fade" data-d="0.62" data-t="0.7">Programador Junior</p>
+      </header>
+      <div class="stage center">
+        <ul class="names">
+          <li data-fx="write" data-d="0.8" data-t="1"><span class="din g">Jhandry Alexis</span><span class="din s">JARAMILLO PEÑAFIEL</span></li>
+          <li data-fx="write" data-d="1.1" data-t="1"><span class="din g">Osyual Yoel</span><span class="din s">MACAS MONTOYA</span></li>
+          <li data-fx="write" data-d="1.4" data-t="1"><span class="din g">Malena Jovanna</span><span class="din s">ORBEA URGILES</span></li>
+          <li data-fx="write" data-d="1.7" data-t="1"><span class="din g">Angel Ronaldinho</span><span class="din s">PALADINES GODOY</span></li>
+        </ul>
+      </div>
+          <svg class="panel" viewBox="0 0 640 1080" aria-hidden="true">
+            <polygon points="0,0 400,0 560,540 400,1080 0,1080" fill="#ffffff" />
+            <polyline points="400,0 560,540 400,1080" fill="none" stroke="#e8a920" stroke-width="10" stroke-linejoin="miter" />
+          </svg>
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+        </div>
+      </section>
+
+      <section id="junior-g7" class="clip slide" data-start="88" data-duration="4.4" data-track-index="0" data-label="Programador Junior · grupo 7 de 8">
+        <div class="frame" id="junior-g7-frame">
+          <div class="bottom-band"><p>Escuela de Ciencias de la Computación</p><span class="tab"></span></div>
+      <header class="band" data-fx="bandIn" data-d="0" data-t="0.9">
+        <h1 class="band-title" data-fx="fade" data-d="0.35" data-t="0.7">Reconocimiento</h1>
+        <p class="band-sub" data-fx="fade" data-d="0.5" data-t="0.7">programa de formación complementaria</p>
+        <p class="band-sub" data-fx="fade" data-d="0.62" data-t="0.7">Programador Junior</p>
+      </header>
+      <div class="stage center">
+        <ul class="names">
+          <li data-fx="write" data-d="0.8" data-t="1"><span class="din g">Eduardo Gabriel</span><span class="din s">PARDO DÁVILA</span></li>
+          <li data-fx="write" data-d="1.1" data-t="1"><span class="din g">Luis Eduardo</span><span class="din s">POMA MEDINA</span></li>
+          <li data-fx="write" data-d="1.4" data-t="1"><span class="din g">Jose Andres</span><span class="din s">QUIZHPE LEON</span></li>
+          <li data-fx="write" data-d="1.7" data-t="1"><span class="din g">James Luis</span><span class="din s">ROMERO BRAVO</span></li>
+        </ul>
+      </div>
+          <svg class="panel" viewBox="0 0 640 1080" aria-hidden="true">
+            <polygon points="0,0 400,0 560,540 400,1080 0,1080" fill="#ffffff" />
+            <polyline points="400,0 560,540 400,1080" fill="none" stroke="#e8a920" stroke-width="10" stroke-linejoin="miter" />
+          </svg>
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+        </div>
+      </section>
+
+      <section id="junior-g8" class="clip slide" data-start="92.4" data-duration="4.4" data-track-index="0" data-label="Programador Junior · grupo 8 de 8">
+        <div class="frame" id="junior-g8-frame">
+          <div class="bottom-band"><p>Escuela de Ciencias de la Computación</p><span class="tab"></span></div>
+      <header class="band" data-fx="bandIn" data-d="0" data-t="0.9">
+        <h1 class="band-title" data-fx="fade" data-d="0.35" data-t="0.7">Reconocimiento</h1>
+        <p class="band-sub" data-fx="fade" data-d="0.5" data-t="0.7">programa de formación complementaria</p>
+        <p class="band-sub" data-fx="fade" data-d="0.62" data-t="0.7">Programador Junior</p>
+      </header>
+      <div class="stage center">
+        <ul class="names">
+          <li data-fx="write" data-d="0.8" data-t="1"><span class="din g">Gabriel Alejandro</span><span class="din s">SARANGO ZUMBA</span></li>
+        </ul>
+      </div>
+          <svg class="panel" viewBox="0 0 640 1080" aria-hidden="true">
+            <polygon points="0,0 400,0 560,540 400,1080 0,1080" fill="#ffffff" />
+            <polyline points="400,0 560,540 400,1080" fill="none" stroke="#e8a920" stroke-width="10" stroke-linejoin="miter" />
+          </svg>
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+        </div>
+      </section>
+
+      <section id="sep-agiles" class="clip slide" data-start="96.8" data-duration="4.4" data-track-index="0" data-label="Metodologías de Desarrollo Ágiles">
+        <div class="frame" id="sep-agiles-frame">
+          <div class="bottom-band"><p>Escuela de Ciencias de la Computación</p><span class="tab"></span></div>
+      <header class="band" data-fx="bandIn" data-d="0" data-t="0.9">
+        <h1 class="band-title" data-fx="fade" data-d="0.35" data-t="0.7">Reconocimiento</h1>
+        <p class="band-sub" data-fx="fade" data-d="0.5" data-t="0.7">programa de formación complementaria</p>
+      </header>
+      <div class="stage center with-mascot">
+        <p class="big-serif" data-fx="rise" data-d="0.8" data-t="0.8">Metodologías de Desarrollo Ágiles</p>
+        <p class="line-gold" data-fx="grow" data-d="1" data-t="0.8"></p>
+        <p class="info" data-fx="fade" data-d="1.2" data-t="0.7">19 estudiantes<br />aprobaron el programa</p>
+      </div>
+      <img class="mascot mascot-agiles" src="assets/mascotas/agiles.png" alt="" data-fx="mascotIn" data-d="0.4" data-t="1" />
+          <svg class="panel" viewBox="0 0 640 1080" aria-hidden="true">
+            <polygon points="0,0 400,0 560,540 400,1080 0,1080" fill="#ffffff" />
+            <polyline points="400,0 560,540 400,1080" fill="none" stroke="#e8a920" stroke-width="10" stroke-linejoin="miter" />
+          </svg>
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+        </div>
+      </section>
+
+      <section id="agiles-g1" class="clip slide" data-start="101.2" data-duration="4.4" data-track-index="0" data-label="Metodologías de Desarrollo Ágiles · grupo 1 de 5">
+        <div class="frame" id="agiles-g1-frame">
+          <div class="bottom-band"><p>Escuela de Ciencias de la Computación</p><span class="tab"></span></div>
+      <header class="band" data-fx="bandIn" data-d="0" data-t="0.9">
+        <h1 class="band-title" data-fx="fade" data-d="0.35" data-t="0.7">Reconocimiento</h1>
+        <p class="band-sub" data-fx="fade" data-d="0.5" data-t="0.7">programa de formación complementaria</p>
+        <p class="band-sub" data-fx="fade" data-d="0.62" data-t="0.7">Metodologías de Desarrollo Ágiles</p>
+      </header>
+      <div class="stage center">
+        <ul class="names">
+          <li data-fx="write" data-d="0.8" data-t="1"><span class="din g">Ricardo David</span><span class="din s">ALVARADO GAONA</span></li>
+          <li data-fx="write" data-d="1.1" data-t="1"><span class="din g">Anderson Michael</span><span class="din s">CALVA VIVANCO</span></li>
+          <li data-fx="write" data-d="1.4" data-t="1"><span class="din g">Aidan Alexander</span><span class="din s">CARPIO YAGUACHI</span></li>
+          <li data-fx="write" data-d="1.7" data-t="1"><span class="din g">Tais Guadalupe</span><span class="din s">CARREÑO PEÑAHERRETA</span></li>
+        </ul>
+      </div>
+          <svg class="panel" viewBox="0 0 640 1080" aria-hidden="true">
+            <polygon points="0,0 400,0 560,540 400,1080 0,1080" fill="#ffffff" />
+            <polyline points="400,0 560,540 400,1080" fill="none" stroke="#e8a920" stroke-width="10" stroke-linejoin="miter" />
+          </svg>
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+        </div>
+      </section>
+
+      <section id="agiles-g2" class="clip slide" data-start="105.6" data-duration="4.4" data-track-index="0" data-label="Metodologías de Desarrollo Ágiles · grupo 2 de 5">
+        <div class="frame" id="agiles-g2-frame">
+          <div class="bottom-band"><p>Escuela de Ciencias de la Computación</p><span class="tab"></span></div>
+      <header class="band" data-fx="bandIn" data-d="0" data-t="0.9">
+        <h1 class="band-title" data-fx="fade" data-d="0.35" data-t="0.7">Reconocimiento</h1>
+        <p class="band-sub" data-fx="fade" data-d="0.5" data-t="0.7">programa de formación complementaria</p>
+        <p class="band-sub" data-fx="fade" data-d="0.62" data-t="0.7">Metodologías de Desarrollo Ágiles</p>
+      </header>
+      <div class="stage center">
+        <ul class="names">
+          <li data-fx="write" data-d="0.8" data-t="1"><span class="din g">Mateo David</span><span class="din s">CASTILLO MACHERO</span></li>
+          <li data-fx="write" data-d="1.1" data-t="1"><span class="din g">Sebastian Alejandro</span><span class="din s">CHOCHO SILVA</span></li>
+          <li data-fx="write" data-d="1.4" data-t="1"><span class="din g">Juan Esteban</span><span class="din s">FUENTES PLACENCIA</span></li>
+          <li data-fx="write" data-d="1.7" data-t="1"><span class="din g">Lander Santiago</span><span class="din s">GONZALEZ GUAMAN</span></li>
+        </ul>
+      </div>
+          <svg class="panel" viewBox="0 0 640 1080" aria-hidden="true">
+            <polygon points="0,0 400,0 560,540 400,1080 0,1080" fill="#ffffff" />
+            <polyline points="400,0 560,540 400,1080" fill="none" stroke="#e8a920" stroke-width="10" stroke-linejoin="miter" />
+          </svg>
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+        </div>
+      </section>
+
+      <section id="agiles-g3" class="clip slide" data-start="110" data-duration="4.4" data-track-index="0" data-label="Metodologías de Desarrollo Ágiles · grupo 3 de 5">
+        <div class="frame" id="agiles-g3-frame">
+          <div class="bottom-band"><p>Escuela de Ciencias de la Computación</p><span class="tab"></span></div>
+      <header class="band" data-fx="bandIn" data-d="0" data-t="0.9">
+        <h1 class="band-title" data-fx="fade" data-d="0.35" data-t="0.7">Reconocimiento</h1>
+        <p class="band-sub" data-fx="fade" data-d="0.5" data-t="0.7">programa de formación complementaria</p>
+        <p class="band-sub" data-fx="fade" data-d="0.62" data-t="0.7">Metodologías de Desarrollo Ágiles</p>
+      </header>
+      <div class="stage center">
+        <ul class="names">
+          <li data-fx="write" data-d="0.8" data-t="1"><span class="din g">Camila Domenica</span><span class="din s">LOARTE AGUILAR</span></li>
+          <li data-fx="write" data-d="1.1" data-t="1"><span class="din g">Mateo Sebastian</span><span class="din s">MERCHAN CORONEL</span></li>
+          <li data-fx="write" data-d="1.4" data-t="1"><span class="din g">Victor Manuel</span><span class="din s">MONTAÑO LUDEÑA</span></li>
+          <li data-fx="write" data-d="1.7" data-t="1"><span class="din g">Virginia Isabel</span><span class="din s">MORA GUANÍN</span></li>
+        </ul>
+      </div>
+          <svg class="panel" viewBox="0 0 640 1080" aria-hidden="true">
+            <polygon points="0,0 400,0 560,540 400,1080 0,1080" fill="#ffffff" />
+            <polyline points="400,0 560,540 400,1080" fill="none" stroke="#e8a920" stroke-width="10" stroke-linejoin="miter" />
+          </svg>
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+        </div>
+      </section>
+
+      <section id="agiles-g4" class="clip slide" data-start="114.4" data-duration="4.4" data-track-index="0" data-label="Metodologías de Desarrollo Ágiles · grupo 4 de 5">
+        <div class="frame" id="agiles-g4-frame">
+          <div class="bottom-band"><p>Escuela de Ciencias de la Computación</p><span class="tab"></span></div>
+      <header class="band" data-fx="bandIn" data-d="0" data-t="0.9">
+        <h1 class="band-title" data-fx="fade" data-d="0.35" data-t="0.7">Reconocimiento</h1>
+        <p class="band-sub" data-fx="fade" data-d="0.5" data-t="0.7">programa de formación complementaria</p>
+        <p class="band-sub" data-fx="fade" data-d="0.62" data-t="0.7">Metodologías de Desarrollo Ágiles</p>
+      </header>
+      <div class="stage center">
+        <ul class="names">
+          <li data-fx="write" data-d="0.8" data-t="1"><span class="din g">Erick Daniel</span><span class="din s">MORALES SARANGO</span></li>
+          <li data-fx="write" data-d="1.1" data-t="1"><span class="din g">Luis Eduardo</span><span class="din s">RAMIREZ ROMERO</span></li>
+          <li data-fx="write" data-d="1.4" data-t="1"><span class="din g">Christian Alexander</span><span class="din s">SALINAS RAMON</span></li>
+          <li data-fx="write" data-d="1.7" data-t="1"><span class="din g">Anthony Ivan</span><span class="din s">SANCHEZ GRANDA</span></li>
+        </ul>
+      </div>
+          <svg class="panel" viewBox="0 0 640 1080" aria-hidden="true">
+            <polygon points="0,0 400,0 560,540 400,1080 0,1080" fill="#ffffff" />
+            <polyline points="400,0 560,540 400,1080" fill="none" stroke="#e8a920" stroke-width="10" stroke-linejoin="miter" />
+          </svg>
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+        </div>
+      </section>
+
+      <section id="agiles-g5" class="clip slide" data-start="118.8" data-duration="4.4" data-track-index="0" data-label="Metodologías de Desarrollo Ágiles · grupo 5 de 5">
+        <div class="frame" id="agiles-g5-frame">
+          <div class="bottom-band"><p>Escuela de Ciencias de la Computación</p><span class="tab"></span></div>
+      <header class="band" data-fx="bandIn" data-d="0" data-t="0.9">
+        <h1 class="band-title" data-fx="fade" data-d="0.35" data-t="0.7">Reconocimiento</h1>
+        <p class="band-sub" data-fx="fade" data-d="0.5" data-t="0.7">programa de formación complementaria</p>
+        <p class="band-sub" data-fx="fade" data-d="0.62" data-t="0.7">Metodologías de Desarrollo Ágiles</p>
+      </header>
+      <div class="stage center">
+        <ul class="names">
+          <li data-fx="write" data-d="0.8" data-t="1"><span class="din g">Marlon Savier</span><span class="din s">TORRES SOTO</span></li>
+          <li data-fx="write" data-d="1.1" data-t="1"><span class="din g">Evelyn Patricia</span><span class="din s">VALVERDE ERAZO</span></li>
+          <li data-fx="write" data-d="1.4" data-t="1"><span class="din g">Alddrin Damian</span><span class="din s">VENEGAS CORDERO</span></li>
+        </ul>
+      </div>
+          <svg class="panel" viewBox="0 0 640 1080" aria-hidden="true">
+            <polygon points="0,0 400,0 560,540 400,1080 0,1080" fill="#ffffff" />
+            <polyline points="400,0 560,540 400,1080" fill="none" stroke="#e8a920" stroke-width="10" stroke-linejoin="miter" />
+          </svg>
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+        </div>
+      </section>
+
+      <section id="sep-semi" class="clip slide" data-start="123.2" data-duration="4.4" data-track-index="0" data-label="Programador Semi Senior">
+        <div class="frame" id="sep-semi-frame">
+          <div class="bottom-band"><p>Escuela de Ciencias de la Computación</p><span class="tab"></span></div>
+      <header class="band" data-fx="bandIn" data-d="0" data-t="0.9">
+        <h1 class="band-title" data-fx="fade" data-d="0.35" data-t="0.7">Reconocimiento</h1>
+        <p class="band-sub" data-fx="fade" data-d="0.5" data-t="0.7">programa de formación complementaria</p>
+      </header>
+      <div class="stage center with-mascot">
+        <p class="big-serif" data-fx="rise" data-d="0.8" data-t="0.8">Programador Semi Senior</p>
+        <p class="line-gold" data-fx="grow" data-d="1" data-t="0.8"></p>
+        <p class="info" data-fx="fade" data-d="1.2" data-t="0.7">9 estudiantes<br />aprobaron el programa</p>
+      </div>
+      <img class="mascot mascot-semi" src="assets/mascotas/semi.png" alt="" data-fx="mascotIn" data-d="0.4" data-t="1" />
+          <svg class="panel" viewBox="0 0 640 1080" aria-hidden="true">
+            <polygon points="0,0 400,0 560,540 400,1080 0,1080" fill="#ffffff" />
+            <polyline points="400,0 560,540 400,1080" fill="none" stroke="#e8a920" stroke-width="10" stroke-linejoin="miter" />
+          </svg>
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+        </div>
+      </section>
+
+      <section id="semi-g1" class="clip slide" data-start="127.6" data-duration="4.4" data-track-index="0" data-label="Programador Semi Senior · grupo 1 de 3">
+        <div class="frame" id="semi-g1-frame">
+          <div class="bottom-band"><p>Escuela de Ciencias de la Computación</p><span class="tab"></span></div>
+      <header class="band" data-fx="bandIn" data-d="0" data-t="0.9">
+        <h1 class="band-title" data-fx="fade" data-d="0.35" data-t="0.7">Reconocimiento</h1>
+        <p class="band-sub" data-fx="fade" data-d="0.5" data-t="0.7">programa de formación complementaria</p>
+        <p class="band-sub" data-fx="fade" data-d="0.62" data-t="0.7">Programador Semi Senior</p>
+      </header>
+      <div class="stage center">
+        <ul class="names">
+          <li data-fx="write" data-d="0.8" data-t="1"><span class="din g">Fabian Israel</span><span class="din s">CAMPOVERDE MUÑOZ</span></li>
+          <li data-fx="write" data-d="1.1" data-t="1"><span class="din g">Estalin Ismael</span><span class="din s">GONZALEZ CASTRO</span></li>
+          <li data-fx="write" data-d="1.4" data-t="1"><span class="din g">Freddy Emanuel</span><span class="din s">GUAMAN GONZALEZ</span></li>
+          <li data-fx="write" data-d="1.7" data-t="1"><span class="din g">Madeleine Yanhely</span><span class="din s">JIMENEZ GAONA</span></li>
+        </ul>
+      </div>
+          <svg class="panel" viewBox="0 0 640 1080" aria-hidden="true">
+            <polygon points="0,0 400,0 560,540 400,1080 0,1080" fill="#ffffff" />
+            <polyline points="400,0 560,540 400,1080" fill="none" stroke="#e8a920" stroke-width="10" stroke-linejoin="miter" />
+          </svg>
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+        </div>
+      </section>
+
+      <section id="semi-g2" class="clip slide" data-start="132" data-duration="4.4" data-track-index="0" data-label="Programador Semi Senior · grupo 2 de 3">
+        <div class="frame" id="semi-g2-frame">
+          <div class="bottom-band"><p>Escuela de Ciencias de la Computación</p><span class="tab"></span></div>
+      <header class="band" data-fx="bandIn" data-d="0" data-t="0.9">
+        <h1 class="band-title" data-fx="fade" data-d="0.35" data-t="0.7">Reconocimiento</h1>
+        <p class="band-sub" data-fx="fade" data-d="0.5" data-t="0.7">programa de formación complementaria</p>
+        <p class="band-sub" data-fx="fade" data-d="0.62" data-t="0.7">Programador Semi Senior</p>
+      </header>
+      <div class="stage center">
+        <ul class="names">
+          <li data-fx="write" data-d="0.8" data-t="1"><span class="din g">Marjorie Lisseth</span><span class="din s">JIMENEZ JIMENEZ</span></li>
+          <li data-fx="write" data-d="1.1" data-t="1"><span class="din g">Wilson Rene</span><span class="din s">MARTINEZ JIMENEZ</span></li>
+          <li data-fx="write" data-d="1.4" data-t="1"><span class="din g">Cristina Lisbeth</span><span class="din s">ORELLANA ESPARZA</span></li>
+          <li data-fx="write" data-d="1.7" data-t="1"><span class="din g">Ivan Eduardo</span><span class="din s">PERALTA CORDOVA</span></li>
+        </ul>
+      </div>
+          <svg class="panel" viewBox="0 0 640 1080" aria-hidden="true">
+            <polygon points="0,0 400,0 560,540 400,1080 0,1080" fill="#ffffff" />
+            <polyline points="400,0 560,540 400,1080" fill="none" stroke="#e8a920" stroke-width="10" stroke-linejoin="miter" />
+          </svg>
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+        </div>
+      </section>
+
+      <section id="semi-g3" class="clip slide" data-start="136.4" data-duration="4.4" data-track-index="0" data-label="Programador Semi Senior · grupo 3 de 3">
+        <div class="frame" id="semi-g3-frame">
+          <div class="bottom-band"><p>Escuela de Ciencias de la Computación</p><span class="tab"></span></div>
+      <header class="band" data-fx="bandIn" data-d="0" data-t="0.9">
+        <h1 class="band-title" data-fx="fade" data-d="0.35" data-t="0.7">Reconocimiento</h1>
+        <p class="band-sub" data-fx="fade" data-d="0.5" data-t="0.7">programa de formación complementaria</p>
+        <p class="band-sub" data-fx="fade" data-d="0.62" data-t="0.7">Programador Semi Senior</p>
+      </header>
+      <div class="stage center">
+        <ul class="names">
+          <li data-fx="write" data-d="0.8" data-t="1"><span class="din g">Franco Rene</span><span class="din s">QUEZADA ORDOÑEZ</span></li>
+        </ul>
+      </div>
+          <svg class="panel" viewBox="0 0 640 1080" aria-hidden="true">
+            <polygon points="0,0 400,0 560,540 400,1080 0,1080" fill="#ffffff" />
+            <polyline points="400,0 560,540 400,1080" fill="none" stroke="#e8a920" stroke-width="10" stroke-linejoin="miter" />
+          </svg>
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+        </div>
+      </section>
+
+      <section id="sep-senior" class="clip slide" data-start="140.8" data-duration="4.4" data-track-index="0" data-label="Programador Senior">
+        <div class="frame" id="sep-senior-frame">
+          <div class="bottom-band"><p>Escuela de Ciencias de la Computación</p><span class="tab"></span></div>
+      <header class="band" data-fx="bandIn" data-d="0" data-t="0.9">
+        <h1 class="band-title" data-fx="fade" data-d="0.35" data-t="0.7">Reconocimiento</h1>
+        <p class="band-sub" data-fx="fade" data-d="0.5" data-t="0.7">programa de formación complementaria</p>
+      </header>
+      <div class="stage center with-mascot">
+        <p class="big-serif" data-fx="rise" data-d="0.8" data-t="0.8">Programador Senior</p>
+        <p class="line-gold" data-fx="grow" data-d="1" data-t="0.8"></p>
+        <p class="info" data-fx="fade" data-d="1.2" data-t="0.7">15 estudiantes<br />aprobaron el programa</p>
+      </div>
+      <img class="mascot mascot-senior" src="assets/mascotas/senior.png" alt="" data-fx="mascotIn" data-d="0.4" data-t="1" />
+          <svg class="panel" viewBox="0 0 640 1080" aria-hidden="true">
+            <polygon points="0,0 400,0 560,540 400,1080 0,1080" fill="#ffffff" />
+            <polyline points="400,0 560,540 400,1080" fill="none" stroke="#e8a920" stroke-width="10" stroke-linejoin="miter" />
+          </svg>
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+        </div>
+      </section>
+
+      <section id="senior-g1" class="clip slide" data-start="145.2" data-duration="4.4" data-track-index="0" data-label="Programador Senior · grupo 1 de 4">
+        <div class="frame" id="senior-g1-frame">
+          <div class="bottom-band"><p>Escuela de Ciencias de la Computación</p><span class="tab"></span></div>
+      <header class="band" data-fx="bandIn" data-d="0" data-t="0.9">
+        <h1 class="band-title" data-fx="fade" data-d="0.35" data-t="0.7">Reconocimiento</h1>
+        <p class="band-sub" data-fx="fade" data-d="0.5" data-t="0.7">programa de formación complementaria</p>
+        <p class="band-sub" data-fx="fade" data-d="0.62" data-t="0.7">Programador Senior</p>
+      </header>
+      <div class="stage center">
+        <ul class="names">
+          <li data-fx="write" data-d="0.8" data-t="1"><span class="din g">Nicole Belen</span><span class="din s">ABAD MONTESDEOCA</span></li>
+          <li data-fx="write" data-d="1.1" data-t="1"><span class="din g">Nicolas Alejandro</span><span class="din s">CEVALLOS MONTOYA</span></li>
+          <li data-fx="write" data-d="1.4" data-t="1"><span class="din g">Desiree Siomara</span><span class="din s">CORONEL GONZALEZ</span></li>
+          <li data-fx="write" data-d="1.7" data-t="1"><span class="din g">Gabriel Alexander</span><span class="din s">DIAZ JIMENEZ</span></li>
+        </ul>
+      </div>
+          <svg class="panel" viewBox="0 0 640 1080" aria-hidden="true">
+            <polygon points="0,0 400,0 560,540 400,1080 0,1080" fill="#ffffff" />
+            <polyline points="400,0 560,540 400,1080" fill="none" stroke="#e8a920" stroke-width="10" stroke-linejoin="miter" />
+          </svg>
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+        </div>
+      </section>
+
+      <section id="senior-g2" class="clip slide" data-start="149.6" data-duration="4.4" data-track-index="0" data-label="Programador Senior · grupo 2 de 4">
+        <div class="frame" id="senior-g2-frame">
+          <div class="bottom-band"><p>Escuela de Ciencias de la Computación</p><span class="tab"></span></div>
+      <header class="band" data-fx="bandIn" data-d="0" data-t="0.9">
+        <h1 class="band-title" data-fx="fade" data-d="0.35" data-t="0.7">Reconocimiento</h1>
+        <p class="band-sub" data-fx="fade" data-d="0.5" data-t="0.7">programa de formación complementaria</p>
+        <p class="band-sub" data-fx="fade" data-d="0.62" data-t="0.7">Programador Senior</p>
+      </header>
+      <div class="stage center">
+        <ul class="names">
+          <li data-fx="write" data-d="0.8" data-t="1"><span class="din g">Juan Pablo</span><span class="din s">GRANDA ROJAS</span></li>
+          <li data-fx="write" data-d="1.1" data-t="1"><span class="din g">Danny Francisco</span><span class="din s">JARAMILLO GUACHON</span></li>
+          <li data-fx="write" data-d="1.4" data-t="1"><span class="din g">Jair Alejandro</span><span class="din s">MERCHAN CAMBIZACA</span></li>
+          <li data-fx="write" data-d="1.7" data-t="1"><span class="din g">Anthony Bryan</span><span class="din s">PEREZ CUENCA</span></li>
+        </ul>
+      </div>
+          <svg class="panel" viewBox="0 0 640 1080" aria-hidden="true">
+            <polygon points="0,0 400,0 560,540 400,1080 0,1080" fill="#ffffff" />
+            <polyline points="400,0 560,540 400,1080" fill="none" stroke="#e8a920" stroke-width="10" stroke-linejoin="miter" />
+          </svg>
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+        </div>
+      </section>
+
+      <section id="senior-g3" class="clip slide" data-start="154" data-duration="4.4" data-track-index="0" data-label="Programador Senior · grupo 3 de 4">
+        <div class="frame" id="senior-g3-frame">
+          <div class="bottom-band"><p>Escuela de Ciencias de la Computación</p><span class="tab"></span></div>
+      <header class="band" data-fx="bandIn" data-d="0" data-t="0.9">
+        <h1 class="band-title" data-fx="fade" data-d="0.35" data-t="0.7">Reconocimiento</h1>
+        <p class="band-sub" data-fx="fade" data-d="0.5" data-t="0.7">programa de formación complementaria</p>
+        <p class="band-sub" data-fx="fade" data-d="0.62" data-t="0.7">Programador Senior</p>
+      </header>
+      <div class="stage center">
+        <ul class="names">
+          <li data-fx="write" data-d="0.8" data-t="1"><span class="din g">Gabriel Eduardo</span><span class="din s">RIOS FERNANDEZ</span></li>
+          <li data-fx="write" data-d="1.1" data-t="1"><span class="din g">Ricardo Sebastian</span><span class="din s">RIOS RIOS</span></li>
+          <li data-fx="write" data-d="1.4" data-t="1"><span class="din g">Dennis Leonardo</span><span class="din s">RODRIGUEZ JUELA</span></li>
+          <li data-fx="write" data-d="1.7" data-t="1"><span class="din g">Angel Pablo</span><span class="din s">SARANGO CANGO</span></li>
+        </ul>
+      </div>
+          <svg class="panel" viewBox="0 0 640 1080" aria-hidden="true">
+            <polygon points="0,0 400,0 560,540 400,1080 0,1080" fill="#ffffff" />
+            <polyline points="400,0 560,540 400,1080" fill="none" stroke="#e8a920" stroke-width="10" stroke-linejoin="miter" />
+          </svg>
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+        </div>
+      </section>
+
+      <section id="senior-g4" class="clip slide" data-start="158.4" data-duration="4.4" data-track-index="0" data-label="Programador Senior · grupo 4 de 4">
+        <div class="frame" id="senior-g4-frame">
+          <div class="bottom-band"><p>Escuela de Ciencias de la Computación</p><span class="tab"></span></div>
+      <header class="band" data-fx="bandIn" data-d="0" data-t="0.9">
+        <h1 class="band-title" data-fx="fade" data-d="0.35" data-t="0.7">Reconocimiento</h1>
+        <p class="band-sub" data-fx="fade" data-d="0.5" data-t="0.7">programa de formación complementaria</p>
+        <p class="band-sub" data-fx="fade" data-d="0.62" data-t="0.7">Programador Senior</p>
+      </header>
+      <div class="stage center">
+        <ul class="names">
+          <li data-fx="write" data-d="0.8" data-t="1"><span class="din g">Daddy Abel</span><span class="din s">ACACHO YANGARI</span></li>
+          <li data-fx="write" data-d="1.1" data-t="1"><span class="din g">Renato Martin</span><span class="din s">ANDRADE JIMENEZ</span></li>
+          <li data-fx="write" data-d="1.4" data-t="1"><span class="din g">Bruno Xavier</span><span class="din s">ORTEGA SAITANA</span></li>
+        </ul>
+      </div>
+          <svg class="panel" viewBox="0 0 640 1080" aria-hidden="true">
+            <polygon points="0,0 400,0 560,540 400,1080 0,1080" fill="#ffffff" />
+            <polyline points="400,0 560,540 400,1080" fill="none" stroke="#e8a920" stroke-width="10" stroke-linejoin="miter" />
+          </svg>
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+        </div>
+      </section>
+
+      <section id="felicitacion" class="clip slide" data-start="162.8" data-duration="4.4" data-track-index="0" data-label="Felicitación">
+        <div class="frame" id="felicitacion-frame">
+          <div class="bottom-band"><p>Escuela de Ciencias de la Computación</p><span class="tab"></span></div>
+      <header class="band" data-fx="bandIn" data-d="0" data-t="0.9">
+        <h1 class="band-title" data-fx="fade" data-d="0.35" data-t="0.7">¡Felicitaciones!</h1>
+      </header>
+      <div class="stage center">
+        <p class="script name-xl" data-fx="write" data-d="0.7" data-t="1.2">A todos los estudiantes<br />reconocidos</p>
+        <p class="line-gold" data-fx="grow" data-d="1.2" data-t="0.8"></p>
+        <p class="info" data-fx="fade" data-d="1.4" data-t="0.7">Sus logros reflejan su dedicación y compromiso con su formación.</p>
+      </div>
+          <svg class="panel" viewBox="0 0 640 1080" aria-hidden="true">
+            <polygon points="0,0 400,0 560,540 400,1080 0,1080" fill="#ffffff" />
+            <polyline points="400,0 560,540 400,1080" fill="none" stroke="#e8a920" stroke-width="10" stroke-linejoin="miter" />
+          </svg>
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+        </div>
+      </section>
+
+      <section id="gracias" class="clip slide" data-start="167.2" data-duration="4.4" data-track-index="0" data-label="Gracias">
+        <div class="frame" id="gracias-frame">
+          <div class="bottom-band"><p>Escuela de Ciencias de la Computación</p><span class="tab"></span></div>
+      <header class="band" data-fx="bandIn" data-d="0" data-t="0.9">
+        <h1 class="band-title" data-fx="fade" data-d="0.35" data-t="0.7">¡Muchas gracias por su asistencia!</h1>
+      </header>
+      <div class="stage center">
+        <p class="big-serif" data-fx="rise" data-d="0.8" data-t="0.8">Les deseamos éxitos en sus proyectos futuros</p>
+        <p class="line-gold" data-fx="grow" data-d="1" data-t="0.8"></p>
+        <p class="info" data-fx="fade" data-d="1.2" data-t="0.7">y les invitamos a mantener su espíritu de superación.</p>
+      </div>
+          <svg class="panel" viewBox="0 0 640 1080" aria-hidden="true">
+            <polygon points="0,0 400,0 560,540 400,1080 0,1080" fill="#ffffff" />
+            <polyline points="400,0 560,540 400,1080" fill="none" stroke="#e8a920" stroke-width="10" stroke-linejoin="miter" />
+          </svg>
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+        </div>
+      </section>
+    </div>
+    <script>
+      const engineHosted = Object.prototype.hasOwnProperty.call(window, "__timelines");
+      window.__timelines = window.__timelines || {};
+      if (!engineHosted) document.documentElement.classList.add("live");
+
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 171.6 }, 0);
+
+      // Estado inicial y final de cada tipo de entrada.
+      const FX = {
+        fade: () => [{ opacity: 0 }, { opacity: 1 }],
+        rise: () => [{ opacity: 0, y: 34 }, { opacity: 1, y: 0 }],
+        grow: () => [{ scaleX: 0 }, { scaleX: 1 }],
+        // La banda entra desde la derecha, por detrás del panel.
+        bandIn: () => [{ clipPath: "inset(0% 0% 0% 100%)" }, { clipPath: "inset(0% 0% 0% 0%)" }],
+        // La foto aparece y se asienta.
+        photoIn: () => [{ opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1 }],
+        // El peluche sube y se acomoda sobre la banda.
+        mascotIn: () => [{ opacity: 0, y: 90, scale: 0.94 }, { opacity: 1, y: 0, scale: 1 }],
+        // El nombre se escribe de izquierda a derecha, como a mano.
+        write: () => [{ clipPath: "inset(-20% 100% -20% 0%)" }, { clipPath: "inset(-20% -2% -20% 0%)" }],
+      };
+
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      slides.forEach((slide, index) => {
+        const start = Number(slide.dataset.start);
+        const end = start + Number(slide.dataset.duration);
+        const frame = slide.querySelector(".frame");
+        tl.set(frame, { opacity: 1 }, start);
+        if (index < slides.length - 1) tl.set(frame, { opacity: 0 }, end);
+        // Toda la entrada termina antes de 1,8 s: el reproductor muestra la lámina en un
+        // punto fijo de su tiempo y nada puede quedar a medio aparecer en ese punto.
+        const els = Array.from(slide.querySelectorAll("[data-fx]"));
+        const fin = Math.max(0, ...els.map((el) => Number(el.dataset.d || 0) + Number(el.dataset.t || 0.8)));
+        const k = fin > 1.7 ? 1.7 / fin : 1;
+        els.forEach((el) => {
+          const d = Number(el.dataset.d || 0) * k;
+          const t = Number(el.dataset.t || 0.8) * k;
+          el.style.setProperty("--d", d + "s");
+          el.style.setProperty("--t", t + "s");
+          const [from, to] = FX[el.dataset.fx](el);
+          const ease = el.dataset.fx === "write" ? "power1.inOut" : "power3.out";
+          tl.fromTo(el, from, { ...to, duration: t, ease }, start + 0.1 + d);
+        });
+      });
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
