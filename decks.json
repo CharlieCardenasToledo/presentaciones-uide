@@ -29,6 +29,11 @@
         "n": 6,
         "slug": "bd-semana-06",
         "tema": "Restricciones de especialización y categorías de unión"
+      },
+      {
+        "n": 7,
+        "slug": "bd-semana-07",
+        "tema": "Mapeo ER y EER a relacional"
       }
     ]
   },

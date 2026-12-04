@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CC05A_IFT200 · Semana 7: Mapeo ER y EER a relacional</title>
+    <script>
+      // El modo público se distingue en la pestaña del navegador.
+      if (new URLSearchParams(location.search).get("mode") === "audience") {
+        document.title = "CC05A_IFT200 · Semana 7: Mapeo ER y EER a relacional" + " (pantalla del público)";
+      }
+    </script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { height: 100%; background: #0a0a0a; overflow: hidden; }
+      hyperframes-slideshow { display: block; position: relative; width: 100vw; height: 100vh; }
+      hyperframes-player { position: absolute; inset: 0; }
+    </style>
+    <script src="../vendor/hyperframes-player.global.js"></script>
+    <script src="../vendor/hyperframes-slideshow.global.js"></script>
+  </head>
+  <body>
+    <hyperframes-slideshow tabindex="0" notes-storage-key="bd-semana-07">
+      <hyperframes-player interactive src="composition/index.html"></hyperframes-player>
+      <script type="application/hyperframes-slideshow+json">
+{
+  "slides": [
+    {
+      "sceneId": "portada",
+      "startTime": 0,
+      "endTime": 3.5,
+      "notes": "Abrir con una pregunta: el diagrama de la semana pasada está terminado, con sus especializaciones y su categoría. ¿Lo podemos entregar a la base de datos tal cual? Recoger respuestas sin corregirlas. Alguien dirá que hay que dibujarlo en el programa; la clase muestra que el gestor solo guarda tablas, y que pasar de un modelo al otro tiene reglas."
+    },
+    {
+      "sceneId": "ruta",
+      "startTime": 3.5,
+      "endTime": 7,
+      "notes": "Presentar la ruta en un minuto. Primero qué le falta a un diagrama para ser tablas, luego los pasos 1 a 7 con claves foráneas, después las cuatro opciones para una especialización, la categoría con su clave sustituta y, al final, cómo dejar escrito lo que se decidió. Texto base: Elmasri y Navathe (2016), capítulo 9."
+    },
+    {
+      "sceneId": "er-biblioteca",
+      "startTime": 7,
+      "endTime": 14.5,
+      "notes": "Es el diagrama de la biblioteca que se viene construyendo desde las semanas anteriores, y será el hilo de toda la clase: cada paso de hoy se aplica a una de sus piezas. Se arma pieza por pieza. Libros primero. Segundo avance: el autor es un atributo multivaluado, de óvalo doble. Tercero: EJEMPLAR es una entidad débil, de rectángulo doble, con la relación identificadora TIENE. Cuarto: INCLUYE es de muchos a muchos entre ejemplar y préstamo, y DIRIGE es de uno a uno, con línea doble en DEPARTAMENTO porque todo departamento tiene director. Pedir que ubiquen qué tabla sale de cada rectángulo y qué se hace con cada rombo.",
+      "fragments": [
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "sceneId": "problema",
+      "startTime": 14.5,
+      "endTime": 21,
+      "notes": "Es el mismo diagrama que acabamos de ver. Un gestor relacional solo tiene tablas, filas y columnas: no hay rombos, ni óvalos dobles, ni líneas entre tablas. Primer avance: cada entidad pasa a ser una tabla con su clave. Segundo avance: los autores no caben en una celda, cada autor ocupa una fila. Tercer avance: una relación de muchos a muchos necesita una tabla con la clave de los dos lados. Pedir un intento de solución antes de cada avance. En la muchos a muchos, preguntar dónde guardarían la fecha de devolución: no es del libro ni del préstamo, es de un libro en un préstamo.",
+      "fragments": [
+        16.5,
+        17.5,
+        18.5,
+        19.5
+      ]
+    },
+    {
+      "sceneId": "algoritmo",
+      "startTime": 21,
+      "endTime": 29.5,
+      "notes": "El texto base resuelve esto con un algoritmo de nueve pasos. Mostrar el mapa completo antes de entrar en cada uno: pasos 1 y 2 para las entidades, 3 a 5 para las relaciones según su cardinalidad, 6 y 7 para lo multivaluado y lo n-ario, 8 para las especializaciones y 9 para las categorías. Hoy se recorren en este orden. Los dos últimos son los que no tienen una respuesta única.",
+      "fragments": [
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ]
+    },
+    {
+      "sceneId": "pasos-1-2",
+      "startTime": 29.5,
+      "endTime": 35,
+      "notes": "Paso 1: cada entidad regular produce una tabla con sus atributos simples; de un atributo compuesto entran solo sus componentes simples, y se elige una clave primaria. Paso 2: la entidad débil toma la clave de su propietario y la combina con su clave parcial. Preguntar: si dos libros distintos tienen un ejemplar número 1, ¿alcanza el número de ejemplar como clave? No: por eso la clave combina isbn y número_ejemplar. Mencionar la acción en cascada sobre esa clave foránea: una entidad débil no existe sin su propietario. En el esquema, la llave dorada marca la clave primaria y el rombo, la clave foránea.",
+      "fragments": [
+        31.5,
+        32.5,
+        33.5
+      ]
+    },
+    {
+      "sceneId": "clave-foranea",
+      "startTime": 35,
+      "endTime": 41.5,
+      "notes": "Una tabla no tiene rombos: la relación se guarda con dos columnas sobre el mismo dominio, una que es clave primaria en una tabla y otra que es clave foránea en la otra. Dos filas se relacionan cuando coinciden. Primer avance: tres ejemplares del mismo libro repiten el isbn. Segundo: un isbn que no existe en LIBRO lo rechaza la clave foránea. Tercero: con acción en cascada, al eliminar el libro se eliminan sus ejemplares. Casi todo lo que sigue consiste en decidir dónde va cada clave foránea.",
+      "fragments": [
+        37,
+        38,
+        39,
+        40
+      ]
+    },
+    {
+      "sceneId": "tabla-relaciones",
+      "startTime": 41.5,
+      "endTime": 48,
+      "notes": "La razón de cardinalidad decide. Uno a uno (paso 3): clave foránea en la tabla con participación total, y se declara única; en DIRIGE, cédula_director va en DEPARTAMENTO, porque todo departamento tiene director y pocos docentes dirigen. Uno a muchos (paso 4): la clave del lado 1 viaja al lado N. Muchos a muchos (paso 5): aquí no hay opción, una sola clave foránea guardaría un solo valor; la tabla nueva combina las claves de los dos lados. Pedir primero la respuesta de la clase en cada avance.",
+      "fragments": [
+        43.5,
+        44.5,
+        45.5,
+        46.5
+      ]
+    },
+    {
+      "sceneId": "pasos-6-7",
+      "startTime": 48,
+      "endTime": 54.5,
+      "notes": "Paso 6: una celda guarda un solo valor; el atributo multivaluado produce una tabla nueva con la clave de la tabla que lo contiene y el atributo, y un libro con tres autores ocupa tres filas. El texto base advierte que los modelos con tipos de arreglo permiten otra cosa, pero el algoritmo básico usa la tabla aparte. Paso 7: una relación n-aria entre docente, sala y carrera se mapea con una tabla de relación con las claves de todas las entidades participantes, que juntas forman la clave primaria. Excepción: una entidad con cardinalidad 1 en la relación no aporta su clave a la clave primaria.",
+      "fragments": [
+        50,
+        51,
+        52,
+        53
+      ]
+    },
+    {
+      "sceneId": "esquema-biblioteca",
+      "startTime": 54.5,
+      "endTime": 61,
+      "notes": "Es el resultado de aplicar los pasos 1 a 6 al diagrama anterior, con una línea por cada clave foránea que va hacia la clave primaria que referencia. Primer avance: las entidades. Segundo: DIRIGE queda como clave foránea en DEPARTAMENTO y INCLUYE como tabla nueva. Tercero: el autor tiene su propia tabla. Pedir que comparen con el diagrama ER y digan qué rombos desaparecieron y en qué columnas quedaron. La llave dorada es clave primaria; el rombo lleno es clave foránea que no admite nulo.",
+      "fragments": [
+        56.5,
+        57.5,
+        58.5,
+        59.5
+      ]
+    },
+    {
+      "sceneId": "joins",
+      "startTime": 61,
+      "endTime": 68.5,
+      "notes": "Las relaciones quedan escondidas en las claves, y recuperar los datos relacionados exige joins: uno con clave foránea en 1:1 y 1:N, dos cuando hay una tabla de relación como en M:N, y n cuando la relación es n-aria. Por eso la clave foránea se prefiere siempre que sea posible: además de evitar joins, reduce el número de tablas. Pregunta: para saber qué libros incluye un préstamo, ¿cuántas uniones hacen falta?",
+      "fragments": [
+        63,
+        64,
+        65,
+        66,
+        67
+      ]
+    },
+    {
+      "sceneId": "dos-caminos",
+      "startTime": 68.5,
+      "endTime": 74,
+      "notes": "Queda una pieza del diagrama sin traducir: la especialización de USUARIO, que hoy tiene un tipo de persona por subclase. Los pasos 1 a 7 no la cubren. El paso 8 del texto base ofrece las cuatro opciones más comunes y aclara que existen otros mapeos posibles. Dos caminos: varias tablas o una sola. Primer avance, varias tablas: 8A, una tabla para la superclase y una por subclase, con la clave de la superclase como clave primaria y foránea; y 8B, solo tablas de subclase, cada una con todos los atributos heredados. Segundo avance, una sola tabla: 8C, con un atributo de tipo, y 8D, con una bandera de sí o no por subclase. Todavía no se elige: primero se ve cómo queda cada una con los datos de USUARIO y después qué descartan las restricciones.",
+      "fragments": [
+        70.5,
+        71.5,
+        72.5
+      ]
+    },
+    {
+      "sceneId": "opcion-8a",
+      "startTime": 74,
+      "endTime": 79.5,
+      "notes": "Primera opción, sobre USUARIO, que es disjunta y total, con tres personas reales del grupo: Derek, estudiante; Charlie, docente; Henrry, administrativo. Se crea una tabla USUARIO con lo común y una tabla por subclase, solo con lo propio. La cédula es clave primaria en cada subclase y además clave foránea hacia USUARIO. Primer avance: las tablas de las subclases. Segundo avance: sirve con cualquier especialización; el costo es un join para ver todos los datos de una persona.",
+      "fragments": [
+        76,
+        77,
+        78
+      ]
+    },
+    {
+      "sceneId": "opcion-8b",
+      "startTime": 79.5,
+      "endTime": 85,
+      "notes": "Segunda opción: no hay tabla para USUARIO. Cada subclase lleva todos los atributos, los heredados y los propios. Primer avance: la cédula y el nombre se repiten en cada tabla. Segundo avance: solo sirve si la especialización es total, porque quien no está en ninguna subclase no tendría dónde guardarse, y se recomienda si además es disjunta. Buscar a un usuario cualquiera obliga a consultar las tres tablas. Pregunta: ¿dónde se guardaría una persona que no es de ningún tipo?",
+      "fragments": [
+        81.5,
+        82.5,
+        83.5
+      ]
+    },
+    {
+      "sceneId": "opcion-8c",
+      "startTime": 85,
+      "endTime": 90.5,
+      "notes": "Tercera opción: una sola tabla con todos los atributos de las subclases y un atributo de tipo. Aquí tipo_vínculo ya hace ese papel. Primer avance: se marca tipo_vínculo, que dice a qué subclase pertenece cada fila. Segundo avance: no hay joins, pero quedan valores nulos donde la columna no corresponde, y solo sirve con subclases disjuntas porque cada fila tiene un solo tipo. Pregunta: ¿cuántos nulos tiene Charlie?",
+      "fragments": [
+        87,
+        88,
+        89
+      ]
+    },
+    {
+      "sceneId": "opcion-8d",
+      "startTime": 90.5,
+      "endTime": 96,
+      "notes": "Cuarta opción: una sola tabla, con una bandera de sí o no por cada subclase. Primer avance: se marcan las tres banderas. Cada fila puede tener varias en 1, por eso es la opción pensada para subclases traslapadas; también sirve para las disjuntas. Segundo avance: el costo son los nulos y las columnas extra. Advertir que nada impide que una persona quede con dos banderas en 1 aunque la especialización sea disjunta; eso se retoma al final.",
+      "fragments": [
+        92.5,
+        93.5,
+        94.5
+      ]
+    },
+    {
+      "sceneId": "restricciones",
+      "startTime": 96,
+      "endTime": 103.5,
+      "notes": "La tabla de restricciones de la guía, fila por fila. Pedir antes de cada avance que predigan qué opciones sirven. Disjunta y total: las cuatro sirven y la 8B se recomienda. Disjunta y parcial: la 8B pierde a quien no está en ninguna subclase. Traslapada y total: la 8C no sirve, porque una fila no puede tener un solo tipo, y la 8B funciona pero repite los datos heredados. Traslapada y parcial: solo quedan la 8A y la 8D. Lo que la tabla descarta no se puede defender.",
+      "fragments": [
+        98,
+        99,
+        100,
+        101,
+        102
+      ]
+    },
+    {
+      "sceneId": "decision",
+      "startTime": 103.5,
+      "endTime": 111,
+      "notes": "Con lo que se descarta, la decisión sigue cuatro pasos fijos, aplicados a USUARIO. Primero leer la disyunción y la completitud: disjunta y total, definida por tipo_vínculo. Segundo descartar con la tabla: aquí ninguna, las cuatro sirven. Tercero contar los atributos propios: código_carrera, categoría y oficina, tres, pocos. Cuarto decidir: una sola tabla evita los joins, es la 8C, y tipo_vínculo ya hace de atributo de tipo. Las opciones de una sola tabla dejan nulos, por eso no se recomiendan con muchos atributos propios; con pocos se prefieren.",
+      "fragments": [
+        105.5,
+        106.5,
+        107.5,
+        108.5,
+        109.5
+      ]
+    },
+    {
+      "sceneId": "decision-estudiante",
+      "startTime": 111,
+      "endTime": 117.5,
+      "notes": "Segundo caso: ESTUDIANTE se especializa en MONITOR y BECARIO, traslapada y parcial. Se descarta la 8B por parcial y la 8C por traslapada; quedan 8A y 8D. Dos columnas propias, horas_semana y tipo_beca: se elige la 8D con dos banderas. Marco Paredes es monitor y becario a la vez; Lucía Ortega no es ninguno, y por eso la especialización es parcial. Otra persona podría defender la 8A; lo que no se puede defender es la 8B ni la 8C. Una jerarquía de varios niveles no obliga a usar la misma opción en todos los niveles.",
+      "fragments": [
+        113,
+        114,
+        115,
+        116
+      ]
+    },
+    {
+      "sceneId": "misma-clave",
+      "startTime": 117.5,
+      "endTime": 124,
+      "notes": "La pregunta que decide es siempre la misma: ¿las claves de las superclases son iguales? Si todas tienen el mismo atributo clave, es una subclase compartida y se mapea con cualquier opción del paso 8; el ayudante de cátedra es empleado y estudiante, y los dos se identifican con la cédula. Si las claves son distintas, es una categoría y ninguna identifica a todos los miembros: hace falta una clave sustituta, que es el paso 9. SOLICITANTE reúne a USUARIO, DEPARTAMENTO y BIBLIOTECA_ASOCIADA, con cédula, código y ruc. Tercer avance: si las superclases de una categoría comparten la clave, la sustituta sobra, como en los vehículos registrados.",
+      "fragments": [
+        119.5,
+        120.5,
+        121.5,
+        122.5
+      ]
+    },
+    {
+      "sceneId": "categoria-mapeada",
+      "startTime": 124,
+      "endTime": 131.5,
+      "notes": "El paso 9 sobre SOLICITANTE. Tres tablas con tres claves distintas: ninguna identifica a todos. Se crea una tabla para la categoría con una clave sustituta como clave primaria; esa clave se copia como clave foránea en la tabla de cada superclase, y admite nulo, que se dibuja con el rombo vacío. El código de solicitante, que el instituto asigna a quien hace préstamos, cumple el papel de clave sustituta. Una entidad de USUARIO que no es solicitante lleva nulo y no tiene fila en SOLICITANTE. El texto base recomienda un atributo de tipo en la tabla de la categoría. PRÉSTAMO apunta a SOLICITANTE como cualquier uno a muchos del paso 4. Si el pedido no diera ningún atributo propio a la categoría, la clave sustituta se inventa: por ejemplo DONANTE(PK id_donante, tipo_donante), que no significa nada para el negocio, es solo una clave. Y sobra cuando las superclases comparten la clave, como se vio con los vehículos.",
+      "fragments": [
+        126,
+        127,
+        128,
+        129,
+        130
+      ]
+    },
+    {
+      "sceneId": "trazabilidad",
+      "startTime": 131.5,
+      "endTime": 141,
+      "notes": "Cuando el diagrama se convierte en tablas, cada decisión queda escondida en un nombre de columna: quien vea es_monitor dentro de seis meses no sabrá que viene de una restricción de traslape. El registro de trazabilidad enlaza cada tabla y cada columna con la pieza que la produjo. La figura lo arma celda por celda con DIRIGE: la pieza, la regla, la tabla y sus columnas, la restricción, la razón. La sexta columna, que se revela al final, es la más útil: lo que el esquema ya no dice. Aclarar que es una práctica de documentación del curso: el texto base describe el algoritmo, pero no define un formato de registro.",
+      "fragments": [
+        133.5,
+        134.5,
+        135.5,
+        136.5,
+        137.5,
+        138.5,
+        139.5
+      ]
+    },
+    {
+      "sceneId": "no-impone",
+      "startTime": 141,
+      "endTime": 147.5,
+      "notes": "Al pasar a tablas se pierden reglas, igual que al pasar a UML la semana pasada. Tres ejemplos con datos. Uno: con la 8A, las claves garantizan que toda fila de una subclase tiene fila en la superclase, pero nada obliga a que Henrry tenga fila en alguna subclase, que era lo que decía la línea doble de una especialización total. Dos: con la 8D, nada impide es_docente y es_admin a la vez, aunque la especialización sea disjunta. Tres: DIRIGE con solo la clave foránea; nada impide que dos departamentos tengan el mismo director. Estas reglas siguen vigentes en el negocio: se anotan como regla escrita para que quien implemente la base las haga cumplir. Es un análisis del curso, no una afirmación del texto base.",
+      "fragments": [
+        143,
+        144,
+        145,
+        146
+      ]
+    },
+    {
+      "sceneId": "actividades",
+      "startTime": 147.5,
+      "endTime": 153,
+      "notes": "PE-2.4 se hace en clase, con el caso ILE, el mismo de la semana 6 ahora llevado a tablas: tabla de decisiones de mapeo, esquema completo y dos casos de prueba que el esquema deba rechazar o que exijan una regla escrita aparte. Vale 2 puntos y se entrega al terminar la sesión. TA-2.4 es autónomo, con la farmacia San Sebastián: esquema relacional, registro de trazabilidad con una fila por pieza del diagrama, al menos cuatro reglas que el esquema ya no impone, y una recomendación sobre cuál decisión de mapeo es la más difícil de revertir. Vale 2 puntos, en PDF con la nomenclatura de la plantilla. Las dos plantillas están en Canvas.",
+      "fragments": [
+        149.5,
+        150.5,
+        151.5
+      ]
+    },
+    {
+      "sceneId": "cierre",
+      "startTime": 153,
+      "endTime": 156.5,
+      "notes": "Volver a la pregunta de la portada: ¿se puede entregar el diagrama tal cual? Ahora sí hay respuesta: se convierte en tablas siguiendo los pasos, y cada decisión queda en un registro junto con lo que el esquema ya no impone. El esquema solo sabe de columnas y claves; lo demás, hay que dejarlo escrito. Pregunta de salida para recoger en voz alta: ¿qué regla del negocio de su proyecto no la impondrían las claves? La próxima semana estas tablas se escriben en SQL."
+    }
+  ],
+  "slideSequences": []
+}
+    </script>
+    </hyperframes-slideshow>
+  </body>
+</html>

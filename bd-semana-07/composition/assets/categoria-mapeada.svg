@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif">
+  <title id="t">La categoría SOLICITANTE mapeada a tablas con clave sustituta</title>
+  <desc id="d">La tabla SOLICITANTE tiene como clave primaria código_solicitante y el atributo tipo_solicitante. USUARIO, DEPARTAMENTO y BIBLIOTECA_ASOCIADA, cada una con su propia clave primaria, incluyen código_solicitante como clave foránea hacia SOLICITANTE. PRÉSTAMO incluye también código_solicitante como clave foránea hacia SOLICITANTE.</desc>
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#910048"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="520" fill="#ffffff"/>
+  <text x="30" y="30" font-size="13" fill="#5a5257">Categoría SOLICITANTE de la biblioteca, mapeada con el paso 9. Las superclases tienen claves distintas: cédula, código y ruc.</text>
+  <polyline points="137.5,250 137.5,205 310,205 310,136" fill="none" stroke="#910048" stroke-width="1.8" marker-end="url(#flecha)"/>
+  <polyline points="377.5,250 377.5,136" fill="none" stroke="#910048" stroke-width="1.8" marker-end="url(#flecha)"/>
+  <polyline points="617.5,250 617.5,136" fill="none" stroke="#910048" stroke-width="1.8" marker-end="url(#flecha)"/>
+  <polyline points="745,148 695,148" fill="none" stroke="#910048" stroke-width="1.8" marker-end="url(#flecha)"/>
+  <rect x="265" y="60" width="430" height="76" fill="#ffffff" stroke="#910048" stroke-width="2"/>
+  <rect x="265" y="60" width="430" height="28" fill="#f6f1f3" stroke="#910048" stroke-width="2"/>
+  <text x="480" y="79" font-size="14" font-weight="700" fill="#1f1a1d" text-anchor="middle">SOLICITANTE</text>
+  <line x1="265" y1="88" x2="695" y2="88" stroke="#cfc6ca" stroke-width="1"/>
+  <text x="275" y="104" font-size="13" fill="#1f1a1d" text-decoration="underline">código_solicitante</text>
+  <text x="687" y="104" font-size="11" font-weight="700" fill="#910048" text-anchor="end">PK</text>
+  <line x1="265" y1="112" x2="695" y2="112" stroke="#cfc6ca" stroke-width="1"/>
+  <text x="275" y="128" font-size="13" fill="#1f1a1d">tipo_solicitante</text>
+  <rect x="30" y="250" width="215" height="148" fill="#ffffff" stroke="#910048" stroke-width="2"/>
+  <rect x="30" y="250" width="215" height="28" fill="#f6f1f3" stroke="#910048" stroke-width="2"/>
+  <text x="137.5" y="269" font-size="14" font-weight="700" fill="#1f1a1d" text-anchor="middle">USUARIO</text>
+  <line x1="30" y1="278" x2="245" y2="278" stroke="#cfc6ca" stroke-width="1"/>
+  <text x="40" y="294" font-size="13" fill="#1f1a1d" text-decoration="underline">cédula</text>
+  <text x="237" y="294" font-size="11" font-weight="700" fill="#910048" text-anchor="end">PK</text>
+  <line x1="30" y1="302" x2="245" y2="302" stroke="#cfc6ca" stroke-width="1"/>
+  <text x="40" y="318" font-size="13" fill="#1f1a1d">nombre</text>
+  <line x1="30" y1="326" x2="245" y2="326" stroke="#cfc6ca" stroke-width="1"/>
+  <text x="40" y="342" font-size="13" fill="#1f1a1d">correo</text>
+  <line x1="30" y1="350" x2="245" y2="350" stroke="#cfc6ca" stroke-width="1"/>
+  <text x="40" y="366" font-size="13" fill="#1f1a1d">tipo_vínculo</text>
+  <line x1="30" y1="374" x2="245" y2="374" stroke="#cfc6ca" stroke-width="1"/>
+  <text x="40" y="390" font-size="13" fill="#1f1a1d">código_solicitante</text>
+  <text x="237" y="390" font-size="11" font-weight="700" fill="#910048" text-anchor="end">FK</text>
+  <rect x="270" y="250" width="215" height="100" fill="#ffffff" stroke="#910048" stroke-width="2"/>
+  <rect x="270" y="250" width="215" height="28" fill="#f6f1f3" stroke="#910048" stroke-width="2"/>
+  <text x="377.5" y="269" font-size="14" font-weight="700" fill="#1f1a1d" text-anchor="middle">DEPARTAMENTO</text>
+  <line x1="270" y1="278" x2="485" y2="278" stroke="#cfc6ca" stroke-width="1"/>
+  <text x="280" y="294" font-size="13" fill="#1f1a1d" text-decoration="underline">código</text>
+  <text x="477" y="294" font-size="11" font-weight="700" fill="#910048" text-anchor="end">PK</text>
+  <line x1="270" y1="302" x2="485" y2="302" stroke="#cfc6ca" stroke-width="1"/>
+  <text x="280" y="318" font-size="13" fill="#1f1a1d">nombre</text>
+  <line x1="270" y1="326" x2="485" y2="326" stroke="#cfc6ca" stroke-width="1"/>
+  <text x="280" y="342" font-size="13" fill="#1f1a1d">código_solicitante</text>
+  <text x="477" y="342" font-size="11" font-weight="700" fill="#910048" text-anchor="end">FK</text>
+  <rect x="510" y="250" width="215" height="100" fill="#ffffff" stroke="#910048" stroke-width="2"/>
+  <rect x="510" y="250" width="215" height="28" fill="#f6f1f3" stroke="#910048" stroke-width="2"/>
+  <text x="617.5" y="269" font-size="14" font-weight="700" fill="#1f1a1d" text-anchor="middle">BIBLIOTECA_ASOCIADA</text>
+  <line x1="510" y1="278" x2="725" y2="278" stroke="#cfc6ca" stroke-width="1"/>
+  <text x="520" y="294" font-size="13" fill="#1f1a1d" text-decoration="underline">ruc</text>
+  <text x="717" y="294" font-size="11" font-weight="700" fill="#910048" text-anchor="end">PK</text>
+  <line x1="510" y1="302" x2="725" y2="302" stroke="#cfc6ca" stroke-width="1"/>
+  <text x="520" y="318" font-size="13" fill="#1f1a1d">nombre</text>
+  <line x1="510" y1="326" x2="725" y2="326" stroke="#cfc6ca" stroke-width="1"/>
+  <text x="520" y="342" font-size="13" fill="#1f1a1d">código_solicitante</text>
+  <text x="717" y="342" font-size="11" font-weight="700" fill="#910048" text-anchor="end">FK</text>
+  <rect x="745" y="60" width="200" height="100" fill="#ffffff" stroke="#910048" stroke-width="2"/>
+  <rect x="745" y="60" width="200" height="28" fill="#f6f1f3" stroke="#910048" stroke-width="2"/>
+  <text x="845" y="79" font-size="14" font-weight="700" fill="#1f1a1d" text-anchor="middle">PRÉSTAMO</text>
+  <line x1="745" y1="88" x2="945" y2="88" stroke="#cfc6ca" stroke-width="1"/>
+  <text x="755" y="104" font-size="13" fill="#1f1a1d" text-decoration="underline">número_préstamo</text>
+  <text x="937" y="104" font-size="11" font-weight="700" fill="#910048" text-anchor="end">PK</text>
+  <line x1="745" y1="112" x2="945" y2="112" stroke="#cfc6ca" stroke-width="1"/>
+  <text x="755" y="128" font-size="13" fill="#1f1a1d">fecha</text>
+  <line x1="745" y1="136" x2="945" y2="136" stroke="#cfc6ca" stroke-width="1"/>
+  <text x="755" y="152" font-size="13" fill="#1f1a1d">código_solicitante</text>
+  <text x="937" y="152" font-size="11" font-weight="700" fill="#910048" text-anchor="end">FK</text>
+  <text x="30" y="420" font-size="13" font-style="italic" fill="#5a5257" text-anchor="start">El código_solicitante que el instituto ya asigna cumple el papel de la clave sustituta: es la clave primaria de SOLICITANTE.</text>
+  <text x="30" y="442" font-size="13" font-style="italic" fill="#5a5257" text-anchor="start">Una fila de USUARIO que no es solicitante lleva NULL en código_solicitante y no tiene fila en SOLICITANTE.</text>
+  <text x="30" y="464" font-size="13" font-style="italic" fill="#5a5257" text-anchor="start">tipo_solicitante dice si la fila corresponde a un usuario, a un departamento o a una biblioteca asociada.</text>
+  <text x="30" y="486" font-size="13" font-style="italic" fill="#5a5257" text-anchor="start">PRÉSTAMO apunta a SOLICITANTE, no a las tres superclases: la relación HACE se mapea como cualquier relación 1:N.</text>
+</svg>

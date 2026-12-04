@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 690" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif">
+  <title id="t">Esquema relacional de la biblioteca</title>
+  <desc id="d">Siete tablas. LIBRO tiene isbn como clave primaria. EJEMPLAR tiene como clave primaria compuesta isbn, que es además clave foránea hacia LIBRO, y número_ejemplar. LIBRO_AUTOR tiene la clave compuesta isbn y autor. PRÉSTAMO tiene número_préstamo como clave. PRÉSTAMO_EJEMPLAR tiene como clave primaria compuesta número_préstamo, isbn y número_ejemplar, referencia a PRÉSTAMO y a EJEMPLAR, y el atributo fecha_devolución. DEPARTAMENTO tiene código como clave y una clave foránea cédula_director hacia DOCENTE, además de nombre y desde.</desc>
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#910048"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="690" fill="#ffffff"/>
+  <text x="30" y="30" font-size="13" fill="#5a5257">Cada rectángulo es una tabla. PK: clave primaria, subrayada. FK: clave foránea. Las flechas van de la FK a la PK que referencia.</text>
+  <polyline points="330,110 250,110" fill="none" stroke="#910048" stroke-width="1.8" marker-end="url(#flecha)"/>
+  <polyline points="145,240 145,146" fill="none" stroke="#910048" stroke-width="1.8" marker-end="url(#flecha)"/>
+  <polyline points="800,250 800,146" fill="none" stroke="#910048" stroke-width="1.8" marker-end="url(#flecha)"/>
+  <polyline points="530,338 445,338 445,170" fill="none" stroke="#910048" stroke-width="1.8" marker-end="url(#flecha)"/>
+  <polyline points="270,498 380,498" fill="none" stroke="#910048" stroke-width="1.8" marker-end="url(#flecha)"/>
+  <rect x="40" y="70" width="210" height="76" fill="#ffffff" stroke="#910048" stroke-width="2"/>
+  <rect x="40" y="70" width="210" height="28" fill="#f6f1f3" stroke="#910048" stroke-width="2"/>
+  <text x="145" y="89" font-size="14" font-weight="700" fill="#1f1a1d" text-anchor="middle">LIBRO</text>
+  <line x1="40" y1="98" x2="250" y2="98" stroke="#cfc6ca" stroke-width="1"/>
+  <text x="50" y="114" font-size="13" fill="#1f1a1d" text-decoration="underline">isbn</text>
+  <text x="242" y="114" font-size="11" font-weight="700" fill="#910048" text-anchor="end">PK</text>
+  <line x1="40" y1="122" x2="250" y2="122" stroke="#cfc6ca" stroke-width="1"/>
+  <text x="50" y="138" font-size="13" fill="#1f1a1d">título</text>
+  <rect x="330" y="70" width="230" height="100" fill="#ffffff" stroke="#910048" stroke-width="2"/>
+  <rect x="330" y="70" width="230" height="28" fill="#f6f1f3" stroke="#910048" stroke-width="2"/>
+  <text x="445" y="89" font-size="14" font-weight="700" fill="#1f1a1d" text-anchor="middle">EJEMPLAR</text>
+  <line x1="330" y1="98" x2="560" y2="98" stroke="#cfc6ca" stroke-width="1"/>
+  <text x="340" y="114" font-size="13" fill="#1f1a1d" text-decoration="underline">isbn</text>
+  <text x="552" y="114" font-size="11" font-weight="700" fill="#910048" text-anchor="end">PK, FK</text>
+  <line x1="330" y1="122" x2="560" y2="122" stroke="#cfc6ca" stroke-width="1"/>
+  <text x="340" y="138" font-size="13" fill="#1f1a1d" text-decoration="underline">número_ejemplar</text>
+  <text x="552" y="138" font-size="11" font-weight="700" fill="#910048" text-anchor="end">PK</text>
+  <line x1="330" y1="146" x2="560" y2="146" stroke="#cfc6ca" stroke-width="1"/>
+  <text x="340" y="162" font-size="13" fill="#1f1a1d">estado</text>
+  <rect x="700" y="70" width="220" height="76" fill="#ffffff" stroke="#910048" stroke-width="2"/>
+  <rect x="700" y="70" width="220" height="28" fill="#f6f1f3" stroke="#910048" stroke-width="2"/>
+  <text x="810" y="89" font-size="14" font-weight="700" fill="#1f1a1d" text-anchor="middle">PRÉSTAMO</text>
+  <line x1="700" y1="98" x2="920" y2="98" stroke="#cfc6ca" stroke-width="1"/>
+  <text x="710" y="114" font-size="13" fill="#1f1a1d" text-decoration="underline">número_préstamo</text>
+  <text x="912" y="114" font-size="11" font-weight="700" fill="#910048" text-anchor="end">PK</text>
+  <line x1="700" y1="122" x2="920" y2="122" stroke="#cfc6ca" stroke-width="1"/>
+  <text x="710" y="138" font-size="13" fill="#1f1a1d">fecha</text>
+  <rect x="40" y="240" width="210" height="76" fill="#ffffff" stroke="#910048" stroke-width="2"/>
+  <rect x="40" y="240" width="210" height="28" fill="#f6f1f3" stroke="#910048" stroke-width="2"/>
+  <text x="145" y="259" font-size="14" font-weight="700" fill="#1f1a1d" text-anchor="middle">LIBRO_AUTOR</text>
+  <line x1="40" y1="268" x2="250" y2="268" stroke="#cfc6ca" stroke-width="1"/>
+  <text x="50" y="284" font-size="13" fill="#1f1a1d" text-decoration="underline">isbn</text>
+  <text x="242" y="284" font-size="11" font-weight="700" fill="#910048" text-anchor="end">PK, FK</text>
+  <line x1="40" y1="292" x2="250" y2="292" stroke="#cfc6ca" stroke-width="1"/>
+  <text x="50" y="308" font-size="13" fill="#1f1a1d" text-decoration="underline">autor</text>
+  <text x="242" y="308" font-size="11" font-weight="700" fill="#910048" text-anchor="end">PK</text>
+  <rect x="530" y="250" width="390" height="124" fill="#ffffff" stroke="#910048" stroke-width="2"/>
+  <rect x="530" y="250" width="390" height="28" fill="#f6f1f3" stroke="#910048" stroke-width="2"/>
+  <text x="725" y="269" font-size="14" font-weight="700" fill="#1f1a1d" text-anchor="middle">PRÉSTAMO_EJEMPLAR</text>
+  <line x1="530" y1="278" x2="920" y2="278" stroke="#cfc6ca" stroke-width="1"/>
+  <text x="540" y="294" font-size="13" fill="#1f1a1d" text-decoration="underline">número_préstamo</text>
+  <text x="912" y="294" font-size="11" font-weight="700" fill="#910048" text-anchor="end">PK, FK</text>
+  <line x1="530" y1="302" x2="920" y2="302" stroke="#cfc6ca" stroke-width="1"/>
+  <text x="540" y="318" font-size="13" fill="#1f1a1d" text-decoration="underline">isbn</text>
+  <text x="912" y="318" font-size="11" font-weight="700" fill="#910048" text-anchor="end">PK, FK</text>
+  <line x1="530" y1="326" x2="920" y2="326" stroke="#cfc6ca" stroke-width="1"/>
+  <text x="540" y="342" font-size="13" fill="#1f1a1d" text-decoration="underline">número_ejemplar</text>
+  <text x="912" y="342" font-size="11" font-weight="700" fill="#910048" text-anchor="end">PK, FK</text>
+  <line x1="530" y1="350" x2="920" y2="350" stroke="#cfc6ca" stroke-width="1"/>
+  <text x="540" y="366" font-size="13" fill="#1f1a1d">fecha_devolución</text>
+  <rect x="40" y="410" width="230" height="124" fill="#ffffff" stroke="#910048" stroke-width="2"/>
+  <rect x="40" y="410" width="230" height="28" fill="#f6f1f3" stroke="#910048" stroke-width="2"/>
+  <text x="155" y="429" font-size="14" font-weight="700" fill="#1f1a1d" text-anchor="middle">DEPARTAMENTO</text>
+  <line x1="40" y1="438" x2="270" y2="438" stroke="#cfc6ca" stroke-width="1"/>
+  <text x="50" y="454" font-size="13" fill="#1f1a1d" text-decoration="underline">código</text>
+  <text x="262" y="454" font-size="11" font-weight="700" fill="#910048" text-anchor="end">PK</text>
+  <line x1="40" y1="462" x2="270" y2="462" stroke="#cfc6ca" stroke-width="1"/>
+  <text x="50" y="478" font-size="13" fill="#1f1a1d">nombre</text>
+  <line x1="40" y1="486" x2="270" y2="486" stroke="#cfc6ca" stroke-width="1"/>
+  <text x="50" y="502" font-size="13" fill="#1f1a1d">cédula_director</text>
+  <text x="262" y="502" font-size="11" font-weight="700" fill="#910048" text-anchor="end">FK</text>
+  <line x1="40" y1="510" x2="270" y2="510" stroke="#cfc6ca" stroke-width="1"/>
+  <text x="50" y="526" font-size="13" fill="#1f1a1d">desde</text>
+  <rect x="380" y="458" width="190" height="52" fill="#ffffff" stroke="#910048" stroke-width="2"/>
+  <rect x="380" y="458" width="190" height="28" fill="#f6f1f3" stroke="#910048" stroke-width="2"/>
+  <text x="475" y="477" font-size="14" font-weight="700" fill="#1f1a1d" text-anchor="middle">DOCENTE</text>
+  <line x1="380" y1="486" x2="570" y2="486" stroke="#cfc6ca" stroke-width="1"/>
+  <text x="390" y="502" font-size="13" fill="#1f1a1d" text-decoration="underline">cédula</text>
+  <text x="562" y="502" font-size="11" font-weight="700" fill="#910048" text-anchor="end">PK</text>
+  <text x="40" y="590" font-size="13" font-style="italic" fill="#5a5257" text-anchor="start">TIENE (identificadora): paso 2. La clave de LIBRO entra en la clave de EJEMPLAR.</text>
+  <text x="40" y="612" font-size="13" font-style="italic" fill="#5a5257" text-anchor="start">INCLUYE (M:N): paso 5. Tabla propia con la clave de PRÉSTAMO y la clave completa de EJEMPLAR.</text>
+  <text x="40" y="634" font-size="13" font-style="italic" fill="#5a5257" text-anchor="start">autor (multivaluado): paso 6. Tabla propia con la clave de LIBRO.</text>
+  <text x="40" y="656" font-size="13" font-style="italic" fill="#5a5257" text-anchor="start">DIRIGE (1:1): paso 3. Clave foránea en DEPARTAMENTO, que participa en forma total.</text>
+</svg>
