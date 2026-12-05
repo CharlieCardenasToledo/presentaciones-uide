@@ -29,7 +29,7 @@
       "sceneId": "portada",
       "startTime": 0,
       "endTime": 3.5,
-      "notes": "Abrir con una situación que todos conocen: Aurora escucha su lista de reproducción y pulsa el botón de la canción anterior. Preguntar cómo creen que la aplicación sabe cuál es la anterior, y si tendría que empezar desde la primera canción cada vez. La semana pasada hicimos listas enlazadas simples, donde cada nodo solo sabe quién viene después. Hoy el nodo aprende también quién viene antes. Dejar la pregunta abierta: se responde en la última diapositiva."
+      "notes": "Abrir con una situación que todos conocen: Aurora escucha su playlist en la aplicación de música y pulsa el botón de la canción anterior. Preguntar cómo creen que la aplicación sabe cuál es la anterior, y si tendría que empezar desde la primera canción cada vez. La semana pasada hicimos listas enlazadas simples, donde cada nodo solo sabe quién viene después. Hoy el nodo aprende también quién viene antes. Dejar la pregunta abierta: se responde en la última diapositiva."
     },
     {
       "sceneId": "ruta",
@@ -41,7 +41,7 @@
       "sceneId": "caso",
       "startTime": 7,
       "endTime": 12.5,
-      "notes": "Es el caso de la página 7.1. Primer estado: la lista de Aurora tiene cuatro canciones y suena la C. Primer avance: Aurora pulsa siguiente. En la lista simple, el nodo C guarda quién viene después, así que llegar a D cuesta un paso. Segundo avance: Aurora pulsa anterior estando en D. El nodo D no guarda quién está antes, así que la aplicación tiene que volver al inicio y recorrer A, B, C hasta encontrar el nodo anterior al actual. Con cuatro canciones no se nota; con cuatro mil, sí. Preguntar: qué le faltaría al nodo para saber la respuesta sin recorrer nada.",
+      "notes": "Es el caso de la página 7.1, mostrado como la pantalla de la playlist de Aurora. Primer estado: la lista tiene cuatro canciones y suena la C. Primer avance: Aurora pulsa siguiente. En la lista simple, el nodo C guarda quién viene después, así que llegar a D cuesta un paso. Segundo avance: Aurora pulsa anterior estando en D. El nodo D no guarda quién está antes, así que la aplicación tiene que volver al inicio y recorrer A, B, C hasta encontrar el nodo anterior al actual. Con cuatro canciones no se nota; con cuatro mil, sí. Preguntar: qué le faltaría al nodo para saber la respuesta sin recorrer nada.",
       "fragments": [
         9,
         10,
@@ -58,7 +58,7 @@
       "sceneId": "lista-doble",
       "startTime": 16,
       "endTime": 22.5,
-      "notes": "Es la figura de la página 7.1. Al entrar: cuatro nodos y los dos extremos que guarda la lista, primero y ultimo. Primer avance: las referencias siguiente, en color vino, de cada nodo al que viene después; el último apunta a null. Segundo avance: las referencias anterior, en verde, en sentido contrario; el primero apunta a null. Tercer avance: parados en C, B queda a un paso hacia atrás y D a un paso hacia adelante. Subrayar que los extremos apuntan a null: esos dos null son los que después hay que tratar con cuidado al insertar y eliminar.",
+      "notes": "Es la figura de la página 7.1: las canciones de la playlist como nodos. Al entrar: cuatro nodos y los dos extremos que guarda la lista, primero y ultimo. Primer avance: las referencias siguiente, en color vino, de cada nodo al que viene después; el último apunta a null. Segundo avance: las referencias anterior, en verde, en sentido contrario; el primero apunta a null. Tercer avance: parados en C, B queda a un paso hacia atrás y D a un paso hacia adelante. Subrayar que los extremos apuntan a null: esos dos null son los que después hay que tratar con cuidado al insertar y eliminar.",
       "fragments": [
         18,
         19,
@@ -76,7 +76,7 @@
       "sceneId": "extremo-cercano",
       "startTime": 26,
       "endTime": 32.5,
-      "notes": "Antes de insertar o eliminar por posición hay que llegar al nodo. Con dos enlaces ya no hace falta empezar siempre en primero: nodoEn compara la posición con n dividido entre dos y parte del extremo más cercano. Aquí n es 6, así que n entre 2 vale 3. Primer avance: la posición 1 es menor que 3, se parte de primero y se llega en un paso. Segundo avance: la posición 4 no es menor que 3, se parte de ultimo y se retrocede un paso. Tercer avance: la posición 3 también parte de ultimo y retrocede dos pasos. Nunca se hacen más de n entre 2 pasos. Sigue siendo O(n), pero con la mitad del recorrido.",
+      "notes": "Antes de insertar o eliminar por posición hay que llegar al nodo; en la pantalla, es llegar a una canción de la playlist por su posición. Con dos enlaces ya no hace falta empezar siempre en primero: nodoEn compara la posición con n dividido entre dos y parte del extremo más cercano. Aquí n es 6, así que n entre 2 vale 3. Primer avance: la posición 1 es menor que 3, se parte de primero y se llega en un paso. Segundo avance: la posición 4 no es menor que 3, se parte de ultimo y se retrocede un paso. Tercer avance: la posición 3 también parte de ultimo y retrocede dos pasos. Nunca se hacen más de n entre 2 pasos. Sigue siendo O(n), pero con la mitad del recorrido.",
       "fragments": [
         28,
         29,
@@ -88,7 +88,7 @@
       "sceneId": "depurar-insertar-medio",
       "startTime": 32.5,
       "endTime": 44,
-      "notes": "Es el insertar de ListaDobleEnlazada, ejecutado como en un depurador, solo con la rama del medio. Cada avance ejecuta una línea; la barra amarilla marca la línea actual y el panel de la derecha muestra las variables. Antes de cada avance, preguntar qué creen que va a pasar. Se llama insertar de 2 con X sobre A, B, C, D. Se crea el nodo X sin enlaces. nodoEn de 2 parte de ultimo, porque 2 no es menor que 2, y retrocede hasta C. Antes es B. Luego cuatro asignaciones: X apunta a B y a C, y después B y C apuntan a X. Notar que despues y antes guardan los dos vecinos antes de tocar nada, y por eso el orden de las cuatro asignaciones no pierde ningún nodo: primero los dos enlaces del nodo nuevo, después los de los vecinos. Al final n vale 5 y no se movió ningún elemento.",
+      "notes": "Es el insertar de ListaDobleEnlazada, ejecutado como en un depurador, con la pantalla de la playlist de Aurora al lado: ella añade una canción en la tercera posición. Cada avance ejecuta una línea; la barra amarilla marca la línea actual y el panel de la derecha muestra las variables. Antes de cada avance, preguntar qué creen que va a pasar. Se llama insertar de 2 con X sobre A, B, C, D. Se crea el nodo X sin enlaces. nodoEn de 2 parte de ultimo, porque 2 no es menor que 2, y retrocede hasta C. Antes es B. Luego cuatro asignaciones: X apunta a B y a C, y después B y C apuntan a X. Notar que despues y antes guardan los dos vecinos antes de tocar nada, y por eso el orden de las cuatro asignaciones no pierde ningún nodo: primero los dos enlaces del nodo nuevo, después los de los vecinos. Al final n vale 5 y no se movió ningún elemento.",
       "fragments": [
         34.5,
         35.5,
@@ -105,7 +105,7 @@
       "sceneId": "cuatro-casos",
       "startTime": 44,
       "endTime": 51.5,
-      "notes": "Es la figura de las cuatro situaciones de la página 7.2. Para eliminar un nodo x hay solo dos preguntas independientes: si x tiene anterior y si x tiene siguiente. Nodo único: no tiene ninguno de los dos, así que primero y ultimo pasan a null. Primero: no tiene anterior, entonces primero avanza al siguiente y el nuevo primero queda sin anterior. Último: no tiene siguiente, entonces ultimo retrocede al anterior y ese nodo queda sin siguiente. Intermedio: tiene los dos, y los vecinos se enlazan entre sí. Los cuatro casos salen de dos if independientes, no de cuatro ramas. Insistir en que un nodo único es a la vez primero y último, y por eso el segundo if no puede ser un else del primero.",
+      "notes": "Es la tabla de las cuatro situaciones de la página 7.2, dichas como Aurora quitando canciones de su playlist. Para eliminar un nodo x hay solo dos preguntas independientes: si x tiene anterior y si x tiene siguiente. Nodo único: no tiene ninguno de los dos, así que primero y ultimo pasan a null. Primero: no tiene anterior, entonces primero avanza al siguiente y el nuevo primero queda sin anterior. Último: no tiene siguiente, entonces ultimo retrocede al anterior y ese nodo queda sin siguiente. Intermedio: tiene los dos, y los vecinos se enlazan entre sí. Los cuatro casos salen de dos if independientes, no de cuatro ramas. Insistir en que un nodo único es a la vez primero y último, y por eso el segundo if no puede ser un else del primero.",
       "fragments": [
         46,
         47,
@@ -118,7 +118,7 @@
       "sceneId": "depurar-desenlazar",
       "startTime": 51.5,
       "endTime": 61,
-      "notes": "Es el método desenlazar de ListaDobleEnlazada, con el caso que más se olvida: el último nodo. La lista es A, B, C, D y x es D. Primera pregunta: D tiene anterior, así que se ejecuta el else y C deja de apuntar a D. Segunda pregunta: D no tiene siguiente, entonces era el último y la lista tiene que mover ultimo a C. Esa línea es la que ListaDobleDefectuosa no tiene: sin ella, la lista sigue creyendo que el último es D, un nodo que ya no pertenece a la lista. Eso lo van a descubrir con las pruebas de TA-2.2. Al final n baja a 3 y se devuelve el dato. Pedir que, antes de avanzar a la línea de ultimo, un estudiante diga qué se rompería si se omite.",
+      "notes": "Es el método desenlazar de ListaDobleEnlazada, con la pantalla de Aurora al lado: toca Quitar de esta playlist en la última canción, el caso que más se olvida. La lista es A, B, C, D y x es D. Primera pregunta: D tiene anterior, así que se ejecuta el else y C deja de apuntar a D. Segunda pregunta: D no tiene siguiente, entonces era el último y la lista tiene que mover ultimo a C. Esa línea es la que ListaDobleDefectuosa no tiene: sin ella, la lista sigue creyendo que el último es D, un nodo que ya no pertenece a la lista. Eso lo van a descubrir con las pruebas de TA-2.2. Al final n baja a 3 y se devuelve el dato. Pedir que, antes de avanzar a la línea de ultimo, un estudiante diga qué se rompería si se omite.",
       "fragments": [
         53.5,
         54.5,
@@ -146,7 +146,7 @@
       "sceneId": "depurar-invertir",
       "startTime": 68.5,
       "endTime": 92,
-      "notes": "Es el método invertir de ListaDobleEnlazada sobre A, B, C. La idea: cada nodo guarda un siguiente y un anterior; invertir la lista es intercambiar esos dos enlaces en cada nodo y, al final, intercambiar primero con ultimo. Primera vuelta con x igual a A: sig guarda B ANTES de tocar los enlaces, porque después de la asignación siguiente ya no se podría llegar a B. Luego A.siguiente toma el anterior, que es null, y A.anterior toma sig, que es B. Avanzar con calma en esta vuelta. La segunda y la tercera vuelta repiten lo mismo con B y con C; se pueden recorrer más rápido y fijarse solo en los textos que están debajo de cada nodo, que se resaltan cuando cambian. Al salir del ciclo los nodos ya están al revés, pero primero y ultimo siguen igual: las tres últimas líneas los intercambian. ListaDobleDefectuosa omite justo ese intercambio de extremos, y por eso su lista invertida solo muestra un elemento.",
+      "notes": "Es el método invertir de ListaDobleEnlazada sobre A, B, C; Aurora ordena su playlist de la más reciente a la más antigua y el orden de las filas se invierte en la pantalla. La idea: cada nodo guarda un siguiente y un anterior; invertir la lista es intercambiar esos dos enlaces en cada nodo y, al final, intercambiar primero con ultimo. Primera vuelta con x igual a A: sig guarda B ANTES de tocar los enlaces, porque después de la asignación siguiente ya no se podría llegar a B. Luego A.siguiente toma el anterior, que es null, y A.anterior toma sig, que es B. Avanzar con calma en esta vuelta. La segunda y la tercera vuelta repiten lo mismo con B y con C; se pueden recorrer más rápido y fijarse solo en los textos que están debajo de cada nodo, que se resaltan cuando cambian. Al salir del ciclo los nodos ya están al revés, pero primero y ultimo siguen igual: las tres últimas líneas los intercambian. ListaDobleDefectuosa omite justo ese intercambio de extremos, y por eso su lista invertida solo muestra un elemento.",
       "fragments": [
         70.5,
         71.5,
@@ -175,7 +175,7 @@
       "sceneId": "depurar-iterador-inverso",
       "startTime": 92,
       "endTime": 111.5,
-      "notes": "Falta recorrer la lista hacia atrás. La interfaz ListaDoble agrega iteradorInverso, que devuelve un Iterator igual que el for-each de la semana pasada, pero que empieza en ultimo y retrocede por anterior. Se ve el while con hasNext y next, y por dentro el next de IteradorInverso. Primer elemento: actual apunta a C, next guarda el dato, retrocede a B y devuelve C. Se imprime C. Después B y después A, y al retroceder desde A, actual vale null y hasNext da false. La salida es C, B, A: la lista al revés sin haberla invertido. Notar que el for-each normal usa IteradorDirecto y que este recorrido inverso solo se escribe con while, porque el for-each no puede pedir el iterador inverso.",
+      "notes": "Falta recorrer la lista hacia atrás, como cuando Aurora retrocede pista a pista. La interfaz ListaDoble agrega iteradorInverso, que devuelve un Iterator igual que el for-each de la semana pasada, pero que empieza en ultimo y retrocede por anterior. Se ve el while con hasNext y next, y por dentro el next de IteradorInverso. Primer elemento: actual apunta a C, next guarda el dato, retrocede a B y devuelve C. Se imprime C. Después B y después A, y al retroceder desde A, actual vale null y hasNext da false. La salida es C, B, A: la lista al revés sin haberla invertido. Notar que el for-each normal usa IteradorDirecto y que este recorrido inverso solo se escribe con while, porque el for-each no puede pedir el iterador inverso.",
       "fragments": [
         94,
         95,
@@ -206,7 +206,7 @@
       "sceneId": "suite",
       "startTime": 115,
       "endTime": 121.5,
-      "notes": "Son las pruebas reales de PruebasListaDoble, ejecutadas con JUnit sobre las dos implementaciones. La suite está escrita solo contra la interfaz ListaDoble: no mira nodos, ni primero, ni ultimo. Primer avance: ListaDobleEnlazada pasa las 13. Segundo avance: ListaDobleDefectuosa pasa 6 y falla 7. Tercer avance: dos mensajes. El de un solo elemento: se esperaba la lista vacía y salió A, porque ultimo seguía apuntando al nodo eliminado. El de invertir tres elementos: se esperaba A, B, C y salió solo C, porque no se intercambiaron primero y ultimo. Dos defectos, siete pruebas rojas. Lo importante: la suite los encontró sin leer el código, que es exactamente lo que se pide en la TA-2.2.",
+      "notes": "Son las pruebas reales de PruebasListaDoble, ejecutadas con JUnit sobre las dos implementaciones, y se muestran como situaciones de la playlist de Aurora con una pantalla por lista. La suite está escrita solo contra la interfaz ListaDoble: no mira nodos, ni primero, ni ultimo. Primer avance: ListaDobleEnlazada pasa las 13. Segundo avance: ListaDobleDefectuosa pasa 6 y falla 7. Tercer avance: dos mensajes. El de un solo elemento: se esperaba la lista vacía y salió A, porque ultimo seguía apuntando al nodo eliminado. El de invertir tres elementos: se esperaba A, B, C y salió solo C, porque no se intercambiaron primero y ultimo. Dos defectos, siete pruebas rojas. Lo importante: la suite los encontró sin leer el código, que es exactamente lo que se pide en la TA-2.2.",
       "fragments": [
         117,
         118,
@@ -224,13 +224,13 @@
       "sceneId": "actividades",
       "startTime": 125,
       "endTime": 128.5,
-      "notes": "PE-2.2 se arma en clase, el miércoles, con el archivo de partida; completan ListaDobleEnlazada, los dos iteradores y la demostración con su salida. TA-2.2 es el trabajo autónomo: escriben su propia suite de pruebas de casos borde, la ejecutan sobre su lista y sobre la defectuosa, y analizan qué descubrió cada prueba. Cada actividad vale 2,25 puntos. Las fechas de entrega las confirmo antes de la clase y las anoto aquí; por ahora quedan como marcador en la diapositiva."
+      "notes": "PE-2.2 se arma en clase, el miércoles, con el archivo de partida; completan ListaDobleEnlazada, los dos iteradores y la demostración con su salida. TA-2.2 es el trabajo autónomo: escriben su propia suite de pruebas de casos borde, la ejecutan sobre su lista y sobre la defectuosa, y analizan qué descubrió cada prueba. Cada actividad vale 2,25 puntos. Las fechas ya están confirmadas: PE-2.2 el miércoles 9 de diciembre a las 16:00 y TA-2.2 el domingo 13 de diciembre a las 23:59."
     },
     {
       "sceneId": "cierre",
       "startTime": 128.5,
       "endTime": 132,
-      "notes": "Volver a la pregunta inicial: el reproductor vuelve a la canción anterior en un paso porque cada nodo guarda un enlace a quien lo precede, y no tiene que recorrer la lista desde el principio. El precio es mantener hasta cuatro referencias y los dos extremos en cada inserción o eliminación, y por eso las pruebas de casos borde importan tanto: un solo enlace olvidado, como ultimo al eliminar, o primero y ultimo al invertir, y la lista se rompe sin que nadie lo vea hasta que alguien retrocede. Cerrar con las actividades y recordar que las fechas se confirman."
+      "notes": "Volver a la pregunta inicial: la app de música vuelve a la canción anterior en un paso porque cada nodo guarda un enlace a quien lo precede, y no tiene que recorrer la lista desde el principio. El precio es mantener hasta cuatro referencias y los dos extremos en cada inserción o eliminación, y por eso las pruebas de casos borde importan tanto: un solo enlace olvidado, como ultimo al eliminar, o primero y ultimo al invertir, y la lista se rompe sin que nadie lo vea hasta que alguien retrocede. Cerrar con las actividades y sus fechas."
     }
   ],
   "slideSequences": []
