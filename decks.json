@@ -176,6 +176,11 @@
         "n": 6,
         "slug": "ipti-semana-06",
         "tema": "Firmware, Secure Boot y Zero Trust en infraestructuras de TI"
+      },
+      {
+        "n": 7,
+        "slug": "ipti-semana-07",
+        "tema": "Lógica digital y observabilidad en infraestructuras modernas: tablas de verdad, K-map, máquinas de estados y OpenTelemetry"
       }
     ]
   },

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>La regla de Madeleine como circuito de compuertas</title>
+<style>
+:root{--wine:#910048;--wine-deep:#6d0036;--gold:#e8a920;--teal:#0c6b62;--amber:#7a5200;--ink:#1f1a1d;--muted:#5a5257;--tint:#f6f1f3;--red:#b3261e}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:transparent;font-family:system-ui,"Segoe UI",sans-serif;color:var(--ink);overflow:hidden}
+#st{position:absolute;left:0;top:0;width:1560px;height:720px;transform-origin:0 0}
+.b{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:16px;padding:6px 14px;font-weight:700;font-size:32px;line-height:1.15;background:var(--tint);color:var(--ink)}
+.b small{display:block;font-size:24px;font-weight:600;margin-top:4px}
+.t{position:absolute;font-size:34px;font-weight:700;line-height:1.2}
+.pill{position:absolute;display:flex;align-items:center;justify-content:center;height:52px;padding:0 20px;border-radius:26px;color:#fff;font:800 24px/1 ui-monospace,Consolas,monospace;white-space:nowrap;opacity:0;z-index:5}
+.ln{position:absolute;background:#cfc6ca}
+
+</style></head><body>
+<div id="st">
+<div id="b" style="position:absolute;left:30px;top:20px;width:1500px;height:560px;opacity:0;"><svg width="1500" height="560" viewBox="0 0 1500 560" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,sans-serif"><rect x="0" y="0" width="1500" height="560" rx="24" fill="#f6f1f3" /></svg></div>
+<div id="ent" style="position:absolute;left:30px;top:20px;width:1500px;height:560px;opacity:0;"><svg width="1500" height="560" viewBox="0 0 1500 560" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,sans-serif"><rect x="40" y="84" width="260" height="72" rx="14" fill="#ffffff" stroke="#cfc6ca" stroke-width="3"/><text x="58" y="132" font-size="36" font-weight="800" fill="#910048" text-anchor="start">A</text><text x="98" y="128" font-size="21" font-weight="600" fill="#5a5257" text-anchor="start">Base de datos</text><rect x="40" y="294" width="260" height="72" rx="14" fill="#ffffff" stroke="#cfc6ca" stroke-width="3"/><text x="58" y="342" font-size="36" font-weight="800" fill="#910048" text-anchor="start">B</text><text x="98" y="338" font-size="21" font-weight="600" fill="#5a5257" text-anchor="start">Pasarela principal</text><rect x="40" y="404" width="260" height="72" rx="14" fill="#ffffff" stroke="#cfc6ca" stroke-width="3"/><text x="58" y="452" font-size="36" font-weight="800" fill="#910048" text-anchor="start">C</text><text x="98" y="448" font-size="21" font-weight="600" fill="#5a5257" text-anchor="start">Pasarela alterna</text></svg></div>
+<div id="org" style="position:absolute;left:30px;top:20px;width:1500px;height:560px;opacity:0;"><svg width="1500" height="560" viewBox="0 0 1500 560" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,sans-serif"><polyline id="gwb" points="300,330 575,330" fill="none" stroke="#cfc6ca" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><polyline id="gwc" points="300,440 480,440 480,390 575,390" fill="none" stroke="#cfc6ca" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><polyline id="gwo" points="690,360 800,360 800,280 900,280" fill="none" stroke="#cfc6ca" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="M560 300 Q640 300 690 360 Q640 420 560 420 Q600 360 560 300 Z" fill="#fff" stroke="#910048" stroke-width="7" stroke-linejoin="round"/><text x="615" y="372" font-size="30" font-weight="800" fill="#910048" text-anchor="middle">OR</text></svg></div>
+<div id="ang" style="position:absolute;left:30px;top:20px;width:1500px;height:560px;opacity:0;"><svg width="1500" height="560" viewBox="0 0 1500 560" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,sans-serif"><polyline id="gwa" points="300,120 820,120 820,220 900,220" fill="none" stroke="#cfc6ca" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><polyline id="gwf" points="1020,250 1130,250" fill="none" stroke="#cfc6ca" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="M900 190 H960 A60 60 0 0 1 960 310 H900 Z" fill="#fff" stroke="#910048" stroke-width="7" stroke-linejoin="round"/><text x="945" y="258" font-size="30" font-weight="800" fill="#910048" text-anchor="middle">AND</text><rect x="1130" y="205" width="330" height="90" rx="16" fill="#ffffff" stroke="#cfc6ca" stroke-width="3"/><text x="1150" y="262" font-size="36" font-weight="800" fill="#1f1a1d" text-anchor="start">F: atiende</text></svg></div>
+<div id="t4" style="position:absolute;left:30px;top:20px;width:1500px;height:560px;opacity:0;"><svg width="1500" height="560" viewBox="0 0 1500 560" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,sans-serif"><polyline id="wa4" points="300,120 820,120 820,220 900,220" fill="none" stroke="#0c6b62" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><polyline id="wc4" points="300,440 480,440 480,390 575,390" fill="none" stroke="#0c6b62" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><polyline id="wo4" points="690,360 800,360 800,280 900,280" fill="none" stroke="#0c6b62" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><polyline id="wf4" points="1020,250 1130,250" fill="none" stroke="#0c6b62" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><rect x="1130" y="205" width="330" height="90" rx="16" fill="#e3f2f0" stroke="#0c6b62" stroke-width="5"/><text x="1150" y="262" font-size="36" font-weight="800" fill="#0c6b62" text-anchor="start">F = 1: atiende</text><text x="40" y="520" font-size="34" font-weight="800" fill="#910048" text-anchor="start">Prueba 1:  A = 1, B = 0, C = 1</text></svg></div>
+<div id="t5" style="position:absolute;left:30px;top:20px;width:1500px;height:560px;opacity:0;"><svg width="1500" height="560" viewBox="0 0 1500 560" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,sans-serif"><polyline id="wb5" points="300,330 575,330" fill="none" stroke="#0c6b62" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><polyline id="wc5" points="300,440 480,440 480,390 575,390" fill="none" stroke="#0c6b62" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><polyline id="wo5" points="690,360 800,360 800,280 900,280" fill="none" stroke="#0c6b62" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><polyline id="wf5" points="1020,250 1130,250" fill="none" stroke="#b3261e" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><rect x="1130" y="205" width="330" height="90" rx="16" fill="#f9dedc" stroke="#b3261e" stroke-width="5"/><text x="1150" y="262" font-size="36" font-weight="800" fill="#b3261e" text-anchor="start">F = 0: no atiende</text><text x="40" y="520" font-size="34" font-weight="800" fill="#910048" text-anchor="start">Prueba 2:  A = 0, B = 1, C = 1</text></svg></div>
+<div id="k0" class="t" style="left:30px;top:618px;width:1500px;opacity:0;color:#6d0036;font-size:32px">Madeleine arma la regla con compuertas para probarla antes de usarla</div>
+<div id="k1" class="t" style="left:30px;top:618px;width:1500px;opacity:0;color:#6d0036;font-size:32px">Tres entradas: la base de datos y las dos pasarelas</div>
+<div id="k2" class="t" style="left:30px;top:618px;width:1500px;opacity:0;color:#6d0036;font-size:32px">Primero una compuerta OR junta las dos pasarelas: sirve con que una responda</div>
+<div id="k3" class="t" style="left:30px;top:618px;width:1500px;opacity:0;color:#6d0036;font-size:32px">Después una compuerta AND exige además que la base de datos responda</div>
+<div id="k4" class="t" style="left:30px;top:618px;width:1500px;opacity:0;color:#6d0036;font-size:32px">Prueba 1: la pasarela principal cae, pero la alterna responde: el servicio atiende</div>
+<div id="k5" class="t" style="left:30px;top:618px;width:1500px;opacity:0;color:#0c6b62;font-size:32px">Prueba 2: cae la base de datos: aunque las dos pasarelas respondan, no atiende</div>
+</div>
+<script>
+const N = 5;
+const st = document.getElementById("st");
+function fit() { const k = Math.min(innerWidth / 1560, innerHeight / 720); st.style.transform = "scale(" + k + ")"; }
+fit(); addEventListener("resize", fit);
+const $ = (s) => document.querySelector(s);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const ease = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+const win = (s, a, b) => ease((s - a) / (b - a));
+const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const mix = (a, b, t) => { const x = hex(a), y = hex(b); return "rgb(" + x.map((v, i) => Math.round(v + (y[i] - v) * t)).join(",") + ")"; };
+function lit(el, base, color, t, fg0, fg1) { el.style.background = mix(base, color, t); el.style.color = mix(fg0 || "#1f1a1d", fg1 || "#ffffff", t); }
+function put(el, x, y, a) { el.style.transform = "translate(" + x + "px," + y + "px)"; el.style.opacity = String(a); }
+function route(k, pts) { for (let i = 0; i < pts.length - 1; i++) { if (k <= pts[i + 1][0]) { const t = ease((k - pts[i][0]) / (pts[i + 1][0] - pts[i][0])); return [pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t, pts[i][2] + (pts[i + 1][2] - pts[i][2]) * t]; } } const l = pts[pts.length - 1]; return [l[1], l[2]]; }
+
+function caps(s, n, pref) { for (let k = 0; k <= n; k++) { const a = win(s, k - 0.5, k) * (k < n ? 1 - win(s, k, k + 0.5) : 1); put($("#" + pref + k), 0, 0, clamp(a, 0, 1)); } }
+function show(el, a, dy) { put(el, 0, (1 - a) * (dy === undefined ? 24 : dy), a); }
+
+function op(id, a) { const e = $("#" + id); if (e) e.style.opacity = String(clamp(a, 0, 1)); }
+function dash(id, a) { const e = $("#" + id); if (e) e.style.strokeDashoffset = String(1 - clamp(a, 0, 1)); }
+
+let u = 0, target = 0, frame = 0, timer = 0, last = 0;
+function draw() { 
+const s = u * N; put($("#b"), 0, 0, 1);
+show($("#ent"), win(s, 0, 1), 0); show($("#org"), win(s, 1, 2), 0); show($("#ang"), win(s, 2, 3), 0);
+show($("#t4"), win(s, 3, 4) * (1 - win(s, 4, 5)), 0); show($("#t5"), win(s, 4, 5), 0);
+caps(s, 5, "k");
+ }
+function loop() {
+  clearTimeout(timer); cancelAnimationFrame(frame);
+  const now = performance.now();
+  const dt = last ? Math.min((now - last) / 1000, 1) : 1 / 60; last = now;
+  const speed = 1 / (N * 1.6);
+  u = target > u ? Math.min(target, u + dt * speed) : Math.max(target, u - dt * speed * 2);
+  draw();
+  if (u !== target) { frame = requestAnimationFrame(loop); timer = setTimeout(loop, 80); } else { frame = 0; timer = 0; last = 0; }
+}
+const run = () => { if (!frame && !timer) { last = 0; loop(); } };
+const go = (v) => { target = clamp(v, 0, 1); run(); };
+window.__fig = { set(v) { u = target = clamp(v, 0, 1); draw(); }, go, get u() { return u; } };
+addEventListener("message", (e) => { const m = e.data; if (!m || m.type !== "fig") return; if (m.mode === "set") window.__fig.set(Number(m.value)); else go(Number(m.value)); });
+if (window.parent !== window) {
+  const KEYMAP = { ArrowRight: "ArrowRight", PageDown: "ArrowRight", " ": "ArrowRight", Enter: "ArrowRight", ArrowLeft: "ArrowLeft", PageUp: "ArrowLeft", Backspace: "ArrowLeft" };
+  addEventListener("keydown", (e) => { const k = KEYMAP[e.key]; if (!k) return; e.preventDefault(); e.stopImmediatePropagation(); parent.postMessage({ type: "deck-key", key: k }, "*"); }, true);
+} else {
+  addEventListener("click", () => go(target >= 1 ? 0 : Math.min(1, Math.round(target * N + 1) / N)));
+}
+draw();
+</script></body></html>
