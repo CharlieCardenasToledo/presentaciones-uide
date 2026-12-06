@@ -105,6 +105,11 @@
         "n": 6,
         "slug": "ins-semana-06",
         "tema": "Requisitos, modelo de contexto, ADR y monolito modular frente a microservicios"
+      },
+      {
+        "n": 7,
+        "slug": "ins-semana-07",
+        "tema": "Casos de uso, clases del dominio y validación de modelos"
       }
     ]
   },

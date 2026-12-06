@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Recorrer un caso de uso contra las clases</title>
+<style>
+:root{--wine:#910048;--wine-deep:#6d0036;--gold:#e8a920;--teal:#0c6b62;--amber:#7a5200;--ink:#1f1a1d;--muted:#5a5257;--tint:#f6f1f3;--red:#b3261e}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:transparent;font-family:system-ui,"Segoe UI",sans-serif;color:var(--ink);overflow:hidden}
+#st{position:absolute;left:0;top:0;width:1560px;height:720px;transform-origin:0 0}
+.b{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:16px;padding:6px 14px;font-weight:700;font-size:32px;line-height:1.15;background:var(--tint);color:var(--ink)}
+.b small{display:block;font-size:24px;font-weight:600;margin-top:4px}
+.t{position:absolute;font-size:34px;font-weight:700;line-height:1.2}
+.pill{position:absolute;display:flex;align-items:center;justify-content:center;height:52px;padding:0 20px;border-radius:26px;color:#fff;font:800 24px/1 ui-monospace,Consolas,monospace;white-space:nowrap;opacity:0;z-index:5}
+.ln{position:absolute;background:#cfc6ca}
+
+.st{position:absolute;left:20px;width:780px;height:76px;border-radius:14px;background:#f6f1f3;display:flex;align-items:center;gap:20px;padding:0 24px;font-size:30px;font-weight:600;opacity:1}
+.st b{flex:none;width:44px;height:44px;border-radius:50%;background:var(--wine);color:#fff;display:grid;place-items:center;font-size:26px}
+.cl{position:absolute;left:990px;width:550px;height:76px;border-radius:14px;background:#f6f1f3;padding:6px 20px;display:flex;flex-direction:column;justify-content:center;font-size:28px;line-height:32px;font-weight:800;opacity:1}
+.cl span{font-weight:600;color:var(--muted);margin-left:10px}
+.cl em{font-style:normal;font-size:22px;line-height:26px;font-weight:700;color:var(--amber);opacity:0}
+.ficha{position:absolute;left:-26px;top:-26px;width:52px;height:52px;border-radius:50%;background:var(--gold);border:5px solid var(--wine);z-index:6;opacity:0}
+
+</style></head><body>
+<div id="st">
+<div id="s0" class="st" style="top:18px"><b>1</b>El comprador elige productos</div>
+<div id="s1" class="st" style="top:106px"><b>2</b>El comprador elige la dirección de entrega</div>
+<div id="s2" class="st" style="top:194px"><b>3</b>El sistema muestra el total con el costo de envío</div>
+<div id="s3" class="st" style="top:282px"><b>4</b>El comprador confirma el pedido</div>
+<div id="s4" class="st" style="top:370px"><b>5</b>El sistema pide el cobro a la pasarela</div>
+<div id="s5" class="st" style="top:458px"><b>6</b>El sistema avisa al productor</div>
+<div id="c0" class="cl" style="top:18px"><div>Comprador<span id="c0a">nombre, dirección</span></div></div>
+<div id="c1" class="cl" style="top:106px"><div>Producto<span id="c1a">nombre, precio, unidad</span></div></div>
+<div id="c2" class="cl" style="top:194px"><div>LíneaDePedido<span id="c2a">cantidad</span></div></div>
+<div id="c3" class="cl" style="top:282px"><div>Pedido<span id="c3a">fecha, estado</span></div><em id="c3n">no guarda el costo de envío</em></div>
+<div id="c4" class="cl" style="top:370px"><div>Pago<span id="c4a">monto, medio</span></div></div>
+<div id="c5" class="cl" style="top:458px;background:#fff;border:4px dashed #b3261e;color:var(--red);opacity:0"><div id="c5t">Falta: ¿quién avisa al productor?</div></div>
+<div id="fi" class="ficha"></div>
+<div id="k0" class="t" style="left:30px;top:600px;width:1500px;opacity:0;color:var(--wine-deep);font-size:32px;">Tomamos el caso hacer un pedido y las clases del diagrama; una ficha los recorre juntos</div>
+<div id="k1" class="t" style="left:30px;top:600px;width:1500px;opacity:0;color:var(--wine-deep);font-size:32px;">Paso 1: elegir productos se apoya en LíneaDePedido y en Producto</div>
+<div id="k2" class="t" style="left:30px;top:600px;width:1500px;opacity:0;color:var(--wine-deep);font-size:32px;">Paso 2: la dirección de entrega es un atributo de Comprador</div>
+<div id="k3" class="t" style="left:30px;top:600px;width:1500px;opacity:0;color:var(--wine-deep);font-size:32px;">Paso 3: el costo de envío no está en ninguna clase: una omisión</div>
+<div id="k4" class="t" style="left:30px;top:600px;width:1500px;opacity:0;color:var(--wine-deep);font-size:32px;">Paso 4: confirmar el pedido cambia el estado de Pedido</div>
+<div id="k5" class="t" style="left:30px;top:600px;width:1500px;opacity:0;color:var(--wine-deep);font-size:32px;">Paso 5: pedir el cobro se apoya en Pago</div>
+<div id="k6" class="t" style="left:30px;top:600px;width:1500px;opacity:0;color:var(--wine-deep);font-size:32px;">Paso 6: nadie avisa al productor y no hay clase para eso: otra omisión</div>
+<div id="k7" class="t" style="left:30px;top:600px;width:1500px;opacity:0;color:var(--teal);font-size:32px;">Cada hallazgo termina en una corrección: costoEnvío en Pedido y una clase Aviso</div>
+</div>
+<script>
+const N = 7;
+const st = document.getElementById("st");
+function fit() { const k = Math.min(innerWidth / 1560, innerHeight / 720); st.style.transform = "scale(" + k + ")"; }
+fit(); addEventListener("resize", fit);
+const $ = (s) => document.querySelector(s);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const ease = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+const win = (s, a, b) => ease((s - a) / (b - a));
+const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const mix = (a, b, t) => { const x = hex(a), y = hex(b); return "rgb(" + x.map((v, i) => Math.round(v + (y[i] - v) * t)).join(",") + ")"; };
+function lit(el, base, color, t, fg0, fg1) { el.style.background = mix(base, color, t); el.style.color = mix(fg0 || "#1f1a1d", fg1 || "#ffffff", t); }
+function put(el, x, y, a) { el.style.transform = "translate(" + x + "px," + y + "px)"; el.style.opacity = String(a); }
+function route(k, pts) { for (let i = 0; i < pts.length - 1; i++) { if (k <= pts[i + 1][0]) { const t = ease((k - pts[i][0]) / (pts[i + 1][0] - pts[i][0])); return [pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t, pts[i][2] + (pts[i + 1][2] - pts[i][2]) * t]; } } const l = pts[pts.length - 1]; return [l[1], l[2]]; }
+
+function caps(s, n, pref) { for (let k = 0; k <= n; k++) { const a = win(s, k - 0.5, k) * (k < n ? 1 - win(s, k, k + 0.5) : 1); put($("#" + pref + k), 0, 0, clamp(a, 0, 1)); } }
+function show(el, a, dy) { put(el, 0, (1 - a) * (dy === undefined ? 24 : dy), a); }
+function grp(ids, a, dy) { for (const i of ids) show($("#" + i), a, dy); }
+
+const Y0 = 18, DY = 88;
+const yc = (j) => Y0 + j * DY + 38;
+const TARGET = [2, 0, 3, 3, 4, 5];       // clase que cubre cada paso
+const OK = [1, 1, 0, 1, 1, 0];           // 0 = omisión
+const CLS_BASE = "#f6f1f3";
+
+let u = 0, target = 0, frame = 0, timer = 0, last = 0;
+function draw() { 
+const s = u * N;
+// posición de la ficha
+let pos = [900, yc(TARGET[0]) - 0];
+let prevY = Y0 + 38;
+let px = 900, py = yc(0) - 0;
+const pts = [[0, 900, yc(0)]];
+let last = [900, yc(0)];
+for (let k = 1; k <= 6; k++) {
+  const yr = yc(k - 1), ycl = yc(TARGET[k - 1]);
+  if (k === 1) { pts.push([0.4, 900, yr]); }
+  else { pts.push([k - 1 + 0.15, 955, last[1]]); pts.push([k - 1 + 0.3, 900, last[1]]); pts.push([k - 1 + 0.5, 900, yr]); }
+  pts.push([k - 0.2, 900, ycl]); pts.push([k, 955, ycl]);
+  last = [955, ycl];
+}
+pts.push([6.5, 955, last[1]]);
+const p = route(s, pts);
+put($("#fi"), p[0], p[1], win(s, 0, 0.3) * (1 - win(s, 6.6, 7)));
+// resaltado de pasos y clases
+for (let k = 0; k < 6; k++) {
+  const t = win(s, k + 0.5, k + 1) * (1 - 0.0);
+  const fix = win(s, 6, 7);
+  const bad = OK[k] === 0;
+  const row = $("#s" + k);
+  if (bad) {
+    const base = fix > 0.5 ? "#e3f2f0" : "#fcefc9";
+    row.style.background = mix(CLS_BASE, bad ? base : "#e3f2f0", t);
+    row.style.color = mix("#1f1a1d", fix > 0.5 ? "#0c6b62" : "#7a5200", t);
+  } else {
+    row.style.background = mix(CLS_BASE, "#e3f2f0", t);
+    row.style.color = mix("#1f1a1d", "#0c6b62", t);
+  }
+}
+const lit1 = (j, t, bad) => { const el = $("#c" + j); el.style.background = mix(CLS_BASE, bad ? "#fcefc9" : "#e3f2f0", t); el.style.color = mix("#1f1a1d", bad ? "#7a5200" : "#0c6b62", t); };
+lit1(2, win(s, 0.5, 1), false); lit1(1, win(s, 0.5, 1), false);
+lit1(0, win(s, 1.5, 2), false);
+const fix = win(s, 6, 7);
+lit1(3, win(s, 2.5, 3) * (1 - fix) + fix * 0, true);
+if (fix > 0.5) { const e = $("#c3"); e.style.background = mix("#fcefc9", "#e3f2f0", fix); e.style.color = "#0c6b62"; }
+lit1(4, win(s, 4.5, 5), false);
+$("#c3n").style.opacity = String(win(s, 2.5, 3) * (1 - fix));
+$("#c3a").textContent = fix > 0.5 ? "fecha, estado, costoEnvío" : "fecha, estado";
+// clase que falta
+const c5 = $("#c5");
+c5.style.opacity = String(win(s, 5.5, 6));
+if (fix > 0.5) {
+  c5.style.border = "4px solid #0c6b62"; c5.style.background = "#e3f2f0"; c5.style.color = "#0c6b62";
+  $("#c5t").textContent = "Aviso  destinatario, mensaje";
+} else {
+  c5.style.border = "4px dashed #b3261e"; c5.style.background = "#fff"; c5.style.color = "#b3261e";
+  $("#c5t").textContent = "Falta: ¿quién avisa al productor?";
+}
+caps(s, 7, "k");
+ }
+function loop() {
+  clearTimeout(timer); cancelAnimationFrame(frame);
+  const now = performance.now();
+  const dt = last ? Math.min((now - last) / 1000, 1) : 1 / 60; last = now;
+  const speed = 1 / (N * 1.6);
+  u = target > u ? Math.min(target, u + dt * speed) : Math.max(target, u - dt * speed * 2);
+  draw();
+  if (u !== target) { frame = requestAnimationFrame(loop); timer = setTimeout(loop, 80); } else { frame = 0; timer = 0; last = 0; }
+}
+const run = () => { if (!frame && !timer) { last = 0; loop(); } };
+const go = (v) => { target = clamp(v, 0, 1); run(); };
+window.__fig = { set(v) { u = target = clamp(v, 0, 1); draw(); }, go, get u() { return u; } };
+addEventListener("message", (e) => { const m = e.data; if (!m || m.type !== "fig") return; if (m.mode === "set") window.__fig.set(Number(m.value)); else go(Number(m.value)); });
+if (window.parent !== window) {
+  const KEYMAP = { ArrowRight: "ArrowRight", PageDown: "ArrowRight", " ": "ArrowRight", Enter: "ArrowRight", ArrowLeft: "ArrowLeft", PageUp: "ArrowLeft", Backspace: "ArrowLeft" };
+  addEventListener("keydown", (e) => { const k = KEYMAP[e.key]; if (!k) return; e.preventDefault(); e.stopImmediatePropagation(); parent.postMessage({ type: "deck-key", key: k }, "*"); }, true);
+} else {
+  addEventListener("click", () => go(target >= 1 ? 0 : Math.min(1, Math.round(target * N + 1) / N)));
+}
+draw();
+</script></body></html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Las cuatro perspectivas del modelado</title>
+<style>
+:root{--wine:#910048;--wine-deep:#6d0036;--gold:#e8a920;--teal:#0c6b62;--amber:#7a5200;--ink:#1f1a1d;--muted:#5a5257;--tint:#f6f1f3;--red:#b3261e}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:transparent;font-family:system-ui,"Segoe UI",sans-serif;color:var(--ink);overflow:hidden}
+#st{position:absolute;left:0;top:0;width:1560px;height:720px;transform-origin:0 0}
+.b{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:16px;padding:6px 14px;font-weight:700;font-size:32px;line-height:1.15;background:var(--tint);color:var(--ink)}
+.b small{display:block;font-size:24px;font-weight:600;margin-top:4px}
+.t{position:absolute;font-size:34px;font-weight:700;line-height:1.2}
+.pill{position:absolute;display:flex;align-items:center;justify-content:center;height:52px;padding:0 20px;border-radius:26px;color:#fff;font:800 24px/1 ui-monospace,Consolas,monospace;white-space:nowrap;opacity:0;z-index:5}
+.ln{position:absolute;background:#cfc6ca}
+
+.mini{position:absolute;opacity:0}
+.mb{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:24px;line-height:1.1;border-radius:10px;background:#fff;color:var(--ink)}
+.ml{position:absolute;font-size:22px;font-weight:600;line-height:26px;color:var(--ink);white-space:nowrap}
+
+</style></head><body>
+<div id="st">
+<div class="mini" id="pf0" style="left:30px;top:10px;width:340px;height:330px;background:#f6f1f3;border-radius:18px"></div>
+<div class="mini" id="pn0" style="left:30px;top:352px;width:340px;font-size:34px;font-weight:800;color:var(--wine)">Externa</div>
+<div class="mini" id="pq0" style="left:30px;top:400px;width:340px;font-size:29px;line-height:36px;font-weight:600">¿Qué queda dentro y qué queda fuera?</div>
+<div class="mini" id="pm0" style="left:30px;top:510px;width:340px;font-size:26px;line-height:32px;font-weight:700;color:var(--muted)">Diagrama de contexto</div>
+<div class="mini" id="pf1" style="left:420px;top:10px;width:340px;height:330px;background:#f6f1f3;border-radius:18px"></div>
+<div class="mini" id="pn1" style="left:420px;top:352px;width:340px;font-size:34px;font-weight:800;color:var(--wine)">De interacción</div>
+<div class="mini" id="pq1" style="left:420px;top:400px;width:340px;font-size:29px;line-height:36px;font-weight:600">¿Cómo se comunica el sistema con su entorno?</div>
+<div class="mini" id="pm1" style="left:420px;top:510px;width:340px;font-size:26px;line-height:32px;font-weight:700;color:var(--muted)">Casos de uso y secuencia</div>
+<div class="mini" id="pf2" style="left:810px;top:10px;width:340px;height:330px;background:#f6f1f3;border-radius:18px"></div>
+<div class="mini" id="pn2" style="left:810px;top:352px;width:340px;font-size:34px;font-weight:800;color:var(--wine)">Estructural</div>
+<div class="mini" id="pq2" style="left:810px;top:400px;width:340px;font-size:29px;line-height:36px;font-weight:600">¿Con qué datos trabaja y cómo se relacionan?</div>
+<div class="mini" id="pm2" style="left:810px;top:510px;width:340px;font-size:26px;line-height:32px;font-weight:700;color:var(--muted)">Diagrama de clases</div>
+<div class="mini" id="pf3" style="left:1200px;top:10px;width:340px;height:330px;background:#f6f1f3;border-radius:18px"></div>
+<div class="mini" id="pn3" style="left:1200px;top:352px;width:340px;font-size:34px;font-weight:800;color:var(--wine)">De comportamiento</div>
+<div class="mini" id="pq3" style="left:1200px;top:400px;width:340px;font-size:29px;line-height:36px;font-weight:600">¿Cómo cambia el pedido ante cada evento?</div>
+<div class="mini" id="pm3" style="left:1200px;top:510px;width:340px;font-size:26px;line-height:32px;font-weight:700;color:var(--muted)">Diagrama de estados</div>
+<div class="mini mb" id="d00" style="left:90px;top:30px;width:220px;height:46px;font-size:23px">Pasarela de pagos</div>
+<div class="mini" id="d01" style="left:80px;top:104px;width:240px;height:130px;border:5px solid var(--wine);border-radius:8px;background:#fff"></div>
+<div class="mini mb" id="d02" style="left:80px;top:104px;width:240px;height:130px;font-size:28px;background:transparent;color:var(--wine)">Marketplace</div>
+<div class="mini mb" id="d03" style="left:90px;top:268px;width:220px;height:46px;font-size:23px">Transportista</div>
+<svg id="d0s" style="position:absolute;left:0;top:0;width:1560px;height:720px;overflow:visible;pointer-events:none;opacity:0" viewBox="0 0 1560 720"><defs><marker id="ah" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 z" fill="#1f1a1d"/></marker><marker id="ahw" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 z" fill="#910048"/></marker></defs><line x1="200" y1="76" x2="200" y2="100" stroke="#1f1a1d" stroke-width="3" marker-end="url(#ah)"/><line x1="200" y1="239" x2="200" y2="264" stroke="#1f1a1d" stroke-width="3" marker-end="url(#ah)"/></svg>
+<div class="mini mb" id="d10" style="left:450px;top:26px;width:130px;height:40px;font-size:22px;background:var(--wine);color:#fff">Comprador</div>
+<div class="mini mb" id="d11" style="left:620px;top:26px;width:120px;height:40px;font-size:22px;background:var(--wine);color:#fff">Sistema</div>
+<svg id="d1s" style="position:absolute;left:0;top:0;width:1560px;height:720px;overflow:visible;pointer-events:none;opacity:0" viewBox="0 0 1560 720"><defs><marker id="ah" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 z" fill="#1f1a1d"/></marker><marker id="ahw" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 z" fill="#910048"/></marker></defs><line x1="515" y1="66" x2="515" y2="324" stroke="#b9aeb3" stroke-width="3" stroke-dasharray="10 8"/><line x1="680" y1="66" x2="680" y2="324" stroke="#b9aeb3" stroke-width="3" stroke-dasharray="10 8"/><line x1="520" y1="140" x2="674" y2="140" stroke="#1f1a1d" stroke-width="3" marker-end="url(#ah)"/><line x1="674" y1="214" x2="520" y2="214" stroke="#1f1a1d" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#ah)"/><line x1="520" y1="288" x2="674" y2="288" stroke="#1f1a1d" stroke-width="3" marker-end="url(#ah)"/></svg>
+<div class="mini ml" id="d12" style="left:520px;top:106px;width:154px;text-align:center">hacer pedido</div>
+<div class="mini ml" id="d13" style="left:520px;top:180px;width:154px;text-align:center">total</div>
+<div class="mini ml" id="d14" style="left:520px;top:254px;width:154px;text-align:center">confirmar</div>
+<div class="mini mb" id="d20" style="left:890px;top:26px;width:180px;height:54px;background:var(--wine);color:#fff">Comprador</div>
+<div class="mini mb" id="d21" style="left:890px;top:136px;width:180px;height:54px;background:var(--wine);color:#fff">Pedido</div>
+<div class="mini mb" id="d22" style="left:890px;top:260px;width:180px;height:54px;background:var(--wine);color:#fff;font-size:21px">LíneaDePedido</div>
+<svg id="d2s" style="position:absolute;left:0;top:0;width:1560px;height:720px;overflow:visible;pointer-events:none;opacity:0" viewBox="0 0 1560 720"><defs><marker id="ah" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 z" fill="#1f1a1d"/></marker><marker id="ahw" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 z" fill="#910048"/></marker></defs><line x1="980" y1="80" x2="980" y2="136" stroke="#1f1a1d" stroke-width="3"/><polygon points="980,190 992,203 980,216 968,203" fill="#1f1a1d"/><line x1="980" y1="216" x2="980" y2="260" stroke="#1f1a1d" stroke-width="3"/></svg>
+<div class="mini ml" id="d23" style="left:928px;top:84px;width:44px;text-align:right">1</div>
+<div class="mini ml" id="d24" style="left:990px;top:104px;width:70px">0..*</div>
+<div class="mini ml" id="d25" style="left:1006px;top:196px;width:40px">1</div>
+<div class="mini ml" id="d26" style="left:990px;top:228px;width:70px">1..*</div>
+<div class="mini mb" id="d30" style="left:1270px;top:22px;width:200px;height:48px;border-radius:24px;font-size:25px">Pendiente</div>
+<div class="mini mb" id="d31" style="left:1270px;top:106px;width:200px;height:48px;border-radius:24px;font-size:25px">Aceptado</div>
+<div class="mini mb" id="d32" style="left:1270px;top:190px;width:200px;height:48px;border-radius:24px;font-size:25px">En camino</div>
+<div class="mini mb" id="d33" style="left:1270px;top:274px;width:200px;height:48px;border-radius:24px;font-size:25px">Entregado</div>
+<svg id="d3s" style="position:absolute;left:0;top:0;width:1560px;height:720px;overflow:visible;pointer-events:none;opacity:0" viewBox="0 0 1560 720"><defs><marker id="ah" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 z" fill="#1f1a1d"/></marker><marker id="ahw" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 z" fill="#910048"/></marker></defs><line x1="1290" y1="70" x2="1290" y2="106" stroke="#1f1a1d" stroke-width="3" marker-end="url(#ah)"/><line x1="1290" y1="154" x2="1290" y2="190" stroke="#1f1a1d" stroke-width="3" marker-end="url(#ah)"/><line x1="1290" y1="238" x2="1290" y2="274" stroke="#1f1a1d" stroke-width="3" marker-end="url(#ah)"/></svg>
+<div class="mini ml" id="d3e0" style="left:1306px;top:73px;font-size:21px">productor acepta</div>
+<div class="mini ml" id="d3e1" style="left:1306px;top:157px;font-size:21px">transportista recoge</div>
+<div class="mini ml" id="d3e2" style="left:1306px;top:241px;font-size:21px">comprador recibe</div>
+<div id="k0" class="t" style="left:30px;top:600px;width:1500px;opacity:0;color:var(--wine-deep);font-size:32px;">Un solo dibujo no cuenta todo el sistema: cada modelo lo mira desde un lado</div>
+<div id="k1" class="t" style="left:30px;top:600px;width:1500px;opacity:0;color:var(--wine-deep);font-size:32px;">Externa: qué queda dentro del Marketplace y qué fuera</div>
+<div id="k2" class="t" style="left:30px;top:600px;width:1500px;opacity:0;color:var(--wine-deep);font-size:32px;">De interacción: cómo se comunica con su entorno, en los casos de uso y la secuencia</div>
+<div id="k3" class="t" style="left:30px;top:600px;width:1500px;opacity:0;color:var(--wine-deep);font-size:32px;">Estructural: con qué datos trabaja y cómo se relacionan, en el diagrama de clases</div>
+<div id="k4" class="t" style="left:30px;top:600px;width:1500px;opacity:0;color:var(--teal);font-size:32px;">De comportamiento: cómo cambia un pedido ante cada evento. Ninguna perspectiva sustituye a las otras</div>
+</div>
+<script>
+const N = 4;
+const st = document.getElementById("st");
+function fit() { const k = Math.min(innerWidth / 1560, innerHeight / 720); st.style.transform = "scale(" + k + ")"; }
+fit(); addEventListener("resize", fit);
+const $ = (s) => document.querySelector(s);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const ease = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+const win = (s, a, b) => ease((s - a) / (b - a));
+const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const mix = (a, b, t) => { const x = hex(a), y = hex(b); return "rgb(" + x.map((v, i) => Math.round(v + (y[i] - v) * t)).join(",") + ")"; };
+function lit(el, base, color, t, fg0, fg1) { el.style.background = mix(base, color, t); el.style.color = mix(fg0 || "#1f1a1d", fg1 || "#ffffff", t); }
+function put(el, x, y, a) { el.style.transform = "translate(" + x + "px," + y + "px)"; el.style.opacity = String(a); }
+function route(k, pts) { for (let i = 0; i < pts.length - 1; i++) { if (k <= pts[i + 1][0]) { const t = ease((k - pts[i][0]) / (pts[i + 1][0] - pts[i][0])); return [pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t, pts[i][2] + (pts[i + 1][2] - pts[i][2]) * t]; } } const l = pts[pts.length - 1]; return [l[1], l[2]]; }
+
+function caps(s, n, pref) { for (let k = 0; k <= n; k++) { const a = win(s, k - 0.5, k) * (k < n ? 1 - win(s, k, k + 0.5) : 1); put($("#" + pref + k), 0, 0, clamp(a, 0, 1)); } }
+function show(el, a, dy) { put(el, 0, (1 - a) * (dy === undefined ? 24 : dy), a); }
+function grp(ids, a, dy) { for (const i of ids) show($("#" + i), a, dy); }
+
+const COL = [["pf0","pn0","pq0","pm0","d00","d01","d02","d03","d0s"],
+  ["pf1","pn1","pq1","pm1","d10","d11","d12","d13","d14","d1s"],
+  ["pf2","pn2","pq2","pm2","d20","d21","d22","d23","d24","d25","d26","d2s"],
+  ["pf3","pn3","pq3","pm3","d30","d31","d32","d33","d3e0","d3e1","d3e2","d3s"]];
+
+let u = 0, target = 0, frame = 0, timer = 0, last = 0;
+function draw() { 
+const s = u * N;
+COL.forEach((ids, k) => grp(ids, win(s, k, k + 1), 0));
+caps(s, 4, "k");
+ }
+function loop() {
+  clearTimeout(timer); cancelAnimationFrame(frame);
+  const now = performance.now();
+  const dt = last ? Math.min((now - last) / 1000, 1) : 1 / 60; last = now;
+  const speed = 1 / (N * 1.6);
+  u = target > u ? Math.min(target, u + dt * speed) : Math.max(target, u - dt * speed * 2);
+  draw();
+  if (u !== target) { frame = requestAnimationFrame(loop); timer = setTimeout(loop, 80); } else { frame = 0; timer = 0; last = 0; }
+}
+const run = () => { if (!frame && !timer) { last = 0; loop(); } };
+const go = (v) => { target = clamp(v, 0, 1); run(); };
+window.__fig = { set(v) { u = target = clamp(v, 0, 1); draw(); }, go, get u() { return u; } };
+addEventListener("message", (e) => { const m = e.data; if (!m || m.type !== "fig") return; if (m.mode === "set") window.__fig.set(Number(m.value)); else go(Number(m.value)); });
+if (window.parent !== window) {
+  const KEYMAP = { ArrowRight: "ArrowRight", PageDown: "ArrowRight", " ": "ArrowRight", Enter: "ArrowRight", ArrowLeft: "ArrowLeft", PageUp: "ArrowLeft", Backspace: "ArrowLeft" };
+  addEventListener("keydown", (e) => { const k = KEYMAP[e.key]; if (!k) return; e.preventDefault(); e.stopImmediatePropagation(); parent.postMessage({ type: "deck-key", key: k }, "*"); }, true);
+} else {
+  addEventListener("click", () => go(target >= 1 ? 0 : Math.min(1, Math.round(target * N + 1) / N)));
+}
+draw();
+</script></body></html>

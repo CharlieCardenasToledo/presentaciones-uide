@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LTI_05A_INS · Semana 7: Ingeniería del Software</title>
+    <script>
+      // El modo público se distingue en la pestaña del navegador.
+      if (new URLSearchParams(location.search).get("mode") === "audience") {
+        document.title = "LTI_05A_INS · Semana 7: Ingeniería del Software" + " (pantalla del público)";
+      }
+    </script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { height: 100%; background: #0a0a0a; overflow: hidden; }
+      hyperframes-slideshow { display: block; position: relative; width: 100vw; height: 100vh; }
+      hyperframes-player { position: absolute; inset: 0; }
+    </style>
+    <script src="../vendor/hyperframes-player.global.js"></script>
+    <script src="../vendor/hyperframes-slideshow.global.js"></script>
+  </head>
+  <body>
+    <hyperframes-slideshow tabindex="0" notes-storage-key="ins-semana-07">
+      <hyperframes-player interactive src="composition/index.html"></hyperframes-player>
+      <script type="application/hyperframes-slideshow+json">
+{
+  "slides": [
+    {
+      "sceneId": "portada",
+      "startTime": 0,
+      "endTime": 3.5,
+      "notes": "Abrir sin definir nada y pasar directo a la pregunta de la diapositiva siguiente. La clase tiene tres momentos: dibujar y escribir casos de uso, encontrar las clases del dominio con sus relaciones y comprobar que los modelos cuentan la misma historia. El taller PE-2.2 se hace hoy sobre el Marketplace Agrícola, el caso del curso."
+    },
+    {
+      "sceneId": "pregunta",
+      "startTime": 3.5,
+      "endTime": 11,
+      "notes": "Antes de cada tarjeta, pedir a la clase que diga qué espera cada persona de una app de pedidos de comida (dos minutos en total). Cada rol quiere algo distinto y el sistema los junta. La idea es que describir al sistema como una lista de pantallas no dice nada de eso: hay que describir qué logra cada persona. Cerrar con la pregunta de cómo dibujamos eso para que todos lo entiendan igual.",
+      "fragments": [
+        5.5,
+        6.5,
+        7.5,
+        8.5,
+        9.5
+      ]
+    },
+    {
+      "sceneId": "objetivos",
+      "startTime": 11,
+      "endTime": 14.5,
+      "notes": "Presentar los tres logros y cómo se evidencian: el primero con PE-2.2 hoy, el segundo con el diagrama de clases de GA-2.2 y el tercero con el recorrido de validación de TA-2.2. El ejemplo resuelto es una app de comida; las actividades se hacen con el Marketplace Agrícola y el proyecto de cada grupo."
+    },
+    {
+      "sceneId": "casos-uso-comida",
+      "startTime": 14.5,
+      "endTime": 22,
+      "notes": "Los casos de uso describen lo que las personas logran con el sistema, no sus pantallas. Primer avance: la frontera encierra lo que construye el equipo. Segundo avance: los actores quedan fuera, cada uno es un papel que usa el sistema. Tercer avance: cada elipse es una meta con verbo y objeto y cada línea dice quién la inicia. Cuarto avance: el banco no es una persona, pero también es actor, de apoyo, porque el sistema le pide el cobro. Fuente: Sommerville (2011), capítulo 5.",
+      "fragments": [
+        16.5,
+        17.5,
+        18.5,
+        19.5,
+        20.5
+      ]
+    },
+    {
+      "sceneId": "nombres-verbo",
+      "startTime": 22,
+      "endTime": 27.5,
+      "notes": "El error más frecuente es nombrar los casos de uso con lo que se ve en la pantalla. Primer avance: tres nombres comunes y malos, una pantalla, un botón y una base de datos. Segundo avance: la pregunta para corregirlos, para qué lo usa la persona, y la respuesta es una meta con verbo y objeto. Pedir que revisen los nombres de su propio diagrama con esa pregunta.",
+      "fragments": [
+        24,
+        25,
+        26
+      ]
+    },
+    {
+      "sceneId": "corrige-nombres",
+      "startTime": 27.5,
+      "endTime": 35,
+      "notes": "Ejercicio de aplicación con la cafetería de la universidad. Leer cada nombre, dar diez segundos para que la clase lo corrija y revelar con el avance una versión posible. No hay una única respuesta, pero todas empiezan con un verbo y dicen qué logra la persona. Si alguien propone Menú del día, preguntar qué hace el estudiante con él: ver menú del día.",
+      "fragments": [
+        29.5,
+        30.5,
+        31.5,
+        32.5,
+        33.5
+      ]
+    },
+    {
+      "sceneId": "casos-uso-marketplace",
+      "startTime": 35,
+      "endTime": 42.5,
+      "notes": "Ahora el caso del curso. Primer avance: la frontera es el Marketplace Agrícola. Segundo avance: cuatro papeles lo usan, el administrador, el productor, el comprador y el transportista, y ninguno es parte del sistema. Tercer avance: siete metas con verbo y objeto, cada una unida a quien la inicia. Cuarto avance: la pasarela de pagos es actor de apoyo de pagar pedido, y hacer un pedido siempre incluye pagarlo, por eso la relación include. Este es el diagrama que se refina en PE-2.2. Fuente: Sommerville (2011), capítulo 5.",
+      "fragments": [
+        37,
+        38,
+        39,
+        40,
+        41
+      ]
+    },
+    {
+      "sceneId": "caso-texto",
+      "startTime": 42.5,
+      "endTime": 50,
+      "notes": "El dibujo dice quién y qué, pero no dice cómo. Por eso cada caso de uso importante se escribe en una plantilla. Primer avance: nombre, actor primario, actor secundario y precondición. Segundo avance: el escenario principal, pasos numerados, uno por línea, diciendo quién actúa. Tercer avance: las extensiones, cada una con el número del paso que se bifurca y adónde vuelve. Cuarto avance: la postcondición, que dice qué cambió cuando todo sale bien. Fuente: Sommerville (2011), capítulo 5; Fowler (2004).",
+      "fragments": [
+        44.5,
+        45.5,
+        46.5,
+        47.5,
+        48.5
+      ]
+    },
+    {
+      "sceneId": "detecta-extension",
+      "startTime": 50,
+      "endTime": 56.5,
+      "notes": "Ejercicio de revisión. Mostrar el paso del caso Hacer pedido del Marketplace y dar un minuto para pensar qué puede salir mal. Hay tres extensiones: el producto se agotó entre que se eligió y se confirmó, la dirección está fuera de la zona de entrega y la pasarela rechaza el pago. Cada una nombra el paso que se bifurca y adónde vuelve el flujo. Pedir que escriban esas tres para el caso de su propio proyecto.",
+      "fragments": [
+        52,
+        53,
+        54,
+        55
+      ]
+    },
+    {
+      "sceneId": "clases-seccion",
+      "startTime": 56.5,
+      "endTime": 60,
+      "notes": "Cambio de tema: hasta aquí qué logran las personas; ahora, de qué cosas trata el negocio. Preguntar qué cosas aparecen en el caso que acabamos de leer sin que nadie las dibuje. Esas cosas son las clases del dominio y se sacan del propio texto. Fuente: Sommerville (2011), capítulo 5; Fowler (2004)."
+    },
+    {
+      "sceneId": "analisis-gramatical",
+      "startTime": 60,
+      "endTime": 67.5,
+      "notes": "Se parte de un trozo del caso Pedir almuerzo. Primer avance: se subrayan los sustantivos, que son las clases candidatas. Segundo avance: los verbos se subrayan aparte, algunos serán operaciones. Tercer avance: cada sustantivo se filtra, es una clase, es atributo de una clase o se descarta; el día es del menú, el total y la hora son del pedido y sistema se descarta porque es el propio sistema. Cuarto avance: los verbos esperan hasta decidir cómo se programa. Fuente: Fowler (2004).",
+      "fragments": [
+        62,
+        63,
+        64,
+        65,
+        66
+      ]
+    },
+    {
+      "sceneId": "multiplicidad",
+      "startTime": 67.5,
+      "endTime": 74,
+      "notes": "La multiplicidad se lee con datos reales y en los dos sentidos. Primer avance: un estudiante hace cero o muchos pedidos y Paula hizo dos esta semana. Segundo avance: otro estudiante no pidió nada, por eso es 0..* y no 1..*. Tercer avance: leído al revés, cada pedido tiene exactamente un estudiante, por eso el 1. Pedir que lean así cada relación de su diagrama antes de entregarlo.",
+      "fragments": [
+        69.5,
+        70.5,
+        71.5,
+        72.5
+      ]
+    },
+    {
+      "sceneId": "lee-relaciones",
+      "startTime": 74,
+      "endTime": 81.5,
+      "notes": "Ejercicio de lectura. Leer cada frase del Marketplace, dar diez segundos y revelar con el avance la multiplicidad. Productor y Producto: un productor ofrece uno o muchos productos y cada producto es de un productor. Comprador y Pedido: cero o muchos y exactamente uno. Pedido y línea de pedido: composición, porque si se borra el pedido se borran sus líneas. Pedido y pago: exactamente un pago por pedido. Si dudan, volver a la pregunta con datos reales.",
+      "fragments": [
+        76,
+        77,
+        78,
+        79,
+        80
+      ]
+    },
+    {
+      "sceneId": "clases-marketplace",
+      "startTime": 81.5,
+      "endTime": 91,
+      "notes": "El diagrama crece paso a paso. Primero Productor con sus atributos. Después Producto, con la relación de uno a muchos. Luego Comprador y Pedido. Cuarto avance: Pedido compone sus líneas, el rombo relleno indica que no existen sin el pedido. Quinto avance: cada línea se refiere a un producto. Sexto avance: Pago, con exactamente uno por pedido, y el nombre que se repetía en Productor y Comprador sube a una clase general, Usuario, con la generalización. Este es el modelo que se completa en GA-2.2. Fuente: Fowler (2004); Sommerville (2011), capítulo 5.",
+      "fragments": [
+        83.5,
+        84.5,
+        85.5,
+        86.5,
+        87.5,
+        88.5,
+        89.5
+      ]
+    },
+    {
+      "sceneId": "perspectivas",
+      "startTime": 91,
+      "endTime": 98.5,
+      "notes": "Un solo dibujo no cuenta todo el sistema, cada modelo lo mira desde un lado. Primer avance: la perspectiva externa, qué queda dentro y qué fuera. Segundo avance: la de interacción, cómo se comunica con su entorno, en los casos de uso y la secuencia. Tercer avance: la estructural, con qué datos trabaja y cómo se relacionan, en el diagrama de clases. Cuarto avance: la de comportamiento, cómo cambia un pedido ante cada evento. Ninguna sustituye a las otras. Fuente: Sommerville (2011), capítulo 5.",
+      "fragments": [
+        93,
+        94,
+        95,
+        96,
+        97
+      ]
+    },
+    {
+      "sceneId": "ubica-modelos",
+      "startTime": 98.5,
+      "endTime": 106,
+      "notes": "Ejercicio de clasificación. Leer cada modelo, dar diez segundos y revelar la perspectiva con el avance. La frontera y el contexto son la perspectiva externa; el diagrama de casos de uso muestra la interacción con el entorno; el diagrama de clases es estructural; el de estados, que muestra cómo cambia un pedido de pendiente a entregado, es de comportamiento. Si la clase duda con el de casos de uso, recordar que también marca la frontera: se discute cuál es su perspectiva principal.",
+      "fragments": [
+        100.5,
+        101.5,
+        102.5,
+        103.5,
+        104.5
+      ]
+    },
+    {
+      "sceneId": "recorrido",
+      "startTime": 106,
+      "endTime": 116.5,
+      "notes": "Validar es recorrer un caso de uso contra las clases. Una ficha pasa paso a paso. Paso 1, elegir productos: lo cubren LíneaDePedido y Producto. Paso 2, la dirección de entrega: es un atributo de Comprador. Paso 3, el costo de envío: no está en ninguna clase, es una omisión. Paso 4, confirmar: cambia el estado de Pedido. Paso 5, pedir el cobro: lo cubre Pago. Paso 6, avisar al productor: nadie lo hace y no hay clase, otra omisión. Cada hallazgo termina en una corrección: costoEnvío en Pedido y una clase Aviso. Esta es la parte final de TA-2.2.",
+      "fragments": [
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115
+      ]
+    },
+    {
+      "sceneId": "error-clases",
+      "startTime": 116.5,
+      "endTime": 123,
+      "notes": "El error más frecuente al sacar clases es dibujar todo sustantivo como una clase. Primer avance: lo que no es una clase, el sistema mismo, un dato suelto como el total y una pantalla. Segundo avance: lo que sí, una cosa del negocio de la que se guarda información, con sus atributos. Tercer avance: la regla para revisar el propio diagrama. Pedir que la apliquen a la lista de clases de su grupo antes de dibujarla.",
+      "fragments": [
+        118.5,
+        119.5,
+        120.5,
+        121.5
+      ]
+    },
+    {
+      "sceneId": "actividades",
+      "startTime": 123,
+      "endTime": 126.5,
+      "notes": "Las consignas completas, las plantillas y las rúbricas están en Canvas. PE-2.2 es el taller de hoy, vale 2 puntos y cierra hoy, lunes 7 de diciembre, a las 17:00. TA-2.2 vale 2 puntos y cierra el domingo 13 de diciembre a las 23:59: es el modelo de dominio del proyecto, con la tabla gramatical, el diagrama de clases y el recorrido de validación; además se suma el módulo 5 del curso ASU Inclusive Mindset con su quiz. GA-2.2 vale 1 punto, cierra el mismo domingo y es el diagrama de clases del Marketplace. Conviene abrir draw.io desde ya."
+    },
+    {
+      "sceneId": "autoevaluacion",
+      "startTime": 126.5,
+      "endTime": 133,
+      "notes": "Cierre con tres preguntas de autoevaluación, una por logro de la clase. Revelar una por avance y pedir que cada persona responda sí o no con su propio trabajo en la mano. Si alguna respuesta es no, ese es el punto que debe corregir antes de entregar PE-2.2.",
+      "fragments": [
+        128.5,
+        129.5,
+        130.5,
+        131.5
+      ]
+    },
+    {
+      "sceneId": "cierre",
+      "startTime": 133,
+      "endTime": 136.5,
+      "notes": "Cerrar volviendo a la pregunta del inicio: ahora saben dibujar lo que cada persona logra, sacar las clases del texto y comprobar que los modelos cuentan la misma historia. Recordar que PE-2.2 se entrega hoy hasta las 17:00."
+    }
+  ],
+  "slideSequences": []
+}
+    </script>
+    </hyperframes-slideshow>
+  </body>
+</html>

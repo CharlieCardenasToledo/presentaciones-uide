@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Semana 7 · Casos de uso, clases del dominio y validación</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      :root {
+        /* Colores tomados del logotipo UIDE: vino #910048 y dorado #E8A920. Sin degradados. */
+        --paper: #ffffff; --ink: #1f1a1d; --muted: #5a5257; --wine: #910048; --wine-deep: #6d0036; --gold: #e8a920;
+        --teal: #0c6b62; --teal-soft: #e3f2f0; --amber: #7a5200; --amber-soft: #fcefc9; --card: #ffffff; --line: #e2dcdf; --tint: #f6f1f3;
+      }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--paper); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: system-ui, sans-serif; color: var(--ink); }
+      .slide { position: absolute; inset: 0; }
+      .frame { position: absolute; inset: 0; padding: 92px 120px 150px; display: flex; flex-direction: column; justify-content: flex-start; opacity: 0; background: var(--paper); }
+      .frame::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 22px; background: var(--wine); }
+      .frame::after { content: ""; position: absolute; left: 22px; top: 0; bottom: 0; width: 8px; background: var(--gold); }
+      .dark .frame { background: var(--wine); color: #fff; justify-content: center; }
+      .dark .frame::before { background: var(--gold); }
+      .dark .frame::after { display: none; }
+      .logo { position: absolute; top: 44px; right: 96px; height: 92px; width: auto; }
+      .dark .logo { top: 0; right: 96px; height: 150px; padding: 26px 30px 22px; background: #fff; border-radius: 0 0 18px 18px; box-sizing: border-box; }
+      .num { position: absolute; bottom: 52px; left: 120px; font-size: 26px; letter-spacing: 0.14em; color: var(--muted); font-variant-numeric: tabular-nums; }
+      .dark .num { color: #f1d3e0; }
+      .course { font-size: 34px; font-weight: 600; color: var(--gold); margin-bottom: 30px; }
+      .claim { font-family: ui-serif, serif; font-weight: 700; font-size: 74px; line-height: 1.08; letter-spacing: -0.015em; max-width: 1480px; margin-bottom: 44px; }
+      .claim.long { font-size: 62px; max-width: 1640px; }
+      .claim.mid { font-size: 62px; max-width: 1480px; }
+      .claim.xl { font-size: 96px; max-width: 1500px; }
+      .lead { font-size: 48px; line-height: 1.25; color: #ffffff; max-width: 1400px; }
+      .lead.dark-ink { color: var(--muted); margin-top: -14px; margin-bottom: 40px; }
+      .byline { font-size: 32px; color: #f6dfe9; margin-top: 70px; }
+      .source { font-size: 30px; color: var(--muted); margin-top: 34px; }
+      .punch { font-family: ui-serif, serif; font-size: 56px; font-weight: 700; color: var(--wine); margin-top: 44px; }
+      .punch.soft { color: var(--ink); font-size: 46px; margin-top: 18px; }
+      .punch.good { color: var(--teal); }
+
+      .steps { list-style: none; display: grid; gap: 18px; max-width: 1500px; }
+      .steps li { display: flex; align-items: center; gap: 30px; font-size: 46px; background: var(--tint); border-radius: 18px; padding: 18px 30px; }
+      .steps b { flex: none; width: 72px; height: 72px; border-radius: 50%; background: var(--wine); color: #fff; display: grid; place-items: center; font-size: 40px; }
+
+      .cards { display: grid; gap: 30px; }
+      .cards.three { grid-template-columns: repeat(3, 1fr); }
+      .cards.two { grid-template-columns: repeat(2, 1fr); }
+      .cards.four { grid-template-columns: repeat(4, 1fr); }
+      .cards.grid2 { grid-template-columns: repeat(2, 1fr); gap: 26px; }
+      .cards.tight { margin-top: 30px; }
+      .card { background: var(--tint); border-radius: 22px; padding: 36px 40px; display: flex; flex-direction: column; gap: 14px; }
+      .card strong { font-size: 48px; line-height: 1.12; font-weight: 800; }
+      .card em { font-style: normal; font-size: 40px; line-height: 1.2; color: var(--muted); }
+      .card .tag, .panel .tag { align-self: flex-start; font-size: 34px; font-weight: 600; color: var(--wine); }
+      .card.file strong { font-family: ui-monospace, monospace; font-size: 46px; }
+      .card.empty, .card.warn { background: var(--amber-soft); }
+      .card.warn strong { color: var(--amber); }
+      .card.pill { align-items: center; text-align: center; padding: 30px 20px; }
+      .card.pill b { width: 68px; height: 68px; border-radius: 50%; background: var(--wine); color: #fff; display: grid; place-items: center; font-size: 38px; }
+      .cards.tall .card { min-height: 300px; }
+      .verdict { margin-top: auto; padding: 14px 18px; border-radius: 12px; background: #fbe3a6; color: var(--amber) !important; font-weight: 700; }
+      .verdict.good { background: #cfe9e5; color: var(--teal) !important; }
+
+      table.data { border-collapse: collapse; width: 100%; background: var(--tint); border-radius: 20px; overflow: hidden; }
+      table.data th { text-align: left; font-size: 30px; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; background: var(--wine-deep); padding: 20px 28px; }
+      table.data td { font-size: 42px; padding: 22px 28px; border-top: 3px solid #ffffff; font-variant-numeric: tabular-nums; }
+      table.data.matrix td { font-size: 40px; padding: 24px 28px; }
+      table.data.matrix b { color: var(--wine); }
+      .chips { display: flex; gap: 22px; margin-top: 36px; flex-wrap: wrap; }
+      .chip { font-size: 40px; font-weight: 700; padding: 16px 28px; border-radius: 999px; background: var(--amber-soft); color: var(--amber); }
+
+      .split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+      .panel { background: var(--tint); border-radius: 22px; padding: 30px 34px; display: flex; flex-direction: column; gap: 18px; }
+      .panel.good { background: var(--teal-soft); }
+      .panel.good .tag { color: var(--teal); }
+      .box { font-size: 40px; padding: 18px 24px; border-radius: 14px; background: #ffffff; }
+      .box i { font-style: normal; color: var(--amber); font-weight: 700; }
+      .box.strong { background: var(--teal); color: #fff; font-weight: 700; }
+      .box.new { background: var(--teal-soft); color: var(--teal); font-weight: 700; }
+      .schema { font-family: ui-monospace, monospace; font-size: 44px; font-weight: 700; padding: 26px 32px; border-radius: 18px; background: var(--tint); }
+      .schema.main { font-size: 50px; background: var(--wine-deep); color: #fff; }
+      .schema.small { font-size: 40px; background: #ffffff; }
+      .schema u { text-decoration-thickness: 5px; text-underline-offset: 8px; }
+
+      .layers { display: grid; gap: 22px; max-width: 1500px; }
+      .layer { display: flex; align-items: baseline; gap: 34px; padding: 30px 38px; border-radius: 20px; background: var(--wine); color: #fff; }
+      .layer.mid { background: #7f003f; margin-left: 70px; }
+      .layer.low { background: var(--wine-deep); margin-left: 140px; }
+      .layer strong { font-size: 50px; flex: none; width: 430px; }
+      .layer em { font-style: normal; font-size: 40px; color: #ffffff; }
+
+      .timeline { display: grid; gap: 14px; }
+      .timeline .row { display: grid; grid-template-columns: 170px 560px 1fr; align-items: center; gap: 30px; background: var(--tint); border-radius: 16px; padding: 14px 28px; }
+      .timeline b { font-family: ui-serif, serif; font-size: 52px; color: var(--wine); font-variant-numeric: tabular-nums; }
+      .timeline strong { font-size: 42px; }
+      .timeline em { font-style: normal; font-size: 40px; color: var(--muted); }
+
+      iframe.fig { flex: none; width: 1560px; height: 720px; border: 0; background: transparent; align-self: center; margin-top: -24px; }
+
+      .quiz { display: grid; gap: 18px; }
+      .quiz.tight { margin-top: 30px; }
+      .qrow { display: grid; grid-template-columns: 1fr 640px; gap: 30px; align-items: center; background: var(--tint); border-radius: 18px; padding: 16px 30px; font-size: 40px; line-height: 1.2; }
+      .qrow.single { grid-template-columns: 1fr; }
+      .qrow.single b { color: var(--wine); }
+      .ans { font-size: 34px; font-weight: 800; padding: 12px 22px; border-radius: 12px; text-align: center; }
+      .ans.f { background: var(--teal-soft); color: var(--teal); }
+      .ans.n { background: var(--amber-soft); color: var(--amber); }
+      .bigquote { font-family: ui-serif, serif; font-size: 60px; font-weight: 700; background: var(--tint); border-radius: 22px; padding: 34px 44px; max-width: 1500px; }
+      .card.good { background: var(--teal-soft); }
+      .card.good .tag { color: var(--teal); }
+      .panel.bad { background: #f9dedc; }
+      .panel.bad .tag { color: #b3261e; }
+      .card.ico { flex-direction: row; align-items: center; gap: 30px; }
+      .ico svg { flex: none; width: 130px; height: 110px; }
+      .ico > div { display: flex; flex-direction: column; gap: 12px; }
+      .box.warn { background: var(--amber-soft); color: var(--amber); font-weight: 700; }
+      .panel.adr .box b { color: var(--wine); margin-right: 12px; }
+      .panel.found { background: transparent; padding: 0; gap: 22px; justify-content: center; }
+
+      /* Transiciones solo al presentar en vivo: el reproductor salta entre
+         puntos de la línea de tiempo y el navegador suaviza el cambio. */
+      html.live .frame { transition: opacity 0.45s ease; }
+      html.live [data-in], html.live [data-f] { transition: opacity 0.5s ease, transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: calc(var(--i, 0) * 70ms); }
+      html.live [data-hl] { transition: background-color 0.4s ease, color 0.4s ease; }
+    </style>
+  </head>
+  <body>
+    <script type="application/hyperframes-slideshow+json">
+{
+  "slides": [
+    {
+      "sceneId": "portada",
+      "startTime": 0,
+      "endTime": 3.5,
+      "notes": "Abrir sin definir nada y pasar directo a la pregunta de la diapositiva siguiente. La clase tiene tres momentos: dibujar y escribir casos de uso, encontrar las clases del dominio con sus relaciones y comprobar que los modelos cuentan la misma historia. El taller PE-2.2 se hace hoy sobre el Marketplace Agrícola, el caso del curso."
+    },
+    {
+      "sceneId": "pregunta",
+      "startTime": 3.5,
+      "endTime": 11,
+      "notes": "Antes de cada tarjeta, pedir a la clase que diga qué espera cada persona de una app de pedidos de comida (dos minutos en total). Cada rol quiere algo distinto y el sistema los junta. La idea es que describir al sistema como una lista de pantallas no dice nada de eso: hay que describir qué logra cada persona. Cerrar con la pregunta de cómo dibujamos eso para que todos lo entiendan igual.",
+      "fragments": [
+        5.5,
+        6.5,
+        7.5,
+        8.5,
+        9.5
+      ]
+    },
+    {
+      "sceneId": "objetivos",
+      "startTime": 11,
+      "endTime": 14.5,
+      "notes": "Presentar los tres logros y cómo se evidencian: el primero con PE-2.2 hoy, el segundo con el diagrama de clases de GA-2.2 y el tercero con el recorrido de validación de TA-2.2. El ejemplo resuelto es una app de comida; las actividades se hacen con el Marketplace Agrícola y el proyecto de cada grupo."
+    },
+    {
+      "sceneId": "casos-uso-comida",
+      "startTime": 14.5,
+      "endTime": 22,
+      "notes": "Los casos de uso describen lo que las personas logran con el sistema, no sus pantallas. Primer avance: la frontera encierra lo que construye el equipo. Segundo avance: los actores quedan fuera, cada uno es un papel que usa el sistema. Tercer avance: cada elipse es una meta con verbo y objeto y cada línea dice quién la inicia. Cuarto avance: el banco no es una persona, pero también es actor, de apoyo, porque el sistema le pide el cobro. Fuente: Sommerville (2011), capítulo 5.",
+      "fragments": [
+        16.5,
+        17.5,
+        18.5,
+        19.5,
+        20.5
+      ]
+    },
+    {
+      "sceneId": "nombres-verbo",
+      "startTime": 22,
+      "endTime": 27.5,
+      "notes": "El error más frecuente es nombrar los casos de uso con lo que se ve en la pantalla. Primer avance: tres nombres comunes y malos, una pantalla, un botón y una base de datos. Segundo avance: la pregunta para corregirlos, para qué lo usa la persona, y la respuesta es una meta con verbo y objeto. Pedir que revisen los nombres de su propio diagrama con esa pregunta.",
+      "fragments": [
+        24,
+        25,
+        26
+      ]
+    },
+    {
+      "sceneId": "corrige-nombres",
+      "startTime": 27.5,
+      "endTime": 35,
+      "notes": "Ejercicio de aplicación con la cafetería de la universidad. Leer cada nombre, dar diez segundos para que la clase lo corrija y revelar con el avance una versión posible. No hay una única respuesta, pero todas empiezan con un verbo y dicen qué logra la persona. Si alguien propone Menú del día, preguntar qué hace el estudiante con él: ver menú del día.",
+      "fragments": [
+        29.5,
+        30.5,
+        31.5,
+        32.5,
+        33.5
+      ]
+    },
+    {
+      "sceneId": "casos-uso-marketplace",
+      "startTime": 35,
+      "endTime": 42.5,
+      "notes": "Ahora el caso del curso. Primer avance: la frontera es el Marketplace Agrícola. Segundo avance: cuatro papeles lo usan, el administrador, el productor, el comprador y el transportista, y ninguno es parte del sistema. Tercer avance: siete metas con verbo y objeto, cada una unida a quien la inicia. Cuarto avance: la pasarela de pagos es actor de apoyo de pagar pedido, y hacer un pedido siempre incluye pagarlo, por eso la relación include. Este es el diagrama que se refina en PE-2.2. Fuente: Sommerville (2011), capítulo 5.",
+      "fragments": [
+        37,
+        38,
+        39,
+        40,
+        41
+      ]
+    },
+    {
+      "sceneId": "caso-texto",
+      "startTime": 42.5,
+      "endTime": 50,
+      "notes": "El dibujo dice quién y qué, pero no dice cómo. Por eso cada caso de uso importante se escribe en una plantilla. Primer avance: nombre, actor primario, actor secundario y precondición. Segundo avance: el escenario principal, pasos numerados, uno por línea, diciendo quién actúa. Tercer avance: las extensiones, cada una con el número del paso que se bifurca y adónde vuelve. Cuarto avance: la postcondición, que dice qué cambió cuando todo sale bien. Fuente: Sommerville (2011), capítulo 5; Fowler (2004).",
+      "fragments": [
+        44.5,
+        45.5,
+        46.5,
+        47.5,
+        48.5
+      ]
+    },
+    {
+      "sceneId": "detecta-extension",
+      "startTime": 50,
+      "endTime": 56.5,
+      "notes": "Ejercicio de revisión. Mostrar el paso del caso Hacer pedido del Marketplace y dar un minuto para pensar qué puede salir mal. Hay tres extensiones: el producto se agotó entre que se eligió y se confirmó, la dirección está fuera de la zona de entrega y la pasarela rechaza el pago. Cada una nombra el paso que se bifurca y adónde vuelve el flujo. Pedir que escriban esas tres para el caso de su propio proyecto.",
+      "fragments": [
+        52,
+        53,
+        54,
+        55
+      ]
+    },
+    {
+      "sceneId": "clases-seccion",
+      "startTime": 56.5,
+      "endTime": 60,
+      "notes": "Cambio de tema: hasta aquí qué logran las personas; ahora, de qué cosas trata el negocio. Preguntar qué cosas aparecen en el caso que acabamos de leer sin que nadie las dibuje. Esas cosas son las clases del dominio y se sacan del propio texto. Fuente: Sommerville (2011), capítulo 5; Fowler (2004)."
+    },
+    {
+      "sceneId": "analisis-gramatical",
+      "startTime": 60,
+      "endTime": 67.5,
+      "notes": "Se parte de un trozo del caso Pedir almuerzo. Primer avance: se subrayan los sustantivos, que son las clases candidatas. Segundo avance: los verbos se subrayan aparte, algunos serán operaciones. Tercer avance: cada sustantivo se filtra, es una clase, es atributo de una clase o se descarta; el día es del menú, el total y la hora son del pedido y sistema se descarta porque es el propio sistema. Cuarto avance: los verbos esperan hasta decidir cómo se programa. Fuente: Fowler (2004).",
+      "fragments": [
+        62,
+        63,
+        64,
+        65,
+        66
+      ]
+    },
+    {
+      "sceneId": "multiplicidad",
+      "startTime": 67.5,
+      "endTime": 74,
+      "notes": "La multiplicidad se lee con datos reales y en los dos sentidos. Primer avance: un estudiante hace cero o muchos pedidos y Paula hizo dos esta semana. Segundo avance: otro estudiante no pidió nada, por eso es 0..* y no 1..*. Tercer avance: leído al revés, cada pedido tiene exactamente un estudiante, por eso el 1. Pedir que lean así cada relación de su diagrama antes de entregarlo.",
+      "fragments": [
+        69.5,
+        70.5,
+        71.5,
+        72.5
+      ]
+    },
+    {
+      "sceneId": "lee-relaciones",
+      "startTime": 74,
+      "endTime": 81.5,
+      "notes": "Ejercicio de lectura. Leer cada frase del Marketplace, dar diez segundos y revelar con el avance la multiplicidad. Productor y Producto: un productor ofrece uno o muchos productos y cada producto es de un productor. Comprador y Pedido: cero o muchos y exactamente uno. Pedido y línea de pedido: composición, porque si se borra el pedido se borran sus líneas. Pedido y pago: exactamente un pago por pedido. Si dudan, volver a la pregunta con datos reales.",
+      "fragments": [
+        76,
+        77,
+        78,
+        79,
+        80
+      ]
+    },
+    {
+      "sceneId": "clases-marketplace",
+      "startTime": 81.5,
+      "endTime": 91,
+      "notes": "El diagrama crece paso a paso. Primero Productor con sus atributos. Después Producto, con la relación de uno a muchos. Luego Comprador y Pedido. Cuarto avance: Pedido compone sus líneas, el rombo relleno indica que no existen sin el pedido. Quinto avance: cada línea se refiere a un producto. Sexto avance: Pago, con exactamente uno por pedido, y el nombre que se repetía en Productor y Comprador sube a una clase general, Usuario, con la generalización. Este es el modelo que se completa en GA-2.2. Fuente: Fowler (2004); Sommerville (2011), capítulo 5.",
+      "fragments": [
+        83.5,
+        84.5,
+        85.5,
+        86.5,
+        87.5,
+        88.5,
+        89.5
+      ]
+    },
+    {
+      "sceneId": "perspectivas",
+      "startTime": 91,
+      "endTime": 98.5,
+      "notes": "Un solo dibujo no cuenta todo el sistema, cada modelo lo mira desde un lado. Primer avance: la perspectiva externa, qué queda dentro y qué fuera. Segundo avance: la de interacción, cómo se comunica con su entorno, en los casos de uso y la secuencia. Tercer avance: la estructural, con qué datos trabaja y cómo se relacionan, en el diagrama de clases. Cuarto avance: la de comportamiento, cómo cambia un pedido ante cada evento. Ninguna sustituye a las otras. Fuente: Sommerville (2011), capítulo 5.",
+      "fragments": [
+        93,
+        94,
+        95,
+        96,
+        97
+      ]
+    },
+    {
+      "sceneId": "ubica-modelos",
+      "startTime": 98.5,
+      "endTime": 106,
+      "notes": "Ejercicio de clasificación. Leer cada modelo, dar diez segundos y revelar la perspectiva con el avance. La frontera y el contexto son la perspectiva externa; el diagrama de casos de uso muestra la interacción con el entorno; el diagrama de clases es estructural; el de estados, que muestra cómo cambia un pedido de pendiente a entregado, es de comportamiento. Si la clase duda con el de casos de uso, recordar que también marca la frontera: se discute cuál es su perspectiva principal.",
+      "fragments": [
+        100.5,
+        101.5,
+        102.5,
+        103.5,
+        104.5
+      ]
+    },
+    {
+      "sceneId": "recorrido",
+      "startTime": 106,
+      "endTime": 116.5,
+      "notes": "Validar es recorrer un caso de uso contra las clases. Una ficha pasa paso a paso. Paso 1, elegir productos: lo cubren LíneaDePedido y Producto. Paso 2, la dirección de entrega: es un atributo de Comprador. Paso 3, el costo de envío: no está en ninguna clase, es una omisión. Paso 4, confirmar: cambia el estado de Pedido. Paso 5, pedir el cobro: lo cubre Pago. Paso 6, avisar al productor: nadie lo hace y no hay clase, otra omisión. Cada hallazgo termina en una corrección: costoEnvío en Pedido y una clase Aviso. Esta es la parte final de TA-2.2.",
+      "fragments": [
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115
+      ]
+    },
+    {
+      "sceneId": "error-clases",
+      "startTime": 116.5,
+      "endTime": 123,
+      "notes": "El error más frecuente al sacar clases es dibujar todo sustantivo como una clase. Primer avance: lo que no es una clase, el sistema mismo, un dato suelto como el total y una pantalla. Segundo avance: lo que sí, una cosa del negocio de la que se guarda información, con sus atributos. Tercer avance: la regla para revisar el propio diagrama. Pedir que la apliquen a la lista de clases de su grupo antes de dibujarla.",
+      "fragments": [
+        118.5,
+        119.5,
+        120.5,
+        121.5
+      ]
+    },
+    {
+      "sceneId": "actividades",
+      "startTime": 123,
+      "endTime": 126.5,
+      "notes": "Las consignas completas, las plantillas y las rúbricas están en Canvas. PE-2.2 es el taller de hoy, vale 2 puntos y cierra hoy, lunes 7 de diciembre, a las 17:00. TA-2.2 vale 2 puntos y cierra el domingo 13 de diciembre a las 23:59: es el modelo de dominio del proyecto, con la tabla gramatical, el diagrama de clases y el recorrido de validación; además se suma el módulo 5 del curso ASU Inclusive Mindset con su quiz. GA-2.2 vale 1 punto, cierra el mismo domingo y es el diagrama de clases del Marketplace. Conviene abrir draw.io desde ya."
+    },
+    {
+      "sceneId": "autoevaluacion",
+      "startTime": 126.5,
+      "endTime": 133,
+      "notes": "Cierre con tres preguntas de autoevaluación, una por logro de la clase. Revelar una por avance y pedir que cada persona responda sí o no con su propio trabajo en la mano. Si alguna respuesta es no, ese es el punto que debe corregir antes de entregar PE-2.2.",
+      "fragments": [
+        128.5,
+        129.5,
+        130.5,
+        131.5
+      ]
+    },
+    {
+      "sceneId": "cierre",
+      "startTime": 133,
+      "endTime": 136.5,
+      "notes": "Cerrar volviendo a la pregunta del inicio: ahora saben dibujar lo que cada persona logra, sacar las clases del texto y comprobar que los modelos cuentan la misma historia. Recordar que PE-2.2 se entrega hoy hasta las 17:00."
+    }
+  ],
+  "slideSequences": []
+}
+    </script>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="136.5" data-width="1920" data-height="1080">
+
+      <section id="portada" class="clip slide dark" data-start="0" data-duration="3.5" data-track-index="0" data-label="Portada" data-frags="0">
+        <div class="frame" id="portada-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">01 / 21</span>
+      <p class="course" data-in="0" style="--i:0">LTI_05A_INS · Semana 7</p>
+      <h1 class="claim xl" data-in="1" style="--i:1">Un modelo sirve cuando todos leen lo mismo en él</h1>
+      <p class="lead" data-in="2" style="--i:2">Casos de uso, clases del dominio y validación de modelos</p>
+      <p class="byline" data-in="3" style="--i:3">Ingeniería del Software · Charlie Cárdenas Toledo</p>
+        </div>
+      </section>
+
+      <section id="pregunta" class="clip slide" data-start="3.5" data-duration="7.5" data-track-index="0" data-label="Pregunta inicial" data-frags="4">
+        <div class="frame" id="pregunta-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">02 / 21</span>
+      <h1 class="claim" data-in="0" style="--i:0">Cuando pides comida en una app, ¿quién participa y qué espera cada quien?</h1>
+      <div class="cards three tall">
+        <div class="card" data-f="1"><span class="tag">El cliente</span><strong>Que llegue lo que pidió</strong><em>Para mí, la app sirve si el pedido llega completo</em></div>
+        <div class="card" data-f="2"><span class="tag">El restaurante</span><strong>Saber qué preparar y cuándo</strong><em>Para mí, la app sirve si no se pierden pedidos</em></div>
+        <div class="card" data-f="3"><span class="tag">El repartidor</span><strong>Saber adónde llevarlo</strong><em>Para mí, la app sirve si la dirección está clara</em></div>
+      </div>
+      <p class="punch" data-f="4">Tres personas, tres metas distintas dentro de un mismo sistema</p>
+        </div>
+      </section>
+
+      <section id="objetivos" class="clip slide" data-start="11" data-duration="3.5" data-track-index="0" data-label="Qué lograrás hoy" data-frags="0">
+        <div class="frame" id="objetivos-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">03 / 21</span>
+      <h1 class="claim" data-in="0" style="--i:0">Al terminar la clase podrás hacer tres cosas</h1>
+      <ol class="steps">
+        <li data-in="1" style="--i:1"><b>1</b><span>Dibujar y escribir casos de uso con sus actores y extensiones</span></li>
+        <li data-in="2" style="--i:2"><b>2</b><span>Sacar las clases de un texto y dibujarlas con sus multiplicidades</span></li>
+        <li data-in="3" style="--i:3"><b>3</b><span>Recorrer un caso de uso contra las clases para encontrar lo que falta</span></li>
+      </ol>
+      <p class="source" data-in="4" style="--i:4">Hoy, en el taller: casos de uso del Marketplace Agrícola</p>
+        </div>
+      </section>
+
+      <section id="casos-uso-comida" class="clip slide" data-start="14.5" data-duration="7.5" data-track-index="0" data-label="Casos de uso con un ejemplo" data-frags="4">
+        <div class="frame" id="casos-uso-comida-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">04 / 21</span>
+      <h1 class="claim" data-in="0" style="--i:0">Un caso de uso es algo que una persona logra con el sistema</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/casos-uso-comida/casos-uso-comida.html?embed" title="Diagrama de casos de uso de una app de pedidos de comida con tres actores a la izquierda, cinco casos de uso dentro de la frontera y el banco como sistema externo a la derecha." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="nombres-verbo" class="clip slide" data-start="22" data-duration="5.5" data-track-index="0" data-label="De la pantalla a la meta" data-frags="2">
+        <div class="frame" id="nombres-verbo-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">05 / 21</span>
+      <h1 class="claim" data-in="0" style="--i:0">Para nombrar un caso de uso, pregúntate para qué lo usa la persona</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="2" src="figuras/nombres-verbo/nombres-verbo.html?embed" title="Tres nombres basados en pantallas, pantalla de restaurantes, botón de pagar y base de datos de pedidos, se corrigen con la pregunta para qué y pasan a ser elegir restaurante, pagar pedido y seguir pedido." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="corrige-nombres" class="clip slide" data-start="27.5" data-duration="7.5" data-track-index="0" data-label="Tu turno: corrige los nombres" data-frags="4">
+        <div class="frame" id="corrige-nombres-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">06 / 21</span>
+      <h1 class="claim" data-in="0" style="--i:0">Tu turno: pasa cada nombre a una meta con verbo</h1>
+      <div class="quiz">
+        <div class="qrow" data-in="1" style="--i:1"><span>Pantalla de pedidos de la cafetería</span><b class="ans f" data-f="1">Pedir almuerzo</b></div>
+        <div class="qrow" data-in="2" style="--i:2"><span>Tabla de menús</span><b class="ans f" data-f="2">Publicar menú del día</b></div>
+        <div class="qrow" data-in="3" style="--i:3"><span>Módulo de cobro</span><b class="ans f" data-f="3">Pagar pedido</b></div>
+        <div class="qrow" data-in="4" style="--i:4"><span>Botón de reportes</span><b class="ans f" data-f="4">Consultar ventas del día</b></div>
+      </div>
+        </div>
+      </section>
+
+      <section id="casos-uso-marketplace" class="clip slide" data-start="35" data-duration="7.5" data-track-index="0" data-label="Casos de uso del Marketplace" data-frags="4">
+        <div class="frame" id="casos-uso-marketplace-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">07 / 21</span>
+      <h1 class="claim" data-in="0" style="--i:0">El Marketplace Agrícola en siete metas y cuatro papeles</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/casos-uso-marketplace/casos-uso-marketplace.html?embed" title="Diagrama de casos de uso del Marketplace Agrícola con cuatro actores, siete casos de uso, la pasarela de pagos como actor de apoyo y una relación include entre hacer pedido y pagar pedido." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="caso-texto" class="clip slide" data-start="42.5" data-duration="7.5" data-track-index="0" data-label="Escribir un caso de uso" data-frags="4">
+        <div class="frame" id="caso-texto-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">08 / 21</span>
+      <h1 class="claim" data-in="0" style="--i:0">Un caso de uso se escribe: escenario principal y extensiones</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/caso-texto/caso-texto.html?embed" title="Plantilla del caso de uso pedir almuerzo con actor primario, actor secundario, precondición, seis pasos del escenario principal, tres extensiones y la postcondición." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="detecta-extension" class="clip slide" data-start="50" data-duration="6.5" data-track-index="0" data-label="Detecta la extensión que falta" data-frags="3">
+        <div class="frame" id="detecta-extension-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">09 / 21</span>
+      <h1 class="claim" data-in="0" style="--i:0">¿Qué puede salir mal al hacer un pedido en el Marketplace?</h1>
+      <div class="bigquote" data-in="1" style="--i:1">4. El comprador confirma el pedido y el sistema pide el cobro a la pasarela.</div>
+      <div class="quiz tight">
+        <div class="qrow single" data-f="1"><span><b>3a.</b> El producto ya no tiene stock: avisa y vuelve al paso 1</span></div>
+        <div class="qrow single" data-f="2"><span><b>2a.</b> La dirección está fuera de la zona: pide otra y vuelve al paso 2</span></div>
+        <div class="qrow single" data-f="3"><span><b>5a.</b> La pasarela rechaza el pago: ofrece otro medio y vuelve al paso 4</span></div>
+      </div>
+        </div>
+      </section>
+
+      <section id="clases-seccion" class="clip slide dark" data-start="56.5" data-duration="3.5" data-track-index="0" data-label="Clases del dominio" data-frags="0">
+        <div class="frame" id="clases-seccion-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">10 / 21</span>
+      <h1 class="claim xl" data-in="0" style="--i:0">¿De qué cosas trata el negocio?</h1>
+      <p class="lead" data-in="1" style="--i:1">Las clases del dominio salen del texto de los casos de uso</p>
+        </div>
+      </section>
+
+      <section id="analisis-gramatical" class="clip slide" data-start="60" data-duration="7.5" data-track-index="0" data-label="Sacar clases del texto" data-frags="4">
+        <div class="frame" id="analisis-gramatical-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">11 / 21</span>
+      <h1 class="claim" data-in="0" style="--i:0">Los sustantivos del caso son clases candidatas: se filtran</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/analisis-gramatical/analisis-gramatical.html?embed" title="Un texto del caso de uso pedir almuerzo con sustantivos subrayados que viajan a tres columnas, clases, atributos y se descarta, y los verbos que quedan para las operaciones." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="multiplicidad" class="clip slide" data-start="67.5" data-duration="6.5" data-track-index="0" data-label="Leer la multiplicidad" data-frags="3">
+        <div class="frame" id="multiplicidad-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">12 / 21</span>
+      <h1 class="claim" data-in="0" style="--i:0">La multiplicidad se lee con datos reales, en los dos sentidos</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/multiplicidad-lectura/multiplicidad-lectura.html?embed" title="Dos clases, Estudiante y Pedido, unidas por una asociación que se lee con ejemplos de datos reales para justificar la multiplicidad cero o muchos de un lado y exactamente uno del otro." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="lee-relaciones" class="clip slide" data-start="74" data-duration="7.5" data-track-index="0" data-label="Tu turno: lee la relación" data-frags="4">
+        <div class="frame" id="lee-relaciones-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">13 / 21</span>
+      <h1 class="claim" data-in="0" style="--i:0">Tu turno: ¿qué multiplicidad lleva cada relación?</h1>
+      <div class="quiz">
+        <div class="qrow" data-in="1" style="--i:1"><span>Un productor ofrece sus productos</span><b class="ans f" data-f="1">Productor 1 a Producto 1..*</b></div>
+        <div class="qrow" data-in="2" style="--i:2"><span>Un comprador hace pedidos, incluso ninguno</span><b class="ans f" data-f="2">Comprador 1 a Pedido 0..*</b></div>
+        <div class="qrow" data-in="3" style="--i:3"><span>Al borrar un pedido se borran sus líneas</span><b class="ans n" data-f="3">Composición: Pedido y LíneaDePedido</b></div>
+        <div class="qrow" data-in="4" style="--i:4"><span>Cada pedido se paga una sola vez</span><b class="ans f" data-f="4">Pedido 1 a Pago 1</b></div>
+      </div>
+        </div>
+      </section>
+
+      <section id="clases-marketplace" class="clip slide" data-start="81.5" data-duration="9.5" data-track-index="0" data-label="Diagrama de clases del Marketplace" data-frags="6">
+        <div class="frame" id="clases-marketplace-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">14 / 21</span>
+      <h1 class="claim" data-in="0" style="--i:0">El diagrama de clases del Marketplace crece una relación a la vez</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="6" src="figuras/clases-marketplace/clases-marketplace.html?embed" title="Diagrama de clases del Marketplace Agrícola con Usuario, Productor, Comprador, Producto, Pedido, LíneaDePedido y Pago, con multiplicidades, una composición y una generalización." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="perspectivas" class="clip slide" data-start="91" data-duration="7.5" data-track-index="0" data-label="Cuatro perspectivas" data-frags="4">
+        <div class="frame" id="perspectivas-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">15 / 21</span>
+      <h1 class="claim" data-in="0" style="--i:0">Cada modelo mira al sistema desde un lado distinto</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/perspectivas/perspectivas.html?embed" title="Cuatro columnas con las perspectivas externa, de interacción, estructural y de comportamiento, cada una con su pregunta y los modelos UML que la responden en el Marketplace." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="ubica-modelos" class="clip slide" data-start="98.5" data-duration="7.5" data-track-index="0" data-label="Ubica cada modelo" data-frags="4">
+        <div class="frame" id="ubica-modelos-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">16 / 21</span>
+      <h1 class="claim" data-in="0" style="--i:0">Ubica cada modelo en su perspectiva</h1>
+      <div class="quiz">
+        <div class="qrow" data-in="1" style="--i:1"><span>Dibujo de qué queda dentro y qué fuera del Marketplace</span><b class="ans f" data-f="1">Externa</b></div>
+        <div class="qrow" data-in="2" style="--i:2"><span>Diagrama de casos de uso con sus actores</span><b class="ans f" data-f="2">De interacción</b></div>
+        <div class="qrow" data-in="3" style="--i:3"><span>Diagrama de clases con sus multiplicidades</span><b class="ans n" data-f="3">Estructural</b></div>
+        <div class="qrow" data-in="4" style="--i:4"><span>Cómo un pedido pasa de pendiente a entregado</span><b class="ans n" data-f="4">De comportamiento</b></div>
+      </div>
+        </div>
+      </section>
+
+      <section id="recorrido" class="clip slide" data-start="106" data-duration="10.5" data-track-index="0" data-label="Validar los modelos" data-frags="7">
+        <div class="frame" id="recorrido-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">17 / 21</span>
+      <h1 class="claim" data-in="0" style="--i:0">Recorrer un caso contra las clases encuentra lo que falta</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="7" src="figuras/recorrido/recorrido.html?embed" title="Seis pasos del caso hacer pedido recorridos contra las clases del diagrama, con dos omisiones encontradas, el costo de envío y el aviso al productor, y su corrección." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="error-clases" class="clip slide" data-start="116.5" data-duration="6.5" data-track-index="0" data-label="Error común" data-frags="3">
+        <div class="frame" id="error-clases-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">18 / 21</span>
+      <h1 class="claim" data-in="0" style="--i:0">No todo sustantivo es una clase</h1>
+      <div class="split">
+        <div class="panel bad" data-f="1"><span class="tag">Así no</span><div class="box">Sistema</div><div class="box">Total</div><div class="box">Pantalla de pedidos</div></div>
+        <div class="panel good" data-f="2"><span class="tag">Así sí</span><div class="box new">Pedido, con fecha y estado</div><div class="box new">Producto, con precio y unidad</div><div class="box new">Pago, con monto y medio</div></div>
+      </div>
+      <p class="punch good" data-f="3">Si guardas información de ello y puedes contarlo, es una clase</p>
+        </div>
+      </section>
+
+      <section id="actividades" class="clip slide" data-start="123" data-duration="3.5" data-track-index="0" data-label="Actividades" data-frags="0">
+        <div class="frame" id="actividades-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">19 / 21</span>
+      <h1 class="claim" data-in="0" style="--i:0">Hoy y esta semana trabajan con casos de uso y clases</h1>
+      <div class="cards three tall">
+        <div class="card" data-in="1" style="--i:1"><span class="tag">PE-2.2 · 2 puntos</span><strong>Casos de uso del Marketplace</strong><em>Taller de hoy, hasta las 17:00</em></div>
+        <div class="card" data-in="2" style="--i:2"><span class="tag">TA-2.2 · 2 puntos</span><strong>Modelo de dominio del proyecto</strong><em>Tabla gramatical, clases y recorrido, hasta el domingo 13 de diciembre</em></div>
+        <div class="card" data-in="3" style="--i:3"><span class="tag">GA-2.2 · 1 punto</span><strong>Diagrama de clases</strong><em>Hasta el domingo 13 de diciembre a las 23:59</em></div>
+      </div>
+        </div>
+      </section>
+
+      <section id="autoevaluacion" class="clip slide" data-start="126.5" data-duration="6.5" data-track-index="0" data-label="Comprueba lo aprendido" data-frags="3">
+        <div class="frame" id="autoevaluacion-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">20 / 21</span>
+      <h1 class="claim" data-in="0" style="--i:0">Antes de irte, revisa tu propio trabajo con tres preguntas</h1>
+      <div class="quiz">
+        <div class="qrow single" data-f="1"><span><b>1</b> ¿Cada caso de uso empieza con un verbo y dice qué logra el actor?</span></div>
+        <div class="qrow single" data-f="2"><span><b>2</b> ¿Cada clase tiene atributos y cada relación tiene multiplicidad?</span></div>
+        <div class="qrow single" data-f="3"><span><b>3</b> ¿Probé cada paso del caso contra mis clases y anoté lo que faltaba?</span></div>
+      </div>
+        </div>
+      </section>
+
+      <section id="cierre" class="clip slide dark" data-start="133" data-duration="3.5" data-track-index="0" data-label="Cierre" data-frags="0">
+        <div class="frame" id="cierre-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">21 / 21</span>
+      <h1 class="claim xl" data-in="0" style="--i:0">Si los modelos se recorren juntos, las omisiones aparecen antes de programar</h1>
+      <p class="lead" data-in="1" style="--i:1">Las actividades usan el Marketplace Agrícola y tu proyecto</p>
+      <p class="byline" data-in="2" style="--i:2">Fuentes: Sommerville (2011) · Pressman y Maxim (2020) · Fowler (2004)</p>
+        </div>
+      </section>
+    </div>
+    <script>
+      // Con el motor de HyperFrames (check, Studio) el registro ya existe.
+      // Al presentar, el reproductor mueve esta línea de tiempo directamente.
+      const engineHosted = Object.prototype.hasOwnProperty.call(window, "__timelines");
+      window.__timelines = window.__timelines || {};
+      if (!engineHosted) document.documentElement.classList.add("live");
+
+      // Las figuras incrustadas reenvían las flechas aquí: se les quita el foco y se entrega la tecla
+      // al documento donde el reproductor la escucha, para que las flechas siempre controlen el deck.
+      window.addEventListener("message", (ev) => {
+        const m = ev.data;
+        if (!m || m.type !== "deck-key") return;
+        let w = window;
+        for (;;) {
+          try { if (w.document.activeElement && w.document.activeElement !== w.document.body) w.document.activeElement.blur(); } catch (e) {}
+          if (w === w.parent) break;
+          w = w.parent;
+        }
+        try { w.focus(); w.document.dispatchEvent(new KeyboardEvent("keydown", { key: m.key, bubbles: true, cancelable: true })); } catch (e) {}
+      });
+
+      // El reproductor retrocede de diapositiva en diapositiva. Se reemplaza prev() del controlador para
+      // que teclado, botón y deslizamiento deshagan un avance a la vez: de un avance al anterior y,
+      // desde el primero, al último avance de la diapositiva previa.
+      (function installStepBack() {
+        let w = window, host = null;
+        for (;;) {
+          try { host = w.document.querySelector("hyperframes-slideshow"); } catch (e) {}
+          if (host || w === w.parent) break;
+          w = w.parent;
+        }
+        if (!host) return;
+        const patch = () => {
+          const c = host.controller;
+          if (!c) return false;
+          if (c.__stepBack) return true;
+          c.__stepBack = true;
+          const original = c.prev.bind(c);
+          c.prev = () => {
+            const f = c.frame;
+            if (c.stack.length > 1) return original();
+            if (f.fragmentIndex > 0) c.resumeSlide(f.slideIndex, f.fragmentIndex - 1);
+            else if (f.slideIndex > 0) {
+              const p = f.slideIndex - 1, n = c.show.slides[p].fragments.length;
+              c.resumeSlide(p, n > 0 ? n - 1 : -1);
+            }
+          };
+          return true;
+        };
+        setInterval(patch, 300);
+        patch();
+      })();
+
+      const ENTER = 2;
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 136.5 }, 0);
+
+      const figSyncs = [];
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      slides.forEach((slide, index) => {
+        const start = Number(slide.dataset.start);
+        const end = start + Number(slide.dataset.duration);
+        const frame = slide.querySelector(".frame");
+        tl.set(frame, { opacity: 1 }, start);
+        if (index < slides.length - 1) tl.set(frame, { opacity: 0 }, end);
+
+        slide.querySelectorAll("[data-in]").forEach((el) => {
+          const i = Number(el.dataset.in);
+          tl.fromTo(el, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, start + 0.12 + i * 0.07);
+        });
+        slide.querySelectorAll("[data-f]").forEach((el) => {
+          const hold = start + ENTER + Number(el.dataset.f);
+          tl.fromTo(el, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, hold - 0.6);
+        });
+        slide.querySelectorAll("iframe[data-fig]").forEach((el) => {
+          // La figura corre en su propio documento: en vivo anima sola hacia el estado pedido;
+          // con el motor (check, Studio) sigue la línea de tiempo cuadro a cuadro.
+          // El estado se calcula desde el tiempo de la línea de tiempo, así responde igual
+          // al avanzar, al retroceder y al saltar entre diapositivas.
+          const steps = Number(el.dataset.fig);
+          let sent = -1;
+          const wanted = () => {
+            const t = tl.time();
+            let u = 0;
+            for (let step = 1; step <= steps; step++) u += Math.min(1, Math.max(0, (t - (start + ENTER + step - 0.6)) / 0.6));
+            return engineHosted ? u / steps : Math.round(u) / steps;
+          };
+          const send = (force) => {
+            const value = wanted();
+            if (!el.contentWindow || (!force && value === sent)) return;
+            sent = value;
+            el.contentWindow.postMessage({ type: "fig", mode: engineHosted ? "set" : "go", value }, "*");
+          };
+          figSyncs.push(send);
+          el.addEventListener("load", () => send(true));
+        });
+        slide.querySelectorAll("[data-hl]").forEach((el) => {
+          const hold = start + ENTER + Number(el.dataset.hl);
+          tl.to(el, { backgroundColor: "#fbe3a6", color: "#5c3d00", duration: 0.4 }, hold - 0.5);
+        });
+      });
+
+      tl.eventCallback("onUpdate", () => figSyncs.forEach((sync) => sync()));
+      // En vivo el reproductor puede mover la línea de tiempo sin emitir eventos: se revisa en cada tic de GSAP.
+      if (!engineHosted) gsap.ticker.add(() => figSyncs.forEach((sync) => sync()));
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
