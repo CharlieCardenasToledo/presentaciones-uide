@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hacer visible el atajo y dar una pista sonora</title>
+<style>
+:root{--wine:#910048;--wine-deep:#6d0036;--gold:#e8a920;--teal:#0c6b62;--amber:#7a5200;--ink:#1f1a1d;--muted:#5a5257;--tint:#f6f1f3;--red:#b3261e}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:transparent;font-family:system-ui,"Segoe UI",sans-serif;color:var(--ink);overflow:hidden}
+#st{position:absolute;left:0;top:0;width:1560px;height:720px;transform-origin:0 0}
+.b{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:16px;padding:6px 14px;font-weight:700;font-size:32px;line-height:1.15;background:var(--tint);color:var(--ink)}
+.b small{display:block;font-size:24px;font-weight:600;margin-top:4px}
+.t{position:absolute;font-size:34px;font-weight:700;line-height:1.2}
+.pill{position:absolute;display:flex;align-items:center;justify-content:center;height:52px;padding:0 20px;border-radius:26px;color:#fff;font:800 24px/1 ui-monospace,Consolas,monospace;white-space:nowrap;opacity:0;z-index:5}
+.ln{position:absolute;background:#cfc6ca}
+
+</style></head><body>
+<div id="st">
+<div id="g" style="position:absolute;left:30px;top:20px;width:1500px;height:520px;opacity:0;"><svg width="1500" height="520" viewBox="0 0 1500 520" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,sans-serif"><rect x="60" y="20" width="760" height="480" rx="22" fill="#ffffff" stroke="#e6dde1" stroke-width="4"/><text x="100" y="76" font-size="30" font-weight="800" fill="#910048" text-anchor="start">Menú Editar</text><rect x="84" y="100" width="712" height="80" rx="14" fill="#f6f1f3" /><text x="124" y="152" font-size="36" font-weight="700" fill="#1f1a1d" text-anchor="start">Copiar</text><g id="tc0" style="opacity:0"><rect x="560" y="114" width="200" height="52" rx="12" fill="#ffffff" stroke="#1f1a1d" stroke-width="3"/><text x="660" y="150" font-size="28" font-weight="800" fill="#1f1a1d" text-anchor="middle">Ctrl+C</text></g><rect x="84" y="196" width="712" height="80" rx="14" fill="#f1dfe8" /><text x="124" y="248" font-size="36" font-weight="700" fill="#1f1a1d" text-anchor="start">Pegar</text><g id="tc1" style="opacity:0"><rect x="560" y="210" width="200" height="52" rx="12" fill="#ffffff" stroke="#1f1a1d" stroke-width="3"/><text x="660" y="246" font-size="28" font-weight="800" fill="#1f1a1d" text-anchor="middle">Ctrl+V</text></g><rect x="84" y="292" width="712" height="80" rx="14" fill="#f6f1f3" /><text x="124" y="344" font-size="36" font-weight="700" fill="#1f1a1d" text-anchor="start">Deshacer</text><g id="tc2" style="opacity:0"><rect x="560" y="306" width="200" height="52" rx="12" fill="#ffffff" stroke="#1f1a1d" stroke-width="3"/><text x="660" y="342" font-size="28" font-weight="800" fill="#1f1a1d" text-anchor="middle">Ctrl+Z</text></g><rect x="84" y="388" width="712" height="80" rx="14" fill="#f6f1f3" /><text x="124" y="440" font-size="36" font-weight="700" fill="#1f1a1d" text-anchor="start">Guardar</text><g id="tc3" style="opacity:0"><rect x="560" y="402" width="200" height="52" rx="12" fill="#ffffff" stroke="#1f1a1d" stroke-width="3"/><text x="660" y="438" font-size="28" font-weight="800" fill="#1f1a1d" text-anchor="middle">Ctrl+G</text></g><path d="M420 236 L420 292 L436 278 L450 308 L464 302 L450 272 L474 272 Z" fill="#1f1a1d" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/><g id="snd" style="opacity:0"><rect x="900" y="150" width="560" height="240" rx="24" fill="#e3f2f0" /><path d="M1040 244 A 26 26 0 0 1 1040 296" fill="none" stroke="#0c6b62" stroke-width="8" stroke-linecap="round" opacity="1.0"/><path d="M1040 224 A 46 46 0 0 1 1040 316" fill="none" stroke="#0c6b62" stroke-width="8" stroke-linecap="round" opacity="0.8"/><path d="M1040 204 A 66 66 0 0 1 1040 336" fill="none" stroke="#0c6b62" stroke-width="8" stroke-linecap="round" opacity="0.6"/><rect x="944" y="246" width="30" height="48" rx="6" fill="#0c6b62" /><polygon points="974,246 1012,214 1012,326 974,294" fill="#0c6b62"/><text x="1290" y="254" font-size="34" font-weight="800" fill="#0c6b62" text-anchor="middle">Una pista sonora</text><text x="1290" y="300" font-size="30" font-weight="700" fill="#1f1a1d" text-anchor="middle">al elegir el comando</text><text x="1290" y="342" font-size="30" font-weight="700" fill="#1f1a1d" text-anchor="middle">con el ratón</text></g></svg></div>
+<div id="k0" class="t" style="left:30px;top:618px;width:1500px;opacity:0;color:#6d0036;font-size:32px">Marlon abre el menú y elige cada comando con el ratón</div>
+<div id="k1" class="t" style="left:30px;top:618px;width:1500px;opacity:0;color:#6d0036;font-size:32px">Primera ayuda: mostrar la tecla rápida junto a cada comando, sin esconderla</div>
+<div id="k2" class="t" style="left:30px;top:618px;width:1500px;opacity:0;color:#6d0036;font-size:32px">Segunda ayuda: una pista sonora cuando se elige un comando en el menú</div>
+<div id="k3" class="t" style="left:30px;top:618px;width:1500px;opacity:0;color:#0c6b62;font-size:32px">Así el diseño empuja la transición del clic al atajo, que sola casi nunca ocurre</div>
+</div>
+<script>
+const N = 3;
+const st = document.getElementById("st");
+function fit() { const k = Math.min(innerWidth / 1560, innerHeight / 720); st.style.transform = "scale(" + k + ")"; }
+fit(); addEventListener("resize", fit);
+const $ = (s) => document.querySelector(s);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const ease = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+const win = (s, a, b) => ease((s - a) / (b - a));
+const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const mix = (a, b, t) => { const x = hex(a), y = hex(b); return "rgb(" + x.map((v, i) => Math.round(v + (y[i] - v) * t)).join(",") + ")"; };
+function lit(el, base, color, t, fg0, fg1) { el.style.background = mix(base, color, t); el.style.color = mix(fg0 || "#1f1a1d", fg1 || "#ffffff", t); }
+function put(el, x, y, a) { el.style.transform = "translate(" + x + "px," + y + "px)"; el.style.opacity = String(a); }
+function route(k, pts) { for (let i = 0; i < pts.length - 1; i++) { if (k <= pts[i + 1][0]) { const t = ease((k - pts[i][0]) / (pts[i + 1][0] - pts[i][0])); return [pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t, pts[i][2] + (pts[i + 1][2] - pts[i][2]) * t]; } } const l = pts[pts.length - 1]; return [l[1], l[2]]; }
+
+function caps(s, n, pref) { for (let k = 0; k <= n; k++) { const a = win(s, k - 0.5, k) * (k < n ? 1 - win(s, k, k + 0.5) : 1); put($("#" + pref + k), 0, 0, clamp(a, 0, 1)); } }
+function show(el, a, dy) { put(el, 0, (1 - a) * (dy === undefined ? 24 : dy), a); }
+
+function op(id, a) { const e = $("#" + id); if (e) e.style.opacity = String(clamp(a, 0, 1)); }
+function dash(id, a) { const e = $("#" + id); if (e) e.style.strokeDashoffset = String(1 - clamp(a, 0, 1)); }
+
+let u = 0, target = 0, frame = 0, timer = 0, last = 0;
+function draw() { 
+const s = u * N; put($("#g"), 0, 0, 1);
+for (let k = 0; k < 4; k++) op("tc" + k, win(s, k * 0.18, k * 0.18 + 0.45));
+op("snd", win(s, 1, 2));
+caps(s, 3, "k");
+ }
+function loop() {
+  clearTimeout(timer); cancelAnimationFrame(frame);
+  const now = performance.now();
+  const dt = last ? Math.min((now - last) / 1000, 1) : 1 / 60; last = now;
+  const speed = 1 / (N * 1.6);
+  u = target > u ? Math.min(target, u + dt * speed) : Math.max(target, u - dt * speed * 2);
+  draw();
+  if (u !== target) { frame = requestAnimationFrame(loop); timer = setTimeout(loop, 80); } else { frame = 0; timer = 0; last = 0; }
+}
+const run = () => { if (!frame && !timer) { last = 0; loop(); } };
+const go = (v) => { target = clamp(v, 0, 1); run(); };
+window.__fig = { set(v) { u = target = clamp(v, 0, 1); draw(); }, go, get u() { return u; } };
+addEventListener("message", (e) => { const m = e.data; if (!m || m.type !== "fig") return; if (m.mode === "set") window.__fig.set(Number(m.value)); else go(Number(m.value)); });
+if (window.parent !== window) {
+  const KEYMAP = { ArrowRight: "ArrowRight", PageDown: "ArrowRight", " ": "ArrowRight", Enter: "ArrowRight", ArrowLeft: "ArrowLeft", PageUp: "ArrowLeft", Backspace: "ArrowLeft" };
+  addEventListener("keydown", (e) => { const k = KEYMAP[e.key]; if (!k) return; e.preventDefault(); e.stopImmediatePropagation(); parent.postMessage({ type: "deck-key", key: k }, "*"); }, true);
+} else {
+  addEventListener("click", () => go(target >= 1 ? 0 : Math.min(1, Math.round(target * N + 1) / N)));
+}
+draw();
+</script></body></html>

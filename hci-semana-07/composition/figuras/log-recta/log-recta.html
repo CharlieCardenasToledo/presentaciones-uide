@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>La curva se vuelve recta en escala logarítmica</title>
+<style>
+:root{--wine:#910048;--wine-deep:#6d0036;--gold:#e8a920;--teal:#0c6b62;--amber:#7a5200;--ink:#1f1a1d;--muted:#5a5257;--tint:#f6f1f3;--red:#b3261e}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:transparent;font-family:system-ui,"Segoe UI",sans-serif;color:var(--ink);overflow:hidden}
+#st{position:absolute;left:0;top:0;width:1560px;height:720px;transform-origin:0 0}
+.b{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:16px;padding:6px 14px;font-weight:700;font-size:32px;line-height:1.15;background:var(--tint);color:var(--ink)}
+.b small{display:block;font-size:24px;font-weight:600;margin-top:4px}
+.t{position:absolute;font-size:34px;font-weight:700;line-height:1.2}
+.pill{position:absolute;display:flex;align-items:center;justify-content:center;height:52px;padding:0 20px;border-radius:26px;color:#fff;font:800 24px/1 ui-monospace,Consolas,monospace;white-space:nowrap;opacity:0;z-index:5}
+.ln{position:absolute;background:#cfc6ca}
+
+</style></head><body>
+<div id="st">
+<div id="pa" style="position:absolute;left:30px;top:20px;width:700px;height:520px;opacity:0;"><svg width="700" height="520" viewBox="0 0 700 520" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,sans-serif"><line x1="120" y1="430.0" x2="650" y2="430.0" stroke="#e2dcdf" stroke-width="2"/><text x="104" y="438.0" font-size="22" font-weight="600" fill="#5a5257" text-anchor="end">0</text><line x1="120" y1="230.0" x2="650" y2="230.0" stroke="#e2dcdf" stroke-width="2"/><text x="104" y="238.0" font-size="22" font-weight="600" fill="#5a5257" text-anchor="end">8</text><line x1="120" y1="30.0" x2="650" y2="30.0" stroke="#e2dcdf" stroke-width="2"/><text x="104" y="38.0" font-size="22" font-weight="600" fill="#5a5257" text-anchor="end">16</text><text x="153.125" y="466" font-size="22" font-weight="600" fill="#5a5257" text-anchor="middle">1</text><text x="219.375" y="466" font-size="22" font-weight="600" fill="#5a5257" text-anchor="middle">2</text><text x="285.625" y="466" font-size="22" font-weight="600" fill="#5a5257" text-anchor="middle">3</text><text x="351.875" y="466" font-size="22" font-weight="600" fill="#5a5257" text-anchor="middle">4</text><text x="418.125" y="466" font-size="22" font-weight="600" fill="#5a5257" text-anchor="middle">5</text><text x="484.375" y="466" font-size="22" font-weight="600" fill="#5a5257" text-anchor="middle">6</text><text x="550.625" y="466" font-size="22" font-weight="600" fill="#5a5257" text-anchor="middle">7</text><text x="616.875" y="466" font-size="22" font-weight="600" fill="#5a5257" text-anchor="middle">8</text><line x1="120" y1="430" x2="650" y2="430" stroke="#1f1a1d" stroke-width="3"/><line x1="120" y1="30" x2="120" y2="430" stroke="#1f1a1d" stroke-width="3"/><text x="385.0" y="506" font-size="26" font-weight="700" fill="#5a5257" text-anchor="middle">Ensayo n</text><text transform="translate(42 230.0) rotate(-90)" font-size="26" font-weight="700" fill="#5a5257" text-anchor="middle">Tiempo T (s)</text><polyline id="cva" points="153.1,80.0 159.8,94.4 166.4,107.0 173.0,118.2 179.6,128.2 186.3,137.2 192.9,145.4 199.5,152.9 206.1,159.8 212.8,166.1 219.4,172.0 226.0,177.5 232.6,182.6 239.3,187.4 245.9,191.9 252.5,196.1 259.1,200.1 265.8,203.9 272.4,207.5 279.0,210.9 285.6,214.2 292.3,217.3 298.9,220.2 305.5,223.0 312.1,225.7 318.8,228.3 325.4,230.8 332.0,233.2 338.6,235.5 345.3,237.7 351.9,239.8 358.5,241.9 365.1,243.9 371.8,245.8 378.4,247.6 385.0,249.4 391.6,251.2 398.2,252.8 404.9,254.5 411.5,256.1 418.1,257.6 424.7,259.1 431.4,260.6 438.0,262.0 444.6,263.3 451.2,264.7 457.9,266.0 464.5,267.3 471.1,268.5 477.7,269.7 484.4,270.9 491.0,272.0 497.6,273.2 504.2,274.3 510.9,275.4 517.5,276.4 524.1,277.4 530.7,278.4 537.4,279.4 544.0,280.4 550.6,281.3 557.2,282.3 563.9,283.2 570.5,284.0 577.1,284.9 583.7,285.8 590.4,286.6 597.0,287.4 603.6,288.2 610.2,289.0 616.9,289.8" fill="none" stroke="#910048" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><circle cx="153.1" cy="80.0" r="9" fill="#910048"/><circle cx="219.4" cy="172.0" r="9" fill="#910048"/><circle cx="285.6" cy="214.2" r="9" fill="#910048"/><circle cx="351.9" cy="239.8" r="9" fill="#910048"/><circle cx="418.1" cy="257.6" r="9" fill="#910048"/><circle cx="484.4" cy="270.9" r="9" fill="#910048"/><circle cx="550.6" cy="281.3" r="9" fill="#910048"/><circle cx="616.9" cy="289.8" r="9" fill="#910048"/></svg></div>
+<div id="ar" style="position:absolute;left:700px;top:200px;width:160px;height:230px;opacity:0;"><svg width="160" height="230" viewBox="0 0 160 230" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,sans-serif"><path d="M10 70 H130 M106 46 L134 70 L106 94" fill="none" stroke="#910048" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><text x="72" y="150" font-size="30" font-weight="800" fill="#910048" text-anchor="middle">log n</text><text x="72" y="190" font-size="30" font-weight="800" fill="#910048" text-anchor="middle">log T</text></svg></div>
+<div id="pb" style="position:absolute;left:870px;top:20px;width:660px;height:520px;opacity:0;"><svg width="660" height="520" viewBox="0 0 660 520" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,sans-serif"><line x1="120" y1="430.0" x2="640" y2="430.0" stroke="#e2dcdf" stroke-width="2"/><text x="106" y="438.0" font-size="22" font-weight="600" fill="#5a5257" text-anchor="end">4</text><line x1="120" y1="230.0" x2="640" y2="230.0" stroke="#e2dcdf" stroke-width="2"/><text x="106" y="238.0" font-size="22" font-weight="600" fill="#5a5257" text-anchor="end">8</text><line x1="120" y1="30.0" x2="640" y2="30.0" stroke="#e2dcdf" stroke-width="2"/><text x="106" y="38.0" font-size="22" font-weight="600" fill="#5a5257" text-anchor="end">16</text><text x="140.0" y="464" font-size="22" font-weight="600" fill="#5a5257" text-anchor="middle">1</text><text x="302.9333333333333" y="464" font-size="22" font-weight="600" fill="#5a5257" text-anchor="middle">2</text><text x="465.8666666666666" y="464" font-size="22" font-weight="600" fill="#5a5257" text-anchor="middle">4</text><text x="628.8" y="464" font-size="22" font-weight="600" fill="#5a5257" text-anchor="middle">8</text><line x1="120" y1="430" x2="640" y2="430" stroke="#1f1a1d" stroke-width="3"/><line x1="120" y1="30" x2="120" y2="430" stroke="#1f1a1d" stroke-width="3"/><text x="380.0" y="504" font-size="24" font-weight="700" fill="#5a5257" text-anchor="middle">Ensayo n (escala logarítmica)</text><text transform="translate(54 230.0) rotate(-90)" font-size="24" font-weight="700" fill="#5a5257" text-anchor="middle">Tiempo T (escala logarítmica)</text><line x1="140.0" y1="68.52901558847918" x2="628.8" y2="332.5290155884792" stroke="#0c6b62" stroke-width="6" stroke-linecap="round"/><circle cx="140.0" cy="68.5" r="9" fill="#910048"/><circle cx="302.9" cy="156.5" r="9" fill="#910048"/><circle cx="398.2" cy="208.0" r="9" fill="#910048"/><circle cx="465.9" cy="244.5" r="9" fill="#910048"/><circle cx="518.3" cy="272.9" r="9" fill="#910048"/><circle cx="561.2" cy="296.0" r="9" fill="#910048"/><circle cx="597.4" cy="315.6" r="9" fill="#910048"/><circle cx="628.8" cy="332.5" r="9" fill="#910048"/></svg></div>
+<div id="nota" style="position:absolute;left:870px;top:540px;width:660px;height:60px;opacity:0;"><svg width="660" height="60" viewBox="0 0 660 60" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,sans-serif"><text x="330" y="36" font-size="32" font-weight="800" fill="#0c6b62" text-anchor="middle">La pendiente de la recta es a</text></svg></div>
+<div id="k0" class="t" style="left:30px;top:618px;width:1500px;opacity:0;color:#6d0036;font-size:32px">Los puntos de los ocho primeros ensayos forman una curva</div>
+<div id="k1" class="t" style="left:30px;top:618px;width:1500px;opacity:0;color:#6d0036;font-size:32px">Si se toma el logaritmo de cada eje, la potencia se vuelve una recta</div>
+<div id="k2" class="t" style="left:30px;top:618px;width:1500px;opacity:0;color:#6d0036;font-size:32px">Una recta se ajusta con una regresión lineal: de ahí salen T1, a y el R²</div>
+<div id="k3" class="t" style="left:30px;top:618px;width:1500px;opacity:0;color:#0c6b62;font-size:32px">La página de la PE-2.2 hace ese ajuste por ti</div>
+</div>
+<script>
+const N = 3;
+const st = document.getElementById("st");
+function fit() { const k = Math.min(innerWidth / 1560, innerHeight / 720); st.style.transform = "scale(" + k + ")"; }
+fit(); addEventListener("resize", fit);
+const $ = (s) => document.querySelector(s);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const ease = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+const win = (s, a, b) => ease((s - a) / (b - a));
+const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const mix = (a, b, t) => { const x = hex(a), y = hex(b); return "rgb(" + x.map((v, i) => Math.round(v + (y[i] - v) * t)).join(",") + ")"; };
+function lit(el, base, color, t, fg0, fg1) { el.style.background = mix(base, color, t); el.style.color = mix(fg0 || "#1f1a1d", fg1 || "#ffffff", t); }
+function put(el, x, y, a) { el.style.transform = "translate(" + x + "px," + y + "px)"; el.style.opacity = String(a); }
+function route(k, pts) { for (let i = 0; i < pts.length - 1; i++) { if (k <= pts[i + 1][0]) { const t = ease((k - pts[i][0]) / (pts[i + 1][0] - pts[i][0])); return [pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t, pts[i][2] + (pts[i + 1][2] - pts[i][2]) * t]; } } const l = pts[pts.length - 1]; return [l[1], l[2]]; }
+
+function caps(s, n, pref) { for (let k = 0; k <= n; k++) { const a = win(s, k - 0.5, k) * (k < n ? 1 - win(s, k, k + 0.5) : 1); put($("#" + pref + k), 0, 0, clamp(a, 0, 1)); } }
+function show(el, a, dy) { put(el, 0, (1 - a) * (dy === undefined ? 24 : dy), a); }
+
+function op(id, a) { const e = $("#" + id); if (e) e.style.opacity = String(clamp(a, 0, 1)); }
+function dash(id, a) { const e = $("#" + id); if (e) e.style.strokeDashoffset = String(1 - clamp(a, 0, 1)); }
+
+let u = 0, target = 0, frame = 0, timer = 0, last = 0;
+function draw() { 
+const s = u * N;
+show($("#pa"), win(s, 0, 1)); show($("#ar"), win(s, 1, 2)); show($("#pb"), win(s, 1.3, 2)); show($("#nota"), win(s, 2, 3));
+dash("cva", win(s, 0, 0.9));
+caps(s, 3, "k");
+ }
+function loop() {
+  clearTimeout(timer); cancelAnimationFrame(frame);
+  const now = performance.now();
+  const dt = last ? Math.min((now - last) / 1000, 1) : 1 / 60; last = now;
+  const speed = 1 / (N * 1.6);
+  u = target > u ? Math.min(target, u + dt * speed) : Math.max(target, u - dt * speed * 2);
+  draw();
+  if (u !== target) { frame = requestAnimationFrame(loop); timer = setTimeout(loop, 80); } else { frame = 0; timer = 0; last = 0; }
+}
+const run = () => { if (!frame && !timer) { last = 0; loop(); } };
+const go = (v) => { target = clamp(v, 0, 1); run(); };
+window.__fig = { set(v) { u = target = clamp(v, 0, 1); draw(); }, go, get u() { return u; } };
+addEventListener("message", (e) => { const m = e.data; if (!m || m.type !== "fig") return; if (m.mode === "set") window.__fig.set(Number(m.value)); else go(Number(m.value)); });
+if (window.parent !== window) {
+  const KEYMAP = { ArrowRight: "ArrowRight", PageDown: "ArrowRight", " ": "ArrowRight", Enter: "ArrowRight", ArrowLeft: "ArrowLeft", PageUp: "ArrowLeft", Backspace: "ArrowLeft" };
+  addEventListener("keydown", (e) => { const k = KEYMAP[e.key]; if (!k) return; e.preventDefault(); e.stopImmediatePropagation(); parent.postMessage({ type: "deck-key", key: k }, "*"); }, true);
+} else {
+  addEventListener("click", () => go(target >= 1 ? 0 : Math.min(1, Math.round(target * N + 1) / N)));
+}
+draw();
+</script></body></html>

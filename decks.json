@@ -143,6 +143,11 @@
         "n": 6,
         "slug": "hci-semana-06",
         "tema": "Interacción multimodal y natural: voz, gestos, tacto, háptica y combinación de modalidades"
+      },
+      {
+        "n": 7,
+        "slug": "hci-semana-07",
+        "tema": "Adquisición de habilidades y adaptación de la interacción: curva de aprendizaje, etapas, meseta e interfaces adaptables"
       }
     ]
   },
