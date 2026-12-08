@@ -29,14 +29,6 @@
       .claim { font-family: ui-serif, serif; font-weight: 700; font-size: 74px; line-height: 1.08; letter-spacing: -0.015em; max-width: 1480px; margin-bottom: 44px; }
       .claim.long { font-size: 62px; max-width: 1640px; }
       .claim.xl { font-size: 96px; max-width: 1500px; }
-      .claim.fig { font-size: 62px; max-width: 1480px; margin-bottom: 8px; }
-      .route { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; margin-top: 70px; max-width: 1680px; }
-      .route::before { content: ""; position: absolute; left: 60px; right: 60px; top: 44px; height: 10px; background: var(--wine); border-radius: 5px; }
-      .stop { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; }
-      .stop b { width: 96px; height: 96px; border-radius: 50%; background: var(--wine); color: #fff; display: grid; place-items: center; font-size: 52px; border: 8px solid #fff; box-sizing: content-box; margin-top: -8px; }
-      .stop:last-child b { background: var(--teal); }
-      .stop strong { font-size: 40px; line-height: 1.12; margin-top: 12px; }
-      .stop em { font-style: normal; font-size: 32px; line-height: 1.2; color: var(--muted); }
       .lead { font-size: 48px; line-height: 1.25; color: #ffffff; max-width: 1400px; }
       .lead.dark-ink { color: var(--muted); margin-top: -14px; margin-bottom: 40px; }
       .byline { font-size: 32px; color: #f6dfe9; margin-top: 70px; }
@@ -124,231 +116,223 @@
     {
       "sceneId": "ruta",
       "startTime": 3.5,
-      "endTime": 12,
-      "notes": "La clase es un solo camino con cinco paradas y cada una responde la pregunta que dejó la anterior. Primera parada: cómo se decide con señales de 1 y 0, con compuertas y tablas de verdad. Segunda: cómo se escribe la regla en su forma más corta, con el mapa de Karnaugh. Tercera: cómo recuerda un servicio, con latches, flip-flops y máquinas de estados. Cuarta: cómo se mide un servicio en producción, con logs, métricas y trazas de OpenTelemetry. Quinta: lo que ustedes hacen, PE-S7 y TA-S7. Las paradas 1 y 2 son la base de PE-S7 y las paradas 3 y 4 son la base de TA-S7. Presentar el mapa en un minuto y no más.",
-      "fragments": [
-        5.5,
-        6.5,
-        7.5,
-        8.5,
-        9.5,
-        10.5
-      ]
+      "endTime": 7,
+      "notes": "La clase es un solo camino con cinco paradas y cada una responde la pregunta que dejó la anterior. Primera parada: cómo se decide con señales de 1 y 0, con compuertas y tablas de verdad. Segunda: cómo se escribe la regla en su forma más corta, con el mapa de Karnaugh. Tercera: cómo recuerda un servicio, con latches, flip-flops y máquinas de estados. Cuarta: cómo se mide un servicio en producción, con logs, métricas y trazas de OpenTelemetry. Quinta: lo que ustedes hacen, PE-S7 y TA-S7. Las paradas 1 y 2 son la base de PE-S7 y las paradas 3 y 4 son la base de TA-S7. Presentar el mapa en un minuto y no más."
     },
     {
       "sceneId": "luces",
-      "startTime": 12,
-      "endTime": 19.5,
+      "startTime": 7,
+      "endTime": 14.5,
       "notes": "Madeleine está de guardia. Primer avance: el panel tiene tres luces, una por cada pieza del servicio: la base de datos, la pasarela de pago principal y una pasarela alterna. Segundo avance: cada luz responde una sola pregunta, si responde o no responde. Preguntar al grupo qué otras preguntas de sí o no se les ocurren sobre un servidor: ¿hay espacio en disco?, ¿el certificado está vigente? Tercer avance: esos sí y no se escriben como 1 y 0, y eso es una señal digital. Cuarto avance: la base responde, la principal no, la alterna sí; es 1, 0, 1. ¿El servicio puede atender a los estudiantes? Para contestar hace falta una regla, y para escribirla bien hace falta un lenguaje preciso. Puente: ¿qué pasa cuando la luz no es de sí o no, sino un número, como el tiempo de respuesta? Fuente: Ledin (2022), capítulo 2, sobre niveles bajo y alto y su asignación a 0 y 1.",
       "fragments": [
-        14,
-        15,
-        16,
-        17,
-        18
+        9,
+        10,
+        11,
+        12,
+        13
       ]
     },
     {
       "sceneId": "umbral",
-      "startTime": 19.5,
-      "endTime": 27,
+      "startTime": 14.5,
+      "endTime": 22,
       "notes": "Una métrica real no es de sí o no: es un número que cambia sin parar. Primer avance: el tiempo de respuesta del servicio a lo largo de unos minutos. Segundo avance: Madeleine fija un umbral, más de dos segundos ya es una respuesta lenta; ese umbral lo decide el equipo, no la física. Tercer avance: los tramos por encima del umbral son los momentos lentos. Cuarto avance: debajo se dibuja la señal digital, 1 mientras responde bien y 0 mientras va lento. Ahora sí entra en una compuerta. Preguntar: ¿qué umbral pondrían para el tiempo de carga de Canvas un día de entrega de tareas? Puente: ¿qué hace una compuerta con esos unos y ceros? Esta conversión es el puente entre la lógica digital y el monitoreo de la semana.",
       "fragments": [
-        21.5,
-        22.5,
-        23.5,
-        24.5,
-        25.5
+        16.5,
+        17.5,
+        18.5,
+        19.5,
+        20.5
       ]
     },
     {
       "sceneId": "compuertas",
-      "startTime": 27,
-      "endTime": 35.5,
+      "startTime": 22,
+      "endTime": 30.5,
       "notes": "Una compuerta es un circuito mínimo que toma señales de 0 y 1 y entrega otra. Primer avance: NOT invierte, lo que entra sale al revés. Segundo avance: AND entrega 1 solo cuando las dos entradas valen 1; se lee Y. Tercer avance: OR entrega 1 cuando al menos una entrada vale 1; se lee O. Cada una se resume en su tabla de verdad, que lista todas las combinaciones de las entradas y la salida de cada una. Cuarto avance: con ellas Madeleine escribe su regla, A AND (B OR C): la base responde Y alguna de las dos pasarelas. Preguntar: ¿qué dice la regla si la base cae pero las dos pasarelas responden? Respuesta: no atiende. Mencionar que existen NAND, NOR, XOR y XNOR, que son estas mismas con la salida invertida o exclusiva, y que no las necesitan hoy. Puente: ¿cuántas filas tiene la tabla de una regla con tres señales? Fuente: Ledin (2022), capítulo 2, compuertas lógicas.",
       "fragments": [
-        29,
-        30,
-        31,
-        32,
-        33,
-        34
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
       ]
     },
     {
       "sceneId": "pizarra",
-      "startTime": 35.5,
-      "endTime": 44,
+      "startTime": 30.5,
+      "endTime": 39,
       "notes": "Una sola fórmula y la hacemos en la pizarra. Primer avance: filas igual a 2 elevado a n, donde n es el número de señales y cada una solo puede valer 0 o 1. Segundo avance: cada señal duplica las combinaciones, por eso la cuenta es una potencia. Reemplazamos con las tres luces de Madeleine, n igual a 3: 2 elevado a 3 es 2 por 2 por 2. Tercer avance: 2 por 2 son 4, por 2 son 8; la tabla tiene ocho filas, de 000 a 111, y se ve a la derecha. Cuarto avance, ejercicio: con cuatro señales, 2 elevado a 4. Dejar un minuto sin calculadora. Respuesta: 2 por 2 por 2 por 2 es 16 filas. Hacerles notar que con cinco señales ya serían 32 y con diez, 1.024: por eso a mano solo se hacen reglas pequeñas y por eso se simplifica. Puente: ¿cómo se acorta una tabla de ocho filas? Fuente: Ledin (2022), capítulo 2, tabla de verdad.",
       "fragments": [
-        37.5,
-        38.5,
-        39.5,
-        40.5,
-        41.5,
-        42.5
+        32.5,
+        33.5,
+        34.5,
+        35.5,
+        36.5,
+        37.5
       ]
     },
     {
       "sceneId": "kmap",
-      "startTime": 44,
-      "endTime": 53.5,
+      "startTime": 39,
+      "endTime": 48.5,
       "notes": "Aquí sale la regla corta. Primer avance: la tabla de verdad de la regla de Madeleine, ocho filas con A, B y C. Segundo avance: en la columna F ponemos 1 donde el servicio atiende, que son las tres filas con A igual a 1 y al menos una pasarela en 1. Tercer avance: el mapa de Karnaugh es una cuadrícula con las mismas ocho casillas; el orden de las columnas es 00, 01, 11, 10 y no el binario normal, para que entre casillas vecinas cambie una sola variable; subrayar esto porque es el error más común. Cuarto avance: cada casilla recibe el valor de F de su fila. Quinto avance: se agrupan los unos vecinos en rectángulos de 1, 2, 4 u 8 casillas, lo más grandes posible, y los grupos pueden solaparse: uno de dos casillas con C fija y otro con B fija. Sexto avance: de cada grupo se conserva lo que no cambia, A y C en el primero, A y B en el segundo; la suma queda A·C más A·B, que se factoriza como A·(B más C), la regla del principio. Tarea para ustedes en PE-S7: la regla es otra, la alerta, y su mapa tiene más casillas con uno. Puente: ¿cómo comprobamos que la regla corta es igual a la larga? Con un circuito. Esta técnica de simplificación es estándar de lógica digital y no está desarrollada en los libros del curso; lo que sí está en Ledin (2022) es la tabla de verdad que la alimenta.",
       "fragments": [
+        41,
+        42,
+        43,
+        44,
+        45,
         46,
-        47,
-        48,
-        49,
-        50,
-        51,
-        52
+        47
       ]
     },
     {
       "sceneId": "circuito",
-      "startTime": 53.5,
-      "endTime": 62,
+      "startTime": 48.5,
+      "endTime": 57,
       "notes": "La regla corta se prueba antes de usarla. Primer avance: tres entradas, la base de datos y las dos pasarelas. Segundo avance: una compuerta OR junta las dos pasarelas; sirve con que una responda. Tercer avance: una compuerta AND exige además que la base de datos responda; a la salida está F, si el servicio atiende. Cuarto avance, primera prueba: la principal cae pero la alterna responde y la base responde, es 1, 0, 1; las líneas encendidas muestran cómo viaja el 1 y F vale 1. Quinto avance, segunda prueba: cae la base de datos; aunque las dos pasarelas respondan, el AND no deja pasar nada y F vale 0. En PE-S7 hacen exactamente esto en Logisim-Evolution, un simulador gratuito: arrastran las compuertas, las conectan, prueban con interruptores y pegan una captura. Pedir que prueben al menos tres de las ocho filas. Puente: este circuito no recuerda nada; ¿qué hace falta para que recuerde?",
       "fragments": [
-        55.5,
-        56.5,
-        57.5,
-        58.5,
-        59.5,
-        60.5
+        50.5,
+        51.5,
+        52.5,
+        53.5,
+        54.5,
+        55.5
       ]
     },
     {
       "sceneId": "latch",
-      "startTime": 62,
-      "endTime": 70.5,
+      "startTime": 57,
+      "endTime": 65.5,
       "notes": "Hasta aquí todo lo que vimos es lógica combinacional: la salida depende solo del estado actual de las entradas y no hay memoria. Un servicio necesita recordar. Primer avance: dos entradas, S que pone el valor en 1 y R que lo borra a 0; cada una llega como un pulso corto. Segundo avance: en lógica combinacional la salida solo sigue a la entrada; en cuanto S vuelve a 0, la salida también. Tercer avance: el latch usa realimentación, la salida de una compuerta vuelve a una de sus entradas; un pulso de S pone Q en 1 y Q se queda en 1 aunque S vuelva a 0; eso es memoria de un bit. Cuarto avance: al encender el circuito, Q no está definido y hay que inicializarlo con un pulso antes de usarlo. Quinto avance: un pulso de R lo borra. Conectar con lo cotidiano: los registros del procesador son memoria de este tipo. Preguntar: ¿qué pasaría con una alerta si no hubiera memoria? Sonaría solo mientras dura el fallo y nadie sabría que ocurrió. Puente: ¿cómo se hace que muchas memorias cambien al mismo tiempo? Fuente: Ledin (2022), capítulo 2, latches.",
       "fragments": [
-        64,
-        65,
-        66,
-        67,
-        68,
-        69
+        59,
+        60,
+        61,
+        62,
+        63,
+        64
       ]
     },
     {
       "sceneId": "flanco",
-      "startTime": 70.5,
-      "endTime": 78,
+      "startTime": 65.5,
+      "endTime": 73,
       "notes": "Un procesador tiene millones de elementos de memoria que deben cambiar al mismo tiempo. Primer avance: la señal de reloj, un tren de pulsos compartido que marca el ritmo. Segundo avance: la entrada D puede cambiar en cualquier momento, sin respetar el reloj. Tercer avance: un flip-flop solo mira D en el flanco de subida del reloj, las flechas, y no durante todo el nivel alto; esa es la diferencia con el latch, que responde al nivel. Cuarto avance: por eso Q cambia en esos instantes y se queda quieta entre uno y otro; fíjense en que D sube antes del segundo flanco y Q recién sube en el flanco. Encadenar flip-flops da registros y contadores, y con ellos se construyen las máquinas de estados. Preguntar: si D cambia justo entre dos flancos, ¿Q lo nota? No, lo verá en el siguiente. Puente: ¿qué se construye con esa memoria sincronizada? Máquinas de estados. Fuente: Ledin (2022), capítulo 2, flip-flops.",
       "fragments": [
-        72.5,
-        73.5,
-        74.5,
-        75.5,
-        76.5
+        67.5,
+        68.5,
+        69.5,
+        70.5,
+        71.5
       ]
     },
     {
       "sceneId": "fsm",
-      "startTime": 78,
-      "endTime": 86.5,
+      "startTime": 73,
+      "endTime": 81.5,
       "notes": "Una máquina de estados finitos es un modelo que siempre está en uno de un conjunto de estados bien definidos, y cambia de estado cuando las entradas cumplen los requisitos de una transición. Usamos un ejemplo muy cercano, un recibo de pago del sistema. Primer avance: cuatro estados, Generado, Pagado, Reversado y Rechazado. Segundo avance: nace Generado y espera la respuesta de la pasarela; llega el evento aprobado y pasa a Pagado. Tercer avance: si después hay un reverso, pasa a Reversado, que ya no tiene salidas: es un estado final. Cuarto avance: otro recibo, la pasarela lo rechaza y queda Rechazado. Quinto avance: con un reintento vuelve a Generado. Fíjense en lo que no se puede: un recibo Reversado no vuelve a Pagado. Esa restricción es justamente el valor del modelo. El estado siguiente depende del estado actual y del evento; el estado actual es la memoria. Preguntar: ¿qué estados tendría el servicio completo de Matrícula y Pagos? Esa es la pregunta de TA-S7: Operativo, Degradado, Caído y Recuperando. Fuente: Ledin (2022), capítulo 2, máquinas de estados finitos.",
       "fragments": [
-        80,
-        81,
-        82,
-        83,
-        84,
-        85
+        75,
+        76,
+        77,
+        78,
+        79,
+        80
       ]
     },
     {
       "sceneId": "fsm-codigo",
-      "startTime": 86.5,
-      "endTime": 95,
+      "startTime": 81.5,
+      "endTime": 90,
       "notes": "Para escribir una máquina de estados sin olvidar casos conviene una tabla con tres columnas: estado actual, evento y estado siguiente. Primer avance: la tabla del recibo tiene cuatro filas. Segundo avance: el código guarda el estado actual en una variable y decide con el evento; cada fila de la tabla es una pareja de decisiones. Tercer avance: llega aprobado; la primera fila coincide y el estado pasa a Pagado; en pantalla la fila y las dos líneas de código que se ejecutan. Cuarto avance: llega reverso; coincide la última fila y el estado pasa a Reversado. Quinto avance: llega reintento con el estado en Reversado; ninguna fila coincide, así que el estado se mantiene. Esa es la regla que deben recordar: si el par de estado y evento no aparece en la tabla, el estado no cambia. En TA-S7 escriben la tabla del servicio, el pseudocódigo y verifican que no hay saltos imposibles, como pasar de Caído a Operativo sin pasar por Recuperando. Puente: ¿de dónde sale el ok o la falla que llega como evento? De lo que mide el servicio.",
       "fragments": [
-        88.5,
-        89.5,
-        90.5,
-        91.5,
-        92.5,
-        93.5
+        83.5,
+        84.5,
+        85.5,
+        86.5,
+        87.5,
+        88.5
       ]
     },
     {
       "sceneId": "senales",
-      "startTime": 95,
-      "endTime": 102.5,
+      "startTime": 90,
+      "endTime": 97.5,
       "notes": "El evento ok o falla sale de lo que el servicio cuenta sobre sí mismo. Primer avance: los logs cuentan qué pasó, con hora y nivel; sirven para entender un hecho. Segundo avance: las métricas son números en el tiempo; sirven para ver tendencias y fijar umbrales, como el de dos segundos de hace un rato. Tercer avance: las trazas siguen una petición por los servicios; sirven para ubicar el paso lento. Cuarto avance: OpenTelemetry es el estándar abierto que produce las tres señales desde el código del servicio, sin atarse a una herramienta de visualización. Newman aconseja que los servicios expongan ellos mismos métricas básicas como tiempos de respuesta y tasas de error, y recuerda que mirar el uso de CPU o el tiempo de respuesta está un paso alejado de lo que de verdad se quiere saber: si el sistema funciona. Preguntar: ¿qué señal usarían para saber cuántos pagos fallan? ¿Y para saber qué paso se demora? Puente: ¿cómo se ve una traza? Fuentes: Newman (2015), capítulo 8; OpenTelemetry, documentación de señales, consultada el 6 de diciembre de 2026.",
       "fragments": [
-        97,
-        98,
-        99,
-        100,
-        101
+        92,
+        93,
+        94,
+        95,
+        96
       ]
     },
     {
       "sceneId": "traza",
-      "startTime": 102.5,
-      "endTime": 110,
+      "startTime": 97.5,
+      "endTime": 105,
       "notes": "Seguimos un pago que tardó más de cinco segundos. Primer avance: la petición entra al servicio y empieza un tramo, llamado span, que dura 5,4 segundos. Segundo avance: dentro hay dos pasos, la consulta a la base de datos y la llamada a la pasarela. Tercer avance: la consulta tomó 0,3 segundos y la pasarela 4,7; casi todo el tiempo se va ahí. Sin la traza, Madeleine tendría que adivinar. Cuarto avance: un identificador compartido, abc-123, une la traza con los logs de la misma petición. Newman lo explica así: en la primera llamada se genera un identificador y se pasa a todas las siguientes, y se escribe en los logs para poder seguir un evento por todo el sistema; y advierte que es difícil agregarlo después, mejor ponerlo desde el principio. Preguntar: ¿qué pasaría si un solo servicio de la cadena olvida pasar el identificador? Se pierde la pista. Puente: ¿cómo se define la métrica que alimenta el umbral? Fuente: Newman (2015), capítulo 8, identificadores de correlación.",
       "fragments": [
-        104.5,
-        105.5,
-        106.5,
-        107.5,
-        108.5
+        99.5,
+        100.5,
+        101.5,
+        102.5,
+        103.5
       ]
     },
     {
       "sceneId": "instrumentos",
-      "startTime": 110,
-      "endTime": 117.5,
+      "startTime": 105,
+      "endTime": 112.5,
       "notes": "Para las métricas, OpenTelemetry ofrece instrumentos y elegir bien el instrumento es parte de diseñar la métrica. Primer avance, Counter: acumula, como el cuentakilómetros de un auto; solo sube; ejemplo, pagos procesados. Segundo avance, UpDownCounter: acumula, pero puede bajar; ejemplo, conexiones activas, que se abren y se cierran. Tercer avance, Gauge: mide un valor actual en el instante en que se lee; ejemplo, uso de memoria. Cuarto avance, Histogram: guarda cuántos valores cayeron en cada rango; ejemplo, tiempos de respuesta, porque permite saber cuántos pagos tardan menos de un segundo. Hacer la pregunta de la TA: si quieres saber cuántos pagos fallan, ¿qué instrumento?, ¿y qué tan lentos son los pagos? Counter y Histogram. Recordar que en TA-S7 no deben usar los ejemplos de la tabla de la plantilla. Puente: juntemos todo en una cadena. Fuente: OpenTelemetry, documentación de métricas, consultada el 6 de diciembre de 2026.",
       "fragments": [
-        112,
-        113,
-        114,
-        115,
-        116
+        107,
+        108,
+        109,
+        110,
+        111
       ]
     },
     {
       "sceneId": "cadena",
-      "startTime": 117.5,
-      "endTime": 127,
+      "startTime": 112.5,
+      "endTime": 122,
       "notes": "Juntamos todo en una sola cadena. Primer avance: todo parte de una métrica que el servicio produce, en este caso el tiempo de respuesta del percentil 95, que vale 2,7 segundos; página 7.4. Segundo avance: un umbral la compara, 2,7 es mayor que 2, y decide si ya es un problema; página 7.1. Tercer avance: el resultado es una señal digital, 0, el servicio va lento. Cuarto avance: las compuertas combinan esa señal con las demás en una regla, F vale 0; página 7.2. Quinto avance: la máquina de estados recuerda y decide el estado del servicio: pasa a Degradado; página 7.3. Sexto avance: Madeleine recibe una alerta de que el servicio está Degradado, no Caído, y sabe qué mirar primero. Insistir en que cada eslabón es un tema de la semana y que PE-S7 cubre el tramo de señal a regla y TA-S7 el tramo de métrica a estado. Preguntar a una persona del grupo en qué eslabón del trabajo de su proyecto de Matrícula y Pagos pondría el umbral.",
       "fragments": [
+        114.5,
+        115.5,
+        116.5,
+        117.5,
+        118.5,
         119.5,
-        120.5,
-        121.5,
-        122.5,
-        123.5,
-        124.5,
-        125.5
+        120.5
       ]
     },
     {
       "sceneId": "actividades",
-      "startTime": 127,
-      "endTime": 132.5,
+      "startTime": 122,
+      "endTime": 127.5,
       "notes": "Las consignas completas, las plantillas y las rúbricas están en Canvas. PE-S7 vale 2,25 puntos, es individual y se entrega al terminar la clase de hoy, miércoles 9 de diciembre a las 18:00. Corresponde a las paradas 1 y 2: traducen una regla de alerta a una tabla de verdad de ocho filas, la simplifican con un mapa de Karnaugh y comprueban la expresión en Logisim-Evolution con al menos tres filas. TA-S7 vale 2,25 puntos y cierra el domingo 13 de diciembre a las 23:59. Corresponde a las paradas 3 y 4: la tabla de transiciones y el pseudocódigo del estado del servicio, y dos métricas de OpenTelemetry con su instrumento. Recordar descargar Logisim-Evolution antes de empezar la práctica.",
       "fragments": [
-        129,
-        130,
-        131
+        124,
+        125,
+        126
       ]
     },
     {
       "sceneId": "cierre",
-      "startTime": 132.5,
-      "endTime": 136,
+      "startTime": 127.5,
+      "endTime": 131,
       "notes": "Cerrar volviendo a la pregunta del inicio: ahora saben cuándo suena la alerta de Matrícula y Pagos. Una métrica se mide, un umbral la vuelve señal, las compuertas la combinan con las demás en una regla, la máquina de estados recuerda y decide, y los logs, las métricas y las trazas dicen por qué. Pedir que escriban en una frase una pregunta de sí o no sobre un sistema que usan a diario y qué umbral pondrían. Recordar abrir Logisim-Evolution para empezar PE-S7."
     }
   ],
   "slideSequences": []
 }
     </script>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="136" data-width="1920" data-height="1080">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="131" data-width="1920" data-height="1080">
 
       <section id="portada" class="clip slide dark" data-start="0" data-duration="3.5" data-track-index="0" data-label="Portada" data-frags="0">
         <div class="frame" id="portada-frame">
@@ -361,160 +345,163 @@
         </div>
       </section>
 
-      <section id="ruta" class="clip slide" data-start="3.5" data-duration="8.5" data-track-index="0" data-label="Ruta de la clase" data-frags="5">
+      <section id="ruta" class="clip slide" data-start="3.5" data-duration="3.5" data-track-index="0" data-label="Ruta de la clase" data-frags="0">
         <div class="frame" id="ruta-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
           <span class="num">02 / 18</span>
-      <h1 class="claim fig" data-in="0" style="--i:0">Cinco paradas: de un sí o un no a la alerta de un servicio</h1>
-      <div class="route">
-        <div class="stop" data-f="1"><b>1</b><strong>Señales y compuertas</strong><em>¿Cómo se decide con 1 y 0?</em></div>
-        <div class="stop" data-f="2"><b>2</b><strong>Tabla y mapa</strong><em>¿Cuál es la regla más corta?</em></div>
-        <div class="stop" data-f="3"><b>3</b><strong>Memoria y estados</strong><em>¿Cómo recuerda un servicio?</em></div>
-        <div class="stop" data-f="4"><b>4</b><strong>Observabilidad</strong><em>¿Cómo se mide en producción?</em></div>
-        <div class="stop" data-f="5"><b>5</b><strong>Lo haces tú</strong><em>PE-S7 y TA-S7</em></div>
-      </div>
+      <h1 class="claim" data-in="0" style="--i:0">Madeleine va de un sí o un no a la alerta del servicio en cinco paradas</h1>
+      <ol class="steps">
+        <li data-in="1" style="--i:1"><b>1</b><span>Decidir con señales de 1 y 0: compuertas y tablas de verdad</span></li>
+        <li data-in="2" style="--i:2"><b>2</b><span>Escribir la regla más corta con el mapa de Karnaugh</span></li>
+        <li data-in="3" style="--i:3"><b>3</b><span>Recordar el estado con latches, flip-flops y máquinas de estados</span></li>
+        <li data-in="4" style="--i:4"><b>4</b><span>Medir el servicio con logs, métricas y trazas de OpenTelemetry</span></li>
+        <li data-in="5" style="--i:5"><b>5</b><span>Hacerlo tú en PE-S7 y TA-S7</span></li>
+      </ol>
         </div>
       </section>
 
-      <section id="luces" class="clip slide" data-start="12" data-duration="7.5" data-track-index="0" data-label="Madeleine y las luces" data-frags="4">
+      <section id="luces" class="clip slide" data-start="7" data-duration="7.5" data-track-index="0" data-label="Madeleine y las luces" data-frags="4">
         <div class="frame" id="luces-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
           <span class="num">03 / 18</span>
-      <h1 class="claim fig" data-in="0" style="--i:0">Madeleine mira tres luces y debe decidir si el servicio atiende</h1>
+      <h1 class="claim" data-in="0" style="--i:0">Madeleine mira tres luces y debe decidir si el servicio atiende</h1>
       <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/madeleine-luces/madeleine-luces.html?embed" title="Un panel con tres luces: la base de datos responde, la pasarela principal no responde y la alterna responde, escritas como 1, 0 y 1." loading="eager"></iframe>
         </div>
       </section>
 
-      <section id="umbral" class="clip slide" data-start="19.5" data-duration="7.5" data-track-index="0" data-label="El umbral" data-frags="4">
+      <section id="umbral" class="clip slide" data-start="14.5" data-duration="7.5" data-track-index="0" data-label="El umbral" data-frags="4">
         <div class="frame" id="umbral-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
           <span class="num">04 / 18</span>
-      <h1 class="claim fig" data-in="0" style="--i:0">Un umbral convierte una métrica en una señal de 1 o 0</h1>
+      <h1 class="claim" data-in="0" style="--i:0">Un umbral convierte una métrica en una señal de 1 o 0</h1>
       <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/umbral-bits/umbral-bits.html?embed" title="Una curva de tiempo de respuesta con un umbral de 2 segundos; el tramo por encima se marca y debajo aparece una señal digital que vale 0 en ese tramo y 1 fuera de él." loading="eager"></iframe>
         </div>
       </section>
 
-      <section id="compuertas" class="clip slide" data-start="27" data-duration="8.5" data-track-index="0" data-label="Las compuertas" data-frags="5">
+      <section id="compuertas" class="clip slide" data-start="22" data-duration="8.5" data-track-index="0" data-label="Las compuertas" data-frags="5">
         <div class="frame" id="compuertas-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
           <span class="num">05 / 18</span>
-      <h1 class="claim fig" data-in="0" style="--i:0">Tres compuertas combinan señales de 1 y 0</h1>
+      <h1 class="claim" data-in="0" style="--i:0">Tres compuertas combinan señales de 1 y 0</h1>
       <iframe class="fig" data-in="1" style="--i:1" data-fig="5" src="figuras/compuertas/compuertas.html?embed" title="Tres paneles con las compuertas NOT, AND y OR y su tabla de verdad, y la regla de Madeleine A AND (B OR C)." loading="eager"></iframe>
         </div>
       </section>
 
-      <section id="pizarra" class="clip slide" data-start="35.5" data-duration="8.5" data-track-index="0" data-label="Cuántas filas tiene la tabla" data-frags="5">
+      <section id="pizarra" class="clip slide" data-start="30.5" data-duration="8.5" data-track-index="0" data-label="Cuántas filas tiene la tabla" data-frags="5">
         <div class="frame" id="pizarra-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
           <span class="num">06 / 18</span>
-      <h1 class="claim fig" data-in="0" style="--i:0">Con tres señales la tabla de verdad tiene ocho filas</h1>
+      <h1 class="claim" data-in="0" style="--i:0">Con tres señales la tabla de verdad tiene ocho filas</h1>
       <iframe class="fig" data-in="1" style="--i:1" data-fig="5" src="figuras/pizarra-filas/pizarra-filas.html?embed" title="Pizarra con la fórmula filas igual a 2 elevado a n, el reemplazo con n igual a 3, el resultado de ocho filas con la lista de 000 a 111 y un ejercicio con n igual a 4." loading="eager"></iframe>
         </div>
       </section>
 
-      <section id="kmap" class="clip slide" data-start="44" data-duration="9.5" data-track-index="0" data-label="El mapa de Karnaugh" data-frags="6">
+      <section id="kmap" class="clip slide" data-start="39" data-duration="9.5" data-track-index="0" data-label="El mapa de Karnaugh" data-frags="6">
         <div class="frame" id="kmap-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
           <span class="num">07 / 18</span>
-      <h1 class="claim fig" data-in="0" style="--i:0">El mapa de Karnaugh acorta la regla agrupando unos vecinos</h1>
+      <h1 class="claim" data-in="0" style="--i:0">El mapa de Karnaugh acorta la regla agrupando unos vecinos</h1>
       <iframe class="fig" data-in="1" style="--i:1" data-fig="6" src="figuras/kmap-pasos/kmap-pasos.html?embed" title="A la izquierda la tabla de verdad de F con ocho filas; a la derecha el mapa de Karnaugh de dos filas y cuatro columnas con dos grupos de unos, uno que se lee A por C y otro A por B, y la expresión final A por la suma de B y C." loading="eager"></iframe>
         </div>
       </section>
 
-      <section id="circuito" class="clip slide" data-start="53.5" data-duration="8.5" data-track-index="0" data-label="La regla como circuito" data-frags="5">
+      <section id="circuito" class="clip slide" data-start="48.5" data-duration="8.5" data-track-index="0" data-label="La regla como circuito" data-frags="5">
         <div class="frame" id="circuito-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
           <span class="num">08 / 18</span>
-      <h1 class="claim fig" data-in="0" style="--i:0">La regla corta se prueba como circuito antes de usarla</h1>
+      <h1 class="claim" data-in="0" style="--i:0">La regla corta se prueba como circuito antes de usarla</h1>
       <iframe class="fig" data-in="1" style="--i:1" data-fig="5" src="figuras/circuito-regla/circuito-regla.html?embed" title="Un circuito con tres entradas, una compuerta OR para las dos pasarelas y una AND con la base de datos; dos pruebas, una que da F igual a 1 y otra que da F igual a 0." loading="eager"></iframe>
         </div>
       </section>
 
-      <section id="latch" class="clip slide" data-start="62" data-duration="8.5" data-track-index="0" data-label="El latch" data-frags="5">
+      <section id="latch" class="clip slide" data-start="57" data-duration="8.5" data-track-index="0" data-label="El latch" data-frags="5">
         <div class="frame" id="latch-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
           <span class="num">09 / 18</span>
-      <h1 class="claim fig" data-in="0" style="--i:0">Un latch recuerda lo que una compuerta sola olvida</h1>
+      <h1 class="claim" data-in="0" style="--i:0">Un latch recuerda lo que una compuerta sola olvida</h1>
       <iframe class="fig" data-in="1" style="--i:1" data-fig="5" src="figuras/latch-memoria/latch-memoria.html?embed" title="Ondas de dos entradas S y R, de la salida combinacional que solo sigue a S y de la salida Q del latch, que sube con el pulso de S, se queda y baja con el pulso de R." loading="eager"></iframe>
         </div>
       </section>
 
-      <section id="flanco" class="clip slide" data-start="70.5" data-duration="7.5" data-track-index="0" data-label="El flip-flop y el reloj" data-frags="4">
+      <section id="flanco" class="clip slide" data-start="65.5" data-duration="7.5" data-track-index="0" data-label="El flip-flop y el reloj" data-frags="4">
         <div class="frame" id="flanco-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
           <span class="num">10 / 18</span>
-      <h1 class="claim fig" data-in="0" style="--i:0">El flip-flop solo cambia cuando el reloj sube</h1>
+      <h1 class="claim" data-in="0" style="--i:0">El flip-flop solo cambia cuando el reloj sube</h1>
       <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/flanco-reloj/flanco-reloj.html?embed" title="Ondas del reloj, de la entrada D y de la salida Q; flechas en cada flanco de subida del reloj y Q que copia el valor de D solo en esas flechas." loading="eager"></iframe>
         </div>
       </section>
 
-      <section id="fsm" class="clip slide" data-start="78" data-duration="8.5" data-track-index="0" data-label="Máquina de estados" data-frags="5">
+      <section id="fsm" class="clip slide" data-start="73" data-duration="8.5" data-track-index="0" data-label="Máquina de estados" data-frags="5">
         <div class="frame" id="fsm-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
           <span class="num">11 / 18</span>
-      <h1 class="claim fig" data-in="0" style="--i:0">Un recibo de pago es una máquina de estados</h1>
+      <h1 class="claim" data-in="0" style="--i:0">Un recibo de pago es una máquina de estados</h1>
       <iframe class="fig" data-in="1" style="--i:1" data-fig="5" src="figuras/fsm-recibo/fsm-recibo.html?embed" title="Cuatro estados de un recibo de pago, Generado, Pagado, Reversado y Rechazado, con los eventos aprobado, reverso, rechazado y reintento que mueven el estado actual." loading="eager"></iframe>
         </div>
       </section>
 
-      <section id="fsm-codigo" class="clip slide" data-start="86.5" data-duration="8.5" data-track-index="0" data-label="De la tabla al código" data-frags="5">
+      <section id="fsm-codigo" class="clip slide" data-start="81.5" data-duration="8.5" data-track-index="0" data-label="De la tabla al código" data-frags="5">
         <div class="frame" id="fsm-codigo-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
           <span class="num">12 / 18</span>
-      <h1 class="claim fig" data-in="0" style="--i:0">La tabla de transiciones se traduce directo a código</h1>
+      <h1 class="claim" data-in="0" style="--i:0">La tabla de transiciones se traduce directo a código</h1>
       <iframe class="fig" data-in="1" style="--i:1" data-fig="5" src="figuras/fsm-codigo/fsm-codigo.html?embed" title="A la izquierda la tabla de transiciones del recibo y a la derecha su pseudocódigo; cuando llega un evento se resaltan la fila y las líneas que se ejecutan y cambia la memoria del estado." loading="eager"></iframe>
         </div>
       </section>
 
-      <section id="senales" class="clip slide" data-start="95" data-duration="7.5" data-track-index="0" data-label="Logs, métricas y trazas" data-frags="4">
+      <section id="senales" class="clip slide" data-start="90" data-duration="7.5" data-track-index="0" data-label="Logs, métricas y trazas" data-frags="4">
         <div class="frame" id="senales-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
           <span class="num">13 / 18</span>
-      <h1 class="claim fig" data-in="0" style="--i:0">Logs, métricas y trazas cuentan cosas distintas del servicio</h1>
+      <h1 class="claim" data-in="0" style="--i:0">Logs, métricas y trazas cuentan cosas distintas del servicio</h1>
       <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/tres-senales/tres-senales.html?embed" title="Tres columnas: logs con líneas de texto de un pago, métricas con una gráfica de pagos fallidos y trazas con tres barras; una franja indica que OpenTelemetry produce las tres." loading="eager"></iframe>
         </div>
       </section>
 
-      <section id="traza" class="clip slide" data-start="102.5" data-duration="7.5" data-track-index="0" data-label="La traza de un pago" data-frags="4">
+      <section id="traza" class="clip slide" data-start="97.5" data-duration="7.5" data-track-index="0" data-label="La traza de un pago" data-frags="4">
         <div class="frame" id="traza-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
           <span class="num">14 / 18</span>
-      <h1 class="claim fig" data-in="0" style="--i:0">Una traza muestra en qué paso se fue el tiempo</h1>
+      <h1 class="claim" data-in="0" style="--i:0">Una traza muestra en qué paso se fue el tiempo</h1>
       <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/traza-pago/traza-pago.html?embed" title="Una traza de un pago con tres barras, de 5,4, 0,3 y 4,7 segundos, y tres líneas de log con el mismo identificador abc-123." loading="eager"></iframe>
         </div>
       </section>
 
-      <section id="instrumentos" class="clip slide" data-start="110" data-duration="7.5" data-track-index="0" data-label="Los instrumentos de OpenTelemetry" data-frags="4">
+      <section id="instrumentos" class="clip slide" data-start="105" data-duration="7.5" data-track-index="0" data-label="Los instrumentos de OpenTelemetry" data-frags="4">
         <div class="frame" id="instrumentos-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
           <span class="num">15 / 18</span>
-      <h1 class="claim fig" data-in="0" style="--i:0">Cada tipo de métrica tiene su instrumento en OpenTelemetry</h1>
+      <h1 class="claim" data-in="0" style="--i:0">Cada tipo de métrica tiene su instrumento en OpenTelemetry</h1>
       <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/instrumentos-otel/instrumentos-otel.html?embed" title="Cuatro tarjetas: Counter que solo sube, UpDownCounter que sube y baja, Gauge que da un valor puntual e Histogram que muestra la distribución, cada una con su gráfico y un ejemplo." loading="eager"></iframe>
         </div>
       </section>
 
-      <section id="cadena" class="clip slide" data-start="117.5" data-duration="9.5" data-track-index="0" data-label="La cadena completa" data-frags="6">
+      <section id="cadena" class="clip slide" data-start="112.5" data-duration="9.5" data-track-index="0" data-label="La cadena completa" data-frags="6">
         <div class="frame" id="cadena-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
           <span class="num">16 / 18</span>
-      <h1 class="claim fig" data-in="0" style="--i:0">De la métrica al estado: lo de la semana en una sola cadena</h1>
+      <h1 class="claim" data-in="0" style="--i:0">De la métrica al estado: lo de la semana en una sola cadena</h1>
       <iframe class="fig" data-in="1" style="--i:1" data-fig="6" src="figuras/cadena-completa/cadena-completa.html?embed" title="Una cadena de cinco pasos: métrica, umbral, señal digital, compuertas y máquina de estados, con un ejemplo en cada uno que termina en el estado Degradado, y una alerta a Madeleine." loading="eager"></iframe>
         </div>
       </section>
 
-      <section id="actividades" class="clip slide" data-start="127" data-duration="5.5" data-track-index="0" data-label="Actividades" data-frags="2">
+      <section id="actividades" class="clip slide" data-start="122" data-duration="5.5" data-track-index="0" data-label="Actividades" data-frags="2">
         <div class="frame" id="actividades-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
           <span class="num">17 / 18</span>
-      <h1 class="claim fig" data-in="0" style="--i:0">Hoy pruebas la regla y esta semana modelas el estado</h1>
-      <div class="cards two tall">
-        <div class="card" data-f="1"><span class="tag">PE-S7 · paradas 1 y 2 · 2,25 puntos · hoy</span><strong>Tabla de verdad, mapa y circuito</strong><em>La regla de alerta en ocho filas, su forma corta y su prueba en Logisim-Evolution</em></div>
-        <div class="card" data-f="2"><span class="tag">TA-S7 · paradas 3 y 4 · 2,25 puntos · dom 13 dic</span><strong>Estados y métricas del servicio</strong><em>Tabla de transiciones, pseudocódigo y dos métricas de OpenTelemetry</em></div>
-      </div>
+      <h1 class="claim" data-in="0" style="--i:0">Hoy pruebas la regla y esta semana modelas el estado</h1>
+      <table class="data matrix" data-in="1" style="--i:1">
+        <thead><tr><th>Actividad</th><th>Qué se hace con lo de hoy</th><th>Puntos</th></tr></thead>
+        <tbody>
+          <tr data-f="1"><td><b>PE-S7</b>, hoy en clase</td><td>La regla de alerta en una tabla de ocho filas, su forma corta con Karnaugh y su prueba en Logisim-Evolution</td><td>2,25</td></tr>
+          <tr data-f="2"><td><b>TA-S7</b>, autónoma</td><td>La tabla de transiciones y el pseudocódigo del estado del servicio, y dos métricas de OpenTelemetry</td><td>2,25</td></tr>
+        </tbody>
+      </table>
         </div>
       </section>
 
-      <section id="cierre" class="clip slide dark" data-start="132.5" data-duration="3.5" data-track-index="0" data-label="Cierre" data-frags="0">
+      <section id="cierre" class="clip slide dark" data-start="127.5" data-duration="3.5" data-track-index="0" data-label="Cierre" data-frags="0">
         <div class="frame" id="cierre-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
           <span class="num">18 / 18</span>
@@ -579,7 +566,7 @@
 
       const ENTER = 2;
       const tl = gsap.timeline({ paused: true });
-      tl.to({}, { duration: 136 }, 0);
+      tl.to({}, { duration: 131 }, 0);
 
       const figSyncs = [];
       const slides = Array.from(document.querySelectorAll(".slide"));

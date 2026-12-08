@@ -21,23 +21,23 @@ html,body{margin:0;height:100%;background:transparent;font-family:system-ui,"Seg
 <div id="hlp1" class="hl" style="top:245px"></div>
 <div id="hlp2" class="hl" style="top:286px"></div>
 <div id="hlp5" class="hl" style="top:409px"></div>
-<div id="h0" class="mono" style="top:26px"><b>Caso de uso:</b>  Pedir almuerzo</div>
-<div id="h1" class="mono" style="top:67px"><b>Actor primario:</b>  Estudiante</div>
+<div id="h0" class="mono" style="top:26px"><b>Caso de uso:</b>  Hacer pedido</div>
+<div id="h1" class="mono" style="top:67px"><b>Actor primario:</b>  Comprador</div>
 <div id="h2" class="mono" style="top:108px"><b>Actor secundario:</b>  Pasarela de pagos</div>
-<div id="h3" class="mono" style="top:149px"><b>Precondición:</b>  sesión iniciada, menú publicado</div>
+<div id="h3" class="mono" style="top:149px"><b>Precondición:</b>  sesión iniciada, catálogo publicado</div>
 <div id="e" class="mono" style="top:204px"><b>Escenario principal</b></div>
-<div id="p1" class="mono" style="top:245px">1. El estudiante elige un plato del menú.</div>
-<div id="p2" class="mono" style="top:286px">2. El estudiante indica la hora de retiro.</div>
-<div id="p3" class="mono" style="top:327px">3. El sistema muestra el total.</div>
-<div id="p4" class="mono" style="top:368px">4. El estudiante confirma.</div>
+<div id="p1" class="mono" style="top:245px">1. El comprador elige productos del catálogo.</div>
+<div id="p2" class="mono" style="top:286px">2. El comprador indica la dirección de entrega.</div>
+<div id="p3" class="mono" style="top:327px">3. El sistema muestra el total con el envío.</div>
+<div id="p4" class="mono" style="top:368px">4. El comprador confirma el pedido.</div>
 <div id="p5" class="mono" style="top:409px">5. El sistema pide el cobro a la pasarela.</div>
-<div id="p6" class="mono" style="top:450px">6. El sistema registra el pedido pendiente.</div>
-<div id="post" class="mono" style="top:505px"><b>Postcondición:</b>  pedido pendiente en la lista</div>
-<div id="x1" class="b" style="left:960px;top:236px;width:580px;height:100px;opacity:0;text-align:left;align-items:flex-start;justify-content:center;padding:14px 24px;background:#fcefc9;color:var(--amber);font-size:28px;font-weight:700">1a. El plato se agotó: el sistema avisa y vuelve al paso 1</div>
-<div id="x2" class="b" style="left:960px;top:352px;width:580px;height:100px;opacity:0;text-align:left;align-items:flex-start;justify-content:center;padding:14px 24px;background:#fcefc9;color:var(--amber);font-size:28px;font-weight:700">2a. La hora ya pasó: pide otra y vuelve al paso 2</div>
+<div id="p6" class="mono" style="top:450px">6. El sistema avisa al productor.</div>
+<div id="post" class="mono" style="top:505px"><b>Postcondición:</b>  pedido pagado y pendiente de entrega</div>
+<div id="x1" class="b" style="left:960px;top:236px;width:580px;height:100px;opacity:0;text-align:left;align-items:flex-start;justify-content:center;padding:14px 24px;background:#fcefc9;color:var(--amber);font-size:28px;font-weight:700">1a. Un producto se agotó: el sistema avisa y vuelve al paso 1</div>
+<div id="x2" class="b" style="left:960px;top:352px;width:580px;height:100px;opacity:0;text-align:left;align-items:flex-start;justify-content:center;padding:14px 24px;background:#fcefc9;color:var(--amber);font-size:28px;font-weight:700">2a. La dirección está fuera de la zona: pide otra y vuelve al paso 2</div>
 <div id="x3" class="b" style="left:960px;top:468px;width:580px;height:100px;opacity:0;text-align:left;align-items:flex-start;justify-content:center;padding:14px 24px;background:#fcefc9;color:var(--amber);font-size:28px;font-weight:700">5a. La pasarela rechaza el pago: ofrece otro medio y vuelve al paso 4</div>
 <svg id="cs" style="position:absolute;left:0;top:0;width:1560px;height:720px;overflow:visible;pointer-events:none;" viewBox="0 0 1560 720"><defs><marker id="ah" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 z" fill="#1f1a1d"/></marker><marker id="ahw" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16 z" fill="#910048"/></marker></defs><line id="cx1" x1="958" y1="286" x2="894" y2="265" stroke="#7a5200" stroke-width="4" style="opacity:0"/><line id="cx2" x1="958" y1="402" x2="894" y2="306" stroke="#7a5200" stroke-width="4" style="opacity:0"/><line id="cx3" x1="958" y1="518" x2="894" y2="429" stroke="#7a5200" stroke-width="4" style="opacity:0"/></svg>
-<div id="k0" class="t" style="left:30px;top:600px;width:1500px;opacity:0;color:var(--wine-deep);font-size:32px;">Un caso de uso se escribe en una plantilla, además de dibujarse</div>
+<div id="k0" class="t" style="left:30px;top:600px;width:1500px;opacity:0;color:var(--wine-deep);font-size:32px;">El pedido de Milena, escrito en una plantilla además de dibujado</div>
 <div id="k1" class="t" style="left:30px;top:600px;width:1500px;opacity:0;color:var(--wine-deep);font-size:32px;">Primero quién lo inicia, quién ayuda y qué debe cumplirse antes</div>
 <div id="k2" class="t" style="left:30px;top:600px;width:1500px;opacity:0;color:var(--wine-deep);font-size:32px;">El escenario principal: pasos numerados, uno por línea, diciendo quién actúa</div>
 <div id="k3" class="t" style="left:30px;top:600px;width:1500px;opacity:0;color:var(--wine-deep);font-size:32px;">Cada extensión lleva el número del paso que se bifurca y dice adónde vuelve</div>

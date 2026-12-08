@@ -296,49 +296,56 @@
     {
       "sceneId": "casos-borde",
       "startTime": 111.5,
-      "endTime": 115,
-      "notes": "Joyanes recomienda comprobar el programa con datos válidos, con los valores de los extremos de un rango y con datos no válidos (secciones 18.6 y 18.13). Aplicado a la lista doble, los casos borde son justo donde los dos null y los dos extremos se tocan: la lista vacía, un solo elemento, eliminar el primero, el último y uno del medio, un valor repetido y uno ausente, invertir dos y tres elementos, e invertir dos veces para volver al original. Y siempre comprobar los dos recorridos, hacia adelante y hacia atrás: un enlace anterior mal puesto solo se ve al retroceder. Estas son las pruebas que se piden en la TA-2.2."
-    },
-    {
-      "sceneId": "suite",
-      "startTime": 115,
-      "endTime": 121.5,
-      "notes": "Son las pruebas reales de PruebasListaDoble, ejecutadas con JUnit sobre las dos implementaciones, y se muestran como situaciones de la playlist de Aurora con una pantalla por lista. La suite está escrita solo contra la interfaz ListaDoble: no mira nodos, ni primero, ni ultimo. Primer avance: ListaDobleEnlazada pasa las 13. Segundo avance: ListaDobleDefectuosa pasa 6 y falla 7. Tercer avance: dos mensajes. El de un solo elemento: se esperaba la lista vacía y salió A, porque ultimo seguía apuntando al nodo eliminado. El de invertir tres elementos: se esperaba A, B, C y salió solo C, porque no se intercambiaron primero y ultimo. Dos defectos, siete pruebas rojas. Lo importante: la suite los encontró sin leer el código, que es exactamente lo que se pide en la TA-2.2.",
+      "endTime": 120,
+      "notes": "Joyanes recomienda comprobar el programa con datos válidos, con los valores de los extremos de un rango y con datos no válidos (secciones 18.6 y 18.13). Aplicado a la lista doble, los casos borde son justo donde los dos null y los dos extremos se tocan: la lista vacía, un solo elemento, eliminar el primero, el último y uno del medio, un valor repetido y uno ausente, invertir dos y tres elementos, e invertir dos veces para volver al original. Y siempre comprobar los dos recorridos, hacia adelante y hacia atrás: un enlace anterior mal puesto solo se ve al retroceder. Estas son las pruebas que se piden en la TA-2.2.",
       "fragments": [
-        117,
-        118,
-        119,
-        120
+        113.5,
+        114.5,
+        115.5,
+        116.5,
+        117.5,
+        118.5
       ]
     },
     {
-      "sceneId": "resumen",
-      "startTime": 121.5,
-      "endTime": 125,
-      "notes": "Recuperación en voz alta antes de las actividades. Cubrir cada fila y pedir que un estudiante la explique con sus palabras: para qué sirve el enlace anterior, qué cuatro referencias cambian al insertar en el medio, por qué desenlazar se resuelve con dos preguntas independientes, qué hace invertir con cada nodo y con los extremos, y qué casos borde probarían primero."
+      "sceneId": "suite",
+      "startTime": 120,
+      "endTime": 126.5,
+      "notes": "Son las pruebas reales de PruebasListaDoble, ejecutadas con JUnit sobre las dos implementaciones, y se muestran como situaciones de la playlist de Aurora con una pantalla por lista. La suite está escrita solo contra la interfaz ListaDoble: no mira nodos, ni primero, ni ultimo. Primer avance: ListaDobleEnlazada pasa las 13. Segundo avance: ListaDobleDefectuosa pasa 6 y falla 7. Tercer avance: dos mensajes. El de un solo elemento: se esperaba la lista vacía y salió A, porque ultimo seguía apuntando al nodo eliminado. El de invertir tres elementos: se esperaba A, B, C y salió solo C, porque no se intercambiaron primero y ultimo. Dos defectos, siete pruebas rojas. Lo importante: la suite los encontró sin leer el código, que es exactamente lo que se pide en la TA-2.2.",
+      "fragments": [
+        122,
+        123,
+        124,
+        125
+      ]
     },
     {
       "sceneId": "actividades",
-      "startTime": 125,
-      "endTime": 128.5,
-      "notes": "PE-2.2 se arma en clase, el miércoles, con el archivo de partida; completan ListaDobleEnlazada, los dos iteradores y la demostración con su salida. TA-2.2 es el trabajo autónomo: escriben su propia suite de pruebas de casos borde, la ejecutan sobre su lista y sobre la defectuosa, y analizan qué descubrió cada prueba. Cada actividad vale 2,25 puntos. Las fechas ya están confirmadas: PE-2.2 el miércoles 9 de diciembre a las 16:00 y TA-2.2 el domingo 13 de diciembre a las 23:59."
+      "startTime": 126.5,
+      "endTime": 132,
+      "notes": "Antes de las actividades, recuperación en voz alta: para qué sirve el enlace anterior, qué cuatro referencias cambian al insertar en el medio, por qué desenlazar se resuelve con dos preguntas independientes, qué hace invertir con cada nodo y con los extremos, y qué casos borde probarían primero. PE-2.2 se arma en clase, el miércoles, con el archivo de partida; completan ListaDobleEnlazada, los dos iteradores y la demostración con su salida. TA-2.2 es el trabajo autónomo: escriben su propia suite de pruebas de casos borde, la ejecutan sobre su lista y sobre la defectuosa, y analizan qué descubrió cada prueba. Cada actividad vale 2,25 puntos. Las fechas ya están confirmadas: PE-2.2 el miércoles 9 de diciembre a las 16:00 y TA-2.2 el domingo 13 de diciembre a las 23:59.",
+      "fragments": [
+        128.5,
+        129.5,
+        130.5
+      ]
     },
     {
       "sceneId": "cierre",
-      "startTime": 128.5,
-      "endTime": 132,
+      "startTime": 132,
+      "endTime": 135.5,
       "notes": "Volver a la pregunta inicial: la app de música vuelve a la canción anterior en un paso porque cada nodo guarda un enlace a quien lo precede, y no tiene que recorrer la lista desde el principio. El precio es mantener hasta cuatro referencias y los dos extremos en cada inserción o eliminación, y por eso las pruebas de casos borde importan tanto: un solo enlace olvidado, como ultimo al eliminar, o primero y ultimo al invertir, y la lista se rompe sin que nadie lo vea hasta que alguien retrocede. Cerrar con las actividades y sus fechas."
     }
   ],
   "slideSequences": []
 }
     </script>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="132" data-width="1920" data-height="1080">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="135.5" data-width="1920" data-height="1080">
 
       <section id="portada" class="clip slide dark" data-start="0" data-duration="3.5" data-track-index="0" data-label="Portada" data-frags="0">
         <div class="frame" id="portada-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">01 / 18</span>
+          <span class="num">01 / 17</span>
       <p class="course" data-in="0" style="--i:0">Estructura de Datos · Semana 7</p>
       <h1 class="claim xl" data-in="1" style="--i:1">¿Cómo vuelve la app a la canción anterior sin recorrer toda la playlist?</h1>
       <p class="lead" data-in="2" style="--i:2">Listas doblemente enlazadas</p>
@@ -349,14 +356,14 @@
       <section id="ruta" class="clip slide" data-start="3.5" data-duration="3.5" data-track-index="0" data-label="Ruta de la clase" data-frags="0">
         <div class="frame" id="ruta-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">02 / 18</span>
-      <h1 class="claim" data-in="0" style="--i:0">La clase, en cinco pasos</h1>
+          <span class="num">02 / 17</span>
+      <h1 class="claim" data-in="0" style="--i:0">La playlist de Aurora gana un enlace hacia atrás, y con él cinco tareas nuevas</h1>
       <ol class="steps">
-        <li data-in="1" style="--i:1"><b>1</b><span>Un enlace hacia atrás</span></li>
-        <li data-in="2" style="--i:2"><b>2</b><span>Insertar en el medio</span></li>
-        <li data-in="3" style="--i:3"><b>3</b><span>Eliminar</span></li>
-        <li data-in="4" style="--i:4"><b>4</b><span>Invertir y recorrer hacia atrás</span></li>
-        <li data-in="5" style="--i:5"><b>5</b><span>Probar los casos borde</span></li>
+        <li data-in="1" style="--i:1"><b>1</b><span>Darle a cada canción un enlace a la anterior</span></li>
+        <li data-in="2" style="--i:2"><b>2</b><span>Añadir una canción en el medio sin perder enlaces</span></li>
+        <li data-in="3" style="--i:3"><b>3</b><span>Quitar una canción sin perder los extremos</span></li>
+        <li data-in="4" style="--i:4"><b>4</b><span>Invertir la playlist y recorrerla hacia atrás</span></li>
+        <li data-in="5" style="--i:5"><b>5</b><span>Probar los casos borde con una suite JUnit</span></li>
       </ol>
         </div>
       </section>
@@ -364,7 +371,7 @@
       <section id="caso" class="clip slide" data-start="7" data-duration="5.5" data-track-index="0" data-label="El caso del reproductor" data-frags="2">
         <div class="frame" id="caso-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">03 / 18</span>
+          <span class="num">03 / 17</span>
       <h1 class="claim" data-in="0" style="--i:0">Con una lista simple, volver atrás obliga a empezar de nuevo</h1>
       <iframe class="fig" data-in="1" style="--i:1" data-fig="2" src="figuras/reproductor-simple/reproductor-simple.html?embed" title="Una lista simple con las canciones A, B, C y D. Suena la C. Al pulsar siguiente se llega a D en un paso. Al pulsar anterior desde D, hay que volver a A y recorrer A, B, C: tres pasos."></iframe>
         </div>
@@ -373,7 +380,7 @@
       <section id="idea" class="clip slide dark" data-start="12.5" data-duration="3.5" data-track-index="0" data-label="La idea" data-frags="0">
         <div class="frame" id="idea-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">04 / 18</span>
+          <span class="num">04 / 17</span>
       <h1 class="claim xl" data-in="0" style="--i:0">Si cada canción sabe cuál va antes, el botón anterior cuesta un paso</h1>
         </div>
       </section>
@@ -381,8 +388,8 @@
       <section id="lista-doble" class="clip slide" data-start="16" data-duration="6.5" data-track-index="0" data-label="Dos enlaces por nodo" data-frags="3">
         <div class="frame" id="lista-doble-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">05 / 18</span>
-      <h1 class="claim" data-in="0" style="--i:0">Cada nodo guarda dos enlaces</h1>
+          <span class="num">05 / 17</span>
+      <h1 class="claim" data-in="0" style="--i:0">Cada canción de la playlist guarda dos enlaces: la siguiente y la anterior</h1>
       <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/lista-doble/lista-doble.html?embed" title="Cuatro nodos A, B, C y D. La lista guarda primero y ultimo. Primero aparecen las referencias siguiente de cada nodo al que viene después y la del último a null. Luego las referencias anterior en sentido contrario y la del primero a null. Por último, desde C se puede ir a B hacia atrás y a D hacia adelante."></iframe>
         </div>
       </section>
@@ -390,8 +397,8 @@
       <section id="nodo-java" class="clip slide" data-start="22.5" data-duration="3.5" data-track-index="0" data-label="El nodo y la lista en Java" data-frags="0">
         <div class="frame" id="nodo-java-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">06 / 18</span>
-      <h1 class="claim" data-in="0" style="--i:0">Un nodo con dos referencias</h1>
+          <span class="num">06 / 17</span>
+      <h1 class="claim" data-in="0" style="--i:0">En Java, ese nodo es una clase con dos referencias y la lista guarda sus dos extremos</h1>
       <pre class="code" data-in="1" style="--i:1"><b>class</b> NodoDoble&lt;T&gt; {
     T dato;
     NodoDoble&lt;T&gt; anterior;    <i>// null en el primer nodo</i>
@@ -408,8 +415,8 @@
       <section id="extremo-cercano" class="clip slide" data-start="26" data-duration="6.5" data-track-index="0" data-label="nodoEn desde el extremo cercano" data-frags="3">
         <div class="frame" id="extremo-cercano-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">07 / 18</span>
-      <h1 class="claim" data-in="0" style="--i:0">Se parte del extremo más cercano</h1>
+          <span class="num">07 / 17</span>
+      <h1 class="claim" data-in="0" style="--i:0">Para llegar a una canción, la lista parte del extremo más cercano</h1>
       <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/extremo-cercano/extremo-cercano.html?embed" title="Una lista de seis nodos con posiciones de 0 a 5. Para la posición 1 se parte de primero y se avanza un paso. Para la posición 4 se parte de ultimo y se retrocede un paso. Para la posición 3 se parte de ultimo y se retrocede dos pasos."></iframe>
         </div>
       </section>
@@ -417,8 +424,8 @@
       <section id="depurar-insertar-medio" class="clip slide" data-start="32.5" data-duration="11.5" data-track-index="0" data-label="Depurando insertar en el medio" data-frags="8">
         <div class="frame" id="depurar-insertar-medio-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">08 / 18</span>
-      <h1 class="claim" data-in="0" style="--i:0">Insertar en el medio: cuatro referencias</h1>
+          <span class="num">08 / 17</span>
+      <h1 class="claim" data-in="0" style="--i:0">Añadir una canción en el medio cambia cuatro referencias, en orden</h1>
       <iframe class="fig" data-in="1" style="--i:1" data-fig="8" src="figuras/depurar-insertar-medio/depurar-insertar-medio.html?embed" title="A la izquierda, el código de insertar en el medio con la línea que se ejecuta resaltada. A la derecha, las variables posicion, nuevo, despues, antes y n, y los nodos A, B, C y D con el nodo X que se enlaza entre B y C paso a paso."></iframe>
         </div>
       </section>
@@ -426,21 +433,25 @@
       <section id="cuatro-casos" class="clip slide" data-start="44" data-duration="7.5" data-track-index="0" data-label="Cuatro situaciones al eliminar" data-frags="4">
         <div class="frame" id="cuatro-casos-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">09 / 18</span>
-      <h1 class="claim" data-in="0" style="--i:0">Quitar una canción: cuatro situaciones, dos preguntas</h1>
-      <div class="mrow head" style="grid-template-columns: 330px 240px 260px 1fr" data-in="1" style="--i:1"><span>En la playlist</span><span>¿Anterior?</span><span>¿Siguiente?</span><span>Qué cambia</span></div>
-      <div class="mrow" style="grid-template-columns: 330px 240px 260px 1fr" data-f="1"><strong>La única</strong><span>no</span><span>no</span><span>primero y ultimo en null</span></div>
-      <div class="mrow" style="grid-template-columns: 330px 240px 260px 1fr" data-f="2"><strong>La primera</strong><span>no</span><span>sí</span><span>primero avanza</span></div>
-      <div class="mrow" style="grid-template-columns: 330px 240px 260px 1fr" data-f="3"><strong>La última</strong><span>sí</span><span>no</span><span>ultimo retrocede</span></div>
-      <div class="mrow" style="grid-template-columns: 330px 240px 260px 1fr" data-f="4"><strong>Una del medio</strong><span>sí</span><span>sí</span><span>los vecinos se enlazan</span></div>
+          <span class="num">09 / 17</span>
+      <h1 class="claim" data-in="0" style="--i:0">Quitar una canción tiene cuatro situaciones, pero bastan dos preguntas</h1>
+      <table class="data matrix" data-in="1" style="--i:1">
+        <thead><tr><th>Canción que se quita</th><th>¿Anterior?</th><th>¿Siguiente?</th><th>Qué cambia en la lista</th></tr></thead>
+        <tbody>
+          <tr data-f="1"><td><b>La única</b></td><td>no</td><td>no</td><td>primero y ultimo pasan a null</td></tr>
+          <tr data-f="2"><td><b>La primera</b></td><td>no</td><td>sí</td><td>primero avanza a la siguiente</td></tr>
+          <tr data-f="3"><td><b>La última</b></td><td>sí</td><td>no</td><td>ultimo retrocede a la anterior</td></tr>
+          <tr data-f="4"><td><b>Una del medio</b></td><td>sí</td><td>sí</td><td>sus dos vecinas se enlazan entre sí</td></tr>
+        </tbody>
+      </table>
         </div>
       </section>
 
       <section id="depurar-desenlazar" class="clip slide" data-start="51.5" data-duration="9.5" data-track-index="0" data-label="Depurando desenlazar" data-frags="6">
         <div class="frame" id="depurar-desenlazar-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">10 / 18</span>
-      <h1 class="claim" data-in="0" style="--i:0">Quitar la última: ultimo también retrocede</h1>
+          <span class="num">10 / 17</span>
+      <h1 class="claim" data-in="0" style="--i:0">Si Aurora quita la última canción, ultimo también tiene que retroceder</h1>
       <iframe class="fig" data-in="1" style="--i:1" data-fig="6" src="figuras/depurar-desenlazar/depurar-desenlazar.html?embed" title="A la izquierda, el código del método desenlazar con la línea que se ejecuta resaltada. A la derecha, las variables x, primero, ultimo y n, y los nodos A, B, C y D. C deja de apuntar a D, ultimo retrocede a C y D queda fuera de la lista."></iframe>
         </div>
       </section>
@@ -448,20 +459,25 @@
       <section id="costos" class="clip slide" data-start="61" data-duration="7.5" data-track-index="0" data-label="Costos" data-frags="4">
         <div class="frame" id="costos-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">11 / 18</span>
-      <h1 class="claim" data-in="0" style="--i:0">Lo que ganamos con el segundo enlace</h1>
-      <div class="mrow" style="grid-template-columns: 190px 560px 1fr" data-f="1"><b>O(1)</b><strong>Insertar al final</strong><em>ultimo apunta al final</em></div>
-      <div class="mrow" style="grid-template-columns: 190px 560px 1fr" data-f="2"><b>O(1)</b><strong>Eliminar un nodo conocido</strong><em>sabe quién está antes</em></div>
-      <div class="mrow" style="grid-template-columns: 190px 560px 1fr" data-f="3"><b>O(n)</b><strong>Llegar a una posición</strong><em>como máximo n / 2 pasos</em></div>
-      <div class="mrow" style="grid-template-columns: 190px 560px 1fr" data-f="4"><b>O(n)</b><strong>eliminarValor</strong><em>busca desde primero</em></div>
+          <span class="num">11 / 17</span>
+      <h1 class="claim" data-in="0" style="--i:0">El segundo enlace abarata añadir al final y quitar, a cambio de memoria</h1>
+      <table class="data matrix" data-in="1" style="--i:1">
+        <thead><tr><th>Operación</th><th>Costo</th><th>Por qué</th></tr></thead>
+        <tbody>
+          <tr data-f="1"><td><b>Añadir al final</b></td><td>O(1)</td><td>ultimo ya apunta a la última canción</td></tr>
+          <tr data-f="2"><td><b>Quitar una canción que ya se tiene</b></td><td>O(1)</td><td>la canción sabe cuál va antes</td></tr>
+          <tr data-f="3"><td><b>Llegar a una posición</b></td><td>O(n)</td><td>como máximo n / 2 pasos</td></tr>
+          <tr data-f="4"><td><b>Quitar por título</b></td><td>O(n)</td><td>hay que buscarla desde primero</td></tr>
+        </tbody>
+      </table>
         </div>
       </section>
 
       <section id="depurar-invertir" class="clip slide" data-start="68.5" data-duration="23.5" data-track-index="0" data-label="Depurando invertir" data-frags="20">
         <div class="frame" id="depurar-invertir-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">12 / 18</span>
-      <h1 class="claim" data-in="0" style="--i:0">Invertir: intercambiar los enlaces y luego los extremos</h1>
+          <span class="num">12 / 17</span>
+      <h1 class="claim" data-in="0" style="--i:0">Invertir la playlist es intercambiar los enlaces de cada canción y luego los extremos</h1>
       <iframe class="fig" data-in="1" style="--i:1" data-fig="20" src="figuras/depurar-invertir/depurar-invertir.html?embed" title="A la izquierda, el código del método invertir con la línea que se ejecuta resaltada. A la derecha, las variables x, sig, primero, ultimo y viejoPrimero, tres nodos A, B y C cuyos enlaces siguiente y anterior se intercambian uno por uno, y al final primero y ultimo se intercambian."></iframe>
         </div>
       </section>
@@ -469,65 +485,58 @@
       <section id="depurar-iterador-inverso" class="clip slide" data-start="92" data-duration="19.5" data-track-index="0" data-label="El iterador inverso" data-frags="16">
         <div class="frame" id="depurar-iterador-inverso-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">13 / 18</span>
-      <h1 class="claim" data-in="0" style="--i:0">El iterador inverso retrocede desde ultimo</h1>
+          <span class="num">13 / 17</span>
+      <h1 class="claim" data-in="0" style="--i:0">Para recorrerla hacia atrás, el iterador inverso parte de ultimo</h1>
       <iframe class="fig" data-in="1" style="--i:1" data-fig="16" src="figuras/depurar-iterador-inverso/depurar-iterador-inverso.html?embed" title="A la izquierda, el código del while con hasNext y next, y el método next de IteradorInverso, con la línea que se ejecuta resaltada. A la derecha, las variables actual, dato y c, los nodos A, B y C con un marcador actual que retrocede de C hasta null, y la salida C, B, A."></iframe>
         </div>
       </section>
 
-      <section id="casos-borde" class="clip slide" data-start="111.5" data-duration="3.5" data-track-index="0" data-label="Casos borde" data-frags="0">
+      <section id="casos-borde" class="clip slide" data-start="111.5" data-duration="8.5" data-track-index="0" data-label="Casos borde" data-frags="5">
         <div class="frame" id="casos-borde-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">14 / 18</span>
-      <h1 class="claim" data-in="0" style="--i:0">Los casos borde están en los extremos</h1>
-      <ol class="steps">
-        <li data-in="1" style="--i:1"><b>1</b><span>La lista vacía</span></li>
-        <li data-in="2" style="--i:2"><b>2</b><span>Un solo elemento</span></li>
-        <li data-in="3" style="--i:3"><b>3</b><span>Eliminar primero, último y medio</span></li>
-        <li data-in="4" style="--i:4"><b>4</b><span>Un valor repetido o ausente</span></li>
-        <li data-in="5" style="--i:5"><b>5</b><span>Invertir dos veces</span></li>
-      </ol>
+          <span class="num">14 / 17</span>
+      <h1 class="claim" data-in="0" style="--i:0">Los errores de la lista doble aparecen en los extremos de la playlist</h1>
+      <table class="data matrix" data-in="1" style="--i:1">
+        <thead><tr><th>Caso borde</th><th>Qué se comprueba</th></tr></thead>
+        <tbody>
+          <tr data-f="1"><td><b>Playlist vacía</b></td><td>quitar o invertir no lanza errores y primero y ultimo siguen en null</td></tr>
+          <tr data-f="2"><td><b>Una sola canción</b></td><td>al quitarla, primero y ultimo quedan en null</td></tr>
+          <tr data-f="3"><td><b>Quitar la primera, la última y una del medio</b></td><td>los dos recorridos siguen dando lo mismo al revés</td></tr>
+          <tr data-f="4"><td><b>Un título repetido o ausente</b></td><td>se quita solo la primera aparición, o nada</td></tr>
+          <tr data-f="5"><td><b>Invertir dos veces</b></td><td>la playlist vuelve a su orden original</td></tr>
+        </tbody>
+      </table>
         </div>
       </section>
 
-      <section id="suite" class="clip slide" data-start="115" data-duration="6.5" data-track-index="0" data-label="Una suite, dos implementaciones" data-frags="3">
+      <section id="suite" class="clip slide" data-start="120" data-duration="6.5" data-track-index="0" data-label="Una suite, dos implementaciones" data-frags="3">
         <div class="frame" id="suite-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">15 / 18</span>
-      <h1 class="claim" data-in="0" style="--i:0">Una misma suite señala la lista defectuosa</h1>
+          <span class="num">15 / 17</span>
+      <h1 class="claim" data-in="0" style="--i:0">La misma suite de pruebas encuentra los dos defectos sin leer el código</h1>
       <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/suite-defectuosa/suite-defectuosa.html?embed" title="Trece pruebas en filas. ListaDobleEnlazada pasa las trece. ListaDobleDefectuosa pasa seis y falla siete. Dos mensajes de error: un solo elemento deja el último nodo eliminado y invertir tres elementos devuelve solo C."></iframe>
         </div>
       </section>
 
-      <section id="resumen" class="clip slide" data-start="121.5" data-duration="3.5" data-track-index="0" data-label="Lo que ya puedes hacer" data-frags="0">
-        <div class="frame" id="resumen-frame">
-          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">16 / 18</span>
-      <h1 class="claim" data-in="0" style="--i:0">Lo que ya puedes hacer</h1>
-      <ol class="steps">
-        <li data-in="1" style="--i:1"><b>1</b><span>Para qué sirve el enlace anterior</span></li>
-        <li data-in="2" style="--i:2"><b>2</b><span>Insertar sin perder enlaces</span></li>
-        <li data-in="3" style="--i:3"><b>3</b><span>Desenlazar sin perder los extremos</span></li>
-        <li data-in="4" style="--i:4"><b>4</b><span>Invertir y recorrer en los dos sentidos</span></li>
-        <li data-in="5" style="--i:5"><b>5</b><span>Diseñar casos borde</span></li>
-      </ol>
-        </div>
-      </section>
-
-      <section id="actividades" class="clip slide" data-start="125" data-duration="3.5" data-track-index="0" data-label="Actividades" data-frags="0">
+      <section id="actividades" class="clip slide" data-start="126.5" data-duration="5.5" data-track-index="0" data-label="Actividades" data-frags="2">
         <div class="frame" id="actividades-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">17 / 18</span>
-      <h1 class="claim" data-in="0" style="--i:0">Dos actividades</h1>
-      <div class="mrow" style="grid-template-columns: 290px 1fr" data-in="1" style="--i:1"><strong>PE-2.2 · 2,25 puntos</strong><span>Tu ListaDobleEnlazada en Java. Miércoles 9 de diciembre, 16:00</span></div>
-      <div class="mrow" style="grid-template-columns: 290px 1fr" data-in="2" style="--i:2"><strong>TA-2.2 · 2,25 puntos</strong><span>Tu suite JUnit de casos borde. Domingo 13 de diciembre, 23:59</span></div>
+          <span class="num">16 / 17</span>
+      <h1 class="claim" data-in="0" style="--i:0">Dos actividades llevan la lista de Aurora a tu propio código</h1>
+      <table class="data matrix" data-in="1" style="--i:1">
+        <thead><tr><th>Actividad</th><th>Qué se hace con lo de hoy</th><th>Puntos</th></tr></thead>
+        <tbody>
+          <tr data-f="1"><td><b>PE-2.2</b>, hoy en clase</td><td>Completar ListaDobleEnlazada, sus dos iteradores y la demostración con su salida</td><td>2,25</td></tr>
+          <tr data-f="2"><td><b>TA-2.2</b>, autónoma</td><td>Escribir una suite JUnit de casos borde y analizar qué descubre en la lista defectuosa</td><td>2,25</td></tr>
+        </tbody>
+      </table>
         </div>
       </section>
 
-      <section id="cierre" class="clip slide dark" data-start="128.5" data-duration="3.5" data-track-index="0" data-label="Cierre" data-frags="0">
+      <section id="cierre" class="clip slide dark" data-start="132" data-duration="3.5" data-track-index="0" data-label="Cierre" data-frags="0">
         <div class="frame" id="cierre-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">18 / 18</span>
+          <span class="num">17 / 17</span>
       <h1 class="claim xl" data-in="0" style="--i:0">Cada canción sabe cuál va antes: por eso anterior cuesta un paso</h1>
       <p class="byline" data-in="1" style="--i:1">Fuentes: Karumanchi (2017) · Joyanes (2008) · Documentación de Java</p>
         </div>
@@ -542,7 +551,7 @@
 
       const ENTER = 2;
       const tl = gsap.timeline({ paused: true });
-      tl.to({}, { duration: 132 }, 0);
+      tl.to({}, { duration: 135.5 }, 0);
 
       const figSyncs = [];
       const slides = Array.from(document.querySelectorAll(".slide"));

@@ -199,37 +199,44 @@
     {
       "sceneId": "casos-borde",
       "startTime": 111.5,
-      "endTime": 115,
-      "notes": "Joyanes recomienda comprobar el programa con datos válidos, con los valores de los extremos de un rango y con datos no válidos (secciones 18.6 y 18.13). Aplicado a la lista doble, los casos borde son justo donde los dos null y los dos extremos se tocan: la lista vacía, un solo elemento, eliminar el primero, el último y uno del medio, un valor repetido y uno ausente, invertir dos y tres elementos, e invertir dos veces para volver al original. Y siempre comprobar los dos recorridos, hacia adelante y hacia atrás: un enlace anterior mal puesto solo se ve al retroceder. Estas son las pruebas que se piden en la TA-2.2."
-    },
-    {
-      "sceneId": "suite",
-      "startTime": 115,
-      "endTime": 121.5,
-      "notes": "Son las pruebas reales de PruebasListaDoble, ejecutadas con JUnit sobre las dos implementaciones, y se muestran como situaciones de la playlist de Aurora con una pantalla por lista. La suite está escrita solo contra la interfaz ListaDoble: no mira nodos, ni primero, ni ultimo. Primer avance: ListaDobleEnlazada pasa las 13. Segundo avance: ListaDobleDefectuosa pasa 6 y falla 7. Tercer avance: dos mensajes. El de un solo elemento: se esperaba la lista vacía y salió A, porque ultimo seguía apuntando al nodo eliminado. El de invertir tres elementos: se esperaba A, B, C y salió solo C, porque no se intercambiaron primero y ultimo. Dos defectos, siete pruebas rojas. Lo importante: la suite los encontró sin leer el código, que es exactamente lo que se pide en la TA-2.2.",
+      "endTime": 120,
+      "notes": "Joyanes recomienda comprobar el programa con datos válidos, con los valores de los extremos de un rango y con datos no válidos (secciones 18.6 y 18.13). Aplicado a la lista doble, los casos borde son justo donde los dos null y los dos extremos se tocan: la lista vacía, un solo elemento, eliminar el primero, el último y uno del medio, un valor repetido y uno ausente, invertir dos y tres elementos, e invertir dos veces para volver al original. Y siempre comprobar los dos recorridos, hacia adelante y hacia atrás: un enlace anterior mal puesto solo se ve al retroceder. Estas son las pruebas que se piden en la TA-2.2.",
       "fragments": [
-        117,
-        118,
-        119,
-        120
+        113.5,
+        114.5,
+        115.5,
+        116.5,
+        117.5,
+        118.5
       ]
     },
     {
-      "sceneId": "resumen",
-      "startTime": 121.5,
-      "endTime": 125,
-      "notes": "Recuperación en voz alta antes de las actividades. Cubrir cada fila y pedir que un estudiante la explique con sus palabras: para qué sirve el enlace anterior, qué cuatro referencias cambian al insertar en el medio, por qué desenlazar se resuelve con dos preguntas independientes, qué hace invertir con cada nodo y con los extremos, y qué casos borde probarían primero."
+      "sceneId": "suite",
+      "startTime": 120,
+      "endTime": 126.5,
+      "notes": "Son las pruebas reales de PruebasListaDoble, ejecutadas con JUnit sobre las dos implementaciones, y se muestran como situaciones de la playlist de Aurora con una pantalla por lista. La suite está escrita solo contra la interfaz ListaDoble: no mira nodos, ni primero, ni ultimo. Primer avance: ListaDobleEnlazada pasa las 13. Segundo avance: ListaDobleDefectuosa pasa 6 y falla 7. Tercer avance: dos mensajes. El de un solo elemento: se esperaba la lista vacía y salió A, porque ultimo seguía apuntando al nodo eliminado. El de invertir tres elementos: se esperaba A, B, C y salió solo C, porque no se intercambiaron primero y ultimo. Dos defectos, siete pruebas rojas. Lo importante: la suite los encontró sin leer el código, que es exactamente lo que se pide en la TA-2.2.",
+      "fragments": [
+        122,
+        123,
+        124,
+        125
+      ]
     },
     {
       "sceneId": "actividades",
-      "startTime": 125,
-      "endTime": 128.5,
-      "notes": "PE-2.2 se arma en clase, el miércoles, con el archivo de partida; completan ListaDobleEnlazada, los dos iteradores y la demostración con su salida. TA-2.2 es el trabajo autónomo: escriben su propia suite de pruebas de casos borde, la ejecutan sobre su lista y sobre la defectuosa, y analizan qué descubrió cada prueba. Cada actividad vale 2,25 puntos. Las fechas ya están confirmadas: PE-2.2 el miércoles 9 de diciembre a las 16:00 y TA-2.2 el domingo 13 de diciembre a las 23:59."
+      "startTime": 126.5,
+      "endTime": 132,
+      "notes": "Antes de las actividades, recuperación en voz alta: para qué sirve el enlace anterior, qué cuatro referencias cambian al insertar en el medio, por qué desenlazar se resuelve con dos preguntas independientes, qué hace invertir con cada nodo y con los extremos, y qué casos borde probarían primero. PE-2.2 se arma en clase, el miércoles, con el archivo de partida; completan ListaDobleEnlazada, los dos iteradores y la demostración con su salida. TA-2.2 es el trabajo autónomo: escriben su propia suite de pruebas de casos borde, la ejecutan sobre su lista y sobre la defectuosa, y analizan qué descubrió cada prueba. Cada actividad vale 2,25 puntos. Las fechas ya están confirmadas: PE-2.2 el miércoles 9 de diciembre a las 16:00 y TA-2.2 el domingo 13 de diciembre a las 23:59.",
+      "fragments": [
+        128.5,
+        129.5,
+        130.5
+      ]
     },
     {
       "sceneId": "cierre",
-      "startTime": 128.5,
-      "endTime": 132,
+      "startTime": 132,
+      "endTime": 135.5,
       "notes": "Volver a la pregunta inicial: la app de música vuelve a la canción anterior en un paso porque cada nodo guarda un enlace a quien lo precede, y no tiene que recorrer la lista desde el principio. El precio es mantener hasta cuatro referencias y los dos extremos en cada inserción o eliminación, y por eso las pruebas de casos borde importan tanto: un solo enlace olvidado, como ultimo al eliminar, o primero y ultimo al invertir, y la lista se rompe sin que nadie lo vea hasta que alguien retrocede. Cerrar con las actividades y sus fechas."
     }
   ],
