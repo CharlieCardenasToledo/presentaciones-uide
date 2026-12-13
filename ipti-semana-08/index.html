@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PP_08_IPTI · Semana 8: Serial y paralelo, contenedores y escalado horizontal</title>
+    <script>
+      // El modo público se distingue en la pestaña del navegador.
+      if (new URLSearchParams(location.search).get("mode") === "audience") {
+        document.title = "PP_08_IPTI · Semana 8: Serial y paralelo, contenedores y escalado horizontal" + " (pantalla del público)";
+      }
+    </script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { height: 100%; background: #0a0a0a; overflow: hidden; }
+      hyperframes-slideshow { display: block; position: relative; width: 100vw; height: 100vh; }
+      hyperframes-player { position: absolute; inset: 0; }
+    </style>
+    <script src="../vendor/hyperframes-player.global.js"></script>
+    <script src="../vendor/hyperframes-slideshow.global.js"></script>
+  </head>
+  <body>
+    <hyperframes-slideshow tabindex="0" notes-storage-key="ipti-semana-08">
+      <hyperframes-player interactive src="composition/index.html"></hyperframes-player>
+      <script type="application/hyperframes-slideshow+json">
+{
+  "slides": [
+    {
+      "sceneId": "portada",
+      "startTime": 0,
+      "endTime": 3.5,
+      "notes": "Abrir con una pregunta sin teoría: el último día de matrícula, ¿a qué hora creen que se paga más? Anotar dos o tres respuestas. Hoy seguimos a Cristina, que está en el equipo de plataforma del sistema de Matrícula y Pagos y tiene que decidir cuántas copias del servicio de pagos hacen falta esa noche. Para responder necesita saber cuánto se gana al repartir un trabajo, cómo se empaqueta un servicio para copiarlo rápido y quién decide cuántas copias poner. Al final ustedes hacen ese cálculo en PE-S8, que se entrega hoy, y toman posición sobre el escalado en TA-S8."
+    },
+    {
+      "sceneId": "ruta",
+      "startTime": 3.5,
+      "endTime": 7,
+      "notes": "La clase es un solo camino con cinco paradas y cada una responde la pregunta que dejó la anterior. Primera parada: qué significa serial y paralelo, desde el bus del computador hasta los núcleos. Segunda: cuánto se acelera un trabajo al repartirlo, con la ley de Amdahl y el costo de coordinar. Tercera: cómo se empaqueta un servicio para copiarlo rápido, con contenedores y Kubernetes. Cuarta: quién decide cuántas copias poner, con el HorizontalPodAutoscaler. Quinta: lo que ustedes hacen, GA-S8, PE-S8 y TA-S8. Las paradas 2 y 4 son la base de PE-S8 y la parada 5 abre el ensayo de TA-S8. Presentar el mapa en un minuto."
+    },
+    {
+      "sceneId": "noche",
+      "startTime": 7,
+      "endTime": 14.5,
+      "notes": "Primer avance: así llegan los pagos el último día de matrícula; casi todo se concentra entre las 18:00 y las 21:00, cuando la gente sale del trabajo. Los números de la gráfica son ilustrativos, no datos del sistema real. Segundo avance: hoy el servicio de pagos corre en dos réplicas fijas, dos copias iguales del mismo programa. Tercer avance: en el pico la carga pasa lo que esas dos réplicas atienden; los pagos quedan en cola o se rechazan. Preguntar: ¿alguno ha intentado pagar algo en línea a última hora y la página no respondía? Cuarto avance: la pregunta de hoy tiene dos partes, cuántas réplicas y quién decide cuándo poner o quitar. Puente: antes de copiar servicios, veamos qué significa hacer algo en paralelo dentro del propio computador.",
+      "fragments": [
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "sceneId": "bus",
+      "startTime": 14.5,
+      "endTime": 22,
+      "notes": "Dentro del computador los datos también viajan en paralelo o en serie. Primer avance: un bus paralelo manda ocho bits a la vez, uno por conductor. Parece lo más rápido. Segundo avance: pero los ocho deben llegar juntos; si un conductor es un poco más largo o tiene interferencia, todos esperan al más lento. Ledin explica que en un bus paralelo todos los bits deben sincronizarse en cada transferencia. Tercer avance: un bus serial manda un bit tras otro por un par de conductores, sin esperar a nadie, y hace miles de millones de transferencias por segundo. Cuarto avance: por eso la mayoría de las rutas rápidas de un computador moderno son seriales, como PCI Express, USB o SATA; cuando se necesita más, se suman carriles independientes. Preguntar: ¿qué cable de los que usan a diario es serial? Casi todos. Puente: si el reloj del procesador ya no sube, ¿de dónde sale la velocidad? Fuente: Ledin (2022), capítulo 4.",
+      "fragments": [
+        16.5,
+        17.5,
+        18.5,
+        19.5,
+        20.5
+      ]
+    },
+    {
+      "sceneId": "mimd",
+      "startTime": 22,
+      "endTime": 28.5,
+      "notes": "Desde que la frecuencia del reloj dejó de subir, el procesador gana velocidad haciendo varias cosas a la vez. Primer avance: varios núcleos, cada uno con su propio trabajo y sus propios datos; se llama MIMD, muchas instrucciones sobre muchos datos. Es lo que hace un servidor que atiende muchos pagos distintos. Segundo avance: una sola instrucción aplicada a muchos datos a la vez; se llama SIMD, y es lo que usan las tarjetas gráficas y las instrucciones vectoriales. Tercer avance: el rendimiento solo crece al ritmo de los núcleos si no se estorban; si compiten por la misma memoria, esperan. Esa espera es la idea que vuelve en toda la clase: lo que se comparte no se reparte. Preguntar: ¿qué comparten las réplicas del servicio de pagos? Puente: midamos cuánto se gana al repartir un trabajo real. Fuente: Ledin (2022), capítulo 5.",
+      "fragments": [
+        24,
+        25,
+        26,
+        27
+      ]
+    },
+    {
+      "sceneId": "cierre-dia",
+      "startTime": 28.5,
+      "endTime": 36,
+      "notes": "Cristina mira primero un trabajo nocturno, el cierre del día de matrícula, que en un solo nodo tarda 100 minutos. Primer avance: 10 de esos minutos no se pueden repartir, leer el lote y cerrar la caja se hacen una vez; los otros 90 sí se reparten. Segundo avance: con dos nodos, los 90 se parten en dos, 45 cada uno, más los 10 fijos: 55 minutos. Tercer avance: con cuatro nodos, 22,5 más 10 da 32,5 minutos, no 25. Cuarto avance: la parte en serie sigue ahí y por eso el speedup nunca llega a N. Preguntar: con 10 nodos, ¿cuánto tardaría? 10 más 9, 19 minutos. Puente: ¿hay una fórmula para esto? Sí, la ley de Amdahl.",
+      "fragments": [
+        30.5,
+        31.5,
+        32.5,
+        33.5,
+        34.5
+      ]
+    },
+    {
+      "sceneId": "amdahl",
+      "startTime": 36,
+      "endTime": 44.5,
+      "notes": "Primera fórmula de la clase, en la pizarra. S de N es el speedup con N nodos, cuántas veces más rápido; p es la fracción del trabajo que se puede repartir. Primer avance: los datos del cierre, p igual a 90 de 100, 0,9, y N igual a 4. Segundo avance: se opera de adentro hacia afuera, 1 menos 0,9 es 0,1; 0,9 entre 4 es 0,225; la suma es 0,325. Tercer avance: 1 entre 0,325 da 3,08; con cuatro nodos, tres veces más rápido, no cuatro, igual que en las barras. Cuarto avance: si N crece sin fin, p entre N tiende a cero y queda 1 entre 0,1, un techo de 10. Ni con mil nodos se pasa de 10. Quinto avance, ejercicio: p igual a 0,8 y N igual a 4. Dar un minuto. Respuesta: 1 entre 0,2 más 0,2, 1 entre 0,4, S igual a 2,5; el techo es 1 entre 0,2, igual a 5. Esos números vuelven en la TA-S8. Nota: la ley es de Amdahl (1967) y la fórmula no aparece en los libros del curso; lo que sí está en Ledin (2022), capítulo 5, es dividir un trabajo grande en tareas que corren en paralelo y la contención por recursos compartidos.",
+      "fragments": [
+        38,
+        39,
+        40,
+        41,
+        42,
+        43
+      ]
+    },
+    {
+      "sceneId": "curva",
+      "startTime": 44.5,
+      "endTime": 52,
+      "notes": "Llevamos el cierre a una gráfica con N de 1 a 32 nodos. Primer avance: lo ideal sería que el speedup creciera igual que N, la diagonal. Segundo avance: con Amdahl la curva se aplana y nunca pasa de 10. Tercer avance: en la vida real coordinar cuesta; si cada nodo extra suma 2 minutos de coordinación, la curva sube, llega a un máximo y luego cae. Cuarto avance: pasado ese punto, agregar nodos hace el trabajo más lento. Preguntar: ¿dónde está el mejor número de nodos en esta gráfica? Cerca de 7. Los 2 minutos por nodo son un supuesto de la clase, no un dato medido. Puente: veamos el cálculo con overhead paso a paso.",
+      "fragments": [
+        46.5,
+        47.5,
+        48.5,
+        49.5,
+        50.5
+      ]
+    },
+    {
+      "sceneId": "overhead",
+      "startTime": 52,
+      "endTime": 60.5,
+      "notes": "Segunda fórmula. T de N es el tiempo con N nodos: los 10 minutos en serie, más los 90 repartidos entre N, más 2 minutos por cada nodo extra. Primer avance: con 8 nodos, 10 más 11,25 más 14 da 35,25 minutos. Segundo avance: el speedup compara contra los 100 minutos de un nodo, 100 entre 35,25 es 2,84. Tercer avance: con 16 nodos, 10 más 5,63 más 30 da 45,63 minutos y el speedup baja a 2,19. Cuarto avance: con el doble de nodos el cierre tarda más; el overhead creció más de lo que se ahorró repartiendo. Quinto avance, ejercicio: T y S con N igual a 4. Respuesta: 10 más 22,5 más 6 da 38,5 minutos, y 100 entre 38,5 da 2,60. Esta tabla, en una hoja de cálculo con N de 1 a 32, es la primera parte de PE-S8, con otros números.",
+      "fragments": [
+        54,
+        55,
+        56,
+        57,
+        58,
+        59
+      ]
+    },
+    {
+      "sceneId": "contenedor",
+      "startTime": 60.5,
+      "endTime": 67,
+      "notes": "Volvemos al servicio de pagos. Para repartir pagos entre varias copias, Cristina necesita copias que nazcan rápido. Primer avance: una máquina virtual virtualiza el hardware; cada una lleva su propio sistema operativo completo y tarda minutos en arrancar. Segundo avance: un contenedor virtualiza el sistema operativo; todos comparten el mismo kernel y cada uno lleva solo la aplicación y sus dependencias. Tercer avance: por eso un contenedor arranca en menos de un segundo, lo justo para escalar en medio del pico. Poulton lo resume así: los hipervisores virtualizan el hardware y los contenedores virtualizan el sistema operativo; como comparten un solo kernel, arrancan en menos de un segundo. Preguntar: ¿qué ventaja tiene una máquina virtual que un contenedor no? Más aislamiento. Puente: si hay decenas de contenedores, ¿quién los vigila? Fuente: Poulton (2018), capítulo 7.",
+      "fragments": [
+        62.5,
+        63.5,
+        64.5,
+        65.5
+      ]
+    },
+    {
+      "sceneId": "reconciliacion",
+      "startTime": 67,
+      "endTime": 75.5,
+      "notes": "En Kubernetes, Cristina no arranca contenedores a mano: declara cuántas réplicas quiere y el sistema se encarga. Primer avance: un ReplicaSet mantiene tres Pods de pagos corriendo; un Pod es la unidad mínima que Kubernetes programa, con uno o más contenedores. Segundo avance: un nodo falla y se lleva uno de los Pods. Tercer avance: el bucle de control compara el estado deseado, tres, con el observado, dos. Cuarto avance: como no coinciden, actúa y crea un Pod nuevo. Burns y sus coautores llaman a esto reconciliación: observar, comparar y actuar, sin fin. Quinto avance: así se recupera solo, y así también escalará, cambiando el número deseado. Preguntar: ¿qué pasa si Cristina borra un Pod a mano? Kubernetes crea otro. Puente: ¿quién cambia ese número deseado cuando llega el pico? Fuente: Burns et al. (2022), capítulo 8.",
+      "fragments": [
+        69,
+        70,
+        71,
+        72,
+        73,
+        74
+      ]
+    },
+    {
+      "sceneId": "escalar",
+      "startTime": 75.5,
+      "endTime": 83,
+      "notes": "Frente al pico hay dos caminos. Primer avance: escalar hacia arriba, o verticalmente, es dar una máquina más potente al mismo servicio. Segundo avance: funciona, pero hay un tope de tamaño y las máquinas grandes cuestan caro. Tercer avance: escalar hacia afuera, u horizontalmente, es agregar más réplicas pequeñas del servicio de pagos; sirve porque el servicio no guarda estado, cualquier réplica atiende cualquier pago. Kleppmann lo describe como repartir la carga entre varias máquinas más pequeñas, y advierte que repartir servicios sin estado es sencillo, pero distribuir datos con estado agrega mucha complejidad. Cuarto avance: pero todas escriben en la misma base de datos, que sí guarda estado y no se copia igual de fácil; esa parte no se reparte igual. Richards y Ford separan la elasticidad, soportar ráfagas de solicitudes como la de esta noche, de la escalabilidad. Preguntar: ¿qué servicio de una app que usan no podría copiarse así de fácil? Puente: ¿quién decide cuántas réplicas? Fuentes: Kleppmann (2017), capítulo 1; Richards y Ford (2020), capítulo 5.",
+      "fragments": [
+        77.5,
+        78.5,
+        79.5,
+        80.5,
+        81.5
+      ]
+    },
+    {
+      "sceneId": "hpa-bucle",
+      "startTime": 83,
+      "endTime": 90.5,
+      "notes": "El HorizontalPodAutoscaler, HPA, es otro bucle de Kubernetes, esta vez sobre el número de réplicas. Primer avance: el metrics-server mide la CPU de cada Pod; sin él el HPA no tiene datos y no funciona, como recuerdan Burns y sus coautores; es el error más común al probarlo. Segundo avance: el HPA compara esa CPU con el objetivo, por ejemplo 60 %, y calcula cuántas réplicas hacen falta. Tercer avance: cambia el número deseado del Deployment, y el ReplicaSet que vimos crea o borra Pods. Cuarto avance: y vuelve a mirar cada 15 segundos. Preguntar: ¿por qué usar la CPU como señal y no los pagos por minuto? Se puede usar otra métrica, pero la CPU viene lista. Puente: ¿cómo calcula exactamente cuántas réplicas? Fuentes: Burns et al. (2022), capítulo 8; documentación de Kubernetes, HorizontalPodAutoscaler, consultada el 13 de diciembre de 2026.",
+      "fragments": [
+        85,
+        86,
+        87,
+        88,
+        89
+      ]
+    },
+    {
+      "sceneId": "hpa-formula",
+      "startTime": 90.5,
+      "endTime": 99,
+      "notes": "Tercera y última fórmula, la que da la documentación de Kubernetes. Primer avance: son las 18:00, el servicio tiene 3 réplicas con CPU media de 90 % y el objetivo es 60 %. Segundo avance: la razón entre lo que se mide y lo que se quiere es 90 entre 60, 1,5; por 3 réplicas da 4,5. Tercer avance: no existen medias réplicas, así que se toma el techo: 5 réplicas, siempre hacia arriba. Cuarto avance: si la razón queda entre 0,9 y 1,1, el HPA no cambia nada; es la tolerancia de 0,1 y evita que cambie por diferencias pequeñas. Quinto avance, ejercicio: 4 réplicas, CPU 80 %, objetivo 50 %. Respuesta: 80 entre 50 es 1,6; por 4 da 6,4; techo, 7 réplicas. En PE-S8 hacen esto con una noche completa, lectura por lectura, respetando el mínimo, el máximo y la espera para bajar. Fuente: documentación de Kubernetes, HorizontalPodAutoscaler.",
+      "fragments": [
+        92.5,
+        93.5,
+        94.5,
+        95.5,
+        96.5,
+        97.5
+      ]
+    },
+    {
+      "sceneId": "noche-hpa",
+      "startTime": 99,
+      "endTime": 106.5,
+      "notes": "Volvemos a la noche de matrícula, ahora con un HPA en el servicio de pagos, mínimo 2 y máximo 10. Primer avance: las réplicas suben en escalones a los pocos minutos de subir la carga. Segundo avance: nunca pasan del máximo que Cristina configuró; si el pico pide más, el máximo manda. Elegir el máximo es una decisión de costo y de lo que aguanta la base de datos. Tercer avance: al bajar la carga, el HPA espera la ventana de estabilización, 300 segundos por defecto, antes de quitar réplicas, para no subir y bajar a cada rato. Cuarto avance: de madrugada vuelve al mínimo; solo se paga el pico mientras dura. Preguntar: ¿qué pasaría sin la espera de 300 segundos si la carga sube y baja cada minuto? Puente: con 10 réplicas, ¿el pago es 5 veces más rápido que con 2?",
+      "fragments": [
+        101,
+        102,
+        103,
+        104,
+        105
+      ]
+    },
+    {
+      "sceneId": "limite",
+      "startTime": 106.5,
+      "endTime": 114,
+      "notes": "El HPA resuelve las réplicas, pero no todo. Primer avance: con el máximo, Cristina tiene 10 réplicas atendiendo pagos. Segundo avance: todas escriben cada pago en la misma base de datos, y ahí hacen fila. Tercer avance: esa escritura es la parte en serie de cada pago, y la ley de Amdahl vuelve a aplicar: si el 20 % del trabajo de un pago es esa escritura, el techo es 5, aunque haya 10 réplicas. Es la misma idea de la memoria compartida entre núcleos, ahora a escala de servicios. Cuarto avance: ¿cuánto acelera de verdad pasar de 2 a 10 réplicas? Esa es la pregunta del ensayo de TA-S8: tomar posición, hacer el cálculo con Amdahl y apoyarse en una fuente. Preguntar a una persona del grupo qué haría con la base de datos. No dar la respuesta: es del ensayo.",
+      "fragments": [
+        108.5,
+        109.5,
+        110.5,
+        111.5,
+        112.5
+      ]
+    },
+    {
+      "sceneId": "actividades",
+      "startTime": 114,
+      "endTime": 120.5,
+      "notes": "Las consignas completas, las plantillas y las rúbricas están en Canvas. GA-S8 es un quiz individual de 1 punto, con un intento de 30 minutos, abierto desde el lunes 14 hasta el domingo 20 de diciembre a las 23:59. PE-S8 vale 2,25 puntos y se entrega al terminar la clase de hoy, miércoles 16 de diciembre a las 18:00: arman en una hoja de cálculo el tiempo y el speedup con Amdahl y con overhead para N de 1 a 32, con su gráfica, y calculan a mano las réplicas que pide el HPA en una noche completa; Killercoda es opcional para verlo en un clúster real. TA-S8 vale 2,25 puntos y cierra el domingo 20 de diciembre a las 23:59: un ensayo de una o dos páginas con su posición sobre escalar horizontalmente el servicio de pagos en matrícula, con el cálculo de Amdahl y al menos una fuente.",
+      "fragments": [
+        116,
+        117,
+        118,
+        119
+      ]
+    },
+    {
+      "sceneId": "cierre",
+      "startTime": 120.5,
+      "endTime": 124,
+      "notes": "Cerrar volviendo a la pregunta del inicio: ¿cuántas réplicas necesita el servicio de pagos? Las que pida el HPA según la carga, entre el mínimo y el máximo que Cristina configure. Pero más réplicas solo aceleran la parte que se reparte; lo que pasa por una sola base de datos pone un techo, el mismo que puso el bus paralelo al bit más lento y la memoria compartida a los núcleos. Pedir que escriban en una frase qué parte en serie tiene un sistema que usan a diario. Recordar abrir la plantilla de PE-S8 para empezar."
+    }
+  ],
+  "slideSequences": []
+}
+    </script>
+    </hyperframes-slideshow>
+  </body>
+</html>

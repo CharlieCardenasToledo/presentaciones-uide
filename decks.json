@@ -196,6 +196,11 @@
         "n": 7,
         "slug": "ipti-semana-07",
         "tema": "Lógica digital y observabilidad en infraestructuras modernas: tablas de verdad, K-map, máquinas de estados y OpenTelemetry"
+      },
+      {
+        "n": 8,
+        "slug": "ipti-semana-08",
+        "tema": "Arquitecturas serial y paralela, ley de Amdahl, contenedores, Kubernetes y escalado horizontal con HPA"
       }
     ]
   },

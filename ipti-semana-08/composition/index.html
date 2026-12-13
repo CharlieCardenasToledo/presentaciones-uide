@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Semana 8 · Serial y paralelo, contenedores y escalado horizontal</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      :root {
+        /* Colores tomados del logotipo UIDE: vino #910048 y dorado #E8A920. Sin degradados. */
+        --paper: #ffffff; --ink: #1f1a1d; --muted: #5a5257; --wine: #910048; --wine-deep: #6d0036; --gold: #e8a920;
+        --teal: #0c6b62; --teal-soft: #e3f2f0; --amber: #7a5200; --amber-soft: #fcefc9; --card: #ffffff; --line: #e2dcdf; --tint: #f6f1f3;
+      }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--paper); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: system-ui, sans-serif; color: var(--ink); }
+      .slide { position: absolute; inset: 0; }
+      .frame { position: absolute; inset: 0; padding: 92px 120px 150px; display: flex; flex-direction: column; justify-content: center; opacity: 0; background: var(--paper); }
+      .frame::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 22px; background: var(--wine); }
+      .frame::after { content: ""; position: absolute; left: 22px; top: 0; bottom: 0; width: 8px; background: var(--gold); }
+      .dark .frame { background: var(--wine); color: #fff; }
+      .dark .frame::before { background: var(--gold); }
+      .dark .frame::after { display: none; }
+      .logo { position: absolute; top: 44px; right: 96px; height: 92px; width: auto; }
+      .dark .logo { top: 0; right: 96px; height: 150px; padding: 26px 30px 22px; background: #fff; border-radius: 0 0 18px 18px; box-sizing: border-box; }
+      .num { position: absolute; bottom: 52px; left: 120px; font-size: 26px; letter-spacing: 0.14em; color: var(--muted); font-variant-numeric: tabular-nums; }
+      .dark .num { color: #f1d3e0; }
+      .course { font-size: 34px; font-weight: 600; color: var(--gold); margin-bottom: 30px; }
+      .claim { font-family: ui-serif, serif; font-weight: 700; font-size: 74px; line-height: 1.08; letter-spacing: -0.015em; max-width: 1480px; margin-bottom: 44px; }
+      .claim.long { font-size: 62px; max-width: 1640px; }
+      .claim.xl { font-size: 96px; max-width: 1500px; }
+      .lead { font-size: 48px; line-height: 1.25; color: #ffffff; max-width: 1400px; }
+      .lead.dark-ink { color: var(--muted); margin-top: -14px; margin-bottom: 40px; }
+      .byline { font-size: 32px; color: #f6dfe9; margin-top: 70px; }
+      .source { font-size: 30px; color: var(--muted); margin-top: 34px; }
+      .punch { font-family: ui-serif, serif; font-size: 56px; font-weight: 700; color: var(--wine); margin-top: 44px; }
+      .punch.soft { color: var(--ink); font-size: 46px; margin-top: 18px; }
+      .punch.good { color: var(--teal); }
+
+      .steps { list-style: none; display: grid; gap: 18px; max-width: 1500px; }
+      .steps li { display: flex; align-items: center; gap: 30px; font-size: 46px; background: var(--tint); border-radius: 18px; padding: 18px 30px; }
+      .steps b { flex: none; width: 72px; height: 72px; border-radius: 50%; background: var(--wine); color: #fff; display: grid; place-items: center; font-size: 40px; }
+
+      .cards { display: grid; gap: 30px; }
+      .cards.three { grid-template-columns: repeat(3, 1fr); }
+      .cards.two { grid-template-columns: repeat(2, 1fr); }
+      .cards.four { grid-template-columns: repeat(4, 1fr); }
+      .cards.grid2 { grid-template-columns: repeat(2, 1fr); gap: 26px; }
+      .cards.tight { margin-top: 30px; }
+      .card { background: var(--tint); border-radius: 22px; padding: 36px 40px; display: flex; flex-direction: column; gap: 14px; }
+      .card strong { font-size: 48px; line-height: 1.12; font-weight: 800; }
+      .card em { font-style: normal; font-size: 40px; line-height: 1.2; color: var(--muted); }
+      .card .tag, .panel .tag { align-self: flex-start; font-size: 34px; font-weight: 600; color: var(--wine); }
+      .card.file strong { font-family: ui-monospace, monospace; font-size: 46px; }
+      .card.empty, .card.warn { background: var(--amber-soft); }
+      .card.warn strong { color: var(--amber); }
+      .card.pill { align-items: center; text-align: center; padding: 30px 20px; }
+      .card.pill b { width: 68px; height: 68px; border-radius: 50%; background: var(--wine); color: #fff; display: grid; place-items: center; font-size: 38px; }
+      .cards.tall .card { min-height: 300px; }
+      .verdict { margin-top: auto; padding: 14px 18px; border-radius: 12px; background: #fbe3a6; color: var(--amber) !important; font-weight: 700; }
+      .verdict.good { background: #cfe9e5; color: var(--teal) !important; }
+
+      table.data { border-collapse: collapse; width: 100%; background: var(--tint); border-radius: 20px; overflow: hidden; }
+      table.data th { text-align: left; font-size: 30px; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; background: var(--wine-deep); padding: 20px 28px; }
+      table.data td { font-size: 42px; padding: 22px 28px; border-top: 3px solid #ffffff; font-variant-numeric: tabular-nums; }
+      table.data.matrix td { font-size: 40px; padding: 24px 28px; }
+      table.data.matrix b { color: var(--wine); }
+      .chips { display: flex; gap: 22px; margin-top: 36px; flex-wrap: wrap; }
+      .chip { font-size: 40px; font-weight: 700; padding: 16px 28px; border-radius: 999px; background: var(--amber-soft); color: var(--amber); }
+
+      .split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+      .panel { background: var(--tint); border-radius: 22px; padding: 30px 34px; display: flex; flex-direction: column; gap: 18px; }
+      .panel.good { background: var(--teal-soft); }
+      .panel.good .tag { color: var(--teal); }
+      .box { font-size: 40px; padding: 18px 24px; border-radius: 14px; background: #ffffff; }
+      .box i { font-style: normal; color: var(--amber); font-weight: 700; }
+      .box.strong { background: var(--teal); color: #fff; font-weight: 700; }
+      .box.new { background: var(--teal-soft); color: var(--teal); font-weight: 700; }
+      .schema { font-family: ui-monospace, monospace; font-size: 44px; font-weight: 700; padding: 26px 32px; border-radius: 18px; background: var(--tint); }
+      .schema.main { font-size: 50px; background: var(--wine-deep); color: #fff; }
+      .schema.small { font-size: 40px; background: #ffffff; }
+      .schema u { text-decoration-thickness: 5px; text-underline-offset: 8px; }
+
+      .layers { display: grid; gap: 22px; max-width: 1500px; }
+      .layer { display: flex; align-items: baseline; gap: 34px; padding: 30px 38px; border-radius: 20px; background: var(--wine); color: #fff; }
+      .layer.mid { background: #7f003f; margin-left: 70px; }
+      .layer.low { background: var(--wine-deep); margin-left: 140px; }
+      .layer strong { font-size: 50px; flex: none; width: 430px; }
+      .layer em { font-style: normal; font-size: 40px; color: #ffffff; }
+
+      .timeline { display: grid; gap: 14px; }
+      .timeline .row { display: grid; grid-template-columns: 170px 560px 1fr; align-items: center; gap: 30px; background: var(--tint); border-radius: 16px; padding: 14px 28px; }
+      .timeline b { font-family: ui-serif, serif; font-size: 52px; color: var(--wine); font-variant-numeric: tabular-nums; }
+      .timeline strong { font-size: 42px; }
+      .timeline em { font-style: normal; font-size: 40px; color: var(--muted); }
+
+      iframe.fig { flex: none; width: 1560px; height: 720px; border: 0; background: transparent; align-self: center; margin-top: -24px; }
+
+      /* Transiciones solo al presentar en vivo: el reproductor salta entre
+         puntos de la línea de tiempo y el navegador suaviza el cambio. */
+      html.live .frame { transition: opacity 0.45s ease; }
+      html.live [data-in], html.live [data-f] { transition: opacity 0.5s ease, transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: calc(var(--i, 0) * 70ms); }
+      html.live [data-hl] { transition: background-color 0.4s ease, color 0.4s ease; }
+    </style>
+  </head>
+  <body>
+    <script type="application/hyperframes-slideshow+json">
+{
+  "slides": [
+    {
+      "sceneId": "portada",
+      "startTime": 0,
+      "endTime": 3.5,
+      "notes": "Abrir con una pregunta sin teoría: el último día de matrícula, ¿a qué hora creen que se paga más? Anotar dos o tres respuestas. Hoy seguimos a Cristina, que está en el equipo de plataforma del sistema de Matrícula y Pagos y tiene que decidir cuántas copias del servicio de pagos hacen falta esa noche. Para responder necesita saber cuánto se gana al repartir un trabajo, cómo se empaqueta un servicio para copiarlo rápido y quién decide cuántas copias poner. Al final ustedes hacen ese cálculo en PE-S8, que se entrega hoy, y toman posición sobre el escalado en TA-S8."
+    },
+    {
+      "sceneId": "ruta",
+      "startTime": 3.5,
+      "endTime": 7,
+      "notes": "La clase es un solo camino con cinco paradas y cada una responde la pregunta que dejó la anterior. Primera parada: qué significa serial y paralelo, desde el bus del computador hasta los núcleos. Segunda: cuánto se acelera un trabajo al repartirlo, con la ley de Amdahl y el costo de coordinar. Tercera: cómo se empaqueta un servicio para copiarlo rápido, con contenedores y Kubernetes. Cuarta: quién decide cuántas copias poner, con el HorizontalPodAutoscaler. Quinta: lo que ustedes hacen, GA-S8, PE-S8 y TA-S8. Las paradas 2 y 4 son la base de PE-S8 y la parada 5 abre el ensayo de TA-S8. Presentar el mapa en un minuto."
+    },
+    {
+      "sceneId": "noche",
+      "startTime": 7,
+      "endTime": 14.5,
+      "notes": "Primer avance: así llegan los pagos el último día de matrícula; casi todo se concentra entre las 18:00 y las 21:00, cuando la gente sale del trabajo. Los números de la gráfica son ilustrativos, no datos del sistema real. Segundo avance: hoy el servicio de pagos corre en dos réplicas fijas, dos copias iguales del mismo programa. Tercer avance: en el pico la carga pasa lo que esas dos réplicas atienden; los pagos quedan en cola o se rechazan. Preguntar: ¿alguno ha intentado pagar algo en línea a última hora y la página no respondía? Cuarto avance: la pregunta de hoy tiene dos partes, cuántas réplicas y quién decide cuándo poner o quitar. Puente: antes de copiar servicios, veamos qué significa hacer algo en paralelo dentro del propio computador.",
+      "fragments": [
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "sceneId": "bus",
+      "startTime": 14.5,
+      "endTime": 22,
+      "notes": "Dentro del computador los datos también viajan en paralelo o en serie. Primer avance: un bus paralelo manda ocho bits a la vez, uno por conductor. Parece lo más rápido. Segundo avance: pero los ocho deben llegar juntos; si un conductor es un poco más largo o tiene interferencia, todos esperan al más lento. Ledin explica que en un bus paralelo todos los bits deben sincronizarse en cada transferencia. Tercer avance: un bus serial manda un bit tras otro por un par de conductores, sin esperar a nadie, y hace miles de millones de transferencias por segundo. Cuarto avance: por eso la mayoría de las rutas rápidas de un computador moderno son seriales, como PCI Express, USB o SATA; cuando se necesita más, se suman carriles independientes. Preguntar: ¿qué cable de los que usan a diario es serial? Casi todos. Puente: si el reloj del procesador ya no sube, ¿de dónde sale la velocidad? Fuente: Ledin (2022), capítulo 4.",
+      "fragments": [
+        16.5,
+        17.5,
+        18.5,
+        19.5,
+        20.5
+      ]
+    },
+    {
+      "sceneId": "mimd",
+      "startTime": 22,
+      "endTime": 28.5,
+      "notes": "Desde que la frecuencia del reloj dejó de subir, el procesador gana velocidad haciendo varias cosas a la vez. Primer avance: varios núcleos, cada uno con su propio trabajo y sus propios datos; se llama MIMD, muchas instrucciones sobre muchos datos. Es lo que hace un servidor que atiende muchos pagos distintos. Segundo avance: una sola instrucción aplicada a muchos datos a la vez; se llama SIMD, y es lo que usan las tarjetas gráficas y las instrucciones vectoriales. Tercer avance: el rendimiento solo crece al ritmo de los núcleos si no se estorban; si compiten por la misma memoria, esperan. Esa espera es la idea que vuelve en toda la clase: lo que se comparte no se reparte. Preguntar: ¿qué comparten las réplicas del servicio de pagos? Puente: midamos cuánto se gana al repartir un trabajo real. Fuente: Ledin (2022), capítulo 5.",
+      "fragments": [
+        24,
+        25,
+        26,
+        27
+      ]
+    },
+    {
+      "sceneId": "cierre-dia",
+      "startTime": 28.5,
+      "endTime": 36,
+      "notes": "Cristina mira primero un trabajo nocturno, el cierre del día de matrícula, que en un solo nodo tarda 100 minutos. Primer avance: 10 de esos minutos no se pueden repartir, leer el lote y cerrar la caja se hacen una vez; los otros 90 sí se reparten. Segundo avance: con dos nodos, los 90 se parten en dos, 45 cada uno, más los 10 fijos: 55 minutos. Tercer avance: con cuatro nodos, 22,5 más 10 da 32,5 minutos, no 25. Cuarto avance: la parte en serie sigue ahí y por eso el speedup nunca llega a N. Preguntar: con 10 nodos, ¿cuánto tardaría? 10 más 9, 19 minutos. Puente: ¿hay una fórmula para esto? Sí, la ley de Amdahl.",
+      "fragments": [
+        30.5,
+        31.5,
+        32.5,
+        33.5,
+        34.5
+      ]
+    },
+    {
+      "sceneId": "amdahl",
+      "startTime": 36,
+      "endTime": 44.5,
+      "notes": "Primera fórmula de la clase, en la pizarra. S de N es el speedup con N nodos, cuántas veces más rápido; p es la fracción del trabajo que se puede repartir. Primer avance: los datos del cierre, p igual a 90 de 100, 0,9, y N igual a 4. Segundo avance: se opera de adentro hacia afuera, 1 menos 0,9 es 0,1; 0,9 entre 4 es 0,225; la suma es 0,325. Tercer avance: 1 entre 0,325 da 3,08; con cuatro nodos, tres veces más rápido, no cuatro, igual que en las barras. Cuarto avance: si N crece sin fin, p entre N tiende a cero y queda 1 entre 0,1, un techo de 10. Ni con mil nodos se pasa de 10. Quinto avance, ejercicio: p igual a 0,8 y N igual a 4. Dar un minuto. Respuesta: 1 entre 0,2 más 0,2, 1 entre 0,4, S igual a 2,5; el techo es 1 entre 0,2, igual a 5. Esos números vuelven en la TA-S8. Nota: la ley es de Amdahl (1967) y la fórmula no aparece en los libros del curso; lo que sí está en Ledin (2022), capítulo 5, es dividir un trabajo grande en tareas que corren en paralelo y la contención por recursos compartidos.",
+      "fragments": [
+        38,
+        39,
+        40,
+        41,
+        42,
+        43
+      ]
+    },
+    {
+      "sceneId": "curva",
+      "startTime": 44.5,
+      "endTime": 52,
+      "notes": "Llevamos el cierre a una gráfica con N de 1 a 32 nodos. Primer avance: lo ideal sería que el speedup creciera igual que N, la diagonal. Segundo avance: con Amdahl la curva se aplana y nunca pasa de 10. Tercer avance: en la vida real coordinar cuesta; si cada nodo extra suma 2 minutos de coordinación, la curva sube, llega a un máximo y luego cae. Cuarto avance: pasado ese punto, agregar nodos hace el trabajo más lento. Preguntar: ¿dónde está el mejor número de nodos en esta gráfica? Cerca de 7. Los 2 minutos por nodo son un supuesto de la clase, no un dato medido. Puente: veamos el cálculo con overhead paso a paso.",
+      "fragments": [
+        46.5,
+        47.5,
+        48.5,
+        49.5,
+        50.5
+      ]
+    },
+    {
+      "sceneId": "overhead",
+      "startTime": 52,
+      "endTime": 60.5,
+      "notes": "Segunda fórmula. T de N es el tiempo con N nodos: los 10 minutos en serie, más los 90 repartidos entre N, más 2 minutos por cada nodo extra. Primer avance: con 8 nodos, 10 más 11,25 más 14 da 35,25 minutos. Segundo avance: el speedup compara contra los 100 minutos de un nodo, 100 entre 35,25 es 2,84. Tercer avance: con 16 nodos, 10 más 5,63 más 30 da 45,63 minutos y el speedup baja a 2,19. Cuarto avance: con el doble de nodos el cierre tarda más; el overhead creció más de lo que se ahorró repartiendo. Quinto avance, ejercicio: T y S con N igual a 4. Respuesta: 10 más 22,5 más 6 da 38,5 minutos, y 100 entre 38,5 da 2,60. Esta tabla, en una hoja de cálculo con N de 1 a 32, es la primera parte de PE-S8, con otros números.",
+      "fragments": [
+        54,
+        55,
+        56,
+        57,
+        58,
+        59
+      ]
+    },
+    {
+      "sceneId": "contenedor",
+      "startTime": 60.5,
+      "endTime": 67,
+      "notes": "Volvemos al servicio de pagos. Para repartir pagos entre varias copias, Cristina necesita copias que nazcan rápido. Primer avance: una máquina virtual virtualiza el hardware; cada una lleva su propio sistema operativo completo y tarda minutos en arrancar. Segundo avance: un contenedor virtualiza el sistema operativo; todos comparten el mismo kernel y cada uno lleva solo la aplicación y sus dependencias. Tercer avance: por eso un contenedor arranca en menos de un segundo, lo justo para escalar en medio del pico. Poulton lo resume así: los hipervisores virtualizan el hardware y los contenedores virtualizan el sistema operativo; como comparten un solo kernel, arrancan en menos de un segundo. Preguntar: ¿qué ventaja tiene una máquina virtual que un contenedor no? Más aislamiento. Puente: si hay decenas de contenedores, ¿quién los vigila? Fuente: Poulton (2018), capítulo 7.",
+      "fragments": [
+        62.5,
+        63.5,
+        64.5,
+        65.5
+      ]
+    },
+    {
+      "sceneId": "reconciliacion",
+      "startTime": 67,
+      "endTime": 75.5,
+      "notes": "En Kubernetes, Cristina no arranca contenedores a mano: declara cuántas réplicas quiere y el sistema se encarga. Primer avance: un ReplicaSet mantiene tres Pods de pagos corriendo; un Pod es la unidad mínima que Kubernetes programa, con uno o más contenedores. Segundo avance: un nodo falla y se lleva uno de los Pods. Tercer avance: el bucle de control compara el estado deseado, tres, con el observado, dos. Cuarto avance: como no coinciden, actúa y crea un Pod nuevo. Burns y sus coautores llaman a esto reconciliación: observar, comparar y actuar, sin fin. Quinto avance: así se recupera solo, y así también escalará, cambiando el número deseado. Preguntar: ¿qué pasa si Cristina borra un Pod a mano? Kubernetes crea otro. Puente: ¿quién cambia ese número deseado cuando llega el pico? Fuente: Burns et al. (2022), capítulo 8.",
+      "fragments": [
+        69,
+        70,
+        71,
+        72,
+        73,
+        74
+      ]
+    },
+    {
+      "sceneId": "escalar",
+      "startTime": 75.5,
+      "endTime": 83,
+      "notes": "Frente al pico hay dos caminos. Primer avance: escalar hacia arriba, o verticalmente, es dar una máquina más potente al mismo servicio. Segundo avance: funciona, pero hay un tope de tamaño y las máquinas grandes cuestan caro. Tercer avance: escalar hacia afuera, u horizontalmente, es agregar más réplicas pequeñas del servicio de pagos; sirve porque el servicio no guarda estado, cualquier réplica atiende cualquier pago. Kleppmann lo describe como repartir la carga entre varias máquinas más pequeñas, y advierte que repartir servicios sin estado es sencillo, pero distribuir datos con estado agrega mucha complejidad. Cuarto avance: pero todas escriben en la misma base de datos, que sí guarda estado y no se copia igual de fácil; esa parte no se reparte igual. Richards y Ford separan la elasticidad, soportar ráfagas de solicitudes como la de esta noche, de la escalabilidad. Preguntar: ¿qué servicio de una app que usan no podría copiarse así de fácil? Puente: ¿quién decide cuántas réplicas? Fuentes: Kleppmann (2017), capítulo 1; Richards y Ford (2020), capítulo 5.",
+      "fragments": [
+        77.5,
+        78.5,
+        79.5,
+        80.5,
+        81.5
+      ]
+    },
+    {
+      "sceneId": "hpa-bucle",
+      "startTime": 83,
+      "endTime": 90.5,
+      "notes": "El HorizontalPodAutoscaler, HPA, es otro bucle de Kubernetes, esta vez sobre el número de réplicas. Primer avance: el metrics-server mide la CPU de cada Pod; sin él el HPA no tiene datos y no funciona, como recuerdan Burns y sus coautores; es el error más común al probarlo. Segundo avance: el HPA compara esa CPU con el objetivo, por ejemplo 60 %, y calcula cuántas réplicas hacen falta. Tercer avance: cambia el número deseado del Deployment, y el ReplicaSet que vimos crea o borra Pods. Cuarto avance: y vuelve a mirar cada 15 segundos. Preguntar: ¿por qué usar la CPU como señal y no los pagos por minuto? Se puede usar otra métrica, pero la CPU viene lista. Puente: ¿cómo calcula exactamente cuántas réplicas? Fuentes: Burns et al. (2022), capítulo 8; documentación de Kubernetes, HorizontalPodAutoscaler, consultada el 13 de diciembre de 2026.",
+      "fragments": [
+        85,
+        86,
+        87,
+        88,
+        89
+      ]
+    },
+    {
+      "sceneId": "hpa-formula",
+      "startTime": 90.5,
+      "endTime": 99,
+      "notes": "Tercera y última fórmula, la que da la documentación de Kubernetes. Primer avance: son las 18:00, el servicio tiene 3 réplicas con CPU media de 90 % y el objetivo es 60 %. Segundo avance: la razón entre lo que se mide y lo que se quiere es 90 entre 60, 1,5; por 3 réplicas da 4,5. Tercer avance: no existen medias réplicas, así que se toma el techo: 5 réplicas, siempre hacia arriba. Cuarto avance: si la razón queda entre 0,9 y 1,1, el HPA no cambia nada; es la tolerancia de 0,1 y evita que cambie por diferencias pequeñas. Quinto avance, ejercicio: 4 réplicas, CPU 80 %, objetivo 50 %. Respuesta: 80 entre 50 es 1,6; por 4 da 6,4; techo, 7 réplicas. En PE-S8 hacen esto con una noche completa, lectura por lectura, respetando el mínimo, el máximo y la espera para bajar. Fuente: documentación de Kubernetes, HorizontalPodAutoscaler.",
+      "fragments": [
+        92.5,
+        93.5,
+        94.5,
+        95.5,
+        96.5,
+        97.5
+      ]
+    },
+    {
+      "sceneId": "noche-hpa",
+      "startTime": 99,
+      "endTime": 106.5,
+      "notes": "Volvemos a la noche de matrícula, ahora con un HPA en el servicio de pagos, mínimo 2 y máximo 10. Primer avance: las réplicas suben en escalones a los pocos minutos de subir la carga. Segundo avance: nunca pasan del máximo que Cristina configuró; si el pico pide más, el máximo manda. Elegir el máximo es una decisión de costo y de lo que aguanta la base de datos. Tercer avance: al bajar la carga, el HPA espera la ventana de estabilización, 300 segundos por defecto, antes de quitar réplicas, para no subir y bajar a cada rato. Cuarto avance: de madrugada vuelve al mínimo; solo se paga el pico mientras dura. Preguntar: ¿qué pasaría sin la espera de 300 segundos si la carga sube y baja cada minuto? Puente: con 10 réplicas, ¿el pago es 5 veces más rápido que con 2?",
+      "fragments": [
+        101,
+        102,
+        103,
+        104,
+        105
+      ]
+    },
+    {
+      "sceneId": "limite",
+      "startTime": 106.5,
+      "endTime": 114,
+      "notes": "El HPA resuelve las réplicas, pero no todo. Primer avance: con el máximo, Cristina tiene 10 réplicas atendiendo pagos. Segundo avance: todas escriben cada pago en la misma base de datos, y ahí hacen fila. Tercer avance: esa escritura es la parte en serie de cada pago, y la ley de Amdahl vuelve a aplicar: si el 20 % del trabajo de un pago es esa escritura, el techo es 5, aunque haya 10 réplicas. Es la misma idea de la memoria compartida entre núcleos, ahora a escala de servicios. Cuarto avance: ¿cuánto acelera de verdad pasar de 2 a 10 réplicas? Esa es la pregunta del ensayo de TA-S8: tomar posición, hacer el cálculo con Amdahl y apoyarse en una fuente. Preguntar a una persona del grupo qué haría con la base de datos. No dar la respuesta: es del ensayo.",
+      "fragments": [
+        108.5,
+        109.5,
+        110.5,
+        111.5,
+        112.5
+      ]
+    },
+    {
+      "sceneId": "actividades",
+      "startTime": 114,
+      "endTime": 120.5,
+      "notes": "Las consignas completas, las plantillas y las rúbricas están en Canvas. GA-S8 es un quiz individual de 1 punto, con un intento de 30 minutos, abierto desde el lunes 14 hasta el domingo 20 de diciembre a las 23:59. PE-S8 vale 2,25 puntos y se entrega al terminar la clase de hoy, miércoles 16 de diciembre a las 18:00: arman en una hoja de cálculo el tiempo y el speedup con Amdahl y con overhead para N de 1 a 32, con su gráfica, y calculan a mano las réplicas que pide el HPA en una noche completa; Killercoda es opcional para verlo en un clúster real. TA-S8 vale 2,25 puntos y cierra el domingo 20 de diciembre a las 23:59: un ensayo de una o dos páginas con su posición sobre escalar horizontalmente el servicio de pagos en matrícula, con el cálculo de Amdahl y al menos una fuente.",
+      "fragments": [
+        116,
+        117,
+        118,
+        119
+      ]
+    },
+    {
+      "sceneId": "cierre",
+      "startTime": 120.5,
+      "endTime": 124,
+      "notes": "Cerrar volviendo a la pregunta del inicio: ¿cuántas réplicas necesita el servicio de pagos? Las que pida el HPA según la carga, entre el mínimo y el máximo que Cristina configure. Pero más réplicas solo aceleran la parte que se reparte; lo que pasa por una sola base de datos pone un techo, el mismo que puso el bus paralelo al bit más lento y la memoria compartida a los núcleos. Pedir que escriban en una frase qué parte en serie tiene un sistema que usan a diario. Recordar abrir la plantilla de PE-S8 para empezar."
+    }
+  ],
+  "slideSequences": []
+}
+    </script>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="124" data-width="1920" data-height="1080">
+
+      <section id="portada" class="clip slide dark" data-start="0" data-duration="3.5" data-track-index="0" data-label="Portada" data-frags="0">
+        <div class="frame" id="portada-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">01 / 18</span>
+      <p class="course" data-in="0" style="--i:0">PP_08_IPTI · Semana 8</p>
+      <h1 class="claim xl" data-in="1" style="--i:1">¿Cuántas réplicas necesita el servicio de pagos la noche de matrícula?</h1>
+      <p class="lead" data-in="2" style="--i:2">Arquitecturas serial y paralela, contenedores y escalado horizontal</p>
+      <p class="byline" data-in="3" style="--i:3">Arquitectura e Integración de Plataformas de TI · Charlie Cárdenas Toledo</p>
+        </div>
+      </section>
+
+      <section id="ruta" class="clip slide" data-start="3.5" data-duration="3.5" data-track-index="0" data-label="Ruta de la clase" data-frags="0">
+        <div class="frame" id="ruta-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">02 / 18</span>
+      <h1 class="claim" data-in="0" style="--i:0">Cristina va del pico de pagos al número de réplicas en cinco paradas</h1>
+      <ol class="steps">
+        <li data-in="1" style="--i:1"><b>1</b><span>Distinguir lo serial de lo paralelo, del bus a los núcleos</span></li>
+        <li data-in="2" style="--i:2"><b>2</b><span>Medir cuánto acelera repartir: ley de Amdahl y overhead</span></li>
+        <li data-in="3" style="--i:3"><b>3</b><span>Empaquetar el servicio en contenedores y dejarlo a Kubernetes</span></li>
+        <li data-in="4" style="--i:4"><b>4</b><span>Decidir las réplicas con el HorizontalPodAutoscaler</span></li>
+        <li data-in="5" style="--i:5"><b>5</b><span>Hacerlo tú en GA-S8, PE-S8 y TA-S8</span></li>
+      </ol>
+        </div>
+      </section>
+
+      <section id="noche" class="clip slide" data-start="7" data-duration="7.5" data-track-index="0" data-label="La noche de matrícula" data-frags="4">
+        <div class="frame" id="noche-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">03 / 18</span>
+      <h1 class="claim" data-in="0" style="--i:0">En el pico de matrícula, dos réplicas fijas no alcanzan</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/noche-matricula/noche-matricula.html?embed" title="Gráfica de pagos por minuto a lo largo del último día de matrícula, con un pico entre las 18:00 y las 21:00 que supera la capacidad de dos réplicas fijas." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="bus" class="clip slide" data-start="14.5" data-duration="7.5" data-track-index="0" data-label="Bus serial y paralelo" data-frags="4">
+        <div class="frame" id="bus-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">04 / 18</span>
+      <h1 class="claim" data-in="0" style="--i:0">El bus serial ganó porque no espera al bit más lento</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/bus-serial-paralelo/bus-serial-paralelo.html?embed" title="Un bus paralelo con ocho conductores que deben llegar juntos frente a un bus serial que manda un bit tras otro por un par de conductores." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="mimd" class="clip slide" data-start="22" data-duration="6.5" data-track-index="0" data-label="MIMD y SIMD" data-frags="3">
+        <div class="frame" id="mimd-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">05 / 18</span>
+      <h1 class="claim" data-in="0" style="--i:0">Hoy la velocidad sale de hacer varias cosas a la vez</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/mimd-simd/mimd-simd.html?embed" title="Cuatro núcleos con trabajos distintos (MIMD), una instrucción sobre varios datos (SIMD) y núcleos que esperan al competir por la misma memoria." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="cierre-dia" class="clip slide" data-start="28.5" data-duration="7.5" data-track-index="0" data-label="El cierre del día" data-frags="4">
+        <div class="frame" id="cierre-dia-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">06 / 18</span>
+      <h1 class="claim" data-in="0" style="--i:0">Con cuatro nodos el cierre no tarda la cuarta parte</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/cierre-serie-paralelo/cierre-serie-paralelo.html?embed" title="Barras del cierre del día con 1, 2 y 4 nodos: 10 minutos en serie que no cambian y 90 minutos repartidos, que dan 100, 55 y 32,5 minutos." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="amdahl" class="clip slide" data-start="36" data-duration="8.5" data-track-index="0" data-label="Ley de Amdahl" data-frags="5">
+        <div class="frame" id="amdahl-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">07 / 18</span>
+      <h1 class="claim" data-in="0" style="--i:0">La parte en serie pone un techo al speedup</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="5" src="figuras/amdahl-pizarra/amdahl-pizarra.html?embed" title="Pizarra con la ley de Amdahl, el reemplazo con p igual a 0,9 y N igual a 4, el resultado de 3,08, el techo de 10 y un ejercicio con p igual a 0,8." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="curva" class="clip slide" data-start="44.5" data-duration="7.5" data-track-index="0" data-label="La curva del speedup" data-frags="4">
+        <div class="frame" id="curva-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">08 / 18</span>
+      <h1 class="claim" data-in="0" style="--i:0">Con overhead, más nodos llegan a hacer el trabajo más lento</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/curva-speedup/curva-speedup.html?embed" title="Gráfica del speedup contra el número de nodos: la diagonal ideal, la curva de Amdahl que se aplana en 10 y la curva con overhead que sube y luego cae." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="overhead" class="clip slide" data-start="52" data-duration="8.5" data-track-index="0" data-label="Tiempo con overhead" data-frags="5">
+        <div class="frame" id="overhead-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">09 / 18</span>
+      <h1 class="claim" data-in="0" style="--i:0">El overhead se suma al tiempo y crece con cada nodo</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="5" src="figuras/overhead-pizarra/overhead-pizarra.html?embed" title="Pizarra con la fórmula del tiempo con overhead, el cálculo con 8 y 16 nodos, el speedup de cada uno y un ejercicio con N igual a 4." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="contenedor" class="clip slide" data-start="60.5" data-duration="6.5" data-track-index="0" data-label="Máquina virtual y contenedor" data-frags="3">
+        <div class="frame" id="contenedor-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">10 / 18</span>
+      <h1 class="claim" data-in="0" style="--i:0">Un contenedor arranca en segundos porque comparte el kernel</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/vm-contenedor/vm-contenedor.html?embed" title="Un servidor con dos máquinas virtuales, cada una con su sistema operativo, frente al mismo servidor con varios contenedores que comparten un kernel." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="reconciliacion" class="clip slide" data-start="67" data-duration="8.5" data-track-index="0" data-label="El bucle de reconciliación" data-frags="5">
+        <div class="frame" id="reconciliacion-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">11 / 18</span>
+      <h1 class="claim" data-in="0" style="--i:0">Kubernetes compara lo deseado con lo observado y corrige</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="5" src="figuras/reconciliacion/reconciliacion.html?embed" title="Un ReplicaSet con tres Pods de pagos; uno cae con su nodo, el bucle compara tres deseados con dos observados y crea un Pod nuevo." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="escalar" class="clip slide" data-start="75.5" data-duration="7.5" data-track-index="0" data-label="Hacia arriba o hacia afuera" data-frags="4">
+        <div class="frame" id="escalar-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">12 / 18</span>
+      <h1 class="claim" data-in="0" style="--i:0">Escalar hacia afuera copia el servicio, no la base de datos</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/escalar/escalar.html?embed" title="A la izquierda una sola máquina más potente para el servicio de pagos; a la derecha seis réplicas pequeñas que escriben en una misma base de datos." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="hpa-bucle" class="clip slide" data-start="83" data-duration="7.5" data-track-index="0" data-label="El bucle del HPA" data-frags="4">
+        <div class="frame" id="hpa-bucle-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">13 / 18</span>
+      <h1 class="claim" data-in="0" style="--i:0">El HPA mide la CPU y cambia el número de réplicas</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/hpa-bucle/hpa-bucle.html?embed" title="Un bucle con el metrics-server que mide la CPU de los Pods, el HPA que calcula las réplicas y el Deployment que crea o borra Pods, cada 15 segundos." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="hpa-formula" class="clip slide" data-start="90.5" data-duration="8.5" data-track-index="0" data-label="La fórmula del HPA" data-frags="5">
+        <div class="frame" id="hpa-formula-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">14 / 18</span>
+      <h1 class="claim" data-in="0" style="--i:0">El HPA multiplica por la razón y redondea hacia arriba</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="5" src="figuras/hpa-pizarra/hpa-pizarra.html?embed" title="Pizarra con la fórmula del HPA, el cálculo con 3 réplicas al 90 % y objetivo 60 % que da 5 réplicas, la tolerancia y un ejercicio." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="noche-hpa" class="clip slide" data-start="99" data-duration="7.5" data-track-index="0" data-label="La noche con HPA" data-frags="4">
+        <div class="frame" id="noche-hpa-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">15 / 18</span>
+      <h1 class="claim" data-in="0" style="--i:0">Con HPA las réplicas siguen a la carga, entre un mínimo y un máximo</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/noche-hpa/noche-hpa.html?embed" title="La misma noche de matrícula con las réplicas en escalones que suben con la carga hasta un máximo de 10, esperan 300 segundos y bajan hasta el mínimo de 2." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="limite" class="clip slide" data-start="106.5" data-duration="7.5" data-track-index="0" data-label="El límite: la base de datos" data-frags="4">
+        <div class="frame" id="limite-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">16 / 18</span>
+      <h1 class="claim" data-in="0" style="--i:0">Más réplicas no aceleran lo que pasa por una sola base de datos</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/limite-bd/limite-bd.html?embed" title="Diez réplicas del servicio de pagos que escriben en una sola base de datos; las escrituras hacen fila y son la parte en serie de cada pago." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="actividades" class="clip slide" data-start="114" data-duration="6.5" data-track-index="0" data-label="Actividades" data-frags="3">
+        <div class="frame" id="actividades-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">17 / 18</span>
+      <h1 class="claim" data-in="0" style="--i:0">Hoy calculas réplicas y esta semana defiendes una posición</h1>
+      <table class="data matrix" data-in="1" style="--i:1">
+        <thead><tr><th>Actividad</th><th>Qué se hace con lo de hoy</th><th>Puntos</th></tr></thead>
+        <tbody>
+          <tr data-f="1"><td><b>GA-S8</b>, quiz en Canvas</td><td>Serial y paralelo, Amdahl, contenedores y escalado horizontal</td><td>1</td></tr>
+          <tr data-f="2"><td><b>PE-S8</b>, hoy en clase</td><td>La hoja de speedup con Amdahl y overhead, y las réplicas del HPA en una noche completa</td><td>2,25</td></tr>
+          <tr data-f="3"><td><b>TA-S8</b>, autónoma</td><td>Un ensayo corto sobre escalar el servicio de pagos, con el cálculo de Amdahl y una fuente</td><td>2,25</td></tr>
+        </tbody>
+      </table>
+        </div>
+      </section>
+
+      <section id="cierre" class="clip slide dark" data-start="120.5" data-duration="3.5" data-track-index="0" data-label="Cierre" data-frags="0">
+        <div class="frame" id="cierre-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">18 / 18</span>
+      <h1 class="claim xl" data-in="0" style="--i:0">Las que pida el HPA, entre 2 y 10: más réplicas no aceleran lo que pasa por una sola base de datos</h1>
+      <p class="lead" data-in="1" style="--i:1">PE-S8: arma la hoja de speedup y calcula las réplicas de una noche completa</p>
+      <p class="byline" data-in="2" style="--i:2">Fuentes: Ledin (2022), capítulos 4 y 5 · Kleppmann (2017), capítulo 1 · Poulton (2018), capítulo 7 · Burns et al. (2022), capítulo 8 · Documentación de Kubernetes</p>
+        </div>
+      </section>
+    </div>
+    <script>
+      // Con el motor de HyperFrames (check, Studio) el registro ya existe.
+      // Al presentar, el reproductor mueve esta línea de tiempo directamente.
+      const engineHosted = Object.prototype.hasOwnProperty.call(window, "__timelines");
+      window.__timelines = window.__timelines || {};
+      if (!engineHosted) document.documentElement.classList.add("live");
+
+      // Las figuras incrustadas reenvían las flechas aquí: se les quita el foco y se entrega la tecla
+      // al documento donde el reproductor la escucha, para que las flechas siempre controlen el deck.
+      window.addEventListener("message", (ev) => {
+        const m = ev.data;
+        if (!m || m.type !== "deck-key") return;
+        let w = window;
+        for (;;) {
+          try { if (w.document.activeElement && w.document.activeElement !== w.document.body) w.document.activeElement.blur(); } catch (e) {}
+          if (w === w.parent) break;
+          w = w.parent;
+        }
+        try { w.focus(); w.document.dispatchEvent(new KeyboardEvent("keydown", { key: m.key, bubbles: true, cancelable: true })); } catch (e) {}
+      });
+
+      // El reproductor retrocede de diapositiva en diapositiva. Se reemplaza prev() del controlador para
+      // que teclado, botón y deslizamiento deshagan un avance a la vez: de un avance al anterior y,
+      // desde el primero, al último avance de la diapositiva previa.
+      (function installStepBack() {
+        let w = window, host = null;
+        for (;;) {
+          try { host = w.document.querySelector("hyperframes-slideshow"); } catch (e) {}
+          if (host || w === w.parent) break;
+          w = w.parent;
+        }
+        if (!host) return;
+        const patch = () => {
+          const c = host.controller;
+          if (!c) return false;
+          if (c.__stepBack) return true;
+          c.__stepBack = true;
+          const original = c.prev.bind(c);
+          c.prev = () => {
+            const f = c.frame;
+            if (c.stack.length > 1) return original();
+            if (f.fragmentIndex > 0) c.resumeSlide(f.slideIndex, f.fragmentIndex - 1);
+            else if (f.slideIndex > 0) {
+              const p = f.slideIndex - 1, n = c.show.slides[p].fragments.length;
+              c.resumeSlide(p, n > 0 ? n - 1 : -1);
+            }
+          };
+          return true;
+        };
+        setInterval(patch, 300);
+        patch();
+      })();
+
+      const ENTER = 2;
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 124 }, 0);
+
+      const figSyncs = [];
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      slides.forEach((slide, index) => {
+        const start = Number(slide.dataset.start);
+        const end = start + Number(slide.dataset.duration);
+        const frame = slide.querySelector(".frame");
+        tl.set(frame, { opacity: 1 }, start);
+        if (index < slides.length - 1) tl.set(frame, { opacity: 0 }, end);
+
+        slide.querySelectorAll("[data-in]").forEach((el) => {
+          const i = Number(el.dataset.in);
+          tl.fromTo(el, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, start + 0.12 + i * 0.07);
+        });
+        slide.querySelectorAll("[data-f]").forEach((el) => {
+          const hold = start + ENTER + Number(el.dataset.f);
+          tl.fromTo(el, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, hold - 0.6);
+        });
+        slide.querySelectorAll("iframe[data-fig]").forEach((el) => {
+          // La figura corre en su propio documento: en vivo anima sola hacia el estado pedido;
+          // con el motor (check, Studio) sigue la línea de tiempo cuadro a cuadro.
+          // El estado se calcula desde el tiempo de la línea de tiempo, así responde igual
+          // al avanzar, al retroceder y al saltar entre diapositivas.
+          const steps = Number(el.dataset.fig);
+          let sent = -1;
+          const wanted = () => {
+            const t = tl.time();
+            let u = 0;
+            for (let step = 1; step <= steps; step++) u += Math.min(1, Math.max(0, (t - (start + ENTER + step - 0.6)) / 0.6));
+            return engineHosted ? u / steps : Math.round(u) / steps;
+          };
+          const send = (force) => {
+            const value = wanted();
+            if (!el.contentWindow || (!force && value === sent)) return;
+            sent = value;
+            el.contentWindow.postMessage({ type: "fig", mode: engineHosted ? "set" : "go", value }, "*");
+          };
+          figSyncs.push(send);
+          el.addEventListener("load", () => send(true));
+        });
+        slide.querySelectorAll("[data-hl]").forEach((el) => {
+          const hold = start + ENTER + Number(el.dataset.hl);
+          tl.to(el, { backgroundColor: "#fbe3a6", color: "#5c3d00", duration: 0.4 }, hold - 0.5);
+        });
+      });
+
+      tl.eventCallback("onUpdate", () => figSyncs.forEach((sync) => sync()));
+      // En vivo el reproductor puede mover la línea de tiempo sin emitir eventos: se revisa en cada tic de GSAP.
+      if (!engineHosted) gsap.ticker.add(() => figSyncs.forEach((sync) => sync()));
+
+      window.__timelines["main"] = tl;
+    </script>
+    <script>
+      // Solo al presentar en vivo: en check, Studio o render la capa no existe.
+      if (document.documentElement.classList.contains("live")) {
+        const annotate = document.createElement("script");
+        annotate.src = "assets/annotate.js";
+        document.body.appendChild(annotate);
+      }
+    </script>
+  </body>
+</html>
