@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Semana 8 · CSCW: awareness, coordinación y trabajo en grupo</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      :root {
+        /* Colores tomados del logotipo UIDE: vino #910048 y dorado #E8A920. Sin degradados. */
+        --paper: #ffffff; --ink: #1f1a1d; --muted: #5a5257; --wine: #910048; --wine-deep: #6d0036; --gold: #e8a920;
+        --teal: #0c6b62; --teal-soft: #e3f2f0; --amber: #7a5200; --amber-soft: #fcefc9; --card: #ffffff; --line: #e2dcdf; --tint: #f6f1f3;
+      }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--paper); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: system-ui, sans-serif; color: var(--ink); }
+      .slide { position: absolute; inset: 0; }
+      .frame { position: absolute; inset: 0; padding: 92px 120px 150px; display: flex; flex-direction: column; justify-content: center; opacity: 0; background: var(--paper); }
+      .frame::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 22px; background: var(--wine); }
+      .frame::after { content: ""; position: absolute; left: 22px; top: 0; bottom: 0; width: 8px; background: var(--gold); }
+      .dark .frame { background: var(--wine); color: #fff; }
+      .dark .frame::before { background: var(--gold); }
+      .dark .frame::after { display: none; }
+      .logo { position: absolute; top: 44px; right: 96px; height: 92px; width: auto; }
+      .dark .logo { top: 0; right: 96px; height: 150px; padding: 26px 30px 22px; background: #fff; border-radius: 0 0 18px 18px; box-sizing: border-box; }
+      .num { position: absolute; bottom: 52px; left: 120px; font-size: 26px; letter-spacing: 0.14em; color: var(--muted); font-variant-numeric: tabular-nums; }
+      .dark .num { color: #f1d3e0; }
+      .course { font-size: 34px; font-weight: 600; color: var(--gold); margin-bottom: 30px; }
+      .claim { font-family: ui-serif, serif; font-weight: 700; font-size: 74px; line-height: 1.08; letter-spacing: -0.015em; max-width: 1480px; margin-bottom: 44px; }
+      .claim.long { font-size: 62px; max-width: 1640px; }
+      .claim.xl { font-size: 96px; max-width: 1500px; }
+      .lead { font-size: 48px; line-height: 1.25; color: #ffffff; max-width: 1400px; }
+      .lead.dark-ink { color: var(--muted); margin-top: -14px; margin-bottom: 40px; }
+      .byline { font-size: 32px; color: #f6dfe9; margin-top: 70px; }
+      .source { font-size: 30px; color: var(--muted); margin-top: 34px; }
+      .punch { font-family: ui-serif, serif; font-size: 56px; font-weight: 700; color: var(--wine); margin-top: 44px; }
+      .punch.soft { color: var(--ink); font-size: 46px; margin-top: 18px; }
+      .punch.good { color: var(--teal); }
+
+      .steps { list-style: none; display: grid; gap: 18px; max-width: 1500px; }
+      .steps li { display: flex; align-items: center; gap: 30px; font-size: 46px; background: var(--tint); border-radius: 18px; padding: 18px 30px; }
+      .steps b { flex: none; width: 72px; height: 72px; border-radius: 50%; background: var(--wine); color: #fff; display: grid; place-items: center; font-size: 40px; }
+
+      .cards { display: grid; gap: 30px; }
+      .cards.three { grid-template-columns: repeat(3, 1fr); }
+      .cards.two { grid-template-columns: repeat(2, 1fr); }
+      .cards.four { grid-template-columns: repeat(4, 1fr); }
+      .cards.grid2 { grid-template-columns: repeat(2, 1fr); gap: 26px; }
+      .cards.tight { margin-top: 30px; }
+      .card { background: var(--tint); border-radius: 22px; padding: 36px 40px; display: flex; flex-direction: column; gap: 14px; }
+      .card strong { font-size: 48px; line-height: 1.12; font-weight: 800; }
+      .card em { font-style: normal; font-size: 40px; line-height: 1.2; color: var(--muted); }
+      .card .tag, .panel .tag { align-self: flex-start; font-size: 34px; font-weight: 600; color: var(--wine); }
+      .card.file strong { font-family: ui-monospace, monospace; font-size: 46px; }
+      .card.empty, .card.warn { background: var(--amber-soft); }
+      .card.warn strong { color: var(--amber); }
+      .card.pill { align-items: center; text-align: center; padding: 30px 20px; }
+      .card.pill b { width: 68px; height: 68px; border-radius: 50%; background: var(--wine); color: #fff; display: grid; place-items: center; font-size: 38px; }
+      .cards.tall .card { min-height: 300px; }
+      .verdict { margin-top: auto; padding: 14px 18px; border-radius: 12px; background: #fbe3a6; color: var(--amber) !important; font-weight: 700; }
+      .verdict.good { background: #cfe9e5; color: var(--teal) !important; }
+
+      table.data { border-collapse: collapse; width: 100%; background: var(--tint); border-radius: 20px; overflow: hidden; }
+      table.data th { text-align: left; font-size: 30px; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; background: var(--wine-deep); padding: 20px 28px; }
+      table.data td { font-size: 42px; padding: 22px 28px; border-top: 3px solid #ffffff; font-variant-numeric: tabular-nums; }
+      table.data.matrix td { font-size: 40px; padding: 24px 28px; }
+      table.data.matrix b { color: var(--wine); }
+      .chips { display: flex; gap: 22px; margin-top: 36px; flex-wrap: wrap; }
+      .chip { font-size: 40px; font-weight: 700; padding: 16px 28px; border-radius: 999px; background: var(--amber-soft); color: var(--amber); }
+
+      .split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+      .panel { background: var(--tint); border-radius: 22px; padding: 30px 34px; display: flex; flex-direction: column; gap: 18px; }
+      .panel.good { background: var(--teal-soft); }
+      .panel.good .tag { color: var(--teal); }
+      .box { font-size: 40px; padding: 18px 24px; border-radius: 14px; background: #ffffff; }
+      .box i { font-style: normal; color: var(--amber); font-weight: 700; }
+      .box.strong { background: var(--teal); color: #fff; font-weight: 700; }
+      .box.new { background: var(--teal-soft); color: var(--teal); font-weight: 700; }
+      .schema { font-family: ui-monospace, monospace; font-size: 44px; font-weight: 700; padding: 26px 32px; border-radius: 18px; background: var(--tint); }
+      .schema.main { font-size: 50px; background: var(--wine-deep); color: #fff; }
+      .schema.small { font-size: 40px; background: #ffffff; }
+      .schema u { text-decoration-thickness: 5px; text-underline-offset: 8px; }
+
+      .layers { display: grid; gap: 22px; max-width: 1500px; }
+      .layer { display: flex; align-items: baseline; gap: 34px; padding: 30px 38px; border-radius: 20px; background: var(--wine); color: #fff; }
+      .layer.mid { background: #7f003f; margin-left: 70px; }
+      .layer.low { background: var(--wine-deep); margin-left: 140px; }
+      .layer strong { font-size: 50px; flex: none; width: 430px; }
+      .layer em { font-style: normal; font-size: 40px; color: #ffffff; }
+
+      .timeline { display: grid; gap: 14px; }
+      .timeline .row { display: grid; grid-template-columns: 170px 560px 1fr; align-items: center; gap: 30px; background: var(--tint); border-radius: 16px; padding: 14px 28px; }
+      .timeline b { font-family: ui-serif, serif; font-size: 52px; color: var(--wine); font-variant-numeric: tabular-nums; }
+      .timeline strong { font-size: 42px; }
+      .timeline em { font-style: normal; font-size: 40px; color: var(--muted); }
+
+      iframe.fig { flex: none; width: 1560px; height: 720px; border: 0; background: transparent; align-self: center; margin-top: -24px; }
+
+      /* Transiciones solo al presentar en vivo: el reproductor salta entre
+         puntos de la línea de tiempo y el navegador suaviza el cambio. */
+      html.live .frame { transition: opacity 0.45s ease; }
+      html.live [data-in], html.live [data-f] { transition: opacity 0.5s ease, transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: calc(var(--i, 0) * 70ms); }
+      html.live [data-hl] { transition: background-color 0.4s ease, color 0.4s ease; }
+    </style>
+  </head>
+  <body>
+    <script type="application/hyperframes-slideshow+json">
+{
+  "slides": [
+    {
+      "sceneId": "portada",
+      "startTime": 0,
+      "endTime": 3.5,
+      "notes": "Abrir con una pregunta sin teoría: ¿a quién le ha pasado que dos personas del grupo hicieron la misma parte del trabajo, o que alguien borró lo que otro escribió? Anotar dos o tres casos. Hoy seguimos a Ricardo y a su grupo del proyecto, Anderson y Alddrin. Escriben el informe en un Google Docs y se coordinan por WhatsApp. Una noche, dos de ellos escriben la misma sección sin saberlo y Ricardo pierde su texto. Google Docs no falló: guardó todo. La clase explica qué faltó, cómo se llama eso en HCI y qué puede hacer el diseño. Al final ustedes prototipan en Figma un mecanismo para evitarlo, en la PE-2.3, que se entrega hoy."
+    },
+    {
+      "sceneId": "ruta",
+      "startTime": 3.5,
+      "endTime": 7,
+      "notes": "La clase es un solo camino y cada parada responde la pregunta que deja la anterior. Primero vemos la noche del grupo de Ricardo. Después ubicamos sus herramientas en un modelo de dos ejes, lugar y tiempo. Tercero, qué le faltó saber a Ricardo: eso se llama awareness y tiene tres etapas. Cuarto, cómo se convierte un choque en un acuerdo, qué hace que un grupo se atreva a discrepar y qué necesita cada nivel: la persona, el grupo y la organización. Al final, la PE-2.3 en Figma. Las paradas 3 y 4 son la base de la PE; la 2, la 3 y la 4 son la base de la TA-2.3."
+    },
+    {
+      "sceneId": "noche",
+      "startTime": 7,
+      "endTime": 14.5,
+      "notes": "Estado inicial: martes, 21:10, Ricardo escribe la sección 3 del informe, Resultados de la prueba, en el documento del grupo. A la izquierda está el chat del grupo en WhatsApp. Primer avance: a las 21:40 Anderson pregunta quién está con la sección 3 y avisa que si nadie responde la hace él. Ricardo no lo ve: tiene el grupo silenciado para concentrarse. Segundo avance: a las 22:30 nadie respondió y Anderson escribe su versión encima. Su cursor naranja dice que es él. Tercer avance: 23:50, Ricardo vuelve y su párrafo no está; el historial de versiones dice que lo cambió Anderson a las 22:30. Cuarto avance: ningún programa falló. Preguntar: ¿de quién fue la culpa? Dejar que discutan un minuto y no cerrar la discusión: la respuesta es que faltó información, no buena voluntad. Puente: antes de culpar a alguien, veamos qué tipo de problema es este.",
+      "fragments": [
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "sceneId": "cscw",
+      "startTime": 14.5,
+      "endTime": 20,
+      "notes": "Hasta la semana 7 analizamos a una persona frente a una interfaz: su tiempo, sus errores, su carga mental. Primer avance: con su grupo, el documento queda entre tres personas que no siempre se ven. El problema de la noche no está en Ricardo ni en Docs por separado: está entre las personas. Segundo avance: ese campo se llama CSCW, trabajo colaborativo apoyado por computador (computer supported collaborative work), y las aplicaciones que apoyan la colaboración se llaman groupware: videoconferencia, escritura en equipo, votaciones en grupo. MacKenzie lo presenta como un área importante de la investigación en HCI. Puente: hay muchas formas de colaborar; ¿cómo se ordenan? Fuente: MacKenzie (2013), sección 7.1.2.",
+      "fragments": [
+        16.5,
+        17.5,
+        18.5
+      ]
+    },
+    {
+      "sceneId": "cuadrantes",
+      "startTime": 20,
+      "endTime": 27.5,
+      "notes": "Un modelo descriptivo ordena el problema. El modelo de cuadrantes del groupware cruza dos preguntas: ¿están en el mismo lugar o en lugares distintos?, ¿trabajan al mismo tiempo o en momentos distintos? Primer avance: cada celda tiene sus ejemplos clásicos, tomados del informe de Johansen de 1991; MacKenzie dice que una reunión con proyector está arriba a la izquierda y la escritura en grupo abajo a la derecha. Segundo avance: el grupo de Ricardo se ve el martes en clase, mismo lugar y mismo tiempo. Tercer avance: el domingo se conectan por Meet, distinto lugar y mismo tiempo. Cuarto avance: entre semana escriben en Docs y hablan por WhatsApp, distinto lugar y distinto tiempo. Ahí chocaron. MacKenzie sugiere un uso del modelo: si las interacciones de una misma celda comparten elementos, y una aplicación de esa celda no los tiene, eso puede motivar un cambio de diseño. Preguntar: ¿en qué celda trabaja su grupo del proyecto la mayor parte del tiempo? Puente: la celda de abajo a la derecha tiene una dificultad propia, el tiempo. Fuente: MacKenzie (2013), sección 7.1.2, pp. 235-236.",
+      "fragments": [
+        22,
+        23,
+        24,
+        25,
+        26
+      ]
+    },
+    {
+      "sceneId": "sinc",
+      "startTime": 27.5,
+      "endTime": 34,
+      "notes": "El eje del tiempo separa dos formas de comunicarse. Primer avance, síncrona: en clase los tres están a la vez; Alddrin pregunta quién hace la 3 y Ricardo responde en segundos. Cuesta coincidir, pero la respuesta es inmediata. Segundo avance, asíncrona: la noche del martes cada uno trabaja cuando puede; los mensajes y las ediciones quedan guardados para leerlos después. Tercer avance: el mensaje de Anderson esperó 2 horas y 10 minutos sin leer. La comunicación asíncrona deja rastro, pero el aviso puede llegar tarde, y mientras tanto el trabajo sigue. Preguntar: ¿qué decisiones del proyecto conviene tomar en la clase y cuáles pueden ir por WhatsApp? Esto es el mapa de comunicación síncrona y asíncrona que piden en la TA-2.3. Puente: si Ricardo no leyó el mensaje, ¿había alguna otra forma de enterarse?",
+      "fragments": [
+        29.5,
+        30.5,
+        31.5,
+        32.5
+      ]
+    },
+    {
+      "sceneId": "etapas",
+      "startTime": 34,
+      "endTime": 40.5,
+      "notes": "Para coordinarse, cada persona necesita saber qué hacen las demás. En CSCW eso se llama awareness. Para describirlo usamos el marco de la conciencia de la situación de Endsley, que Oury y Ritter explican en tres etapas. Aclarar que ese marco se pensó para operadores de sistemas complejos; aquí lo usamos como analogía para el trabajo en grupo. Primer avance, percibir: notar quién está en el documento y dónde escribe. Segundo avance, comprender: entender qué significa lo que hace; Anderson no está leyendo, está reescribiendo la sección 3. Tercer avance, proyectar: anticipar qué va a pasar, mi texto se va a perder, y actuar antes. Cada etapa necesita la anterior y pide más recursos. Oury y Ritter señalan que cerca del 75 % de los errores en este marco son de percepción: lo que no se ve, no se puede comprender. Preguntar: ¿en qué etapa falló Ricardo? En la primera: nunca percibió. Puente: ¿qué señales le daba Docs para percibir? Fuente: Oury y Ritter (2021), sección 2.3, pp. 25 a 31.",
+      "fragments": [
+        36,
+        37,
+        38,
+        39
+      ]
+    },
+    {
+      "sceneId": "docs",
+      "startTime": 40.5,
+      "endTime": 48,
+      "notes": "Google Docs ya trae señales de awareness; esto es la interfaz real. Primer avance: arriba a la derecha aparecen las fotos o iniciales de quienes tienen abierto el documento; Ricardo podía percibir que Anderson estaba ahí. Segundo avance: el cursor de color con el nombre dice dónde escribe cada persona: percibir dónde y empezar a comprender qué hace. Tercer avance: un comentario con arroba asigna la sección a una persona y le envía un aviso por correo: comprender quién se encarga. Cuarto avance: el historial de versiones reconstruye quién cambió qué y a qué hora. Notar que el historial llega tarde: sirve para entender lo que pasó, no para evitarlo. Preguntar: ¿cuál de estas cuatro señales habría evitado la noche de Ricardo? Probablemente la primera y la tercera, pero solo si él tenía el documento abierto. Puente: ¿y en WhatsApp?",
+      "fragments": [
+        42.5,
+        43.5,
+        44.5,
+        45.5,
+        46.5
+      ]
+    },
+    {
+      "sceneId": "whatsapp",
+      "startTime": 48,
+      "endTime": 54.5,
+      "notes": "WhatsApp también da señales al grupo. Primer avance: en la cabecera aparece Anderson está escribiendo; Ricardo percibe que alguien está por responder. Segundo avance: el doble check azul dice que su mensaje se leyó; en un grupo se pone azul cuando lo leen todos. Tercer avance, el precio: cada señal también expone a quien la emite. Por eso WhatsApp permite apagar las confirmaciones de lectura en Ajustes, Privacidad; pero el texto de la propia app aclara que en los chats de grupo siempre se envían. Ahí hay una decisión de diseño: en un grupo pesa más que todos sepan qué se leyó que la privacidad de cada uno. Preguntar: ¿ustedes tienen activado el doble check azul? ¿Por qué? Puente: con todas estas señales, el choque igual puede ocurrir. Veamos qué quedó en el documento.",
+      "fragments": [
+        50,
+        51,
+        52,
+        53
+      ]
+    },
+    {
+      "sceneId": "choque",
+      "startTime": 54.5,
+      "endTime": 61,
+      "notes": "Ricardo abre el historial y activa Mostrar cambios en la versión de las 22:30. Primer avance: su párrafo aparece tachado en el color de Anderson; se borró completo. Segundo avance: el de Anderson aparece insertado; cuenta la misma prueba, pero sin los tiempos medidos. Tercer avance: el documento aceptó las dos escrituras sin ningún error. El choque no es técnico, es de significado: los dos tienen una idea distinta de qué debe decir la sección 3. Ningún botón resuelve eso solo; el grupo tiene que ponerse de acuerdo. Preguntar: si ustedes fueran Ricardo, ¿qué harían ahora, restaurar su versión o escribirle a Anderson? Puente: veamos cómo se construye ese acuerdo.",
+      "fragments": [
+        56.5,
+        57.5,
+        58.5,
+        59.5
+      ]
+    },
+    {
+      "sceneId": "acuerdo",
+      "startTime": 61,
+      "endTime": 68.5,
+      "notes": "Van den Bossche y sus colegas, lectura del módulo 6 de ASU, explican cómo un equipo llega a una cognición compartida: un terreno común sobre qué significa la situación. Primer avance, construcción: una persona expone su idea; Ricardo propone dejar los tiempos medidos. Segundo avance, coconstrucción: otro la toma y la completa; Anderson agrega lo del calendario. Tercer avance, conflicto constructivo: Alddrin discrepa, pero con un dato y una razón: los 18 segundos son de una persona, no la media, que es 22. Los autores lo definen como negociar las diferencias de interpretación con argumentos y aclaraciones. Ojo: la discrepancia sola no basta, puede tomarse como algo personal; sirve si genera conversación. Cuarto avance, terreno común: los tres saben qué dice la sección y quién la cierra. Y esa cognición compartida facilita la acción coordinada, porque todos resuelven el mismo problema. Puente: ¿por qué Alddrin se atrevió a decir que el dato estaba mal? Fuente: Van den Bossche et al. (2006), pp. 495 a 497.",
+      "fragments": [
+        63,
+        64,
+        65,
+        66,
+        67
+      ]
+    },
+    {
+      "sceneId": "creencias",
+      "startTime": 68.5,
+      "endTime": 75,
+      "notes": "¿Qué hace que un grupo se atreva a discrepar? Van den Bossche y sus colegas midieron con cuestionarios cinco creencias de equipos de estudiantes. Primer avance: cuatro de ellas predijeron que el equipo construyera y discutiera ideas juntos: interdependencia, la nota de uno depende del otro; cohesión de tarea, todos quieren terminar bien; potencia del grupo, creen que pueden lograrlo; y seguridad psicológica. Segundo avance: la cohesión social, caerse bien, no lo predijo. Tercer avance: la de mayor peso fue la seguridad psicológica, la confianza de que nadie te va a avergonzar por decir que un dato está mal. Los números son coeficientes de una regresión; no hace falta calcularlos, solo comparar el largo de las barras. Preguntar: ¿en su grupo del proyecto alguien diría que tu dato está mal? Puente: el diseño puede hacer más fácil discrepar sin pisar el trabajo del otro. Fuente: Van den Bossche et al. (2006), tabla 3, p. 510.",
+      "fragments": [
+        70.5,
+        71.5,
+        72.5,
+        73.5
+      ]
+    },
+    {
+      "sceneId": "sugerencias",
+      "startTime": 75,
+      "endTime": 81.5,
+      "notes": "Un mecanismo de coordinación concreto: el modo Sugerencias de Google Docs, en el menú de la derecha que dice Editando. Primer avance: Anderson no escribe encima; propone el cambio y se ve en verde, con el texto viejo tachado. Segundo avance: la sugerencia espera a que Ricardo, que lleva la sección, la acepte o la rechace con un clic. Tercer avance: Ricardo la acepta y el dato correcto entra; si la rechaza, queda el original. Nadie pierde su texto. Fíjense que el mecanismo hace visible la discrepancia y deja la última palabra a quien lleva la sección: es el conflicto constructivo convertido en interfaz. Preguntar: ¿qué otro mecanismo conocen que haga lo mismo? Por ejemplo, las solicitudes de cambio en GitHub. Puente: lo que sirve a una persona no siempre sirve al grupo.",
+      "fragments": [
+        77,
+        78,
+        79,
+        80
+      ]
+    },
+    {
+      "sceneId": "niveles",
+      "startTime": 81.5,
+      "endTime": 88,
+      "notes": "Las necesidades cambian según quién trabaja y por cuánto tiempo. MacKenzie usa la escala de tiempo de Newell: la colaboración y la conciencia de la situación caen en tareas de minutos a horas, y los patrones de uso del groupware, en días a meses. Primer avance, individual: Ricardo escribe su párrafo y necesita concentrarse; silenciar el grupo tiene sentido. Segundo avance, grupal: los tres necesitan saber quién hace qué; y silenciar el grupo ayudó a Ricardo, pero dejó al grupo sin aviso. Esa tensión entre lo individual y lo grupal es típica del CSCW. Tercer avance, organizacional: la universidad fija reglas iguales para todos los grupos, como la fecha de cierre en Canvas o las cuentas institucionales. Preguntar: ¿qué regla de la universidad afecta cómo colabora su grupo? Esto es una sección de la TA-2.3. Puente: ahora diseñan ustedes. Fuente: MacKenzie (2013), sección 2.1.",
+      "fragments": [
+        83.5,
+        84.5,
+        85.5,
+        86.5
+      ]
+    },
+    {
+      "sceneId": "pe",
+      "startTime": 88,
+      "endTime": 95.5,
+      "notes": "La PE-2.3 es en parejas y cada persona sube la entrega. Eligen una tarea colaborativa, por ejemplo el tablero de tareas de su grupo del proyecto o una lista compartida, y prototipan en Figma un mecanismo de awareness o de coordinación. Primer avance: pantalla 1, la tarea compartida sin ninguna señal de los demás; es el punto de partida, como la noche de Ricardo. Segundo avance: pantalla 2, presencia, quién está y en qué trabaja. Tercer avance: pantalla 3, el conflicto, dos personas cambian lo mismo. Fíjense que Figma mismo muestra el cursor de tu pareja con su nombre: es la misma señal de Docs. Cuarto avance: pantalla 4, la resolución, y las conexiones del prototipo, en la pestaña Prototipo con Al hacer clic y Navegar a, para recorrer las cuatro pantallas. Después prueban: uno usa el prototipo sin explicación y el otro anota qué percibió, qué comprendió y qué anticipó. Todo está en la página 8.4 del módulo. Traer la cuenta de Figma creada.",
+      "fragments": [
+        90,
+        91,
+        92,
+        93,
+        94
+      ]
+    },
+    {
+      "sceneId": "vuelta",
+      "startTime": 95.5,
+      "endTime": 102,
+      "notes": "Respondemos la pregunta del inicio con la misma noche, pero con las señales a la vista. Primer avance: a las 21:42 Ricardo tiene el documento abierto y ve arriba que Anderson también lo abrió: percibe. Segundo avance: Anderson no pregunta en un chat silenciado, sino con un comentario con arroba en la sección 3, y Ricardo responde en el mismo lugar: cada uno toma una sección. Comprenden y proyectan. Tercer avance: ver quién está, saber qué hace y acordar antes de escribir. La noche no se pierde. Preguntar a una persona del grupo qué mecanismo agregaría a la app que usa su grupo del proyecto.",
+      "fragments": [
+        97.5,
+        98.5,
+        99.5,
+        100.5
+      ]
+    },
+    {
+      "sceneId": "actividades",
+      "startTime": 102,
+      "endTime": 108.5,
+      "notes": "Las consignas completas, las plantillas y las rúbricas están en Canvas. PE-2.3 vale 2,25 puntos, es en parejas, cada persona sube la entrega, y se entrega al terminar la clase de hoy, martes 15 de diciembre a las 19:00. Corresponde a las paradas 3 y 4 de la ruta. TA-2.3 vale 2,25 puntos, es individual y cierra el domingo 20 de diciembre a las 23:59: analizan un sistema colaborativo real que no sea Google Docs ni WhatsApp, por ejemplo Teams, Trello, Notion, Figma o GitHub, con el modelo de cuadrantes, sus señales de awareness, cómo maneja el conflicto y los tres niveles. GA-2.2 vale 1 punto, es la revisión del avance del Proyecto II con el mismo grupo de la Fase I y también cierra el domingo 20 a las 23:59: una ficha de una página con el sistema, el mecanismo de la Unidad 2 que agregarán, la pregunta y el plan de trabajo del grupo, incluido cómo se coordinarán.",
+      "fragments": [
+        104,
+        105,
+        106,
+        107
+      ]
+    },
+    {
+      "sceneId": "cierre",
+      "startTime": 108.5,
+      "endTime": 112,
+      "notes": "Cerrar volviendo a la pregunta del inicio: el grupo de Ricardo perdió la noche porque el documento guardó las ediciones, pero nadie percibió a tiempo quién hacía qué ni tuvo un lugar para acordar antes de escribir. Pedir que cada persona escriba en una frase una señal que su grupo del proyecto no ve hoy y cómo la haría visible. Recordar abrir Figma para empezar la PE-2.3."
+    }
+  ],
+  "slideSequences": []
+}
+    </script>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="112" data-width="1920" data-height="1080">
+
+      <section id="portada" class="clip slide dark" data-start="0" data-duration="3.5" data-track-index="0" data-label="Portada" data-frags="0">
+        <div class="frame" id="portada-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">01 / 18</span>
+      <p class="course" data-in="0" style="--i:0">LTI_05U_IHC · Semana 8</p>
+      <h1 class="claim xl" data-in="1" style="--i:1">¿Por qué el grupo de Ricardo perdió una noche de trabajo si Google Docs guardó todo?</h1>
+      <p class="lead" data-in="2" style="--i:2">Trabajo en grupo apoyado por computador: awareness, coordinación y conflicto</p>
+      <p class="byline" data-in="3" style="--i:3">Interacción Hombre Computadora · Charlie Cárdenas Toledo</p>
+        </div>
+      </section>
+
+      <section id="ruta" class="clip slide" data-start="3.5" data-duration="3.5" data-track-index="0" data-label="Ruta de la clase" data-frags="0">
+        <div class="frame" id="ruta-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">02 / 18</span>
+      <h1 class="claim" data-in="0" style="--i:0">La clase sigue al grupo de Ricardo desde la noche del choque hasta un mecanismo que lo evita</h1>
+      <ol class="steps">
+        <li data-in="1" style="--i:1"><b>1</b><span>Ver la noche en que Ricardo perdió su texto</span></li>
+        <li data-in="2" style="--i:2"><b>2</b><span>Ubicar sus herramientas por lugar y por tiempo</span></li>
+        <li data-in="3" style="--i:3"><b>3</b><span>Ver qué le faltó saber: awareness</span></li>
+        <li data-in="4" style="--i:4"><b>4</b><span>Convertir el choque en un acuerdo</span></li>
+        <li data-in="5" style="--i:5"><b>5</b><span>Prototipar un mecanismo en Figma (PE-2.3)</span></li>
+      </ol>
+        </div>
+      </section>
+
+      <section id="noche" class="clip slide" data-start="7" data-duration="7.5" data-track-index="0" data-label="La noche de Ricardo" data-frags="4">
+        <div class="frame" id="noche-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">03 / 18</span>
+      <h1 class="claim" data-in="0" style="--i:0">Una noche, Ricardo y Anderson escribieron la misma sección sin saberlo</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/noche-ricardo/noche-ricardo.html?embed" title="El chat de WhatsApp del grupo y el documento de Google Docs: a las 21:40 Anderson pregunta quién hace la sección 3, a las 22:30 la reescribe y a las 23:50 Ricardo encuentra su texto reemplazado." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="cscw" class="clip slide" data-start="14.5" data-duration="5.5" data-track-index="0" data-label="De uno a tres" data-frags="2">
+        <div class="frame" id="cscw-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">04 / 18</span>
+      <h1 class="claim" data-in="0" style="--i:0">El problema ya no está en una persona: está entre tres</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="2" src="figuras/de-uno-a-tres/de-uno-a-tres.html?embed" title="A la izquierda, una persona frente a una laptop; a la derecha, tres personas unidas a un documento compartido. Debajo, la definición de CSCW y de groupware." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="cuadrantes" class="clip slide" data-start="20" data-duration="7.5" data-track-index="0" data-label="Modelo de cuadrantes" data-frags="4">
+        <div class="frame" id="cuadrantes-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">05 / 18</span>
+      <h1 class="claim" data-in="0" style="--i:0">Por lugar y por tiempo: el choque ocurrió en la celda más difícil</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/cuadrantes/cuadrantes.html?embed" title="Matriz de dos por dos: mismo o distinto lugar, mismo o distinto tiempo. La clase con proyector está en mismo lugar y mismo tiempo, Meet en distinto lugar y mismo tiempo, y Docs con WhatsApp en distinto lugar y distinto tiempo, marcada en rojo." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="sinc" class="clip slide" data-start="27.5" data-duration="6.5" data-track-index="0" data-label="Síncrono y asíncrono" data-frags="3">
+        <div class="frame" id="sinc-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">06 / 18</span>
+      <h1 class="claim" data-in="0" style="--i:0">En clase la respuesta tarda segundos; en WhatsApp esperó dos horas</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/sinc-asinc/sinc-asinc.html?embed" title="Arriba, la clase: los tres a la vez y una pregunta con respuesta inmediata. Abajo, una línea de tiempo de 21:00 a 24:00: Ricardo escribe, Anderson pregunta, Anderson reescribe y Ricardo lee 2 horas y 10 minutos después." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="etapas" class="clip slide" data-start="34" data-duration="6.5" data-track-index="0" data-label="Tres etapas" data-frags="3">
+        <div class="frame" id="etapas-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">07 / 18</span>
+      <h1 class="claim" data-in="0" style="--i:0">Para coordinarse hay que percibir, comprender y proyectar lo que hacen los demás</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/etapas-awareness/etapas-awareness.html?embed" title="Tres escalones ascendentes: percibir, quién está en el documento y dónde escribe; comprender, qué hace Anderson con la sección 3; proyectar, qué le pasará a mi texto." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="docs" class="clip slide" data-start="40.5" data-duration="7.5" data-track-index="0" data-label="Señales en Docs" data-frags="4">
+        <div class="frame" id="docs-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">08 / 18</span>
+      <h1 class="claim" data-in="0" style="--i:0">Docs ya le mostraba a Ricardo quién estaba, dónde escribía y quién cambió qué</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/docs-awareness/docs-awareness.html?embed" title="Google Docs con cuatro señales numeradas: fotos de quienes tienen el documento abierto, cursor de color con el nombre de Anderson, comentario con arroba asignado a Ricardo e historial de versiones." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="whatsapp" class="clip slide" data-start="48" data-duration="6.5" data-track-index="0" data-label="Señales en WhatsApp" data-frags="3">
+        <div class="frame" id="whatsapp-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">09 / 18</span>
+      <h1 class="claim" data-in="0" style="--i:0">WhatsApp avisa que alguien escribe o ya leyó, y cada señal expone a quien la da</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/whatsapp-senales/whatsapp-senales.html?embed" title="El chat del grupo en WhatsApp con Anderson está escribiendo y el doble check azul, y la pantalla de Privacidad con Confirmaciones de lectura, que en los grupos siempre se envían." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="choque" class="clip slide" data-start="54.5" data-duration="6.5" data-track-index="0" data-label="El choque" data-frags="3">
+        <div class="frame" id="choque-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">10 / 18</span>
+      <h1 class="claim" data-in="0" style="--i:0">El documento aceptó las dos versiones: el choque es de significado</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/choque-seccion3/choque-seccion3.html?embed" title="El historial de versiones de Google Docs con Mostrar cambios: el párrafo de Ricardo tachado en naranja y el de Anderson insertado, con la nota de que el documento aceptó las dos escrituras." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="acuerdo" class="clip slide" data-start="61" data-duration="7.5" data-track-index="0" data-label="Construir el acuerdo" data-frags="4">
+        <div class="frame" id="acuerdo-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">11 / 18</span>
+      <h1 class="claim" data-in="0" style="--i:0">Un acuerdo se construye: proponer, completar, discrepar con razones y cerrar</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/construir-acuerdo/construir-acuerdo.html?embed" title="Un hilo de comentarios en Google Docs: Ricardo propone, Anderson completa, Alddrin discrepa con un dato y Ricardo cierra, marcados como construcción, coconstrucción, conflicto constructivo y terreno común." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="creencias" class="clip slide" data-start="68.5" data-duration="6.5" data-track-index="0" data-label="Creencias del equipo" data-frags="3">
+        <div class="frame" id="creencias-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">12 / 18</span>
+      <h1 class="claim" data-in="0" style="--i:0">Discrepar sin miedo pesa más que caerse bien</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/creencias-equipo/creencias-equipo.html?embed" title="Barras del peso de cinco creencias: seguridad psicológica 0,30, interdependencia 0,25, cohesión de tarea 0,25, potencia del grupo 0,20 y cohesión social 0,08, que no predijo." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="sugerencias" class="clip slide" data-start="75" data-duration="6.5" data-track-index="0" data-label="Modo Sugerencias" data-frags="3">
+        <div class="frame" id="sugerencias-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">13 / 18</span>
+      <h1 class="claim" data-in="0" style="--i:0">El modo Sugerencias convierte la discrepancia en una propuesta que nadie pisa</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/sugerencias/sugerencias.html?embed" title="Google Docs en modo Sugiriendo: Anderson propone cambiar 18 s por 22 s en verde, la tarjeta de sugerencia espera la decisión y Ricardo la acepta." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="niveles" class="clip slide" data-start="81.5" data-duration="6.5" data-track-index="0" data-label="Tres niveles" data-frags="3">
+        <div class="frame" id="niveles-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">14 / 18</span>
+      <h1 class="claim" data-in="0" style="--i:0">Lo que ayuda a Ricardo puede dejar ciego al grupo</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/tres-niveles/tres-niveles.html?embed" title="Tres franjas: individual, Ricardo se concentra en su párrafo; grupal, los tres necesitan saber quién hace qué y silenciar el grupo los dejó sin aviso; organizacional, la universidad fija plazos y reglas." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="pe" class="clip slide" data-start="88" data-duration="7.5" data-track-index="0" data-label="La PE-2.3 en Figma" data-frags="4">
+        <div class="frame" id="pe-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">15 / 18</span>
+      <h1 class="claim" data-in="0" style="--i:0">En la PE-2.3 prototipan cuatro pantallas: sin señal, presencia, conflicto y resolución</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/pe-figma/pe-figma.html?embed" title="Figma con cuatro marcos del mismo tablero del grupo conectados con flechas de prototipo: sin mecanismo, presencia, conflicto y resolución; el cursor de la pareja aparece con su nombre." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="vuelta" class="clip slide" data-start="95.5" data-duration="6.5" data-track-index="0" data-label="Ricardo vuelve" data-frags="3">
+        <div class="frame" id="vuelta-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">16 / 18</span>
+      <h1 class="claim" data-in="0" style="--i:0">Con las señales a la vista, la misma noche termina con un acuerdo</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/ricardo-vuelve/ricardo-vuelve.html?embed" title="Google Docs a las 21:42: aparece la foto de Anderson, un comentario con arroba asignado a Ricardo y su respuesta tomando la sección 3." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="actividades" class="clip slide" data-start="102" data-duration="6.5" data-track-index="0" data-label="Actividades" data-frags="3">
+        <div class="frame" id="actividades-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">17 / 18</span>
+      <h1 class="claim" data-in="0" style="--i:0">Tres actividades llevan lo de hoy a un prototipo, a un análisis y a tu proyecto</h1>
+      <table class="data matrix" data-in="1" style="--i:1">
+        <thead><tr><th>Actividad</th><th>Qué se hace con lo de hoy</th><th>Puntos</th></tr></thead>
+        <tbody>
+          <tr data-f="1"><td><b>PE-2.3</b>, hoy en parejas</td><td>Prototipar en Figma un mecanismo de awareness y probarlo</td><td>2,25</td></tr>
+          <tr data-f="2"><td><b>TA-2.3</b>, autónoma</td><td>Analizar un sistema colaborativo real con lo de hoy</td><td>2,25</td></tr>
+          <tr data-f="3"><td><b>GA-2.2</b>, en grupo</td><td>Plan del Proyecto II y cómo se coordinará el grupo</td><td>1</td></tr>
+        </tbody>
+      </table>
+        </div>
+      </section>
+
+      <section id="cierre" class="clip slide dark" data-start="108.5" data-duration="3.5" data-track-index="0" data-label="Cierre" data-frags="0">
+        <div class="frame" id="cierre-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">18 / 18</span>
+      <h1 class="claim xl" data-in="0" style="--i:0">Guardar todo no basta: el grupo necesita ver quién hace qué y acordar antes de escribir</h1>
+      <p class="lead" data-in="1" style="--i:1">PE-2.3: abre Figma y empieza por la pantalla sin señales</p>
+      <p class="byline" data-in="2" style="--i:2">Fuentes: MacKenzie (2013) · Oury y Ritter (2021) · Van den Bossche et al. (2006)</p>
+        </div>
+      </section>
+    </div>
+    <script>
+      // Con el motor de HyperFrames (check, Studio) el registro ya existe.
+      // Al presentar, el reproductor mueve esta línea de tiempo directamente.
+      const engineHosted = Object.prototype.hasOwnProperty.call(window, "__timelines");
+      window.__timelines = window.__timelines || {};
+      if (!engineHosted) document.documentElement.classList.add("live");
+
+      // Las figuras incrustadas reenvían las flechas aquí: se les quita el foco y se entrega la tecla
+      // al documento donde el reproductor la escucha, para que las flechas siempre controlen el deck.
+      window.addEventListener("message", (ev) => {
+        const m = ev.data;
+        if (!m || m.type !== "deck-key") return;
+        let w = window;
+        for (;;) {
+          try { if (w.document.activeElement && w.document.activeElement !== w.document.body) w.document.activeElement.blur(); } catch (e) {}
+          if (w === w.parent) break;
+          w = w.parent;
+        }
+        try { w.focus(); w.document.dispatchEvent(new KeyboardEvent("keydown", { key: m.key, bubbles: true, cancelable: true })); } catch (e) {}
+      });
+
+      // El reproductor retrocede de diapositiva en diapositiva. Se reemplaza prev() del controlador para
+      // que teclado, botón y deslizamiento deshagan un avance a la vez: de un avance al anterior y,
+      // desde el primero, al último avance de la diapositiva previa.
+      (function installStepBack() {
+        let w = window, host = null;
+        for (;;) {
+          try { host = w.document.querySelector("hyperframes-slideshow"); } catch (e) {}
+          if (host || w === w.parent) break;
+          w = w.parent;
+        }
+        if (!host) return;
+        const patch = () => {
+          const c = host.controller;
+          if (!c) return false;
+          if (c.__stepBack) return true;
+          c.__stepBack = true;
+          const original = c.prev.bind(c);
+          c.prev = () => {
+            const f = c.frame;
+            if (c.stack.length > 1) return original();
+            if (f.fragmentIndex > 0) c.resumeSlide(f.slideIndex, f.fragmentIndex - 1);
+            else if (f.slideIndex > 0) {
+              const p = f.slideIndex - 1, n = c.show.slides[p].fragments.length;
+              c.resumeSlide(p, n > 0 ? n - 1 : -1);
+            }
+          };
+          return true;
+        };
+        setInterval(patch, 300);
+        patch();
+      })();
+
+      const ENTER = 2;
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 112 }, 0);
+
+      const figSyncs = [];
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      slides.forEach((slide, index) => {
+        const start = Number(slide.dataset.start);
+        const end = start + Number(slide.dataset.duration);
+        const frame = slide.querySelector(".frame");
+        tl.set(frame, { opacity: 1 }, start);
+        if (index < slides.length - 1) tl.set(frame, { opacity: 0 }, end);
+
+        slide.querySelectorAll("[data-in]").forEach((el) => {
+          const i = Number(el.dataset.in);
+          tl.fromTo(el, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, start + 0.12 + i * 0.07);
+        });
+        slide.querySelectorAll("[data-f]").forEach((el) => {
+          const hold = start + ENTER + Number(el.dataset.f);
+          tl.fromTo(el, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, hold - 0.6);
+        });
+        slide.querySelectorAll("iframe[data-fig]").forEach((el) => {
+          // La figura corre en su propio documento: en vivo anima sola hacia el estado pedido;
+          // con el motor (check, Studio) sigue la línea de tiempo cuadro a cuadro.
+          // El estado se calcula desde el tiempo de la línea de tiempo, así responde igual
+          // al avanzar, al retroceder y al saltar entre diapositivas.
+          const steps = Number(el.dataset.fig);
+          let sent = -1;
+          const wanted = () => {
+            const t = tl.time();
+            let u = 0;
+            for (let step = 1; step <= steps; step++) u += Math.min(1, Math.max(0, (t - (start + ENTER + step - 0.6)) / 0.6));
+            return engineHosted ? u / steps : Math.round(u) / steps;
+          };
+          const send = (force) => {
+            const value = wanted();
+            if (!el.contentWindow || (!force && value === sent)) return;
+            sent = value;
+            el.contentWindow.postMessage({ type: "fig", mode: engineHosted ? "set" : "go", value }, "*");
+          };
+          figSyncs.push(send);
+          el.addEventListener("load", () => send(true));
+        });
+        slide.querySelectorAll("[data-hl]").forEach((el) => {
+          const hold = start + ENTER + Number(el.dataset.hl);
+          tl.to(el, { backgroundColor: "#fbe3a6", color: "#5c3d00", duration: 0.4 }, hold - 0.5);
+        });
+      });
+
+      tl.eventCallback("onUpdate", () => figSyncs.forEach((sync) => sync()));
+      // En vivo el reproductor puede mover la línea de tiempo sin emitir eventos: se revisa en cada tic de GSAP.
+      if (!engineHosted) gsap.ticker.add(() => figSyncs.forEach((sync) => sync()));
+
+      window.__timelines["main"] = tl;
+    </script>
+    <script>
+      // Solo al presentar en vivo: en check, Studio o render la capa no existe.
+      if (document.documentElement.classList.contains("live")) {
+        const annotate = document.createElement("script");
+        annotate.src = "assets/annotate.js";
+        document.body.appendChild(annotate);
+      }
+    </script>
+  </body>
+</html>

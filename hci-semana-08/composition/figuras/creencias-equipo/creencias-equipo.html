@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Peso de cinco creencias del equipo sobre su comportamiento de aprendizaje, según Van den Bossche et al. (2006)</title>
+<style>
+:root{--wine:#910048;--wine-deep:#6d0036;--gold:#e8a920;--teal:#0c6b62;--amber:#7a5200;--ink:#1f1a1d;--muted:#5a5257;--tint:#f6f1f3;--red:#b3261e}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:transparent;font-family:system-ui,"Segoe UI",sans-serif;color:var(--ink);overflow:hidden}
+#st{position:absolute;left:0;top:0;width:1560px;height:720px;transform-origin:0 0}
+.b{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:16px;padding:6px 14px;font-weight:700;font-size:32px;line-height:1.15;background:var(--tint);color:var(--ink)}
+.b small{display:block;font-size:24px;font-weight:600;margin-top:4px}
+.t{position:absolute;font-size:34px;font-weight:700;line-height:1.2}
+.pill{position:absolute;display:flex;align-items:center;justify-content:center;height:52px;padding:0 20px;border-radius:26px;color:#fff;font:800 24px/1 ui-monospace,Consolas,monospace;white-space:nowrap;opacity:0;z-index:5}
+.ln{position:absolute;background:#cfc6ca}
+
+.app{position:absolute;opacity:0}
+/* ── Google Docs ── */
+.gd{background:#f9fbfd;border-radius:14px;overflow:hidden;box-shadow:0 1px 3px rgba(60,64,67,.3),0 4px 8px 3px rgba(60,64,67,.15);font-family:"Google Sans",Roboto,Arial,sans-serif;color:#1f1f1f}
+.gd-top{height:66px;display:flex;align-items:center;padding:0 14px;gap:12px}
+.gd-ico{width:26px;height:36px;border-radius:3px;background:#4285f4;position:relative;flex:none}
+.gd-ico:after{content:"";position:absolute;left:6px;right:6px;top:12px;height:14px;background:repeating-linear-gradient(#fff 0 2px,transparent 2px 5px)}
+.gd-title{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.gd-title b{font-weight:400;font-size:19px;white-space:nowrap}
+.gd-menu{font-size:14px;color:#444746;white-space:nowrap;display:flex;gap:13px}
+.gd-right{display:flex;align-items:center;gap:10px}
+.av{width:32px;height:32px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font:500 15px Roboto,Arial,sans-serif;flex:none}
+.gd-share{height:40px;padding:0 18px;border-radius:20px;background:#c2e7ff;color:#001d35;font:500 15px "Google Sans",Roboto,Arial;display:flex;align-items:center;gap:8px}
+.gd-mode{height:36px;padding:0 12px;border-radius:18px;font:500 14px Roboto,Arial;color:#444746;display:flex;align-items:center;gap:6px}
+.gd-bar{margin:0 12px;height:40px;border-radius:24px;background:#edf2fa;display:flex;align-items:center;gap:16px;padding:0 16px;font:14px Roboto,Arial;color:#444746;white-space:nowrap}
+.gd-bar i{font-style:normal;font-weight:700;color:#444746}
+.gd-sep{width:1px;height:20px;background:#c7c7c7}
+.gd-area{position:absolute;left:0;right:0;top:118px;bottom:0;background:#f9fbfd;overflow:hidden}
+.gd-page{position:absolute;top:14px;background:#fff;box-shadow:0 0 0 .75pt #d1d1d1,0 0 3pt .75pt #ccc;padding:36px 48px;font-family:Arial,sans-serif;font-size:21px;line-height:1.85;color:#000}
+.gd-page h3{font:400 27px Arial,sans-serif;margin:0 0 12px}
+.gd-page p{margin:0 0 10px}
+.cur{display:inline-block;width:3px;height:26px;vertical-align:-5px;position:relative}
+.flag{position:absolute;left:-1px;top:-19px;color:#fff;font:500 13px/1.2 Roboto,Arial;padding:1px 5px;border-radius:2px 2px 2px 0;white-space:nowrap}
+.cm{position:absolute;background:#fff;border-radius:8px;box-shadow:0 1px 2px rgba(60,64,67,.3),0 2px 6px 2px rgba(60,64,67,.15);padding:12px 14px;font:14px Roboto,Arial;color:#1f1f1f}
+.cm-h{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.cm-h .av{width:28px;height:28px;font-size:13px}
+.cm-n{font-weight:500;font-size:16px;line-height:1.2}
+.cm-t{font-size:12px;color:#444746}
+.cm-x{font-size:18px;line-height:1.35}
+.cm-a{font-size:14px;color:#444746;margin-top:6px}
+.cm-r{border-top:1px solid #e3e3e3;margin-top:10px;padding-top:10px}
+.mention{color:#0b57d0;background:#e8f0fe;border-radius:3px;padding:0 2px}
+.hist{position:absolute;top:0;right:0;bottom:0;background:#fff;border-left:1px solid #dadce0;font:14px Roboto,Arial;padding:16px 18px}
+.hist h4{font:400 23px "Google Sans",Roboto,Arial;margin:0 0 14px}
+.hv{padding:10px 12px;border-radius:8px;margin-bottom:6px}
+.hv b{display:block;font-weight:500;font-size:18px}
+.hv span{display:flex;align-items:center;gap:6px;color:#444746;font-size:16px;margin-top:3px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.sug-ins{color:#188038;border-bottom:2px solid #188038}
+.sug-del{color:#188038;text-decoration:line-through}
+/* ── WhatsApp (Android, claro) ── */
+.ph{background:#1f1a1d;border-radius:38px;padding:12px}
+.wa{position:relative;width:100%;height:100%;border-radius:28px;overflow:hidden;background:#efeae2;font-family:Roboto,"Segoe UI",Arial,sans-serif;color:#111b21}
+.wa-st{height:28px;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:0 18px;font:500 13px Roboto,Arial}
+.wa-hd{height:60px;background:#fff;display:flex;align-items:center;gap:10px;padding:0 10px;border-bottom:1px solid #e9edef}
+.wa-av{width:40px;height:40px;border-radius:50%;background:#dfe5e7;display:flex;align-items:center;justify-content:center;flex:none}
+.wa-nm{font-size:17px;font-weight:500;line-height:1.2;white-space:nowrap}
+.wa-sb{font-size:13px;color:#667781;line-height:1.3;white-space:nowrap;position:relative;height:17px}
+.wa-sb.typ{color:#1daa61}
+.wa-bd{position:absolute;left:0;right:0;top:88px;bottom:62px;padding:10px 10px;display:flex;flex-direction:column;gap:6px;overflow:hidden;background-color:#efeae2;background-image:radial-gradient(#e2dbd1 1.2px,transparent 1.3px);background-size:22px 22px}
+.chip{align-self:center;background:#fff;color:#54656f;font-size:12px;padding:5px 10px;border-radius:8px;box-shadow:0 1px .5px rgba(11,20,26,.13);text-transform:uppercase}
+.bub{max-width:82%;padding:6px 8px 6px 9px;border-radius:8px;font-size:15px;line-height:1.3;box-shadow:0 1px .5px rgba(11,20,26,.13);position:relative}
+.bub.in{align-self:flex-start;background:#fff;border-top-left-radius:0}
+.bub.out{align-self:flex-end;background:#d9fdd3;border-top-right-radius:0}
+.bub .who{font-size:13px;font-weight:500;margin-bottom:2px}
+.bub .tm{float:right;margin:6px 0 -4px 10px;font-size:11px;color:#667781;display:flex;align-items:center;gap:3px}
+.wa-in{position:absolute;left:8px;right:8px;bottom:8px;height:48px;display:flex;gap:6px;align-items:center}
+.wa-box{flex:1;height:48px;border-radius:24px;background:#fff;display:flex;align-items:center;padding:0 14px;color:#667781;font-size:16px;gap:10px}
+.wa-mic{width:48px;height:48px;border-radius:50%;background:#1daa61;flex:none;display:flex;align-items:center;justify-content:center}
+.wa-set{position:absolute;left:0;right:0;top:88px;bottom:0;background:#fff;font-size:15px}
+.wa-row{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;gap:12px}
+.wa-row small{display:block;color:#667781;font-size:13px;margin-top:3px;line-height:1.3}
+.tg{width:40px;height:22px;border-radius:11px;position:relative;flex:none}
+.tg:after{content:"";position:absolute;top:3px;width:16px;height:16px;border-radius:50%;background:#fff}
+.tg.on{background:#1daa61}.tg.on:after{right:3px}
+.tg.off{background:#b6bfc3}.tg.off:after{left:3px}
+/* ── Figma (UI3, claro, en español) ── */
+.fg{background:#e5e5e5;border-radius:14px;overflow:hidden;font-family:Inter,"Segoe UI",Arial,sans-serif;color:#1e1e1e;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.fg-pn{position:absolute;background:#fff;border-radius:13px;box-shadow:0 0 .5px rgba(0,0,0,.18),0 3px 8px rgba(0,0,0,.1);font-size:12px}
+.fg-ly{padding:6px 12px;display:flex;align-items:center;gap:8px;color:#1e1e1e;font-size:12px}
+.fg-ly.sel{background:#e5f4ff}
+.fg-tab{display:flex;gap:14px;padding:12px 14px;border-bottom:1px solid #e6e6e6;font-weight:600;font-size:12px}
+.fg-tab span{color:#8c8c8c}.fg-tab b{color:#1e1e1e;font-weight:600}
+.fg-fr{position:absolute;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.fg-lb{position:absolute;font-size:12px;color:#8c8c8c;white-space:nowrap}
+.fg-lb.sel{color:#0d99ff}
+.fg-btn{background:#0d99ff;color:#fff;border-radius:6px;padding:5px 10px;font-weight:600;font-size:12px}
+
+.lab{position:absolute;font-size:27px;font-weight:700;line-height:1.25;color:#1f1a1d}
+.lab small{display:block;font-size:22px;font-weight:500;color:#5a5257;margin-top:4px}
+.num{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#910048;color:#fff;font:800 22px system-ui,sans-serif;flex:none}
+.pin{position:absolute;width:40px;height:40px;border-radius:50%;background:#910048;color:#fff;display:flex;align-items:center;justify-content:center;font:800 22px system-ui,sans-serif;box-shadow:0 0 0 4px #fff}
+.row{position:absolute;display:flex;gap:18px;align-items:flex-start}
+.tag{position:absolute;padding:10px 18px;border-radius:12px;font-size:24px;font-weight:700;line-height:1.2}
+
+</style></head><body>
+<div id="st">
+<div data-k="1" class="lab" style="left:40px;top:20px;width:560px;color:#1f1a1d;font-size:30px;opacity:0">Seguridad psicológica<small>Decir que un dato está mal sin miedo</small></div>
+<div data-k="1" data-dy="0" style="position:absolute;left:640px;top:20px;width:900px;height:90px;opacity:0"><svg width="900" height="90" viewBox="0 0 900 90" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,sans-serif"><rect x="0" y="16" width="640.0" height="54" rx="8" fill="#0c6b62"/><text x="656.0" y="56" font-size="30" font-weight="800" fill="#0c6b62">0,30</text></svg></div>
+<div data-k="1" class="lab" style="left:40px;top:132px;width:560px;color:#1f1a1d;font-size:30px;opacity:0">Interdependencia<small>La nota de uno depende del trabajo del otro</small></div>
+<div data-k="1" data-dy="0" style="position:absolute;left:640px;top:132px;width:900px;height:90px;opacity:0"><svg width="900" height="90" viewBox="0 0 900 90" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,sans-serif"><rect x="0" y="16" width="533.3333333333334" height="54" rx="8" fill="#0c6b62"/><text x="549.3333333333334" y="56" font-size="30" font-weight="800" fill="#0c6b62">0,25</text></svg></div>
+<div data-k="1" class="lab" style="left:40px;top:244px;width:560px;color:#1f1a1d;font-size:30px;opacity:0">Cohesión de tarea<small>Los tres quieren terminar bien el informe</small></div>
+<div data-k="1" data-dy="0" style="position:absolute;left:640px;top:244px;width:900px;height:90px;opacity:0"><svg width="900" height="90" viewBox="0 0 900 90" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,sans-serif"><rect x="0" y="16" width="533.3333333333334" height="54" rx="8" fill="#0c6b62"/><text x="549.3333333333334" y="56" font-size="30" font-weight="800" fill="#0c6b62">0,25</text></svg></div>
+<div data-k="1" class="lab" style="left:40px;top:356px;width:560px;color:#1f1a1d;font-size:30px;opacity:0">Potencia del grupo<small>Creen que el grupo puede lograrlo</small></div>
+<div data-k="1" data-dy="0" style="position:absolute;left:640px;top:356px;width:900px;height:90px;opacity:0"><svg width="900" height="90" viewBox="0 0 900 90" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,sans-serif"><rect x="0" y="16" width="426.66666666666674" height="54" rx="8" fill="#0c6b62"/><text x="442.66666666666674" y="56" font-size="30" font-weight="800" fill="#0c6b62">0,20</text></svg></div>
+<div data-k="2" class="lab" style="left:40px;top:468px;width:560px;color:#1f1a1d;font-size:30px;opacity:0">Cohesión social<small>Caerse bien</small></div>
+<div data-k="2" data-dy="0" style="position:absolute;left:640px;top:468px;width:900px;height:90px;opacity:0"><svg width="900" height="90" viewBox="0 0 900 90" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,sans-serif"><rect x="0" y="16" width="170.66666666666666" height="54" rx="8" fill="#9e979b"/><text x="186.66666666666666" y="56" font-size="30" font-weight="800" fill="#9e979b">0,08  no predijo</text></svg></div>
+<div data-k="3" data-dy="0" style="position:absolute;left:26px;top:10px;width:1520px;height:104px;opacity:0"><svg width="1520" height="104" viewBox="0 0 1520 104" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,sans-serif"><rect x="3" y="3" width="1510" height="96" rx="12" fill="none" stroke="#7a5200" stroke-width="5"/></svg></div>
+<div id="k0" class="t" style="left:30px;top:618px;width:1500px;opacity:0;color:#6d0036;font-size:32px">¿Qué hace que un grupo se atreva a discrepar? Van den Bossche et al. midieron cinco creencias</div>
+<div id="k1" class="t" style="left:30px;top:618px;width:1500px;opacity:0;color:#6d0036;font-size:32px">Cuatro creencias predijeron que el equipo construyera y discutiera ideas juntos</div>
+<div id="k2" class="t" style="left:30px;top:618px;width:1500px;opacity:0;color:#6d0036;font-size:32px">Caerse bien no lo predijo: la cohesión social no tuvo peso</div>
+<div id="k3" class="t" style="left:30px;top:618px;width:1500px;opacity:0;color:#0c6b62;font-size:32px">La de mayor peso fue la seguridad psicológica: poder discrepar sin miedo (2006, p. 510)</div>
+</div>
+<script>
+const N = 3;
+const st = document.getElementById("st");
+function fit() { const k = Math.min(innerWidth / 1560, innerHeight / 720); st.style.transform = "scale(" + k + ")"; }
+fit(); addEventListener("resize", fit);
+const $ = (s) => document.querySelector(s);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const ease = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+const win = (s, a, b) => ease((s - a) / (b - a));
+const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const mix = (a, b, t) => { const x = hex(a), y = hex(b); return "rgb(" + x.map((v, i) => Math.round(v + (y[i] - v) * t)).join(",") + ")"; };
+function lit(el, base, color, t, fg0, fg1) { el.style.background = mix(base, color, t); el.style.color = mix(fg0 || "#1f1a1d", fg1 || "#ffffff", t); }
+function put(el, x, y, a) { el.style.transform = "translate(" + x + "px," + y + "px)"; el.style.opacity = String(a); }
+function route(k, pts) { for (let i = 0; i < pts.length - 1; i++) { if (k <= pts[i + 1][0]) { const t = ease((k - pts[i][0]) / (pts[i + 1][0] - pts[i][0])); return [pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t, pts[i][2] + (pts[i + 1][2] - pts[i][2]) * t]; } } const l = pts[pts.length - 1]; return [l[1], l[2]]; }
+
+function caps(s, n, pref) { for (let k = 0; k <= n; k++) { const a = win(s, k - 0.5, k) * (k < n ? 1 - win(s, k, k + 0.5) : 1); put($("#" + pref + k), 0, 0, clamp(a, 0, 1)); } }
+function show(el, a, dy) { put(el, 0, (1 - a) * (dy === undefined ? 24 : dy), a); }
+
+let u = 0, target = 0, frame = 0, timer = 0, last = 0;
+function draw() { 
+const s = u * N;
+document.querySelectorAll("[data-k]").forEach((el) => {
+  const k = +el.dataset.k;
+  let a = k === 0 ? 1 : win(s, k - 1, k);
+  if (el.dataset.h) { const h = +el.dataset.h; a *= 1 - win(s, h - 1, h); }
+  if (el.dataset.c) el.style.display = a < 0.02 ? "none" : "";
+  show(el, a, el.dataset.dy === undefined ? 16 : +el.dataset.dy);
+});
+caps(s, N, "k");
+ }
+function loop() {
+  clearTimeout(timer); cancelAnimationFrame(frame);
+  const now = performance.now();
+  const dt = last ? Math.min((now - last) / 1000, 1) : 1 / 60; last = now;
+  const speed = 1 / (N * 1.6);
+  u = target > u ? Math.min(target, u + dt * speed) : Math.max(target, u - dt * speed * 2);
+  draw();
+  if (u !== target) { frame = requestAnimationFrame(loop); timer = setTimeout(loop, 80); } else { frame = 0; timer = 0; last = 0; }
+}
+const run = () => { if (!frame && !timer) { last = 0; loop(); } };
+const go = (v) => { target = clamp(v, 0, 1); run(); };
+window.__fig = { set(v) { u = target = clamp(v, 0, 1); draw(); }, go, get u() { return u; } };
+addEventListener("message", (e) => { const m = e.data; if (!m || m.type !== "fig") return; if (m.mode === "set") window.__fig.set(Number(m.value)); else go(Number(m.value)); });
+if (window.parent !== window) {
+  const KEYMAP = { ArrowRight: "ArrowRight", PageDown: "ArrowRight", " ": "ArrowRight", Enter: "ArrowRight", ArrowLeft: "ArrowLeft", PageUp: "ArrowLeft", Backspace: "ArrowLeft" };
+  addEventListener("keydown", (e) => { const k = KEYMAP[e.key]; if (!k) return; e.preventDefault(); e.stopImmediatePropagation(); parent.postMessage({ type: "deck-key", key: k }, "*"); }, true);
+} else {
+  addEventListener("click", () => go(target >= 1 ? 0 : Math.min(1, Math.round(target * N + 1) / N)));
+}
+draw();
+</script></body></html>

@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LTI_05U_IHC · Semana 8: Interacción Hombre Computadora</title>
+    <script>
+      // El modo público se distingue en la pestaña del navegador.
+      if (new URLSearchParams(location.search).get("mode") === "audience") {
+        document.title = "LTI_05U_IHC · Semana 8: Interacción Hombre Computadora" + " (pantalla del público)";
+      }
+    </script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { height: 100%; background: #0a0a0a; overflow: hidden; }
+      hyperframes-slideshow { display: block; position: relative; width: 100vw; height: 100vh; }
+      hyperframes-player { position: absolute; inset: 0; }
+    </style>
+    <script src="../vendor/hyperframes-player.global.js"></script>
+    <script src="../vendor/hyperframes-slideshow.global.js"></script>
+  </head>
+  <body>
+    <hyperframes-slideshow tabindex="0" notes-storage-key="hci-semana-08">
+      <hyperframes-player interactive src="composition/index.html"></hyperframes-player>
+      <script type="application/hyperframes-slideshow+json">
+{
+  "slides": [
+    {
+      "sceneId": "portada",
+      "startTime": 0,
+      "endTime": 3.5,
+      "notes": "Abrir con una pregunta sin teoría: ¿a quién le ha pasado que dos personas del grupo hicieron la misma parte del trabajo, o que alguien borró lo que otro escribió? Anotar dos o tres casos. Hoy seguimos a Ricardo y a su grupo del proyecto, Anderson y Alddrin. Escriben el informe en un Google Docs y se coordinan por WhatsApp. Una noche, dos de ellos escriben la misma sección sin saberlo y Ricardo pierde su texto. Google Docs no falló: guardó todo. La clase explica qué faltó, cómo se llama eso en HCI y qué puede hacer el diseño. Al final ustedes prototipan en Figma un mecanismo para evitarlo, en la PE-2.3, que se entrega hoy."
+    },
+    {
+      "sceneId": "ruta",
+      "startTime": 3.5,
+      "endTime": 7,
+      "notes": "La clase es un solo camino y cada parada responde la pregunta que deja la anterior. Primero vemos la noche del grupo de Ricardo. Después ubicamos sus herramientas en un modelo de dos ejes, lugar y tiempo. Tercero, qué le faltó saber a Ricardo: eso se llama awareness y tiene tres etapas. Cuarto, cómo se convierte un choque en un acuerdo, qué hace que un grupo se atreva a discrepar y qué necesita cada nivel: la persona, el grupo y la organización. Al final, la PE-2.3 en Figma. Las paradas 3 y 4 son la base de la PE; la 2, la 3 y la 4 son la base de la TA-2.3."
+    },
+    {
+      "sceneId": "noche",
+      "startTime": 7,
+      "endTime": 14.5,
+      "notes": "Estado inicial: martes, 21:10, Ricardo escribe la sección 3 del informe, Resultados de la prueba, en el documento del grupo. A la izquierda está el chat del grupo en WhatsApp. Primer avance: a las 21:40 Anderson pregunta quién está con la sección 3 y avisa que si nadie responde la hace él. Ricardo no lo ve: tiene el grupo silenciado para concentrarse. Segundo avance: a las 22:30 nadie respondió y Anderson escribe su versión encima. Su cursor naranja dice que es él. Tercer avance: 23:50, Ricardo vuelve y su párrafo no está; el historial de versiones dice que lo cambió Anderson a las 22:30. Cuarto avance: ningún programa falló. Preguntar: ¿de quién fue la culpa? Dejar que discutan un minuto y no cerrar la discusión: la respuesta es que faltó información, no buena voluntad. Puente: antes de culpar a alguien, veamos qué tipo de problema es este.",
+      "fragments": [
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "sceneId": "cscw",
+      "startTime": 14.5,
+      "endTime": 20,
+      "notes": "Hasta la semana 7 analizamos a una persona frente a una interfaz: su tiempo, sus errores, su carga mental. Primer avance: con su grupo, el documento queda entre tres personas que no siempre se ven. El problema de la noche no está en Ricardo ni en Docs por separado: está entre las personas. Segundo avance: ese campo se llama CSCW, trabajo colaborativo apoyado por computador (computer supported collaborative work), y las aplicaciones que apoyan la colaboración se llaman groupware: videoconferencia, escritura en equipo, votaciones en grupo. MacKenzie lo presenta como un área importante de la investigación en HCI. Puente: hay muchas formas de colaborar; ¿cómo se ordenan? Fuente: MacKenzie (2013), sección 7.1.2.",
+      "fragments": [
+        16.5,
+        17.5,
+        18.5
+      ]
+    },
+    {
+      "sceneId": "cuadrantes",
+      "startTime": 20,
+      "endTime": 27.5,
+      "notes": "Un modelo descriptivo ordena el problema. El modelo de cuadrantes del groupware cruza dos preguntas: ¿están en el mismo lugar o en lugares distintos?, ¿trabajan al mismo tiempo o en momentos distintos? Primer avance: cada celda tiene sus ejemplos clásicos, tomados del informe de Johansen de 1991; MacKenzie dice que una reunión con proyector está arriba a la izquierda y la escritura en grupo abajo a la derecha. Segundo avance: el grupo de Ricardo se ve el martes en clase, mismo lugar y mismo tiempo. Tercer avance: el domingo se conectan por Meet, distinto lugar y mismo tiempo. Cuarto avance: entre semana escriben en Docs y hablan por WhatsApp, distinto lugar y distinto tiempo. Ahí chocaron. MacKenzie sugiere un uso del modelo: si las interacciones de una misma celda comparten elementos, y una aplicación de esa celda no los tiene, eso puede motivar un cambio de diseño. Preguntar: ¿en qué celda trabaja su grupo del proyecto la mayor parte del tiempo? Puente: la celda de abajo a la derecha tiene una dificultad propia, el tiempo. Fuente: MacKenzie (2013), sección 7.1.2, pp. 235-236.",
+      "fragments": [
+        22,
+        23,
+        24,
+        25,
+        26
+      ]
+    },
+    {
+      "sceneId": "sinc",
+      "startTime": 27.5,
+      "endTime": 34,
+      "notes": "El eje del tiempo separa dos formas de comunicarse. Primer avance, síncrona: en clase los tres están a la vez; Alddrin pregunta quién hace la 3 y Ricardo responde en segundos. Cuesta coincidir, pero la respuesta es inmediata. Segundo avance, asíncrona: la noche del martes cada uno trabaja cuando puede; los mensajes y las ediciones quedan guardados para leerlos después. Tercer avance: el mensaje de Anderson esperó 2 horas y 10 minutos sin leer. La comunicación asíncrona deja rastro, pero el aviso puede llegar tarde, y mientras tanto el trabajo sigue. Preguntar: ¿qué decisiones del proyecto conviene tomar en la clase y cuáles pueden ir por WhatsApp? Esto es el mapa de comunicación síncrona y asíncrona que piden en la TA-2.3. Puente: si Ricardo no leyó el mensaje, ¿había alguna otra forma de enterarse?",
+      "fragments": [
+        29.5,
+        30.5,
+        31.5,
+        32.5
+      ]
+    },
+    {
+      "sceneId": "etapas",
+      "startTime": 34,
+      "endTime": 40.5,
+      "notes": "Para coordinarse, cada persona necesita saber qué hacen las demás. En CSCW eso se llama awareness. Para describirlo usamos el marco de la conciencia de la situación de Endsley, que Oury y Ritter explican en tres etapas. Aclarar que ese marco se pensó para operadores de sistemas complejos; aquí lo usamos como analogía para el trabajo en grupo. Primer avance, percibir: notar quién está en el documento y dónde escribe. Segundo avance, comprender: entender qué significa lo que hace; Anderson no está leyendo, está reescribiendo la sección 3. Tercer avance, proyectar: anticipar qué va a pasar, mi texto se va a perder, y actuar antes. Cada etapa necesita la anterior y pide más recursos. Oury y Ritter señalan que cerca del 75 % de los errores en este marco son de percepción: lo que no se ve, no se puede comprender. Preguntar: ¿en qué etapa falló Ricardo? En la primera: nunca percibió. Puente: ¿qué señales le daba Docs para percibir? Fuente: Oury y Ritter (2021), sección 2.3, pp. 25 a 31.",
+      "fragments": [
+        36,
+        37,
+        38,
+        39
+      ]
+    },
+    {
+      "sceneId": "docs",
+      "startTime": 40.5,
+      "endTime": 48,
+      "notes": "Google Docs ya trae señales de awareness; esto es la interfaz real. Primer avance: arriba a la derecha aparecen las fotos o iniciales de quienes tienen abierto el documento; Ricardo podía percibir que Anderson estaba ahí. Segundo avance: el cursor de color con el nombre dice dónde escribe cada persona: percibir dónde y empezar a comprender qué hace. Tercer avance: un comentario con arroba asigna la sección a una persona y le envía un aviso por correo: comprender quién se encarga. Cuarto avance: el historial de versiones reconstruye quién cambió qué y a qué hora. Notar que el historial llega tarde: sirve para entender lo que pasó, no para evitarlo. Preguntar: ¿cuál de estas cuatro señales habría evitado la noche de Ricardo? Probablemente la primera y la tercera, pero solo si él tenía el documento abierto. Puente: ¿y en WhatsApp?",
+      "fragments": [
+        42.5,
+        43.5,
+        44.5,
+        45.5,
+        46.5
+      ]
+    },
+    {
+      "sceneId": "whatsapp",
+      "startTime": 48,
+      "endTime": 54.5,
+      "notes": "WhatsApp también da señales al grupo. Primer avance: en la cabecera aparece Anderson está escribiendo; Ricardo percibe que alguien está por responder. Segundo avance: el doble check azul dice que su mensaje se leyó; en un grupo se pone azul cuando lo leen todos. Tercer avance, el precio: cada señal también expone a quien la emite. Por eso WhatsApp permite apagar las confirmaciones de lectura en Ajustes, Privacidad; pero el texto de la propia app aclara que en los chats de grupo siempre se envían. Ahí hay una decisión de diseño: en un grupo pesa más que todos sepan qué se leyó que la privacidad de cada uno. Preguntar: ¿ustedes tienen activado el doble check azul? ¿Por qué? Puente: con todas estas señales, el choque igual puede ocurrir. Veamos qué quedó en el documento.",
+      "fragments": [
+        50,
+        51,
+        52,
+        53
+      ]
+    },
+    {
+      "sceneId": "choque",
+      "startTime": 54.5,
+      "endTime": 61,
+      "notes": "Ricardo abre el historial y activa Mostrar cambios en la versión de las 22:30. Primer avance: su párrafo aparece tachado en el color de Anderson; se borró completo. Segundo avance: el de Anderson aparece insertado; cuenta la misma prueba, pero sin los tiempos medidos. Tercer avance: el documento aceptó las dos escrituras sin ningún error. El choque no es técnico, es de significado: los dos tienen una idea distinta de qué debe decir la sección 3. Ningún botón resuelve eso solo; el grupo tiene que ponerse de acuerdo. Preguntar: si ustedes fueran Ricardo, ¿qué harían ahora, restaurar su versión o escribirle a Anderson? Puente: veamos cómo se construye ese acuerdo.",
+      "fragments": [
+        56.5,
+        57.5,
+        58.5,
+        59.5
+      ]
+    },
+    {
+      "sceneId": "acuerdo",
+      "startTime": 61,
+      "endTime": 68.5,
+      "notes": "Van den Bossche y sus colegas, lectura del módulo 6 de ASU, explican cómo un equipo llega a una cognición compartida: un terreno común sobre qué significa la situación. Primer avance, construcción: una persona expone su idea; Ricardo propone dejar los tiempos medidos. Segundo avance, coconstrucción: otro la toma y la completa; Anderson agrega lo del calendario. Tercer avance, conflicto constructivo: Alddrin discrepa, pero con un dato y una razón: los 18 segundos son de una persona, no la media, que es 22. Los autores lo definen como negociar las diferencias de interpretación con argumentos y aclaraciones. Ojo: la discrepancia sola no basta, puede tomarse como algo personal; sirve si genera conversación. Cuarto avance, terreno común: los tres saben qué dice la sección y quién la cierra. Y esa cognición compartida facilita la acción coordinada, porque todos resuelven el mismo problema. Puente: ¿por qué Alddrin se atrevió a decir que el dato estaba mal? Fuente: Van den Bossche et al. (2006), pp. 495 a 497.",
+      "fragments": [
+        63,
+        64,
+        65,
+        66,
+        67
+      ]
+    },
+    {
+      "sceneId": "creencias",
+      "startTime": 68.5,
+      "endTime": 75,
+      "notes": "¿Qué hace que un grupo se atreva a discrepar? Van den Bossche y sus colegas midieron con cuestionarios cinco creencias de equipos de estudiantes. Primer avance: cuatro de ellas predijeron que el equipo construyera y discutiera ideas juntos: interdependencia, la nota de uno depende del otro; cohesión de tarea, todos quieren terminar bien; potencia del grupo, creen que pueden lograrlo; y seguridad psicológica. Segundo avance: la cohesión social, caerse bien, no lo predijo. Tercer avance: la de mayor peso fue la seguridad psicológica, la confianza de que nadie te va a avergonzar por decir que un dato está mal. Los números son coeficientes de una regresión; no hace falta calcularlos, solo comparar el largo de las barras. Preguntar: ¿en su grupo del proyecto alguien diría que tu dato está mal? Puente: el diseño puede hacer más fácil discrepar sin pisar el trabajo del otro. Fuente: Van den Bossche et al. (2006), tabla 3, p. 510.",
+      "fragments": [
+        70.5,
+        71.5,
+        72.5,
+        73.5
+      ]
+    },
+    {
+      "sceneId": "sugerencias",
+      "startTime": 75,
+      "endTime": 81.5,
+      "notes": "Un mecanismo de coordinación concreto: el modo Sugerencias de Google Docs, en el menú de la derecha que dice Editando. Primer avance: Anderson no escribe encima; propone el cambio y se ve en verde, con el texto viejo tachado. Segundo avance: la sugerencia espera a que Ricardo, que lleva la sección, la acepte o la rechace con un clic. Tercer avance: Ricardo la acepta y el dato correcto entra; si la rechaza, queda el original. Nadie pierde su texto. Fíjense que el mecanismo hace visible la discrepancia y deja la última palabra a quien lleva la sección: es el conflicto constructivo convertido en interfaz. Preguntar: ¿qué otro mecanismo conocen que haga lo mismo? Por ejemplo, las solicitudes de cambio en GitHub. Puente: lo que sirve a una persona no siempre sirve al grupo.",
+      "fragments": [
+        77,
+        78,
+        79,
+        80
+      ]
+    },
+    {
+      "sceneId": "niveles",
+      "startTime": 81.5,
+      "endTime": 88,
+      "notes": "Las necesidades cambian según quién trabaja y por cuánto tiempo. MacKenzie usa la escala de tiempo de Newell: la colaboración y la conciencia de la situación caen en tareas de minutos a horas, y los patrones de uso del groupware, en días a meses. Primer avance, individual: Ricardo escribe su párrafo y necesita concentrarse; silenciar el grupo tiene sentido. Segundo avance, grupal: los tres necesitan saber quién hace qué; y silenciar el grupo ayudó a Ricardo, pero dejó al grupo sin aviso. Esa tensión entre lo individual y lo grupal es típica del CSCW. Tercer avance, organizacional: la universidad fija reglas iguales para todos los grupos, como la fecha de cierre en Canvas o las cuentas institucionales. Preguntar: ¿qué regla de la universidad afecta cómo colabora su grupo? Esto es una sección de la TA-2.3. Puente: ahora diseñan ustedes. Fuente: MacKenzie (2013), sección 2.1.",
+      "fragments": [
+        83.5,
+        84.5,
+        85.5,
+        86.5
+      ]
+    },
+    {
+      "sceneId": "pe",
+      "startTime": 88,
+      "endTime": 95.5,
+      "notes": "La PE-2.3 es en parejas y cada persona sube la entrega. Eligen una tarea colaborativa, por ejemplo el tablero de tareas de su grupo del proyecto o una lista compartida, y prototipan en Figma un mecanismo de awareness o de coordinación. Primer avance: pantalla 1, la tarea compartida sin ninguna señal de los demás; es el punto de partida, como la noche de Ricardo. Segundo avance: pantalla 2, presencia, quién está y en qué trabaja. Tercer avance: pantalla 3, el conflicto, dos personas cambian lo mismo. Fíjense que Figma mismo muestra el cursor de tu pareja con su nombre: es la misma señal de Docs. Cuarto avance: pantalla 4, la resolución, y las conexiones del prototipo, en la pestaña Prototipo con Al hacer clic y Navegar a, para recorrer las cuatro pantallas. Después prueban: uno usa el prototipo sin explicación y el otro anota qué percibió, qué comprendió y qué anticipó. Todo está en la página 8.4 del módulo. Traer la cuenta de Figma creada.",
+      "fragments": [
+        90,
+        91,
+        92,
+        93,
+        94
+      ]
+    },
+    {
+      "sceneId": "vuelta",
+      "startTime": 95.5,
+      "endTime": 102,
+      "notes": "Respondemos la pregunta del inicio con la misma noche, pero con las señales a la vista. Primer avance: a las 21:42 Ricardo tiene el documento abierto y ve arriba que Anderson también lo abrió: percibe. Segundo avance: Anderson no pregunta en un chat silenciado, sino con un comentario con arroba en la sección 3, y Ricardo responde en el mismo lugar: cada uno toma una sección. Comprenden y proyectan. Tercer avance: ver quién está, saber qué hace y acordar antes de escribir. La noche no se pierde. Preguntar a una persona del grupo qué mecanismo agregaría a la app que usa su grupo del proyecto.",
+      "fragments": [
+        97.5,
+        98.5,
+        99.5,
+        100.5
+      ]
+    },
+    {
+      "sceneId": "actividades",
+      "startTime": 102,
+      "endTime": 108.5,
+      "notes": "Las consignas completas, las plantillas y las rúbricas están en Canvas. PE-2.3 vale 2,25 puntos, es en parejas, cada persona sube la entrega, y se entrega al terminar la clase de hoy, martes 15 de diciembre a las 19:00. Corresponde a las paradas 3 y 4 de la ruta. TA-2.3 vale 2,25 puntos, es individual y cierra el domingo 20 de diciembre a las 23:59: analizan un sistema colaborativo real que no sea Google Docs ni WhatsApp, por ejemplo Teams, Trello, Notion, Figma o GitHub, con el modelo de cuadrantes, sus señales de awareness, cómo maneja el conflicto y los tres niveles. GA-2.2 vale 1 punto, es la revisión del avance del Proyecto II con el mismo grupo de la Fase I y también cierra el domingo 20 a las 23:59: una ficha de una página con el sistema, el mecanismo de la Unidad 2 que agregarán, la pregunta y el plan de trabajo del grupo, incluido cómo se coordinarán.",
+      "fragments": [
+        104,
+        105,
+        106,
+        107
+      ]
+    },
+    {
+      "sceneId": "cierre",
+      "startTime": 108.5,
+      "endTime": 112,
+      "notes": "Cerrar volviendo a la pregunta del inicio: el grupo de Ricardo perdió la noche porque el documento guardó las ediciones, pero nadie percibió a tiempo quién hacía qué ni tuvo un lugar para acordar antes de escribir. Pedir que cada persona escriba en una frase una señal que su grupo del proyecto no ve hoy y cómo la haría visible. Recordar abrir Figma para empezar la PE-2.3."
+    }
+  ],
+  "slideSequences": []
+}
+    </script>
+    </hyperframes-slideshow>
+  </body>
+</html>

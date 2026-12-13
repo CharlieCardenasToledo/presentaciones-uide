@@ -158,6 +158,11 @@
         "n": 7,
         "slug": "hci-semana-07",
         "tema": "Adquisición de habilidades y adaptación de la interacción: curva de aprendizaje, etapas, meseta e interfaces adaptables"
+      },
+      {
+        "n": 8,
+        "slug": "hci-semana-08",
+        "tema": "CSCW y computación social: modelo de cuadrantes, awareness, coordinación y conflicto en el trabajo en grupo"
       }
     ]
   },
