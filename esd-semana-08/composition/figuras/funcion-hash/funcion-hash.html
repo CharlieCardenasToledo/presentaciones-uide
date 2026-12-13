@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>La función hash convierte el número en el índice de un casillero</title>
+<style>
+:root{--wine:#910048;--wine-deep:#6d0036;--gold:#e8a920;--teal:#0c6b62;--amber:#7a5200;--ink:#1f1a1d;--muted:#5a5257;--tint:#f6f1f3;--red:#b3261e}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:transparent;font-family:system-ui,"Segoe UI",sans-serif;color:var(--ink);overflow:hidden}
+#st{position:absolute;left:0;top:0;width:1560px;height:720px;transform-origin:0 0}
+.b{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:16px;padding:6px 14px;font-weight:700;font-size:32px;line-height:1.15;background:var(--tint);color:var(--ink)}
+.b small{display:block;font-size:24px;font-weight:600;margin-top:4px}
+.t{position:absolute;font-size:34px;font-weight:700;line-height:1.2}
+.pill{position:absolute;display:flex;align-items:center;justify-content:center;height:52px;padding:0 20px;border-radius:26px;color:#fff;font:800 24px/1 ui-monospace,Consolas,monospace;white-space:nowrap;opacity:0;z-index:5}
+.ln{position:absolute;background:#cfc6ca}
+
+</style></head><body>
+<div id="st">
+<div id="e1" style="position:absolute;left:60px;top:70px;width:500px;opacity:1;color:#5a5257;font-size:26px;font-weight:700;text-align:left;line-height:1.2;">Número de Kevin</div>
+<div id="e2" style="position:absolute;left:60px;top:110px;width:500px;height:90px;border-radius:16px;background:#f6f1f3;font:800 54px/90px ui-monospace,Consolas,'Cascadia Mono',monospace;text-align:center;color:#1f1a1d;opacity:1">098765<span id="ult" style="border-radius:8px;padding:0 4px">4321</span></div>
+<svg id="e3" style="position:absolute;left:0;top:0;width:1560px;height:720px;overflow:visible;opacity:0;pointer-events:none" viewBox="0 0 1560 720"><path d="M560 155 H640" stroke="#910048" stroke-width="5"/><polygon points="636,143 660,155 636,167" fill="#910048"/></svg>
+<div id="e4" style="position:absolute;left:670px;top:70px;width:300px;opacity:0;color:#5a5257;font-size:26px;font-weight:700;text-align:left;line-height:1.2;">últimos cuatro dígitos</div>
+<div id="e5" class="b" style="left:670px;top:110px;width:220px;height:90px;opacity:0;background:#fbe3a6;font:800 54px ui-monospace,Consolas,'Cascadia Mono',monospace;color:#5c3d00">4321</div>
+<svg id="e6" style="position:absolute;left:0;top:0;width:1560px;height:720px;overflow:visible;opacity:0;pointer-events:none" viewBox="0 0 1560 720"><path d="M890 155 H950" stroke="#910048" stroke-width="5"/><polygon points="946,143 970,155 946,167" fill="#910048"/></svg>
+<div id="e7" style="position:absolute;left:980px;top:70px;width:300px;opacity:0;color:#5a5257;font-size:26px;font-weight:700;text-align:left;line-height:1.2;">mod 7</div>
+<div id="e8" class="b" style="left:980px;top:110px;width:400px;height:90px;opacity:0;background:#6d0036;font:800 46px ui-monospace,Consolas,'Cascadia Mono',monospace;color:#fff">4321 mod 7 = 2</div>
+<div id="e9" style="position:absolute;left:980px;top:214px;width:420px;opacity:0;color:#1f1a1d;font-size:30px;font-weight:700;text-align:left;line-height:1.2;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">4321 = 7 × 617 + <b style='color:#910048'>2</b></div>
+<div id="e10" style="position:absolute;left:60px;top:300px;width:600px;opacity:1;color:#5a5257;font-size:26px;font-weight:700;text-align:left;line-height:1.2;">cubetas: 7 casilleros</div>
+<div id="c0" style="position:absolute;left:200px;top:350px;width:150px;height:110px;background:#fff;border:3px solid #1f1a1d;opacity:1"></div>
+<div id="e11" style="position:absolute;left:200px;top:470px;width:150px;opacity:1;color:#5a5257;font-size:30px;font-weight:800;text-align:center;line-height:1.2;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">0</div>
+<div id="c1" style="position:absolute;left:347px;top:350px;width:153px;height:110px;background:#fff;border:3px solid #1f1a1d;opacity:1"></div>
+<div id="e12" style="position:absolute;left:350px;top:470px;width:150px;opacity:1;color:#5a5257;font-size:30px;font-weight:800;text-align:center;line-height:1.2;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">1</div>
+<div id="c2" style="position:absolute;left:497px;top:350px;width:153px;height:110px;background:#fff;border:3px solid #1f1a1d;opacity:1"></div>
+<div id="e13" style="position:absolute;left:500px;top:470px;width:150px;opacity:1;color:#5a5257;font-size:30px;font-weight:800;text-align:center;line-height:1.2;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">2</div>
+<div id="c3" style="position:absolute;left:647px;top:350px;width:153px;height:110px;background:#fff;border:3px solid #1f1a1d;opacity:1"></div>
+<div id="e14" style="position:absolute;left:650px;top:470px;width:150px;opacity:1;color:#5a5257;font-size:30px;font-weight:800;text-align:center;line-height:1.2;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">3</div>
+<div id="c4" style="position:absolute;left:797px;top:350px;width:153px;height:110px;background:#fff;border:3px solid #1f1a1d;opacity:1"></div>
+<div id="e15" style="position:absolute;left:800px;top:470px;width:150px;opacity:1;color:#5a5257;font-size:30px;font-weight:800;text-align:center;line-height:1.2;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">4</div>
+<div id="c5" style="position:absolute;left:947px;top:350px;width:153px;height:110px;background:#fff;border:3px solid #1f1a1d;opacity:1"></div>
+<div id="e16" style="position:absolute;left:950px;top:470px;width:150px;opacity:1;color:#5a5257;font-size:30px;font-weight:800;text-align:center;line-height:1.2;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">5</div>
+<div id="c6" style="position:absolute;left:1097px;top:350px;width:153px;height:110px;background:#fff;border:3px solid #1f1a1d;opacity:1"></div>
+<div id="e17" style="position:absolute;left:1100px;top:470px;width:150px;opacity:1;color:#5a5257;font-size:30px;font-weight:800;text-align:center;line-height:1.2;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">6</div>
+<div id="e18" class="b" style="left:512px;top:372px;width:126px;height:66px;opacity:0;background:#e3f2f0;color:#0c6b62;font-size:30px">Kevin</div>
+<svg id="e19" style="position:absolute;left:0;top:0;width:1560px;height:720px;overflow:visible;opacity:0;pointer-events:none" viewBox="0 0 1560 720"><path d="M1366 205 C 1366 300, 575.0 270, 575.0 340" stroke="#910048" stroke-width="5" fill="none"/><polygon points="563.0,330 575.0,350 587.0,330" fill="#910048"/></svg>
+<div id="e20" class="b" style="left:200px;top:540px;width:1050px;height:60px;opacity:0;background:#e3f2f0;color:#0c6b62;font-size:27px;border-radius:12px;font-weight:700;">Buscar a Kevin: una cuenta y un casillero, sean 8 o 500 contactos</div>
+<div id="k0" class="t" style="left:30px;top:640px;width:1500px;opacity:0;color:var(--wine-deep);font-size:30px">La idea: calcular desde el número el casillero donde se guarda el contacto</div>
+<div id="k1" class="t" style="left:30px;top:640px;width:1500px;opacity:0;color:var(--wine-deep);font-size:30px">Se toman los últimos cuatro dígitos del número de Kevin: 4321</div>
+<div id="k2" class="t" style="left:30px;top:640px;width:1500px;opacity:0;color:var(--wine-deep);font-size:30px">4321 mod 7 es el residuo de dividir para 7: da 2</div>
+<div id="k3" class="t" style="left:30px;top:640px;width:1500px;opacity:0;color:var(--teal);font-size:30px">Kevin se guarda en el casillero 2; para buscarlo, se repite la cuenta y se va directo ahí</div>
+</div>
+<script>
+const N = 3;
+const st = document.getElementById("st");
+function fit() { const k = Math.min(innerWidth / 1560, innerHeight / 720); st.style.transform = "scale(" + k + ")"; }
+fit(); addEventListener("resize", fit);
+const $ = (s) => document.querySelector(s);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const ease = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+const win = (s, a, b) => ease((s - a) / (b - a));
+const hex = (h) => h[0] === "r" ? h.match(/[0-9.]+/g).slice(0, 3).map(Number) : [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const mix = (a, b, t) => { const x = hex(a), y = hex(b); return "rgb(" + x.map((v, i) => Math.round(v + (y[i] - v) * t)).join(",") + ")"; };
+function lit(el, base, color, t, fg0, fg1) { el.style.background = mix(base, color, t); el.style.color = mix(fg0 || "#1f1a1d", fg1 || "#ffffff", t); }
+function put(el, x, y, a) { el.style.transform = "translate(" + x + "px," + y + "px)"; el.style.opacity = String(a); }
+function route(k, pts) { for (let i = 0; i < pts.length - 1; i++) { if (k <= pts[i + 1][0]) { const t = ease((k - pts[i][0]) / (pts[i + 1][0] - pts[i][0])); return [pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t, pts[i][2] + (pts[i + 1][2] - pts[i][2]) * t]; } } const l = pts[pts.length - 1]; return [l[1], l[2]]; }
+
+function caps(s, n, pref) { for (let k = 0; k <= n; k++) { const a = win(s, k - 0.5, k) * (k < n ? 1 - win(s, k, k + 0.5) : 1); const e = document.getElementById(pref + k); if (e) e.style.opacity = String(clamp(a, 0, 1)); } }
+function vis(s, id, a, b, c, d) { const el = document.getElementById(id); let o = win(s, a, b); if (c !== null) o *= 1 - win(s, c, d); el.style.opacity = String(o); }
+const show = (id, v) => { const e = document.getElementById(id); if (e) e.style.opacity = String(clamp(v, 0, 1)); };
+const op = (id, v) => { const e = document.getElementById(id); if (e) e.setAttribute("opacity", String(clamp(v, 0, 1))); };
+const interp = (arr, s) => { const t = clamp(s, 0, arr.length - 1); const i = Math.min(arr.length - 2, Math.floor(t)); const f = ease(t - i); return arr[i] + (arr[i + 1] - arr[i]) * f; };
+const move = (id, x, y) => { const e = document.getElementById(id); if (e) e.style.transform = "translate(" + x + "px," + y + "px)"; };
+const bg = (id, c) => { const e = document.getElementById(id); if (e) e.style.background = c; };
+const txt = (id, t) => { const e = document.getElementById(id); if (e && e.dataset.t !== t) { e.innerHTML = t; e.dataset.t = t; } };
+const REV = [["e3", 0.3, 1, null, null], ["e4", 0.3, 1, null, null], ["e5", 0.3, 1, null, null], ["e6", 1.3, 2, null, null], ["e7", 1.3, 2, null, null], ["e8", 1.3, 2, null, null], ["e9", 1.5, 2, null, null], ["e18", 2.3, 3, null, null], ["e19", 2.1, 2.6, null, null], ["e20", 2.5, 3, null, null]];
+
+let u = 0, target = 0, frame = 0, timer = 0, last = 0;
+function draw() { const s = u * N;
+for (const r of REV) vis(s, r[0], r[1], r[2], r[3], r[4]);
+
+const e = document.getElementById("ult"); e.style.background = mix("#f6f1f3", "#fbe3a6", win(s, 0.2, 0.8));
+bg("c2", mix("#ffffff", "#fcefc9", win(s, 2, 2.5)));
+
+caps(s, 3, "k"); }
+function loop() {
+  clearTimeout(timer); cancelAnimationFrame(frame);
+  const now = performance.now();
+  const dt = last ? Math.min((now - last) / 1000, 1) : 1 / 60; last = now;
+  const speed = 1 / (N * 1.6);
+  u = target > u ? Math.min(target, u + dt * speed) : Math.max(target, u - dt * speed * 2);
+  draw();
+  if (u !== target) { frame = requestAnimationFrame(loop); timer = setTimeout(loop, 80); } else { frame = 0; timer = 0; last = 0; }
+}
+const run = () => { if (!frame && !timer) { last = 0; loop(); } };
+const go = (v) => { target = clamp(v, 0, 1); run(); };
+window.__fig = { set(v) { u = target = clamp(v, 0, 1); draw(); }, go, get u() { return u; } };
+addEventListener("message", (e) => { const m = e.data; if (!m || m.type !== "fig") return; if (m.mode === "set") window.__fig.set(Number(m.value)); else go(Number(m.value)); });
+if (window.parent !== window) {
+  const KEYMAP = { ArrowRight: "ArrowRight", PageDown: "ArrowRight", " ": "ArrowRight", Enter: "ArrowRight", ArrowLeft: "ArrowLeft", PageUp: "ArrowLeft", Backspace: "ArrowLeft" };
+  addEventListener("keydown", (e) => { const k = KEYMAP[e.key]; if (!k) return; e.preventDefault(); e.stopImmediatePropagation(); parent.postMessage({ type: "deck-key", key: k }, "*"); }, true);
+} else {
+  addEventListener("click", () => go(target >= 1 ? 0 : Math.min(1, Math.round(target * N + 1) / N)));
+}
+draw();
+</script></body></html>

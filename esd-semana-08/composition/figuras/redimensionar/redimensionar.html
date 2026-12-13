@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Al superar 0,75 la tabla duplica sus casilleros y reubica cada contacto</title>
+<style>
+:root{--wine:#910048;--wine-deep:#6d0036;--gold:#e8a920;--teal:#0c6b62;--amber:#7a5200;--ink:#1f1a1d;--muted:#5a5257;--tint:#f6f1f3;--red:#b3261e}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:transparent;font-family:system-ui,"Segoe UI",sans-serif;color:var(--ink);overflow:hidden}
+#st{position:absolute;left:0;top:0;width:1560px;height:720px;transform-origin:0 0}
+.b{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:16px;padding:6px 14px;font-weight:700;font-size:32px;line-height:1.15;background:var(--tint);color:var(--ink)}
+.b small{display:block;font-size:24px;font-weight:600;margin-top:4px}
+.t{position:absolute;font-size:34px;font-weight:700;line-height:1.2}
+.pill{position:absolute;display:flex;align-items:center;justify-content:center;height:52px;padding:0 20px;border-radius:26px;color:#fff;font:800 24px/1 ui-monospace,Consolas,monospace;white-space:nowrap;opacity:0;z-index:5}
+.ln{position:absolute;background:#cfc6ca}
+
+</style></head><body>
+<div id="st">
+<div id="e1" style="position:absolute;left:100px;top:36px;width:160px;opacity:0;color:#5a5257;font-size:24px;font-weight:700;text-align:center;line-height:1.2;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">m = 4</div>
+<div id="e2" style="position:absolute;left:82px;top:103.0px;width:44px;opacity:0;color:#5a5257;font-size:28px;font-weight:800;text-align:right;line-height:1.2;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">0</div>
+<div id="o0" style="position:absolute;left:140px;top:80px;width:80px;height:80px;background:#fff;border:3px solid #1f1a1d;opacity:0"></div>
+<div id="e3" style="position:absolute;left:82px;top:183.0px;width:44px;opacity:0;color:#5a5257;font-size:28px;font-weight:800;text-align:right;line-height:1.2;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">1</div>
+<div id="o1" style="position:absolute;left:140px;top:160px;width:80px;height:80px;background:#fff;border:3px solid #1f1a1d;border-top:none;opacity:0"></div>
+<div id="e4" style="position:absolute;left:82px;top:263.0px;width:44px;opacity:0;color:#5a5257;font-size:28px;font-weight:800;text-align:right;line-height:1.2;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">2</div>
+<div id="o2" style="position:absolute;left:140px;top:240px;width:80px;height:80px;background:#fff;border:3px solid #1f1a1d;border-top:none;opacity:0"></div>
+<div id="e5" style="position:absolute;left:82px;top:343.0px;width:44px;opacity:0;color:#5a5257;font-size:28px;font-weight:800;text-align:right;line-height:1.2;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">3</div>
+<div id="o3" style="position:absolute;left:140px;top:320px;width:80px;height:80px;background:#fff;border:3px solid #1f1a1d;border-top:none;opacity:0"></div>
+<div id="e6" style="position:absolute;left:840px;top:30px;width:160px;opacity:0;color:#5a5257;font-size:24px;font-weight:700;text-align:center;line-height:1.2;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">m = 8</div>
+<div id="e7" style="position:absolute;left:822px;top:88.0px;width:44px;opacity:0;color:#5a5257;font-size:28px;font-weight:800;text-align:right;line-height:1.2;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">0</div>
+<div id="nw0" style="position:absolute;left:880px;top:74px;width:80px;height:62px;background:#fff;border:3px solid #1f1a1d;opacity:0"></div>
+<div id="e8" style="position:absolute;left:822px;top:150.0px;width:44px;opacity:0;color:#5a5257;font-size:28px;font-weight:800;text-align:right;line-height:1.2;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">1</div>
+<div id="nw1" style="position:absolute;left:880px;top:136px;width:80px;height:62px;background:#fff;border:3px solid #1f1a1d;border-top:none;opacity:0"></div>
+<div id="e9" style="position:absolute;left:822px;top:212.0px;width:44px;opacity:0;color:#5a5257;font-size:28px;font-weight:800;text-align:right;line-height:1.2;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">2</div>
+<div id="nw2" style="position:absolute;left:880px;top:198px;width:80px;height:62px;background:#fff;border:3px solid #1f1a1d;border-top:none;opacity:0"></div>
+<div id="e10" style="position:absolute;left:822px;top:274.0px;width:44px;opacity:0;color:#5a5257;font-size:28px;font-weight:800;text-align:right;line-height:1.2;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">3</div>
+<div id="nw3" style="position:absolute;left:880px;top:260px;width:80px;height:62px;background:#fff;border:3px solid #1f1a1d;border-top:none;opacity:0"></div>
+<div id="e11" style="position:absolute;left:822px;top:336.0px;width:44px;opacity:0;color:#5a5257;font-size:28px;font-weight:800;text-align:right;line-height:1.2;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">4</div>
+<div id="nw4" style="position:absolute;left:880px;top:322px;width:80px;height:62px;background:#fff;border:3px solid #1f1a1d;border-top:none;opacity:0"></div>
+<div id="e12" style="position:absolute;left:822px;top:398.0px;width:44px;opacity:0;color:#5a5257;font-size:28px;font-weight:800;text-align:right;line-height:1.2;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">5</div>
+<div id="nw5" style="position:absolute;left:880px;top:384px;width:80px;height:62px;background:#fff;border:3px solid #1f1a1d;border-top:none;opacity:0"></div>
+<div id="e13" style="position:absolute;left:822px;top:460.0px;width:44px;opacity:0;color:#5a5257;font-size:28px;font-weight:800;text-align:right;line-height:1.2;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">6</div>
+<div id="nw6" style="position:absolute;left:880px;top:446px;width:80px;height:62px;background:#fff;border:3px solid #1f1a1d;border-top:none;opacity:0"></div>
+<div id="e14" style="position:absolute;left:822px;top:522.0px;width:44px;opacity:0;color:#5a5257;font-size:28px;font-weight:800;text-align:right;line-height:1.2;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">7</div>
+<div id="nw7" style="position:absolute;left:880px;top:508px;width:80px;height:62px;background:#fff;border:3px solid #1f1a1d;border-top:none;opacity:0"></div>
+<div id="ch0" class="b" style="left:0;top:0;width:170px;height:48px;font-size:23px;border-radius:10px;background:#f6f1f3;opacity:1">Kevin</div>
+<div id="ch1" class="b" style="left:0;top:0;width:170px;height:48px;font-size:23px;border-radius:10px;background:#f6f1f3;opacity:1">Paula</div>
+<div id="ch2" class="b" style="left:0;top:0;width:170px;height:48px;font-size:23px;border-radius:10px;background:#f6f1f3;opacity:1">Santiago</div>
+<div id="ch3" class="b" style="left:0;top:0;width:170px;height:48px;font-size:23px;border-radius:10px;background:#f6f1f3;opacity:1">María José</div>
+<svg id="e15" style="position:absolute;left:0;top:0;width:1560px;height:720px;overflow:visible;opacity:0;pointer-events:none" viewBox="0 0 1560 720"><path d="M424 280.0 H452" stroke="#6d0036" stroke-width="3.5"/><polygon points="446,272.0 460,280.0 446,288.0" fill="#6d0036"/></svg>
+<div id="e16" style="position:absolute;left:1180px;top:151.0px;width:360px;opacity:0;color:#0c6b62;font-size:24px;font-weight:800;text-align:left;line-height:1.2;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">4321 mod 8 = 1</div>
+<div id="e17" style="position:absolute;left:1180px;top:461.0px;width:360px;opacity:0;color:#7a5200;font-size:24px;font-weight:800;text-align:left;line-height:1.2;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">7678 mod 8 = 6  (antes 2)</div>
+<div id="e18" style="position:absolute;left:1180px;top:337.0px;width:360px;opacity:0;color:#7a5200;font-size:24px;font-weight:800;text-align:left;line-height:1.2;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">1172 mod 8 = 4  (antes 0)</div>
+<div id="e19" style="position:absolute;left:1180px;top:213.0px;width:360px;opacity:0;color:#0c6b62;font-size:24px;font-weight:800;text-align:left;line-height:1.2;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">2258 mod 8 = 2</div>
+<div id="nm" style="position:absolute;left:80px;top:450px;width:640px;opacity:1;color:#1f1a1d;font-size:30px;font-weight:800;text-align:left;line-height:1.2;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace"></div>
+<div id="e20" class="b" style="left:80px;top:506px;width:600px;height:34px;opacity:1;background:#f6f1f3;border-radius:8px;padding:0"></div>
+<div id="gb" style="position:absolute;left:80px;top:506px;width:600px;height:34px;border-radius:8px;background:#0c6b62;transform-origin:0 0;opacity:1"></div>
+<div id="e21" style="position:absolute;left:437.0px;top:496px;width:6px;height:54px;background:#1f1a1d;border-radius:3px;opacity:1"></div>
+<div id="e22" style="position:absolute;left:350.0px;top:552px;width:180px;opacity:1;color:#1f1a1d;font-size:22px;font-weight:700;text-align:center;line-height:1.2;">máximo 0,75</div>
+<div id="k0" class="t" style="left:30px;top:640px;width:1500px;opacity:0;color:var(--wine-deep);font-size:30px">La agenda empieza con m = 4 y carga máxima 0,75</div>
+<div id="k1" class="t" style="left:30px;top:640px;width:1500px;opacity:0;color:var(--wine-deep);font-size:30px">Kevin: 4321 mod 4 = 1. n = 1, α = 0,25</div>
+<div id="k2" class="t" style="left:30px;top:640px;width:1500px;opacity:0;color:var(--wine-deep);font-size:30px">Paula: 7678 mod 4 = 2. n = 2, α = 0,5</div>
+<div id="k3" class="t" style="left:30px;top:640px;width:1500px;opacity:0;color:var(--wine-deep);font-size:30px">Santiago: 1172 mod 4 = 0. n = 3, α = 0,75: no supera el máximo</div>
+<div id="k4" class="t" style="left:30px;top:640px;width:1500px;opacity:0;color:var(--wine-deep);font-size:30px">María José: 2258 mod 4 = 2, entra a la cadena de Paula. n = 4, α = 1,0: supera 0,75</div>
+<div id="k5" class="t" style="left:30px;top:640px;width:1500px;opacity:0;color:var(--wine-deep);font-size:30px">Se crea un arreglo de 8 y cada contacto se reubica con mod 8: Paula y Santiago cambian de casillero</div>
+<div id="k6" class="t" style="left:30px;top:640px;width:1500px;opacity:0;color:var(--teal);font-size:30px">α = 4 / 8 = 0,5. Copiar el arreglo tal cual habría dejado a Paula y a Santiago donde no se les busca</div>
+</div>
+<script>
+const N = 6;
+const st = document.getElementById("st");
+function fit() { const k = Math.min(innerWidth / 1560, innerHeight / 720); st.style.transform = "scale(" + k + ")"; }
+fit(); addEventListener("resize", fit);
+const $ = (s) => document.querySelector(s);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const ease = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+const win = (s, a, b) => ease((s - a) / (b - a));
+const hex = (h) => h[0] === "r" ? h.match(/[0-9.]+/g).slice(0, 3).map(Number) : [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const mix = (a, b, t) => { const x = hex(a), y = hex(b); return "rgb(" + x.map((v, i) => Math.round(v + (y[i] - v) * t)).join(",") + ")"; };
+function lit(el, base, color, t, fg0, fg1) { el.style.background = mix(base, color, t); el.style.color = mix(fg0 || "#1f1a1d", fg1 || "#ffffff", t); }
+function put(el, x, y, a) { el.style.transform = "translate(" + x + "px," + y + "px)"; el.style.opacity = String(a); }
+function route(k, pts) { for (let i = 0; i < pts.length - 1; i++) { if (k <= pts[i + 1][0]) { const t = ease((k - pts[i][0]) / (pts[i + 1][0] - pts[i][0])); return [pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t, pts[i][2] + (pts[i + 1][2] - pts[i][2]) * t]; } } const l = pts[pts.length - 1]; return [l[1], l[2]]; }
+
+function caps(s, n, pref) { for (let k = 0; k <= n; k++) { const a = win(s, k - 0.5, k) * (k < n ? 1 - win(s, k, k + 0.5) : 1); const e = document.getElementById(pref + k); if (e) e.style.opacity = String(clamp(a, 0, 1)); } }
+function vis(s, id, a, b, c, d) { const el = document.getElementById(id); let o = win(s, a, b); if (c !== null) o *= 1 - win(s, c, d); el.style.opacity = String(o); }
+const show = (id, v) => { const e = document.getElementById(id); if (e) e.style.opacity = String(clamp(v, 0, 1)); };
+const op = (id, v) => { const e = document.getElementById(id); if (e) e.setAttribute("opacity", String(clamp(v, 0, 1))); };
+const interp = (arr, s) => { const t = clamp(s, 0, arr.length - 1); const i = Math.min(arr.length - 2, Math.floor(t)); const f = ease(t - i); return arr[i] + (arr[i + 1] - arr[i]) * f; };
+const move = (id, x, y) => { const e = document.getElementById(id); if (e) e.style.transform = "translate(" + x + "px," + y + "px)"; };
+const bg = (id, c) => { const e = document.getElementById(id); if (e) e.style.background = c; };
+const txt = (id, t) => { const e = document.getElementById(id); if (e && e.dataset.t !== t) { e.innerHTML = t; e.dataset.t = t; } };
+const REV = [["e1", -1, -0.5, 5.4, 6], ["e2", -1, -0.5, 5.4, 6], ["o0", -1, -0.5, 5.4, 6], ["e3", -1, -0.5, 5.4, 6], ["o1", -1, -0.5, 5.4, 6], ["e4", -1, -0.5, 5.4, 6], ["o2", -1, -0.5, 5.4, 6], ["e5", -1, -0.5, 5.4, 6], ["o3", -1, -0.5, 5.4, 6], ["e6", 4.2, 4.6, null, null], ["e7", 4.2, 4.6, null, null], ["nw0", 4.2, 4.6, null, null], ["e8", 4.2, 4.6, null, null], ["nw1", 4.2, 4.6, null, null], ["e9", 4.2, 4.6, null, null], ["nw2", 4.2, 4.6, null, null], ["e10", 4.2, 4.6, null, null], ["nw3", 4.2, 4.6, null, null], ["e11", 4.2, 4.6, null, null], ["nw4", 4.2, 4.6, null, null], ["e12", 4.2, 4.6, null, null], ["nw5", 4.2, 4.6, null, null], ["e13", 4.2, 4.6, null, null], ["nw6", 4.2, 4.6, null, null], ["e14", 4.2, 4.6, null, null], ["nw7", 4.2, 4.6, null, null], ["e15", 3.6, 4, 4.2, 4.6], ["e16", 4.5, 5, null, null], ["e17", 4.5, 5, null, null], ["e18", 4.5, 5, null, null], ["e19", 4.5, 5, null, null]];
+const POS = {"Kevin": [[250, 176.0, 0], [250, 176.0, 1], [250, 176.0, 1], [250, 176.0, 1], [250, 176.0, 1], [990, 143.0, 1], [990, 143.0, 1]], "Paula": [[250, 256.0, 0], [250, 256.0, 0], [250, 256.0, 1], [250, 256.0, 1], [460, 256.0, 1], [990, 453.0, 1], [990, 453.0, 1]], "Santiago": [[250, 96.0, 0], [250, 96.0, 0], [250, 96.0, 0], [250, 96.0, 1], [250, 96.0, 1], [990, 329.0, 1], [990, 329.0, 1]], "María José": [[250, 256.0, 0], [250, 256.0, 0], [250, 256.0, 0], [250, 256.0, 0], [250, 256.0, 1], [990, 205.0, 1], [990, 205.0, 1]]};
+const ORD = ["Kevin", "Paula", "Santiago", "María José"];
+const NS = [0, 1, 2, 3, 4, 4, 4], MS = [4, 4, 4, 4, 4, 8, 8];
+
+let u = 0, target = 0, frame = 0, timer = 0, last = 0;
+function draw() { const s = u * N;
+for (const r of REV) vis(s, r[0], r[1], r[2], r[3], r[4]);
+
+ORD.forEach((nom, k) => {
+  const p = POS[nom];
+  // en el paso 5 los contactos viajan uno tras otro, en el orden en que redimensionar recorre el arreglo viejo
+  const orden = { "Santiago": 0, "Kevin": 1, "María José": 2, "Paula": 3 }[nom];
+  let ss = s;
+  if (s > 4 && s <= 5) ss = 4 + win(s, 4.15 + orden * 0.18, 4.45 + orden * 0.18);
+  const x = interp(p.map((q) => q[0]), ss), y = interp(p.map((q) => q[1]), ss), v = interp(p.map((q) => q[2]), ss);
+  const e = document.getElementById("ch" + k);
+  e.style.transform = "translate(" + x + "px," + y + "px)"; e.style.opacity = String(v);
+  const cambia = nom === "Paula" || nom === "Santiago";
+  const nuevo = Math.abs(s - (k + 1)) < 0.5 ? 1 - Math.abs(s - (k + 1)) * 2 : 0;
+  let c = mix("#f6f1f3", "#fbe3a6", nuevo);
+  if (s > 4.3) c = mix("#f6f1f3", cambia ? "#fcefc9" : "#e3f2f0", win(s, 4.6, 5));
+  e.style.background = c;
+  e.style.color = s > 4.3 ? mix("#1f1a1d", cambia ? "#7a5200" : "#0c6b62", win(s, 4.6, 5)) : "#1f1a1d";
+});
+const kk = Math.min(N, Math.max(0, Math.round(s)));
+const n = NS[kk], m = MS[kk], a = n / m;
+txt("nm", "n = " + n + "   m = " + m + "   α = " + a.toFixed(2).replace(".", ",").replace(/0$/, ""));
+const g = document.getElementById("gb");
+const aa = interp(NS.map((q, i) => q / MS[i]), s);
+g.style.opacity = "1"; g.style.transform = "scaleX(" + Math.min(1, aa / 1.25) + ")";
+g.style.background = aa > 0.76 ? "#b3261e" : "#0c6b62";
+
+caps(s, 6, "k"); }
+function loop() {
+  clearTimeout(timer); cancelAnimationFrame(frame);
+  const now = performance.now();
+  const dt = last ? Math.min((now - last) / 1000, 1) : 1 / 60; last = now;
+  const speed = 1 / (N * 1.6);
+  u = target > u ? Math.min(target, u + dt * speed) : Math.max(target, u - dt * speed * 2);
+  draw();
+  if (u !== target) { frame = requestAnimationFrame(loop); timer = setTimeout(loop, 80); } else { frame = 0; timer = 0; last = 0; }
+}
+const run = () => { if (!frame && !timer) { last = 0; loop(); } };
+const go = (v) => { target = clamp(v, 0, 1); run(); };
+window.__fig = { set(v) { u = target = clamp(v, 0, 1); draw(); }, go, get u() { return u; } };
+addEventListener("message", (e) => { const m = e.data; if (!m || m.type !== "fig") return; if (m.mode === "set") window.__fig.set(Number(m.value)); else go(Number(m.value)); });
+if (window.parent !== window) {
+  const KEYMAP = { ArrowRight: "ArrowRight", PageDown: "ArrowRight", " ": "ArrowRight", Enter: "ArrowRight", ArrowLeft: "ArrowLeft", PageUp: "ArrowLeft", Backspace: "ArrowLeft" };
+  addEventListener("keydown", (e) => { const k = KEYMAP[e.key]; if (!k) return; e.preventDefault(); e.stopImmediatePropagation(); parent.postMessage({ type: "deck-key", key: k }, "*"); }, true);
+} else {
+  addEventListener("click", () => go(target >= 1 ? 0 : Math.min(1, Math.round(target * N + 1) / N)));
+}
+draw();
+</script></body></html>

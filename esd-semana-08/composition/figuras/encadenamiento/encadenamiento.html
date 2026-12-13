@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Encadenamiento separado: una lista por casillero</title>
+<style>
+:root{--wine:#910048;--wine-deep:#6d0036;--gold:#e8a920;--teal:#0c6b62;--amber:#7a5200;--ink:#1f1a1d;--muted:#5a5257;--tint:#f6f1f3;--red:#b3261e}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:transparent;font-family:system-ui,"Segoe UI",sans-serif;color:var(--ink);overflow:hidden}
+#st{position:absolute;left:0;top:0;width:1560px;height:720px;transform-origin:0 0}
+.b{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:16px;padding:6px 14px;font-weight:700;font-size:32px;line-height:1.15;background:var(--tint);color:var(--ink)}
+.b small{display:block;font-size:24px;font-weight:600;margin-top:4px}
+.t{position:absolute;font-size:34px;font-weight:700;line-height:1.2}
+.pill{position:absolute;display:flex;align-items:center;justify-content:center;height:52px;padding:0 20px;border-radius:26px;color:#fff;font:800 24px/1 ui-monospace,Consolas,monospace;white-space:nowrap;opacity:0;z-index:5}
+.ln{position:absolute;background:#cfc6ca}
+
+</style></head><body>
+<div id="st">
+<div id="e1" style="position:absolute;left:80px;top:26px;width:180px;opacity:1;color:#5a5257;font-size:24px;font-weight:700;text-align:center;line-height:1.2;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">cubetas</div>
+<div id="e2" style="position:absolute;left:62px;top:90.0px;width:44px;opacity:1;color:#5a5257;font-size:28px;font-weight:800;text-align:right;line-height:1.2;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">0</div>
+<div id="c0" style="position:absolute;left:120px;top:70px;width:100px;height:74px;background:#fff;border:3px solid #1f1a1d;opacity:1"></div>
+<div id="e3" style="position:absolute;left:62px;top:164.0px;width:44px;opacity:1;color:#5a5257;font-size:28px;font-weight:800;text-align:right;line-height:1.2;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">1</div>
+<div id="c1" style="position:absolute;left:120px;top:144px;width:100px;height:74px;background:#fff;border:3px solid #1f1a1d;border-top:none;opacity:1"></div>
+<div id="e4" style="position:absolute;left:62px;top:238.0px;width:44px;opacity:1;color:#5a5257;font-size:28px;font-weight:800;text-align:right;line-height:1.2;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">2</div>
+<div id="c2" style="position:absolute;left:120px;top:218px;width:100px;height:74px;background:#fff;border:3px solid #1f1a1d;border-top:none;opacity:1"></div>
+<div id="e5" style="position:absolute;left:62px;top:312.0px;width:44px;opacity:1;color:#5a5257;font-size:28px;font-weight:800;text-align:right;line-height:1.2;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">3</div>
+<div id="c3" style="position:absolute;left:120px;top:292px;width:100px;height:74px;background:#fff;border:3px solid #1f1a1d;border-top:none;opacity:1"></div>
+<div id="e6" style="position:absolute;left:62px;top:386.0px;width:44px;opacity:1;color:#5a5257;font-size:28px;font-weight:800;text-align:right;line-height:1.2;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">4</div>
+<div id="c4" style="position:absolute;left:120px;top:366px;width:100px;height:74px;background:#fff;border:3px solid #1f1a1d;border-top:none;opacity:1"></div>
+<div id="e7" style="position:absolute;left:62px;top:460.0px;width:44px;opacity:1;color:#5a5257;font-size:28px;font-weight:800;text-align:right;line-height:1.2;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">5</div>
+<div id="c5" style="position:absolute;left:120px;top:440px;width:100px;height:74px;background:#fff;border:3px solid #1f1a1d;border-top:none;opacity:1"></div>
+<div id="e8" style="position:absolute;left:62px;top:534.0px;width:44px;opacity:1;color:#5a5257;font-size:28px;font-weight:800;text-align:right;line-height:1.2;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">6</div>
+<div id="c6" style="position:absolute;left:120px;top:514px;width:100px;height:74px;background:#fff;border:3px solid #1f1a1d;border-top:none;opacity:1"></div>
+<svg id="e9" style="position:absolute;left:0;top:0;width:1560px;height:720px;overflow:visible;opacity:1;pointer-events:none" viewBox="0 0 1560 720"><g id="fb0" opacity="0"><path d="M170 107.0 H292" stroke="#1f1a1d" stroke-width="3.5"/><polygon points="284,98.0 300,107.0 284,116.0" fill="#1f1a1d"/><circle cx="170" cy="107.0" r="6" fill="#1f1a1d"/></g><g id="fb1" opacity="0"><path d="M170 181.0 H292" stroke="#1f1a1d" stroke-width="3.5"/><polygon points="284,172.0 300,181.0 284,190.0" fill="#1f1a1d"/><circle cx="170" cy="181.0" r="6" fill="#1f1a1d"/></g><g id="fb2" opacity="0"><path d="M170 255.0 H292" stroke="#1f1a1d" stroke-width="3.5"/><polygon points="284,246.0 300,255.0 284,264.0" fill="#1f1a1d"/><circle cx="170" cy="255.0" r="6" fill="#1f1a1d"/></g><g id="fb3" opacity="0"><path d="M170 329.0 H292" stroke="#1f1a1d" stroke-width="3.5"/><polygon points="284,320.0 300,329.0 284,338.0" fill="#1f1a1d"/><circle cx="170" cy="329.0" r="6" fill="#1f1a1d"/></g><g id="fb4" opacity="0"><path d="M170 403.0 H292" stroke="#1f1a1d" stroke-width="3.5"/><polygon points="284,394.0 300,403.0 284,412.0" fill="#1f1a1d"/><circle cx="170" cy="403.0" r="6" fill="#1f1a1d"/></g><g id="fb5" opacity="0"><path d="M170 477.0 H292" stroke="#1f1a1d" stroke-width="3.5"/><polygon points="284,468.0 300,477.0 284,486.0" fill="#1f1a1d"/><circle cx="170" cy="477.0" r="6" fill="#1f1a1d"/></g><g id="fb6" opacity="0"><path d="M170 551.0 H292" stroke="#1f1a1d" stroke-width="3.5"/><polygon points="284,542.0 300,551.0 284,560.0" fill="#1f1a1d"/><circle cx="170" cy="551.0" r="6" fill="#1f1a1d"/></g></svg>
+<div id="n0" style="position:absolute;left:300px;top:225.0px;width:254px;height:60px;opacity:1"><div id="n0b" style="position:absolute;left:0;top:0;width:190px;height:60px;border-radius:12px;background:#f6f1f3;display:flex;align-items:center;justify-content:center;font:800 26px system-ui,sans-serif;color:#1f1a1d">Kevin</div><svg style="position:absolute;left:190px;top:0" width="64" height="60"><path d="M4 30 H52" stroke="#6d0036" stroke-width="3.5"/><polygon points="46,21 62,30 46,39" fill="#6d0036"/></svg></div>
+<div id="n1" style="position:absolute;left:300px;top:521.0px;width:254px;height:60px;opacity:1"><div id="n1b" style="position:absolute;left:0;top:0;width:190px;height:60px;border-radius:12px;background:#f6f1f3;display:flex;align-items:center;justify-content:center;font:800 26px system-ui,sans-serif;color:#1f1a1d">Paula</div><svg style="position:absolute;left:190px;top:0" width="64" height="60"><path d="M4 30 H52" stroke="#6d0036" stroke-width="3.5"/><polygon points="46,21 62,30 46,39" fill="#6d0036"/></svg></div>
+<div id="n2" style="position:absolute;left:300px;top:299.0px;width:254px;height:60px;opacity:1"><div id="n2b" style="position:absolute;left:0;top:0;width:190px;height:60px;border-radius:12px;background:#f6f1f3;display:flex;align-items:center;justify-content:center;font:800 26px system-ui,sans-serif;color:#1f1a1d">Santiago</div><svg style="position:absolute;left:190px;top:0" width="64" height="60"><path d="M4 30 H52" stroke="#6d0036" stroke-width="3.5"/><polygon points="46,21 62,30 46,39" fill="#6d0036"/></svg></div>
+<div id="n3" style="position:absolute;left:300px;top:373.0px;width:254px;height:60px;opacity:1"><div id="n3b" style="position:absolute;left:0;top:0;width:190px;height:60px;border-radius:12px;background:#f6f1f3;display:flex;align-items:center;justify-content:center;font:800 26px system-ui,sans-serif;color:#1f1a1d">María José</div><svg style="position:absolute;left:190px;top:0" width="64" height="60"><path d="M4 30 H52" stroke="#6d0036" stroke-width="3.5"/><polygon points="46,21 62,30 46,39" fill="#6d0036"/></svg></div>
+<div id="n4" style="position:absolute;left:300px;top:299.0px;width:254px;height:60px;opacity:1"><div id="n4b" style="position:absolute;left:0;top:0;width:190px;height:60px;border-radius:12px;background:#f6f1f3;display:flex;align-items:center;justify-content:center;font:800 26px system-ui,sans-serif;color:#1f1a1d">Diego</div><svg style="position:absolute;left:190px;top:0" width="64" height="60"><path d="M4 30 H52" stroke="#6d0036" stroke-width="3.5"/><polygon points="46,21 62,30 46,39" fill="#6d0036"/></svg></div>
+<div id="n5" style="position:absolute;left:300px;top:299.0px;width:254px;height:60px;opacity:1"><div id="n5b" style="position:absolute;left:0;top:0;width:190px;height:60px;border-radius:12px;background:#f6f1f3;display:flex;align-items:center;justify-content:center;font:800 26px system-ui,sans-serif;color:#1f1a1d">Anyela</div><svg style="position:absolute;left:190px;top:0" width="64" height="60"><path d="M4 30 H52" stroke="#6d0036" stroke-width="3.5"/><polygon points="46,21 62,30 46,39" fill="#6d0036"/></svg></div>
+<div id="nl0" style="position:absolute;left:0px;top:91.0px;width:80px;opacity:1;color:#5a5257;font-size:26px;font-weight:700;text-align:left;line-height:1.2;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">null</div>
+<div id="nl1" style="position:absolute;left:0px;top:165.0px;width:80px;opacity:1;color:#5a5257;font-size:26px;font-weight:700;text-align:left;line-height:1.2;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">null</div>
+<div id="nl2" style="position:absolute;left:0px;top:239.0px;width:80px;opacity:1;color:#5a5257;font-size:26px;font-weight:700;text-align:left;line-height:1.2;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">null</div>
+<div id="nl3" style="position:absolute;left:0px;top:313.0px;width:80px;opacity:1;color:#5a5257;font-size:26px;font-weight:700;text-align:left;line-height:1.2;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">null</div>
+<div id="nl4" style="position:absolute;left:0px;top:387.0px;width:80px;opacity:1;color:#5a5257;font-size:26px;font-weight:700;text-align:left;line-height:1.2;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">null</div>
+<div id="nl5" style="position:absolute;left:0px;top:461.0px;width:80px;opacity:1;color:#5a5257;font-size:26px;font-weight:700;text-align:left;line-height:1.2;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">null</div>
+<div id="nl6" style="position:absolute;left:0px;top:535.0px;width:80px;opacity:1;color:#5a5257;font-size:26px;font-weight:700;text-align:left;line-height:1.2;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">null</div>
+<div id="k0" class="t" style="left:30px;top:640px;width:1500px;opacity:0;color:var(--wine-deep);font-size:30px">Encadenamiento separado: cada casillero guarda una lista enlazada de contactos</div>
+<div id="k1" class="t" style="left:30px;top:640px;width:1500px;opacity:0;color:var(--wine-deep);font-size:30px">Kevin: 4321 mod 7 = 2</div>
+<div id="k2" class="t" style="left:30px;top:640px;width:1500px;opacity:0;color:var(--wine-deep);font-size:30px">Paula: 7678 mod 7 = 6</div>
+<div id="k3" class="t" style="left:30px;top:640px;width:1500px;opacity:0;color:var(--wine-deep);font-size:30px">Santiago: 1172 mod 7 = 3</div>
+<div id="k4" class="t" style="left:30px;top:640px;width:1500px;opacity:0;color:var(--wine-deep);font-size:30px">María José: 2258 mod 7 = 4</div>
+<div id="k5" class="t" style="left:30px;top:640px;width:1500px;opacity:0;color:var(--wine-deep);font-size:30px">Diego: 1151 mod 7 = 3: choca con Santiago y entra al inicio de la cadena</div>
+<div id="k6" class="t" style="left:30px;top:640px;width:1500px;opacity:0;color:var(--teal);font-size:30px">Anyela: 8417 mod 7 = 3: entra al inicio; la cadena del 3 queda Anyela, Diego, Santiago</div>
+</div>
+<script>
+const N = 6;
+const st = document.getElementById("st");
+function fit() { const k = Math.min(innerWidth / 1560, innerHeight / 720); st.style.transform = "scale(" + k + ")"; }
+fit(); addEventListener("resize", fit);
+const $ = (s) => document.querySelector(s);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const ease = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+const win = (s, a, b) => ease((s - a) / (b - a));
+const hex = (h) => h[0] === "r" ? h.match(/[0-9.]+/g).slice(0, 3).map(Number) : [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const mix = (a, b, t) => { const x = hex(a), y = hex(b); return "rgb(" + x.map((v, i) => Math.round(v + (y[i] - v) * t)).join(",") + ")"; };
+function lit(el, base, color, t, fg0, fg1) { el.style.background = mix(base, color, t); el.style.color = mix(fg0 || "#1f1a1d", fg1 || "#ffffff", t); }
+function put(el, x, y, a) { el.style.transform = "translate(" + x + "px," + y + "px)"; el.style.opacity = String(a); }
+function route(k, pts) { for (let i = 0; i < pts.length - 1; i++) { if (k <= pts[i + 1][0]) { const t = ease((k - pts[i][0]) / (pts[i + 1][0] - pts[i][0])); return [pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t, pts[i][2] + (pts[i + 1][2] - pts[i][2]) * t]; } } const l = pts[pts.length - 1]; return [l[1], l[2]]; }
+
+function caps(s, n, pref) { for (let k = 0; k <= n; k++) { const a = win(s, k - 0.5, k) * (k < n ? 1 - win(s, k, k + 0.5) : 1); const e = document.getElementById(pref + k); if (e) e.style.opacity = String(clamp(a, 0, 1)); } }
+function vis(s, id, a, b, c, d) { const el = document.getElementById(id); let o = win(s, a, b); if (c !== null) o *= 1 - win(s, c, d); el.style.opacity = String(o); }
+const show = (id, v) => { const e = document.getElementById(id); if (e) e.style.opacity = String(clamp(v, 0, 1)); };
+const op = (id, v) => { const e = document.getElementById(id); if (e) e.setAttribute("opacity", String(clamp(v, 0, 1))); };
+const interp = (arr, s) => { const t = clamp(s, 0, arr.length - 1); const i = Math.min(arr.length - 2, Math.floor(t)); const f = ease(t - i); return arr[i] + (arr[i + 1] - arr[i]) * f; };
+const move = (id, x, y) => { const e = document.getElementById(id); if (e) e.style.transform = "translate(" + x + "px," + y + "px)"; };
+const bg = (id, c) => { const e = document.getElementById(id); if (e) e.style.background = c; };
+const txt = (id, t) => { const e = document.getElementById(id); if (e && e.dataset.t !== t) { e.innerHTML = t; e.dataset.t = t; } };
+const REV = [];
+const POS = {"Kevin": [-1, 0, 0, 0, 0, 0, 0], "Paula": [-1, -1, 0, 0, 0, 0, 0], "Santiago": [-1, -1, -1, 0, 0, 1, 2], "María José": [-1, -1, -1, -1, 0, 0, 0], "Diego": [-1, -1, -1, -1, -1, 0, 1], "Anyela": [-1, -1, -1, -1, -1, -1, 0]};
+const ORD = ["Kevin", "Paula", "Santiago", "María José", "Diego", "Anyela"];
+const LARGO = {"0": [0, 0, 0, 0, 0, 0, 0], "1": [0, 0, 0, 0, 0, 0, 0], "2": [0, 1, 1, 1, 1, 1, 1], "3": [0, 0, 0, 1, 1, 2, 3], "4": [0, 0, 0, 0, 1, 1, 1], "5": [0, 0, 0, 0, 0, 0, 0], "6": [0, 0, 1, 1, 1, 1, 1]};
+
+let u = 0, target = 0, frame = 0, timer = 0, last = 0;
+function draw() { const s = u * N;
+for (const r of REV) vis(s, r[0], r[1], r[2], r[3], r[4]);
+
+ORD.forEach((nom, k) => {
+  const p = POS[nom];
+  const v = interp(p.map((q) => q >= 0 ? 1 : 0), s);
+  const x = interp(p.map((q) => Math.max(0, q)), s);
+  const e = document.getElementById("n" + k); e.style.opacity = String(v);
+  e.style.transform = "translate(" + (x * 254) + "px," + ((1 - v) * -30) + "px)";
+  const nuevo = Math.abs(s - (k + 1)) < 0.5 ? 1 - Math.abs(s - (k + 1)) * 2 : 0;
+  document.getElementById("n" + k + "b").style.background = mix("#f6f1f3", "#fbe3a6", nuevo);
+});
+for (let b = 0; b < 7; b++) {
+  const L = interp(LARGO[b], s);
+  op("fb" + b, L > 0.01 ? 1 : 0);
+  const e = document.getElementById("nl" + b);
+  e.style.transform = "translate(" + (L > 0.01 ? 300 + L * 254 + 4 : 236) + "px,0)";
+  e.style.opacity = "1";
+}
+
+caps(s, 6, "k"); }
+function loop() {
+  clearTimeout(timer); cancelAnimationFrame(frame);
+  const now = performance.now();
+  const dt = last ? Math.min((now - last) / 1000, 1) : 1 / 60; last = now;
+  const speed = 1 / (N * 1.6);
+  u = target > u ? Math.min(target, u + dt * speed) : Math.max(target, u - dt * speed * 2);
+  draw();
+  if (u !== target) { frame = requestAnimationFrame(loop); timer = setTimeout(loop, 80); } else { frame = 0; timer = 0; last = 0; }
+}
+const run = () => { if (!frame && !timer) { last = 0; loop(); } };
+const go = (v) => { target = clamp(v, 0, 1); run(); };
+window.__fig = { set(v) { u = target = clamp(v, 0, 1); draw(); }, go, get u() { return u; } };
+addEventListener("message", (e) => { const m = e.data; if (!m || m.type !== "fig") return; if (m.mode === "set") window.__fig.set(Number(m.value)); else go(Number(m.value)); });
+if (window.parent !== window) {
+  const KEYMAP = { ArrowRight: "ArrowRight", PageDown: "ArrowRight", " ": "ArrowRight", Enter: "ArrowRight", ArrowLeft: "ArrowLeft", PageUp: "ArrowLeft", Backspace: "ArrowLeft" };
+  addEventListener("keydown", (e) => { const k = KEYMAP[e.key]; if (!k) return; e.preventDefault(); e.stopImmediatePropagation(); parent.postMessage({ type: "deck-key", key: k }, "*"); }, true);
+} else {
+  addEventListener("click", () => go(target >= 1 ? 0 : Math.min(1, Math.round(target * N + 1) / N)));
+}
+draw();
+</script></body></html>

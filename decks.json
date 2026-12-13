@@ -77,6 +77,11 @@
         "n": 7,
         "slug": "esd-semana-07",
         "tema": "Listas doblemente enlazadas: insertar, eliminar, invertir y recorrer en los dos sentidos"
+      },
+      {
+        "n": 8,
+        "slug": "esd-semana-08",
+        "tema": "Tablas hash (Map y Set): función hash, colisiones, factor de carga y redimensionamiento"
       }
     ]
   },
