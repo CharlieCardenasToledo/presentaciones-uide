@@ -35,7 +35,7 @@
       "sceneId": "ruta",
       "startTime": 3.5,
       "endTime": 7,
-      "notes": "Presentar la ruta en un minuto. Es la secuencia de las páginas del módulo de la semana 8. Todo el tiempo trabajamos con la agenda de Janneth y los números de ocho compañeros: Kevin, Paula, Santiago, María José, Diego, Anyela, Steven y Yostin. Los números son ficticios. Primero la función hash, después qué hacer cuando dos números caen en el mismo casillero, luego el factor de carga y el redimensionamiento, después HashMap y HashSet en Java y al final la comparación con arreglos y listas. Textos base: Karumanchi (2017), capítulo 14, y Joyanes (2008), sección 10.3.3."
+      "notes": "Presentar la ruta en un minuto. Es la secuencia de las páginas del módulo de la semana 8. Todo el tiempo trabajamos con la agenda de Janneth y los números de ocho compañeros: Kevin, Paula, Santiago, María José, Diego, Anyela, Steven y Yostin. Los números son ficticios. Primero la función hash, después qué hacer cuando dos números caen en la misma cubeta, luego el factor de carga y el redimensionamiento, después HashMap y HashSet en Java y al final la comparación con arreglos y listas. Textos base: Karumanchi (2017), capítulo 14, y Joyanes (2008), sección 10.3.3."
     },
     {
       "sceneId": "caso",
@@ -53,13 +53,13 @@
       "sceneId": "idea",
       "startTime": 13.5,
       "endTime": 17,
-      "notes": "Aquí aparece el nombre técnico. Una tabla hash guarda los elementos en un arreglo de casilleros, que en Java se suelen llamar buckets o cubetas, y usa una función hash para calcular desde la clave el índice del casillero (Karumanchi, 14.6 y 14.7; Joyanes lo llama transformación de claves). La clave aquí es el número de teléfono y el valor, el nombre del contacto. Lo que se gana: buscar deja de depender de cuántos contactos hay. Lo que hay que resolver: qué pasa si dos números dan el mismo casillero y qué pasa cuando la tabla se llena."
+      "notes": "Aquí aparece el nombre técnico. Una tabla hash guarda los elementos en un arreglo de cubetas, que en Java se suelen llamar buckets o cubetas, y usa una función hash para calcular desde la clave el índice de la cubeta (Karumanchi, 14.6 y 14.7; Joyanes lo llama transformación de claves). La clave aquí es el número de teléfono y el valor, el nombre del contacto. Lo que se gana: buscar deja de depender de cuántos contactos hay. Lo que hay que resolver: qué pasa si dos números dan la misma cubeta y qué pasa cuando la tabla se llena."
     },
     {
       "sceneId": "funcion",
       "startTime": 17,
       "endTime": 23.5,
-      "notes": "Es la función de la clase, la misma de las páginas de Canvas: h(número) = últimos cuatro dígitos mod m. Con 7 casilleros. Primer avance: del número de Kevin, 0987654321, se toman los últimos cuatro dígitos, 4321. Segundo avance: 4321 mod 7 es el residuo de dividir 4321 para 7, que es 2. Tercer avance: Kevin se guarda en el casillero 2; para buscarlo se hace la misma cuenta y se va directo a ese casillero. Es una función para trazar a mano. En Java la tabla usa Math.floorMod(clave.hashCode(), capacidad): la idea es la misma, pero el número que sale es otro. Si alguien pregunta por qué floorMod y no %: hashCode puede ser negativo y % daría un índice negativo.",
+      "notes": "Es la función de la clase, la misma de las páginas de Canvas: h(número) = últimos cuatro dígitos mod m. Con 7 cubetas. Primer avance: del número de Kevin, 0987654321, se toman los últimos cuatro dígitos, 4321. Segundo avance: 4321 mod 7 es el residuo de dividir 4321 para 7, que es 2. Tercer avance: Kevin se guarda en la cubeta 2; para buscarlo se hace la misma cuenta y se va directo a esa cubeta. Es una función para trazar a mano. En Java la tabla usa Math.floorMod(clave.hashCode(), capacidad): la idea es la misma, pero el número que sale es otro. Si alguien pregunta por qué floorMod y no %: hashCode puede ser negativo y % daría un índice negativo.",
       "fragments": [
         19,
         20,
@@ -71,7 +71,7 @@
       "sceneId": "pizarra-mod",
       "startTime": 23.5,
       "endTime": 31,
-      "notes": "Diapositiva tipo pizarra: pedir que copien la fórmula y la digan en voz alta. Fila 0: h(x) = x mod m, donde x son los últimos cuatro dígitos y m el número de casilleros. Primer avance: reemplazar con Kevin, 4321, y m igual a 7. Segundo avance: dividir, 4321 entre 7 da 617, y 7 por 617 es 4319. Tercer avance: el residuo es 4321 menos 4319, que es 2. El residuo siempre queda entre 0 y m menos 1, por eso siempre es un índice válido del arreglo. Cuarto avance: su turno con Yostin, 0973359912. Respuesta: 9912 entre 7 da 1416 exacto, porque 7 por 1416 es 9912; el residuo es 0 y Yostin va al casillero 0. Joyanes recomienda que m sea primo, como 7, para que los residuos se repartan mejor.",
+      "notes": "Diapositiva tipo pizarra: pedir que copien la fórmula y la digan en voz alta. Fila 0: h(x) = x mod m, donde x son los últimos cuatro dígitos y m el número de cubetas. Primer avance: reemplazar con Kevin, 4321, y m igual a 7. Segundo avance: dividir, 4321 entre 7 da 617, y 7 por 617 es 4319. Tercer avance: el residuo es 4321 menos 4319, que es 2. El residuo siempre queda entre 0 y m menos 1, por eso siempre es un índice válido del arreglo. Cuarto avance: su turno con Yostin, 0973359912. Respuesta: 9912 entre 7 da 1416 exacto, porque 7 por 1416 es 9912; el residuo es 0 y Yostin va a la cubeta 0. Joyanes recomienda que m sea primo, como 7, para que los residuos se repartan mejor.",
       "fragments": [
         25.5,
         26.5,
@@ -84,7 +84,7 @@
       "sceneId": "colisiones",
       "startTime": 31,
       "endTime": 37.5,
-      "notes": "Se calcula h para los ocho contactos con m igual a 7. Primer avance: Kevin 2, Paula 6, Santiago 3 y María José 4: todos en casilleros distintos. Segundo avance: Diego, 1151 mod 7, da 3, igual que Santiago. Dos claves distintas que dan el mismo índice: eso es una colisión (Karumanchi, 14.9; Joyanes, 10.3.3). Tercer avance: Anyela también da 3, Steven da 2 como Kevin y Yostin da 0. Con ocho contactos y siete casilleros alguna colisión es inevitable, aunque la función sea buena. Preguntar: ¿qué hacemos con Diego si el casillero 3 ya tiene a Santiago? Las dos respuestas clásicas vienen en las dos diapositivas siguientes.",
+      "notes": "Se calcula h para los ocho contactos con m igual a 7. Primer avance: Kevin 2, Paula 6, Santiago 3 y María José 4: todos en cubetas distintas. Segundo avance: Diego, 1151 mod 7, da 3, igual que Santiago. Dos claves distintas que dan el mismo índice: eso es una colisión (Karumanchi, 14.9; Joyanes, 10.3.3). Tercer avance: Anyela también da 3, Steven da 2 como Kevin y Yostin da 0. Con ocho contactos y siete cubetas alguna colisión es inevitable, aunque la función sea buena. Preguntar: ¿qué hacemos con Diego si la cubeta 3 ya tiene a Santiago? Las dos respuestas clásicas vienen en las dos diapositivas siguientes.",
       "fragments": [
         33,
         34,
@@ -96,7 +96,7 @@
       "sceneId": "encadenamiento",
       "startTime": 37.5,
       "endTime": 47,
-      "notes": "Primera solución, la que programan en la PE-2.3: encadenamiento separado. Cada casillero guarda una lista enlazada, la de las semanas 6 y 7. Se insertan en orden Kevin, Paula, Santiago, María José, Diego y Anyela. Regla: primero se comprueba que la clave no esté en la cadena y, si no está, el nodo nuevo entra al inicio, porque así insertar no recorre hasta el final. Avanzar uno por uno. Kevin al 2, Paula al 6, Santiago al 3, María José al 4. Quinto avance: Diego da 3 y entra delante de Santiago. Sexto: Anyela también da 3 y entra delante de Diego. La cadena del 3 queda Anyela, Diego, Santiago. Preguntar: ¿cuántas comparaciones cuesta buscar a Santiago? Tres.",
+      "notes": "Primera solución, la que programan en la PE-2.3: encadenamiento separado. Cada cubeta guarda una lista enlazada, la de las semanas 6 y 7. Se insertan en orden Kevin, Paula, Santiago, María José, Diego y Anyela. Regla: primero se comprueba que la clave no esté en la cadena y, si no está, el nodo nuevo entra al inicio, porque así insertar no recorre hasta el final. Avanzar uno por uno. Kevin a la 2, Paula a la 6, Santiago a la 3, María José a la 4. Quinto avance: Diego da 3 y entra delante de Santiago. Sexto: Anyela también da 3 y entra delante de Diego. La cadena de la 3 queda Anyela, Diego, Santiago. Preguntar: ¿cuántas comparaciones cuesta buscar a Santiago? Tres.",
       "fragments": [
         39.5,
         40.5,
@@ -128,7 +128,7 @@
       "sceneId": "sondeo",
       "startTime": 58.5,
       "endTime": 69,
-      "notes": "Segunda solución: direccionamiento abierto con sondeo lineal (Karumanchi, 14.11). No hay cadenas: cada casillero guarda un solo contacto. Si el casillero que da h está ocupado, se prueba el siguiente, y al llegar al final se vuelve al 0. Mismos contactos y mismo orden. Kevin 2, Paula 6, Santiago 3, María José 4. Quinto avance: Diego da 3, ocupado; prueba 4, ocupado; queda en el 5. Sexto: Anyela da 3 y revisa 3, 4, 5, 6 y 0: cinco celdas. Séptimo: el agrupamiento. Los ocupados quedan juntos en un bloque y cada colisión nueva tiene que saltar el bloque entero, que además crece. Por eso con sondeo lineal la tabla se mantiene bastante vacía. Pregunta para pensar: ¿qué pasa si Janneth borra a Santiago y después busca a Diego? Esa celda vacía cortaría la búsqueda; por eso borrar en sondeo lineal es más delicado. En la PE se usa encadenamiento.",
+      "notes": "Segunda solución: direccionamiento abierto con sondeo lineal (Karumanchi, 14.11). No hay cadenas: cada cubeta guarda un solo contacto. Si la cubeta que da h está ocupada, se prueba la siguiente, y al llegar al final se vuelve a la 0. Mismos contactos y mismo orden. Kevin 2, Paula 6, Santiago 3, María José 4. Quinto avance: Diego da 3, ocupada; prueba 4, ocupada; queda en la 5. Sexto: Anyela da 3 y revisa 3, 4, 5, 6 y 0: cinco cubetas. Séptimo: el agrupamiento. Las ocupadas quedan juntas en un bloque y cada colisión nueva tiene que saltar el bloque entero, que además crece. Por eso con sondeo lineal la tabla se mantiene bastante vacía. Pregunta para pensar: ¿qué pasa si Janneth borra a Santiago y después busca a Diego? Esa cubeta vacía cortaría la búsqueda; por eso borrar en sondeo lineal es más delicado. En la PE se usa encadenamiento.",
       "fragments": [
         60.5,
         61.5,
@@ -144,7 +144,7 @@
       "sceneId": "pizarra-alfa",
       "startTime": 69,
       "endTime": 77.5,
-      "notes": "Segunda y última fórmula de la clase: el factor de carga, alfa igual a n sobre m, contactos guardados entre casilleros (Karumanchi, 14.8). Mide qué tan llena está la tabla; con encadenamiento, también es el largo promedio de las cadenas. Pedir que la copien y la digan. Primer avance: tabla de 4 casilleros con Kevin, Paula y Santiago, n igual a 3. Segundo: 3 entre 4 es 0,75: igual al máximo, no lo supera, la tabla se queda con 4. Tercero: llega María José, n igual a 4, alfa igual a 1,0, que sí supera 0,75. Cuarto: se duplica m a 8 y alfa baja a 0,5. Quinto, su turno: m igual a 8 y n igual a 6 da 0,75, no se redimensiona; al guardar el séptimo, 7 entre 8 es 0,875, supera 0,75 y la tabla pasa a 16 casilleros, con alfa 7 entre 16, unos 0,44.",
+      "notes": "Segunda y última fórmula de la clase: el factor de carga, alfa igual a n sobre m, contactos guardados entre cubetas (Karumanchi, 14.8). Mide qué tan llena está la tabla; con encadenamiento, también es el largo promedio de las cadenas. Pedir que la copien y la digan. Primer avance: tabla de 4 cubetas con Kevin, Paula y Santiago, n igual a 3. Segundo: 3 entre 4 es 0,75: igual al máximo, no lo supera, la tabla se queda con 4. Tercero: llega María José, n igual a 4, alfa igual a 1,0, que sí supera 0,75. Cuarto: se duplica m a 8 y alfa baja a 0,5. Quinto, su turno: m igual a 8 y n igual a 6 da 0,75, no se redimensiona; al guardar el séptimo, 7 entre 8 es 0,875, supera 0,75 y la tabla pasa a 16 cubetas, con alfa 7 entre 16, unos 0,44.",
       "fragments": [
         71,
         72,
@@ -158,7 +158,7 @@
       "sceneId": "redimensionar",
       "startTime": 77.5,
       "endTime": 87,
-      "notes": "Es el ejemplo de la página de factor de carga. La tabla empieza con 4 casilleros y carga máxima 0,75; después de cada inserción, si n entre m supera 0,75, se duplica m y se reubica cada clave. Avances 1 a 3: Kevin 4321 mod 4 da 1, Paula 7678 mod 4 da 2, Santiago 1172 mod 4 da 0. El indicador marca 0,75: está en el límite, no se redimensiona. Cuarto avance: María José, 2258 mod 4, da 2 y entra en la cadena de Paula. n igual a 4 y alfa igual a 1,0. Quinto: se crea un arreglo de 8 y se recorre el viejo casillero por casillero, recalculando mod 8: Santiago va al 4, Kevin al 1, María José al 2 y Paula al 6. Paula y Santiago cambiaron de casillero. Sexto: alfa vuelve a 0,5. Redimensionar cuesta O(n), pero ocurre pocas veces porque m se duplica: en promedio, insertar sigue siendo O(1). Así lo hace HashMap de Java con su carga máxima de 0,75.",
+      "notes": "Es el ejemplo de la página de factor de carga. La tabla empieza con 4 cubetas y carga máxima 0,75; después de cada inserción, si n entre m supera 0,75, se duplica m y se reubica cada clave. Avances 1 a 3: Kevin 4321 mod 4 da 1, Paula 7678 mod 4 da 2, Santiago 1172 mod 4 da 0. El indicador marca 0,75: está en el límite, no se redimensiona. Cuarto avance: María José, 2258 mod 4, da 2 y entra en la cadena de Paula. n igual a 4 y alfa igual a 1,0. Quinto: se crea un arreglo de 8 y se recorre el viejo cubeta por cubeta, recalculando mod 8: Santiago va a la 4, Kevin a la 1, María José a la 2 y Paula a la 6. Paula y Santiago cambiaron de cubeta. Sexto: alfa vuelve a 0,5. Redimensionar cuesta O(n), pero ocurre pocas veces porque m se duplica: en promedio, insertar sigue siendo O(1). Así lo hace HashMap de Java con su carga máxima de 0,75.",
       "fragments": [
         79.5,
         80.5,
@@ -173,7 +173,7 @@
       "sceneId": "copiar",
       "startTime": 87,
       "endTime": 93.5,
-      "notes": "Un error frecuente en la PE: al redimensionar, copiar cada casillero del arreglo viejo en la misma posición del nuevo. Al entrar: la tabla de 8 queda con Santiago en el 0, Kevin en el 1 y la cadena María José, Paula en el 2. Primer avance: escribe Paula. 7678 mod 8 da 6, el casillero 6 está vacío y obtener devuelve null: el teléfono muestra el número de Paula en lugar de su nombre. Segundo avance: lo mismo con Santiago, que se busca en el 4 y quedó en el 0. Los contactos siguen en la tabla, pero no donde se les busca. Tercer avance: con cada índice recalculado, Paula está en el 6 y aparece su nombre. Por eso redimensionar no es copiar el arreglo, es volver a calcular el índice de cada clave con el nuevo m.",
+      "notes": "Un error frecuente en la PE: al redimensionar, copiar cada cubeta del arreglo viejo en la misma posición del nuevo. Al entrar: la tabla de 8 queda con Santiago en la 0, Kevin en la 1 y la cadena María José, Paula en la 2. Primer avance: escribe Paula. 7678 mod 8 da 6, la cubeta 6 está vacío y obtener devuelve null: el teléfono muestra el número de Paula en lugar de su nombre. Segundo avance: lo mismo con Santiago, que se busca en la 4 y quedó en la 0. Los contactos siguen en la tabla, pero no donde se les busca. Tercer avance: con cada índice recalculado, Paula está en la 6 y aparece su nombre. Por eso redimensionar no es copiar el arreglo, es volver a calcular el índice de cada clave con el nuevo m.",
       "fragments": [
         89,
         90,
@@ -185,7 +185,7 @@
       "sceneId": "peor-caso",
       "startTime": 93.5,
       "endTime": 100,
-      "notes": "El O(1) de la tabla hash es un promedio, no una garantía (Karumanchi, 14.14). Al entrar: los ocho contactos con nuestra función, la cadena más larga tiene 3. Primer avance: cambiamos a una mala función, el primer dígito mod 7. Todos los números de celular en Ecuador empiezan con 0, así que los ocho caen en el casillero 0. Segundo avance: buscar a Kevin, que quedó al final de la cadena, cuesta 8 comparaciones: la tabla se volvió una lista. Tercer avance: O(1) en promedio si la función reparte bien las claves y el factor de carga se mantiene acotado; O(n) en el peor caso. Por eso importan las dos cosas: una buena función y redimensionar a tiempo.",
+      "notes": "El O(1) de la tabla hash es un promedio, no una garantía (Karumanchi, 14.14). Al entrar: los ocho contactos con nuestra función, la cadena más larga tiene 3. Primer avance: cambiamos a una mala función, el primer dígito mod 7. Todos los números de celular en Ecuador empiezan con 0, así que los ocho caen en la cubeta 0. Segundo avance: buscar a Kevin, que quedó al final de la cadena, cuesta 8 comparaciones: la tabla se volvió una lista. Tercer avance: O(1) en promedio si la función reparte bien las claves y el factor de carga se mantiene acotado; O(n) en el peor caso. Por eso importan las dos cosas: una buena función y redimensionar a tiempo.",
       "fragments": [
         95.5,
         96.5,
@@ -197,7 +197,7 @@
       "sceneId": "java",
       "startTime": 100,
       "endTime": 106.5,
-      "notes": "En Java no hace falta programar la tabla para usarla: java.util trae HashMap, que es un Map, y HashSet, que es un Set. Primer avance: la agenda como HashMap de String a String. get devuelve Diego, y null para un número que no está. new HashMap sin argumentos empieza con 16 casilleros y carga máxima 0,75; al superar 16 por 0,75, que es 12, es decir al guardar el elemento 13, duplica los casilleros y rehace la tabla, como hicimos a mano. Segundo avance: HashSet guarda claves sin repetir, como la lista de números bloqueados; el segundo add del mismo número devuelve false. Un HashSet está respaldado por un HashMap: guarda las claves y usa un valor fijo. Tercer avance: el contrato. Si a.equals(b), entonces a.hashCode() == b.hashCode(). Si una clase propia sobrescribe equals sin hashCode, dos claves iguales pueden caer en casilleros distintos y get no las encuentra. String ya lo cumple. En la PE-2.3 programan su propia TablaHash y un ConjuntoHash encima de ella, igual que HashSet sobre HashMap.",
+      "notes": "En Java no hace falta programar la tabla para usarla: java.util trae HashMap, que es un Map, y HashSet, que es un Set. Primer avance: la agenda como HashMap de String a String. get devuelve Diego, y null para un número que no está. new HashMap sin argumentos empieza con 16 cubetas y carga máxima 0,75; al superar 16 por 0,75, que es 12, es decir al guardar el elemento 13, duplica las cubetas y rehace la tabla, como hicimos a mano. Segundo avance: HashSet guarda claves sin repetir, como la lista de números bloqueados; el segundo add del mismo número devuelve false. Un HashSet está respaldado por un HashMap: guarda las claves y usa un valor fijo. Tercer avance: el contrato. Si a.equals(b), entonces a.hashCode() == b.hashCode(). Si una clase propia sobrescribe equals sin hashCode, dos claves iguales pueden caer en cubetas distintas y get no las encuentra. String ya lo cumple. En la PE-2.3 programan su propia TablaHash y un ConjuntoHash encima de ella, igual que HashSet sobre HashMap.",
       "fragments": [
         102,
         103,
@@ -209,7 +209,7 @@
       "sceneId": "comparacion",
       "startTime": 106.5,
       "endTime": 114,
-      "notes": "Comparar con lo que ya conocen, fila por fila. Arreglo sin ordenar: buscar es O(n), agregar al final O(1) y eliminar O(n); para recorrer en orden hay que ordenarlo antes. Arreglo ordenado: buscar con búsqueda binaria, de la semana 4, es O(log n), pero insertar y eliminar mueven elementos, O(n); recorrer en orden es gratis. Lista enlazada: buscar O(n), insertar al inicio O(1); recorre en el orden en que se insertó. Tabla hash: buscar, insertar y eliminar por clave son O(1) en promedio y O(n) en el peor caso; a cambio no guarda orden y gasta memoria en casilleros vacíos y referencias. Esta tabla es la base de la TA-2.3.",
+      "notes": "Comparar con lo que ya conocen, fila por fila. Arreglo sin ordenar: buscar es O(n), agregar al final O(1) y eliminar O(n); para recorrer en orden hay que ordenarlo antes. Arreglo ordenado: buscar con búsqueda binaria, de la semana 4, es O(log n), pero insertar y eliminar mueven elementos, O(n); recorrer en orden es gratis. Lista enlazada: buscar O(n), insertar al inicio O(1); recorre en el orden en que se insertó. Tabla hash: buscar, insertar y eliminar por clave son O(1) en promedio y O(n) en el peor caso; a cambio no guarda orden y gasta memoria en cubetas vacías y referencias. Esta tabla es la base de la TA-2.3.",
       "fragments": [
         108.5,
         109.5,
@@ -222,7 +222,7 @@
       "sceneId": "cuando-no",
       "startTime": 114,
       "endTime": 119.5,
-      "notes": "Karumanchi (14.16) lista problemas donde la tabla hash no conviene: cuando se necesita orden, buscar por prefijo o claves que se repiten. Al entrar: la lista de chats de WhatsApp va ordenada por la hora del último mensaje. Primer avance: si se recorre la tabla casillero por casillero, salen Yostin, Steven, Kevin, Anyela, Diego, Santiago, María José y Paula; ese orden lo decide la función hash, no la hora. Para el historial ordenado hace falta otra estructura, por ejemplo una lista que se mantiene ordenada. Segundo avance: Janneth escribe Ma en el buscador. Un prefijo no es una clave: no hay un casillero de los que empiezan con Ma, así que hay que revisar los ocho contactos, O(n). Preguntar: ¿qué estructura de las que conocen serviría para buscar por prefijo? Un arreglo ordenado por nombre con búsqueda binaria es un buen comienzo.",
+      "notes": "Karumanchi (14.16) lista problemas donde la tabla hash no conviene: cuando se necesita orden, buscar por prefijo o claves que se repiten. Al entrar: la lista de chats de WhatsApp va ordenada por la hora del último mensaje. Primer avance: si se recorre la tabla cubeta por cubeta, salen Yostin, Steven, Kevin, Anyela, Diego, Santiago, María José y Paula; ese orden lo decide la función hash, no la hora. Para el historial ordenado hace falta otra estructura, por ejemplo una lista que se mantiene ordenada. Segundo avance: Janneth escribe Ma en el buscador. Un prefijo no es una clave: no hay una cubeta de los que empiezan con Ma, así que hay que revisar los ocho contactos, O(n). Preguntar: ¿qué estructura de las que conocen serviría para buscar por prefijo? Un arreglo ordenado por nombre con búsqueda binaria es un buen comienzo.",
       "fragments": [
         116,
         117,
@@ -245,7 +245,7 @@
       "sceneId": "cierre",
       "startTime": 126,
       "endTime": 129.5,
-      "notes": "Volver a la pregunta de la portada: WhatsApp no revisa los 500 contactos. Calcula con una función hash el casillero que le toca al número y compara solo con los pocos contactos de ese casillero: O(1) en promedio, tenga Janneth 50 o 5000 contactos. Para que siga así, la función tiene que repartir bien y la tabla tiene que crecer cuando alfa supera 0,75, recalculando cada índice. Lo que se pierde es el orden: por eso los chats por fecha y la búsqueda por nombre usan otras estructuras. Pregunta de salida: en su PE, ¿qué pasa con un contacto si al redimensionar copian el arreglo tal cual?"
+      "notes": "Volver a la pregunta de la portada: WhatsApp no revisa los 500 contactos. Calcula con una función hash la cubeta que le toca al número y compara solo con los pocos contactos de esa cubeta: O(1) en promedio, tenga Janneth 50 o 5000 contactos. Para que siga así, la función tiene que repartir bien y la tabla tiene que crecer cuando alfa supera 0,75, recalculando cada índice. Lo que se pierde es el orden: por eso los chats por fecha y la búsqueda por nombre usan otras estructuras. Pregunta de salida: en su PE, ¿qué pasa con un contacto si al redimensionar copian el arreglo tal cual?"
     }
   ],
   "slideSequences": []

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sondeo lineal: si el casillero está ocupado, se prueba el siguiente</title>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sondeo lineal: si la cubeta está ocupado, se prueba el siguiente</title>
 <style>
 :root{--wine:#910048;--wine-deep:#6d0036;--gold:#e8a920;--teal:#0c6b62;--amber:#7a5200;--ink:#1f1a1d;--muted:#5a5257;--tint:#f6f1f3;--red:#b3261e}
 *{box-sizing:border-box}
@@ -38,7 +38,7 @@ html,body{margin:0;height:100%;background:transparent;font-family:system-ui,"Seg
 <div id="ptr" style="position:absolute;left:46px;top:88.0px;width:40px;opacity:1;color:#910048;font-size:34px;font-weight:800;text-align:left;line-height:1.2;">▶</div>
 <div id="e9" class="b" style="left:560px;top:18px;width:220px;height:48px;opacity:1;background:#6d0036;color:#fff;font-size:22px;border-radius:0;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">contacto</div>
 <div id="e10" class="b" style="left:780px;top:18px;width:90px;height:48px;opacity:1;background:#6d0036;color:#fff;font-size:22px;border-radius:0;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">h</div>
-<div id="e11" class="b" style="left:870px;top:18px;width:380px;height:48px;opacity:1;background:#6d0036;color:#fff;font-size:22px;border-radius:0;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">celdas revisadas</div>
+<div id="e11" class="b" style="left:870px;top:18px;width:380px;height:48px;opacity:1;background:#6d0036;color:#fff;font-size:22px;border-radius:0;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">cubetas revisadas</div>
 <div id="e12" class="b" style="left:1250px;top:18px;width:160px;height:48px;opacity:1;background:#6d0036;color:#fff;font-size:22px;border-radius:0;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">queda en</div>
 <div id="e13" class="b" style="left:560px;top:70px;width:850px;height:60px;opacity:0;background:#fff;border-radius:0"></div>
 <div id="e14" style="position:absolute;left:574px;top:84px;width:200px;opacity:0;color:#1f1a1d;font-size:26px;font-weight:700;text-align:left;line-height:1.2;">Kevin</div>
@@ -70,15 +70,15 @@ html,body{margin:0;height:100%;background:transparent;font-family:system-ui,"Seg
 <div id="e40" style="position:absolute;left:794px;top:404px;width:70px;opacity:0;color:#1f1a1d;font-size:26px;font-weight:800;text-align:left;line-height:1.2;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">3</div>
 <div id="e41" style="position:absolute;left:884px;top:404px;width:360px;opacity:0;color:#b3261e;font-size:26px;font-weight:800;text-align:left;line-height:1.2;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">3 → 4 → 5 → 6 → 0</div>
 <div id="e42" style="position:absolute;left:1264px;top:404px;width:140px;opacity:0;color:#910048;font-size:26px;font-weight:800;text-align:left;line-height:1.2;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">0</div>
-<div id="e43" class="b" style="left:560px;top:478px;width:850px;height:64px;opacity:0;background:#fcefc9;color:#7a5200;font-size:25px;border-radius:12px;font-weight:700;">Anyela revisó 5 de 7 celdas: con la tabla llena, el sondeo se acerca a O(n)</div>
-<div id="k0" class="t" style="left:30px;top:640px;width:1500px;opacity:0;color:var(--wine-deep);font-size:30px">Sondeo lineal: no hay cadenas, cada casillero guarda un solo contacto</div>
+<div id="e43" class="b" style="left:560px;top:478px;width:850px;height:64px;opacity:0;background:#fcefc9;color:#7a5200;font-size:25px;border-radius:12px;font-weight:700;">Anyela revisó 5 de 7 cubetas: con la tabla llena, el sondeo se acerca a O(n)</div>
+<div id="k0" class="t" style="left:30px;top:640px;width:1500px;opacity:0;color:var(--wine-deep);font-size:30px">Sondeo lineal: no hay cadenas, cada cubeta guarda un solo contacto</div>
 <div id="k1" class="t" style="left:30px;top:640px;width:1500px;opacity:0;color:var(--wine-deep);font-size:30px">Kevin: 4321 mod 7 = 2, libre. Queda en el 2</div>
 <div id="k2" class="t" style="left:30px;top:640px;width:1500px;opacity:0;color:var(--wine-deep);font-size:30px">Paula: 7678 mod 7 = 6, libre. Queda en el 6</div>
 <div id="k3" class="t" style="left:30px;top:640px;width:1500px;opacity:0;color:var(--wine-deep);font-size:30px">Santiago: 1172 mod 7 = 3, libre. Queda en el 3</div>
 <div id="k4" class="t" style="left:30px;top:640px;width:1500px;opacity:0;color:var(--wine-deep);font-size:30px">María José: 2258 mod 7 = 4, libre. Queda en el 4</div>
-<div id="k5" class="t" style="left:30px;top:640px;width:1500px;opacity:0;color:var(--wine-deep);font-size:30px">Diego: da 3, ocupado; prueba 4, 5. Revisó 3 celdas y queda en el 5</div>
-<div id="k6" class="t" style="left:30px;top:640px;width:1500px;opacity:0;color:var(--wine-deep);font-size:30px">Anyela: da 3, ocupado; prueba 4, 5, 6, 0. Revisó 5 celdas y queda en el 0</div>
-<div id="k7" class="t" style="left:30px;top:640px;width:1500px;opacity:0;color:var(--teal);font-size:30px">Agrupamiento: los ocupados quedan juntos y cada colisión nueva revisa más celdas</div>
+<div id="k5" class="t" style="left:30px;top:640px;width:1500px;opacity:0;color:var(--wine-deep);font-size:30px">Diego: da 3, ocupada; prueba 4, 5. Revisó 3 cubetas y queda en la 5</div>
+<div id="k6" class="t" style="left:30px;top:640px;width:1500px;opacity:0;color:var(--wine-deep);font-size:30px">Anyela: da 3, ocupada; prueba 4, 5, 6, 0. Revisó 5 cubetas y queda en la 0</div>
+<div id="k7" class="t" style="left:30px;top:640px;width:1500px;opacity:0;color:var(--teal);font-size:30px">Agrupamiento: las ocupadas quedan juntas y cada colisión nueva revisa más cubetas</div>
 </div>
 <script>
 const N = 7;

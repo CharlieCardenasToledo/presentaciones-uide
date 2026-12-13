@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Encadenamiento separado: una lista por casillero</title>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Encadenamiento separado: una lista por cubeta</title>
 <style>
 :root{--wine:#910048;--wine-deep:#6d0036;--gold:#e8a920;--teal:#0c6b62;--amber:#7a5200;--ink:#1f1a1d;--muted:#5a5257;--tint:#f6f1f3;--red:#b3261e}
 *{box-sizing:border-box}
@@ -42,13 +42,13 @@ html,body{margin:0;height:100%;background:transparent;font-family:system-ui,"Seg
 <div id="nl4" style="position:absolute;left:0px;top:387.0px;width:80px;opacity:1;color:#5a5257;font-size:26px;font-weight:700;text-align:left;line-height:1.2;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">null</div>
 <div id="nl5" style="position:absolute;left:0px;top:461.0px;width:80px;opacity:1;color:#5a5257;font-size:26px;font-weight:700;text-align:left;line-height:1.2;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">null</div>
 <div id="nl6" style="position:absolute;left:0px;top:535.0px;width:80px;opacity:1;color:#5a5257;font-size:26px;font-weight:700;text-align:left;line-height:1.2;font-family:ui-monospace,Consolas,'Cascadia Mono',monospace">null</div>
-<div id="k0" class="t" style="left:30px;top:640px;width:1500px;opacity:0;color:var(--wine-deep);font-size:30px">Encadenamiento separado: cada casillero guarda una lista enlazada de contactos</div>
+<div id="k0" class="t" style="left:30px;top:640px;width:1500px;opacity:0;color:var(--wine-deep);font-size:30px">Encadenamiento separado: cada cubeta guarda una lista enlazada de contactos</div>
 <div id="k1" class="t" style="left:30px;top:640px;width:1500px;opacity:0;color:var(--wine-deep);font-size:30px">Kevin: 4321 mod 7 = 2</div>
 <div id="k2" class="t" style="left:30px;top:640px;width:1500px;opacity:0;color:var(--wine-deep);font-size:30px">Paula: 7678 mod 7 = 6</div>
 <div id="k3" class="t" style="left:30px;top:640px;width:1500px;opacity:0;color:var(--wine-deep);font-size:30px">Santiago: 1172 mod 7 = 3</div>
 <div id="k4" class="t" style="left:30px;top:640px;width:1500px;opacity:0;color:var(--wine-deep);font-size:30px">María José: 2258 mod 7 = 4</div>
 <div id="k5" class="t" style="left:30px;top:640px;width:1500px;opacity:0;color:var(--wine-deep);font-size:30px">Diego: 1151 mod 7 = 3: choca con Santiago y entra al inicio de la cadena</div>
-<div id="k6" class="t" style="left:30px;top:640px;width:1500px;opacity:0;color:var(--teal);font-size:30px">Anyela: 8417 mod 7 = 3: entra al inicio; la cadena del 3 queda Anyela, Diego, Santiago</div>
+<div id="k6" class="t" style="left:30px;top:640px;width:1500px;opacity:0;color:var(--teal);font-size:30px">Anyela: 8417 mod 7 = 3: entra al inicio; la cadena de la 3 queda Anyela, Diego, Santiago</div>
 </div>
 <script>
 const N = 6;
