@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 515" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif">
+  <title id="t">Efecto de eliminar una fila referenciada según la acción de la clave foránea</title>
+  <desc id="d">Tres paneles con las tablas campeonato y equipo después de eliminar el campeonato 1, que tenía los equipos 10 y 11. Con ON DELETE CASCADE, las dos tablas quedan sin filas. Con ON DELETE SET NULL, campeonato queda sin filas y los equipos 10 y 11 siguen existiendo con el campeonato en NULL, lo que exige que la columna admita nulo. Con la acción por defecto RESTRICT, la eliminación se rechaza y las tablas no cambian.</desc>
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#910048"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="515" fill="#ffffff"/>
+  <text x="30" y="30" font-size="13" fill="#5a5257">Estado inicial: el campeonato 1 tiene dos equipos, el 10 y el 11. Se elimina ese campeonato con tres acciones distintas en la clave foránea.</text>
+  <rect x="30" y="70" width="280" height="390" fill="none" stroke="#cfc6ca" stroke-width="1.2"/>
+  <text x="46" y="96" font-size="14" font-weight="700" fill="#910048">ON DELETE CASCADE</text>
+  <text x="46" y="120" font-size="12.5" fill="#5a5257" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace">DELETE ... WHERE codigo = 1;</text>
+  <rect x="46" y="150" width="248" height="76" fill="#ffffff" stroke="#910048" stroke-width="2"/>
+  <rect x="46" y="150" width="248" height="28" fill="#f6f1f3" stroke="#910048" stroke-width="2"/>
+  <text x="170" y="169" font-size="14" font-weight="700" fill="#1f1a1d" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace">campeonato</text>
+  <text x="54" y="195" font-size="12" font-weight="700" fill="#5a5257">codigo</text>
+  <text x="178" y="195" font-size="12" font-weight="700" fill="#5a5257">nombre</text>
+  <text x="170" y="219" font-size="13" font-style="italic" fill="#5a5257" text-anchor="middle">sin filas</text>
+  <rect x="46" y="290" width="248" height="76" fill="#ffffff" stroke="#910048" stroke-width="2"/>
+  <rect x="46" y="290" width="248" height="28" fill="#f6f1f3" stroke="#910048" stroke-width="2"/>
+  <text x="170" y="309" font-size="14" font-weight="700" fill="#1f1a1d" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace">equipo</text>
+  <text x="54" y="335" font-size="12" font-weight="700" fill="#5a5257">codigo_equipo</text>
+  <text x="178" y="335" font-size="12" font-weight="700" fill="#5a5257">campeonato</text>
+  <text x="170" y="359" font-size="13" font-style="italic" fill="#5a5257" text-anchor="middle">sin filas</text>
+  <text x="46" y="394" font-size="13" font-weight="700" fill="#1f1a1d">Se eliminan también los equipos.</text>
+  <rect x="340" y="70" width="280" height="390" fill="none" stroke="#cfc6ca" stroke-width="1.2"/>
+  <text x="356" y="96" font-size="14" font-weight="700" fill="#910048">ON DELETE SET NULL</text>
+  <text x="356" y="120" font-size="12.5" fill="#5a5257" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace">DELETE ... WHERE codigo = 1;</text>
+  <rect x="356" y="150" width="248" height="76" fill="#ffffff" stroke="#910048" stroke-width="2"/>
+  <rect x="356" y="150" width="248" height="28" fill="#f6f1f3" stroke="#910048" stroke-width="2"/>
+  <text x="480" y="169" font-size="14" font-weight="700" fill="#1f1a1d" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace">campeonato</text>
+  <text x="364" y="195" font-size="12" font-weight="700" fill="#5a5257">codigo</text>
+  <text x="488" y="195" font-size="12" font-weight="700" fill="#5a5257">nombre</text>
+  <text x="480" y="219" font-size="13" font-style="italic" fill="#5a5257" text-anchor="middle">sin filas</text>
+  <rect x="356" y="290" width="248" height="100" fill="#ffffff" stroke="#910048" stroke-width="2"/>
+  <rect x="356" y="290" width="248" height="28" fill="#f6f1f3" stroke="#910048" stroke-width="2"/>
+  <text x="480" y="309" font-size="14" font-weight="700" fill="#1f1a1d" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace">equipo</text>
+  <text x="364" y="335" font-size="12" font-weight="700" fill="#5a5257">codigo_equipo</text>
+  <text x="488" y="335" font-size="12" font-weight="700" fill="#5a5257">campeonato</text>
+  <line x1="356" y1="342" x2="604" y2="342" stroke="#cfc6ca" stroke-width="1"/>
+  <text x="364" y="359" font-size="13" fill="#1f1a1d">10</text>
+  <text x="488" y="359" font-size="13" fill="#1f1a1d">NULL</text>
+  <line x1="356" y1="366" x2="604" y2="366" stroke="#cfc6ca" stroke-width="1"/>
+  <text x="364" y="383" font-size="13" fill="#1f1a1d">11</text>
+  <text x="488" y="383" font-size="13" fill="#1f1a1d">NULL</text>
+  <text x="356" y="418" font-size="13" font-weight="700" fill="#1f1a1d">Los equipos quedan con NULL.</text>
+  <rect x="650" y="70" width="280" height="390" fill="none" stroke="#cfc6ca" stroke-width="1.2"/>
+  <text x="666" y="96" font-size="14" font-weight="700" fill="#910048">Sin acción: RESTRICT</text>
+  <text x="666" y="120" font-size="12.5" fill="#5a5257" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace">DELETE ... WHERE codigo = 1;</text>
+  <rect x="666" y="150" width="248" height="76" fill="#ffffff" stroke="#910048" stroke-width="2"/>
+  <rect x="666" y="150" width="248" height="28" fill="#f6f1f3" stroke="#910048" stroke-width="2"/>
+  <text x="790" y="169" font-size="14" font-weight="700" fill="#1f1a1d" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace">campeonato</text>
+  <text x="674" y="195" font-size="12" font-weight="700" fill="#5a5257">codigo</text>
+  <text x="798" y="195" font-size="12" font-weight="700" fill="#5a5257">nombre</text>
+  <line x1="666" y1="202" x2="914" y2="202" stroke="#cfc6ca" stroke-width="1"/>
+  <text x="674" y="219" font-size="13" fill="#1f1a1d">1</text>
+  <text x="798" y="219" font-size="13" fill="#1f1a1d">Liga Loja</text>
+  <rect x="666" y="290" width="248" height="100" fill="#ffffff" stroke="#910048" stroke-width="2"/>
+  <rect x="666" y="290" width="248" height="28" fill="#f6f1f3" stroke="#910048" stroke-width="2"/>
+  <text x="790" y="309" font-size="14" font-weight="700" fill="#1f1a1d" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace">equipo</text>
+  <text x="674" y="335" font-size="12" font-weight="700" fill="#5a5257">codigo_equipo</text>
+  <text x="798" y="335" font-size="12" font-weight="700" fill="#5a5257">campeonato</text>
+  <line x1="666" y1="342" x2="914" y2="342" stroke="#cfc6ca" stroke-width="1"/>
+  <text x="674" y="359" font-size="13" fill="#1f1a1d">10</text>
+  <text x="798" y="359" font-size="13" fill="#1f1a1d">1</text>
+  <line x1="666" y1="366" x2="914" y2="366" stroke="#cfc6ca" stroke-width="1"/>
+  <text x="674" y="383" font-size="13" fill="#1f1a1d">11</text>
+  <text x="798" y="383" font-size="13" fill="#1f1a1d">1</text>
+  <text x="666" y="418" font-size="13" font-weight="700" fill="#910048">Se rechaza; nada cambia.</text>
+  <text x="480" y="490" font-size="12.5" font-style="italic" fill="#5a5257" text-anchor="middle">SET NULL exige que la columna admita nulo. RESTRICT es la acción por defecto cuando no se escribe ninguna.</text>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif">
+  <title id="t">Orden de creación de las tablas de la biblioteca</title>
+  <desc id="d">Seis tablas numeradas por orden de creación. libro, prestamo y docente son 1, 2 y 3 y no referencian a ninguna otra. ejemplar es 4 y referencia a libro. departamento es 5 y referencia a docente. prestamo_ejemplar es 6 y referencia a prestamo y a ejemplar. Una flecha punteada sale de docente hacia sí misma: la columna cedula_jefe es una clave foránea circular y se agrega después con ALTER TABLE.</desc>
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#910048"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="520" fill="#ffffff"/>
+  <text x="30" y="30" font-size="13" fill="#5a5257">El número indica el orden de creación. Cada flecha va de la tabla que referencia a la tabla referenciada.</text>
+  <polyline points="170,267 170,153" fill="none" stroke="#910048" stroke-width="1.8" marker-end="url(#flecha)"/>
+  <polyline points="790,267 790,153" fill="none" stroke="#910048" stroke-width="1.8" marker-end="url(#flecha)"/>
+  <polyline points="290,427 200,313" fill="none" stroke="#910048" stroke-width="1.8" marker-end="url(#flecha)"/>
+  <polyline points="370,427 460,153" fill="none" stroke="#910048" stroke-width="1.8" marker-end="url(#flecha)"/>
+  <path d="M740 107C720 40 860 40 840 105" fill="none" stroke="#910048" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#flecha)"/>
+  <text x="790" y="32" font-size="12.5" font-style="italic" fill="#910048" text-anchor="middle">cedula_jefe: se agrega con ALTER TABLE</text>
+  <rect x="65" y="107" width="210" height="46" fill="#f6f1f3" stroke="#910048" stroke-width="2"/>
+  <text x="170" y="135" font-size="15" font-weight="700" fill="#1f1a1d" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace">libro</text>
+  <circle cx="65" cy="107" r="14" fill="#910048"/>
+  <text x="65" y="112" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+  <rect x="375" y="107" width="210" height="46" fill="#f6f1f3" stroke="#910048" stroke-width="2"/>
+  <text x="480" y="135" font-size="15" font-weight="700" fill="#1f1a1d" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace">prestamo</text>
+  <circle cx="375" cy="107" r="14" fill="#910048"/>
+  <text x="375" y="112" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+  <rect x="685" y="107" width="210" height="46" fill="#f6f1f3" stroke="#910048" stroke-width="2"/>
+  <text x="790" y="135" font-size="15" font-weight="700" fill="#1f1a1d" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace">docente</text>
+  <circle cx="685" cy="107" r="14" fill="#910048"/>
+  <text x="685" y="112" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+  <rect x="65" y="267" width="210" height="46" fill="#f6f1f3" stroke="#910048" stroke-width="2"/>
+  <text x="170" y="295" font-size="15" font-weight="700" fill="#1f1a1d" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace">ejemplar</text>
+  <circle cx="65" cy="267" r="14" fill="#910048"/>
+  <text x="65" y="272" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+  <rect x="685" y="267" width="210" height="46" fill="#f6f1f3" stroke="#910048" stroke-width="2"/>
+  <text x="790" y="295" font-size="15" font-weight="700" fill="#1f1a1d" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace">departamento</text>
+  <circle cx="685" cy="267" r="14" fill="#910048"/>
+  <text x="685" y="272" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+  <rect x="225" y="427" width="210" height="46" fill="#f6f1f3" stroke="#910048" stroke-width="2"/>
+  <text x="330" y="455" font-size="15" font-weight="700" fill="#1f1a1d" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace">prestamo_ejemplar</text>
+  <circle cx="225" cy="427" r="14" fill="#910048"/>
+  <text x="225" y="432" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
+  <text x="640" y="400" font-size="13" font-style="italic" fill="#5a5257" text-anchor="start">Las tablas 1, 2 y 3 no referencian a ninguna:</text>
+  <text x="640" y="420" font-size="13" font-style="italic" fill="#5a5257" text-anchor="start">se crean primero. Las demás van después de</text>
+  <text x="640" y="440" font-size="13" font-style="italic" fill="#5a5257" text-anchor="start">las que referencian.</text>
+</svg>

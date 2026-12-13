@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif">
+  <title id="t">Los tres scripts de la base de datos y el diccionario técnico</title>
+  <desc id="d">Tres cuadros en secuencia, unidos por flechas. 01_crear.sql contiene los CREATE TABLE en el orden de dependencias y los ALTER TABLE de las claves foráneas circulares, y produce tablas vacías. 02_cargar.sql contiene los INSERT en el mismo orden o una carga masiva, y produce tablas con datos. 03_verificar.sql contiene los SELECT de comprobación con el resultado esperado anotado, y produce la carga comprobada. Debajo, el diccionario técnico, con una fila por columna, describe lo que los tres scripts producen y se comprueba contra INFORMATION_SCHEMA.</desc>
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#910048"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="480" fill="#ffffff"/>
+  <text x="30" y="30" font-size="13" fill="#5a5257">Los tres scripts se ejecutan en este orden. Cada uno depende del anterior.</text>
+  <rect x="30" y="70" width="270" height="190" fill="#f6f1f3" stroke="#910048" stroke-width="2"/>
+  <text x="46" y="100" font-size="16" font-weight="700" fill="#1f1a1d" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace">01_crear.sql</text>
+  <text x="46" y="130" font-size="13.5" fill="#1f1a1d">CREATE TABLE en el orden</text>
+  <text x="46" y="151" font-size="13.5" fill="#1f1a1d">de dependencias.</text>
+  <text x="46" y="172" font-size="13.5" fill="#1f1a1d">ALTER TABLE para las claves</text>
+  <text x="46" y="193" font-size="13.5" fill="#1f1a1d">foráneas circulares.</text>
+  <text x="46" y="244" font-size="13" font-weight="700" fill="#910048">Resultado: tablas vacías</text>
+  <rect x="345" y="70" width="270" height="190" fill="#f6f1f3" stroke="#910048" stroke-width="2"/>
+  <text x="361" y="100" font-size="16" font-weight="700" fill="#1f1a1d" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace">02_cargar.sql</text>
+  <text x="361" y="130" font-size="13.5" fill="#1f1a1d">INSERT en el mismo orden:</text>
+  <text x="361" y="151" font-size="13.5" fill="#1f1a1d">primero las tablas sin</text>
+  <text x="361" y="172" font-size="13.5" fill="#1f1a1d">referencias.</text>
+  <text x="361" y="193" font-size="13.5" fill="#1f1a1d">O una carga masiva.</text>
+  <text x="361" y="244" font-size="13" font-weight="700" fill="#910048">Resultado: tablas con datos</text>
+  <rect x="660" y="70" width="270" height="190" fill="#f6f1f3" stroke="#910048" stroke-width="2"/>
+  <text x="676" y="100" font-size="16" font-weight="700" fill="#1f1a1d" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace">03_verificar.sql</text>
+  <text x="676" y="130" font-size="13.5" fill="#1f1a1d">SELECT de comprobación.</text>
+  <text x="676" y="151" font-size="13.5" fill="#1f1a1d">El resultado esperado va</text>
+  <text x="676" y="172" font-size="13.5" fill="#1f1a1d">anotado en un comentario</text>
+  <text x="676" y="193" font-size="13.5" fill="#1f1a1d">junto a cada consulta.</text>
+  <text x="676" y="244" font-size="13" font-weight="700" fill="#910048">Resultado: carga comprobada</text>
+  <polyline points="300,165 345,165" fill="none" stroke="#910048" stroke-width="1.8" marker-end="url(#flecha)"/>
+  <polyline points="615,165 660,165" fill="none" stroke="#910048" stroke-width="1.8" marker-end="url(#flecha)"/>
+  <rect x="30" y="300" width="900" height="130" fill="#ffffff" stroke="#3a3337" stroke-width="1.5"/>
+  <text x="46" y="330" font-size="16" font-weight="700" fill="#1f1a1d">Diccionario técnico</text>
+  <text x="46" y="356" font-size="13.5" fill="#1f1a1d">Una fila por columna: tabla, columna, tipo de dato, nulo, valor por defecto, restricciones y referencia con sus acciones.</text>
+  <text x="46" y="380" font-size="13.5" fill="#1f1a1d">Bajo cada tabla, las reglas del negocio que el esquema no impone, anotadas como notas.</text>
+  <text x="46" y="410" font-size="13.5" font-style="italic" fill="#5a5257">Se comprueba contra INFORMATION_SCHEMA, que informa de las tablas y sus elementos según el propio motor.</text>
+  <text x="480" y="462" font-size="13" font-style="italic" fill="#5a5257" text-anchor="middle">El diccionario describe lo que los tres scripts producen.</text>
+</svg>

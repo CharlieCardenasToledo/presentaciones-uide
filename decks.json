@@ -34,6 +34,11 @@
         "n": 7,
         "slug": "bd-semana-07",
         "tema": "Mapeo ER y EER a relacional"
+      },
+      {
+        "n": 8,
+        "slug": "bd-semana-08",
+        "tema": "SQL DDL y DML en MySQL Workbench"
       }
     ]
   },

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CC05A_IFT200 · Semana 8: SQL DDL y DML en MySQL Workbench</title>
+    <script>
+      // El modo público se distingue en la pestaña del navegador.
+      if (new URLSearchParams(location.search).get("mode") === "audience") {
+        document.title = "CC05A_IFT200 · Semana 8: SQL DDL y DML en MySQL Workbench" + " (pantalla del público)";
+      }
+    </script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { height: 100%; background: #0a0a0a; overflow: hidden; }
+      hyperframes-slideshow { display: block; position: relative; width: 100vw; height: 100vh; }
+      hyperframes-player { position: absolute; inset: 0; }
+    </style>
+    <script src="../vendor/hyperframes-player.global.js"></script>
+    <script src="../vendor/hyperframes-slideshow.global.js"></script>
+  </head>
+  <body>
+    <hyperframes-slideshow tabindex="0" notes-storage-key="bd-semana-08">
+      <hyperframes-player interactive src="composition/index.html"></hyperframes-player>
+      <script type="application/hyperframes-slideshow+json">
+{
+  "slides": [
+    {
+      "sceneId": "portada",
+      "startTime": 0,
+      "endTime": 3.5,
+      "notes": "Abrir con una pregunta: el esquema de la biblioteca quedó terminado la semana pasada, con sus claves y su registro de trazabilidad. Si hoy lo abrimos en MySQL Workbench, ¿la base de datos ya existe? Recoger respuestas sin corregirlas. La clase muestra que el esquema en papel es un plano: la base existe cuando cada tabla se escribe en SQL y el motor la acepta."
+    },
+    {
+      "sceneId": "ruta",
+      "startTime": 3.5,
+      "endTime": 7,
+      "notes": "Presentar la ruta en un minuto. Arianna lleva hoy la biblioteca de la semana 7 a MySQL Workbench. Primero crea la base y las tablas, con sus tipos y restricciones; luego las claves foráneas, sus acciones y el orden en que se crean; después carga datos, los modifica y los consulta; al final entrega todo como tres scripts y un diccionario. Texto base: Elmasri y Navathe (2016), capítulo 6. Se trabaja con MySQL 8.0.16 o superior, porque desde esa versión se respeta CHECK."
+    },
+    {
+      "sceneId": "notacion",
+      "startTime": 7,
+      "endTime": 12.5,
+      "notes": "A la izquierda, el esquema de la biblioteca tal como quedó en la semana 7. MySQL no entiende esa notación: hay que escribir cada tabla como una sentencia. Primer avance: LIBRO se convierte en un CREATE TABLE con dos columnas y su clave primaria. Segundo avance: al ejecutarla con el rayo de Workbench (Ctrl+Enter ejecuta la sentencia del cursor; Ctrl+Shift+Enter, todo el script) aparece una fila en el panel Output con el círculo verde. Insistir en leer siempre ese panel: ahí aparecen también los errores.",
+      "fragments": [
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "sceneId": "crear-base",
+      "startTime": 12.5,
+      "endTime": 19,
+      "notes": "Antes de crear tablas hay que crear la base de datos que las contiene; en MySQL, base de datos y esquema son sinónimos. Primer avance: CREATE DATABASE y USE. Sin USE, el CREATE TABLE siguiente falla con el error 1046, No database selected. Segundo avance: la tabla libro aparece en el navegador de esquemas (si no aparece, clic derecho y Refresh All). Tercer avance: DROP DATABASE borra la base con todas sus tablas y sus datos; sirve para empezar de nuevo mientras se prueba, nunca sobre una base en uso.",
+      "fragments": [
+        14.5,
+        15.5,
+        16.5,
+        17.5
+      ]
+    },
+    {
+      "sceneId": "anatomia",
+      "startTime": 19,
+      "endTime": 25.5,
+      "notes": "Es el CREATE TABLE completo de EJEMPLAR, la entidad débil de la semana 7. Tres partes. Primero, el nombre. Segundo, las columnas: cada una con nombre, tipo y sus restricciones de atributo, como NOT NULL o DEFAULT. Tercero, las restricciones de tabla: la clave primaria compuesta, el CHECK de los estados y la clave foránea con nombre y acciones. Las restricciones de tabla van al final porque pueden involucrar varias columnas, como la clave primaria de dos columnas. Las siguientes diapositivas recorren cada parte.",
+      "fragments": [
+        21,
+        22,
+        23,
+        24
+      ]
+    },
+    {
+      "sceneId": "tipos",
+      "startTime": 25.5,
+      "endTime": 32,
+      "notes": "El tipo dice qué valores acepta la columna. Primer avance: isbn siempre mide 13, por eso CHAR(13); el título varía, por eso VARCHAR(150); el número de ejemplar es entero. Preguntar por qué el isbn no es INT: no se hacen cuentas con él y tiene ceros a la izquierda en otros formatos. Segundo avance: DATE rechaza el 31 de febrero, el tipo ya es una restricción. Tercer avance: el dinero va en DECIMAL, porque FLOAT guarda una aproximación binaria; la multa de 0,10 por tres días no da 0,30 exacto. Elmasri y Navathe, sección 6.1.",
+      "fragments": [
+        27.5,
+        28.5,
+        29.5,
+        30.5
+      ]
+    },
+    {
+      "sceneId": "restricciones",
+      "startTime": 32,
+      "endTime": 38.5,
+      "notes": "Arianna prueba las restricciones de atributo con tres INSERT. Primero: un libro sin título se rechaza por NOT NULL; el mensaje dice que titulo no tiene valor por defecto. Segundo: si no se indica el estado, DEFAULT pone disponible. Tercero: un estado perdido viola el CHECK (error 3819). Advertir: en versiones de MySQL anteriores a la 8.0.16 el CHECK se escribía pero no se aplicaba, y la fila entraba sin error. Por eso la PE pide comprobar la versión con SELECT VERSION().",
+      "fragments": [
+        34,
+        35,
+        36,
+        37
+      ]
+    },
+    {
+      "sceneId": "claves",
+      "startTime": 38.5,
+      "endTime": 45,
+      "notes": "La clave primaria de EJEMPLAR tiene dos columnas. Primer avance: repetir el par isbn y número de ejemplar da el error 1062, entrada duplicada. Segundo avance: el número 1 aparece en tres libros y no hay problema, porque lo que no se repite es el par. Tercer avance: UNIQUE sirve para una clave candidata que no es la primaria; en DEPARTAMENTO, cedula_director es UNIQUE porque DIRIGE era de uno a uno. Retomar la semana 7: esa era una de las reglas que solo la clave foránea no imponía.",
+      "fragments": [
+        40.5,
+        41.5,
+        42.5,
+        43.5
+      ]
+    },
+    {
+      "sceneId": "foranea",
+      "startTime": 45,
+      "endTime": 51.5,
+      "notes": "La clave foránea es la línea del esquema de la semana 7 hecha restricción. Primer avance: Arianna registra un ejemplar de un libro que no está en el catálogo. Segundo: error 1452, no se puede agregar una fila hija; el mensaje nombra la restricción fk_ejemplar_libro, y por eso conviene ponerles nombre. Tercero: se inserta primero el libro y luego el mismo ejemplar entra. Pedir que anticipen el error antes del segundo avance.",
+      "fragments": [
+        47,
+        48,
+        49,
+        50
+      ]
+    },
+    {
+      "sceneId": "acciones",
+      "startTime": 51.5,
+      "endTime": 58,
+      "notes": "Qué pasa con las filas que apuntan a una fila que se elimina. Primer avance, CASCADE: el libro SQL básico sale del catálogo y su ejemplar se va con él; es la acción de las entidades débiles. Segundo, SET NULL: el docente jefe se retira y sus docentes quedan sin jefe; exige que la columna admita NULL. Tercero, RESTRICT: la clave de prestamo_ejemplar hacia ejemplar no declara acción y el motor no deja borrar un ejemplar que figura en el préstamo 118, así el historial se conserva. MySQL con InnoDB no acepta SET DEFAULT. Elmasri y Navathe, sección 6.2.",
+      "fragments": [
+        53.5,
+        54.5,
+        55.5,
+        56.5
+      ]
+    },
+    {
+      "sceneId": "orden",
+      "startTime": 58,
+      "endTime": 64.5,
+      "notes": "Una clave foránea necesita que la tabla a la que apunta ya exista. Primer avance: crear prestamo_ejemplar antes que ejemplar da el error 1824. Segundo avance: el grafo da el orden; primero libro, préstamo y docente, que no apuntan a nadie; luego ejemplar y departamento; al final prestamo_ejemplar. Tercer avance: la clave de docente apunta a su propia tabla, así que se deja fuera del CREATE TABLE y se agrega al final con ALTER TABLE. Lo mismo vale para dos tablas que se apuntan entre sí. Este orden es el de 01_crear.sql y también el de la carga.",
+      "fragments": [
+        60,
+        61,
+        62,
+        63
+      ]
+    },
+    {
+      "sceneId": "carga",
+      "startTime": 64.5,
+      "endTime": 70,
+      "notes": "02_cargar.sql sigue el orden de la creación: libros antes que ejemplares, préstamos antes que sus líneas. Primer avance: cada INSERT deja un círculo verde y 1 row(s) affected. Segundo: la última línea dice que el ejemplar 2 del libro de fundamentos está en el préstamo 118, con fecha de devolución NULL porque todavía no vuelve. Preguntar qué pasa si se invierte el orden de dos líneas: error 1452, ya visto. Mencionar que INSERT puede llevar la lista de columnas, y que conviene escribirla.",
+      "fragments": [
+        66.5,
+        67.5,
+        68.5
+      ]
+    },
+    {
+      "sceneId": "modificar",
+      "startTime": 70,
+      "endTime": 76.5,
+      "notes": "El ejemplar 2 vuelve. Primer avance: un UPDATE sin WHERE cambiaría todos los ejemplares; Workbench trae activo el modo de actualización segura y lo detiene con el error 1175. No desactivarlo: el error está protegiendo los datos. Segundo avance: con WHERE sobre la clave cambia exactamente una fila; leer Rows matched y Changed. Tercer avance: DELETE también elige con WHERE; al borrar el préstamo 118, CASCADE elimina sus líneas. Las dos sentencias actúan sobre una sola tabla, pero sus efectos pueden propagarse por las acciones referenciales.",
+      "fragments": [
+        72,
+        73,
+        74,
+        75
+      ]
+    },
+    {
+      "sceneId": "consultar",
+      "startTime": 76.5,
+      "endTime": 83,
+      "notes": "Cargar sin mirar es trabajar a ciegas. SELECT tiene tres cláusulas básicas: SELECT dice qué columnas, FROM de qué tablas y WHERE qué filas; ORDER BY ordena. Primer avance: las columnas. Segundo: FROM junta libro y ejemplar y WHERE empareja el isbn y filtra el estado; los alias l y e acortan. Tercero: el orden y el resultado, tres ejemplares. El de SQL básico queda fuera porque está en reparación. Mencionar DISTINCT, LIKE y BETWEEN, que están en la página 8.3 de Canvas.",
+      "fragments": [
+        78.5,
+        79.5,
+        80.5,
+        81.5
+      ]
+    },
+    {
+      "sceneId": "scripts",
+      "startTime": 83,
+      "endTime": 89.5,
+      "notes": "Una base que solo vive en el computador de Arianna no le sirve a nadie. Se entrega como tres scripts que se ejecutan en orden: 01_crear.sql deja las tablas vacías, 02_cargar.sql con datos y 03_verificar.sql comprueba la carga. Ejecutar 01 dos veces falla, porque las tablas ya existen. El diccionario técnico tiene una fila por columna: tipo, nulo, por defecto, restricciones y referencia con sus acciones. Último avance: information_schema.columns devuelve lo mismo, y así se comprueba que el diccionario no miente. Anotar también lo que el esquema no impone, como en la semana 7.",
+      "fragments": [
+        85,
+        86,
+        87,
+        88
+      ]
+    },
+    {
+      "sceneId": "actividades",
+      "startTime": 89.5,
+      "endTime": 96,
+      "notes": "PE-2.3 se hace en clase con MySQL Workbench, sobre el caso ILE: crear las tablas con sus restricciones, cargarlas y probar que el motor rechaza los casos inválidos; se entrega al terminar la sesión. TA-2.3 es autónoma: el diccionario técnico y los tres scripts del caso, con capturas del panel de salida. GA-2.2 es el avance del proyecto de grupo: el esquema relacional del sistema que eligieron, ya creado en MySQL. Las plantillas están en Canvas, en el módulo de la semana 8, y las fechas también.",
+      "fragments": [
+        91.5,
+        92.5,
+        93.5,
+        94.5
+      ]
+    },
+    {
+      "sceneId": "cierre",
+      "startTime": 96,
+      "endTime": 99.5,
+      "notes": "Volver a la pregunta de la portada: ¿el esquema dibujado ya era la base de datos? No: era el plano. La base existe cuando cada tabla se escribe en SQL, en el orden correcto, y el motor la acepta y la hace cumplir. Desde ahí los datos entran, cambian y se consultan, y todo queda en tres scripts que cualquiera puede volver a ejecutar. Pregunta de salida: ¿qué tabla de su proyecto se crea primero, y cuál necesita un ALTER TABLE?"
+    }
+  ],
+  "slideSequences": []
+}
+    </script>
+    </hyperframes-slideshow>
+  </body>
+</html>
