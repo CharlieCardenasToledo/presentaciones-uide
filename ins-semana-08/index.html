@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LTI_05A_INS · Semana 8: Ingeniería del Software</title>
+    <script>
+      // El modo público se distingue en la pestaña del navegador.
+      if (new URLSearchParams(location.search).get("mode") === "audience") {
+        document.title = "LTI_05A_INS · Semana 8: Ingeniería del Software" + " (pantalla del público)";
+      }
+    </script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { height: 100%; background: #0a0a0a; overflow: hidden; }
+      hyperframes-slideshow { display: block; position: relative; width: 100vw; height: 100vh; }
+      hyperframes-player { position: absolute; inset: 0; }
+    </style>
+    <script src="../vendor/hyperframes-player.global.js"></script>
+    <script src="../vendor/hyperframes-slideshow.global.js"></script>
+  </head>
+  <body>
+    <hyperframes-slideshow tabindex="0" notes-storage-key="ins-semana-08">
+      <hyperframes-player interactive src="composition/index.html"></hyperframes-player>
+      <script type="application/hyperframes-slideshow+json">
+{
+  "slides": [
+    {
+      "sceneId": "portada",
+      "startTime": 0,
+      "endTime": 3.5,
+      "notes": "Abrir con la pregunta. Santiago vende tomate riñón en el Marketplace Agrícola desde Malacatos. Llega el pedido 1042, 30 kg, y él toca Aceptar en su celular. Segundos después el comprador en Loja recibe un aviso. ¿Qué pasó entre esos dos momentos? Recoger respuestas sin corregir: alguien dirá 'el servidor', otro 'la base de datos'. La clase muestra que esa pregunta tiene cuatro respuestas distintas, y que cada una se dibuja con un diagrama UML diferente."
+    },
+    {
+      "sceneId": "ruta",
+      "startTime": 3.5,
+      "endTime": 7,
+      "notes": "Presentar la ruta en un minuto. Todo es el mismo momento: el pedido 1042 de Santiago. Primero el proceso completo con sus decisiones (actividad). Luego la conversación entre las partes del sistema (secuencia). Después las piezas y sus interfaces (componentes) y las máquinas de la nube donde corren (despliegue). Al final se revisan juntos, que es lo que se pide en las actividades. Texto base: Fowler, UML Distilled, capítulos 4, 8, 11 y 14; Sommerville 2011, capítulos 5 y 7; Sommerville 2020, capítulo 5, para la nube."
+    },
+    {
+      "sceneId": "mapa",
+      "startTime": 7,
+      "endTime": 14.5,
+      "notes": "Mostrar el todo antes que las partes. A la izquierda, la pantalla real que ve Santiago. Cada avance agrega un diagrama y la pregunta que responde. Insistir: no son cuatro dibujos del mismo tipo con distinta forma, cada uno responde una pregunta distinta. Actividad y secuencia muestran comportamiento; componentes y despliegue muestran estructura. Preguntar: si el comprador dice que el aviso no le llegó, ¿qué diagrama abrirías primero? (secuencia, para ver quién debía mandarlo; despliegue, para ver si ese servicio está corriendo).",
+      "fragments": [
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "sceneId": "actividad-basico",
+      "startTime": 14.5,
+      "endTime": 22,
+      "notes": "Fowler, capítulo 11: el diagrama de actividad describe lógica de procedimientos, procesos de negocio y flujos de trabajo; se parece a un diagrama de flujo, con una diferencia: admite comportamiento paralelo. Nodo inicial, acciones con verbo, rombo de decisión. Cada salida lleva una guarda entre corchetes y las guardas deben excluirse: cada vez solo se toma un camino. Los caminos se juntan en una fusión, que también es un rombo. Preguntar: ¿qué pasa si una guarda dice [poco stock] y la otra [no hay stock]? Las dos podrían ser verdaderas a la vez: no se excluyen.",
+      "fragments": [
+        16.5,
+        17.5,
+        18.5,
+        19.5,
+        20.5
+      ]
+    },
+    {
+      "sceneId": "actividad-paralelo",
+      "startTime": 22,
+      "endTime": 28.5,
+      "notes": "Lo que un diagrama de flujo no muestra bien. Después de aceptar, Santiago empaca y el sistema pide el retiro; ninguna tarea espera a la otra. La barra de bifurcación tiene una entrada y varias salidas concurrentes; la barra de unión deja pasar el flujo solo cuando llegaron todas las entradas (Fowler, capítulo 11, el ejemplo de cerrar el pedido solo después de entregarlo y cobrarlo). Error frecuente: usar un rombo en lugar de la barra. El rombo elige un camino; la barra toma todos.",
+      "fragments": [
+        24,
+        25,
+        26,
+        27
+      ]
+    },
+    {
+      "sceneId": "actividad-carriles",
+      "startTime": 28.5,
+      "endTime": 35,
+      "notes": "El diagrama de actividad dice qué pasa, pero no quién lo hace. Las particiones, o carriles, asignan cada acción a una clase o a una unidad de la organización (Fowler, capítulo 11). Aquí: Santiago, el Marketplace y el transportista. Leer el diagrama en voz alta siguiendo las flechas y nombrando el carril. Pregunta para la clase: ¿quién solicita el retiro, Santiago o el sistema? El dibujo obliga a decidirlo. Esto es lo que harán en PE-2.3 con el lado del comprador.",
+      "fragments": [
+        30.5,
+        31.5,
+        32.5,
+        33.5
+      ]
+    },
+    {
+      "sceneId": "tu-turno-actividad",
+      "startTime": 35,
+      "endTime": 42.5,
+      "notes": "Pedir que respondan antes de cada avance. Uno: decisión con guardas. Dos: bifurcación, porque las dos cosas pasan a la vez. Tres: unión. Cuatro: carril, porque la pregunta es quién. Si alguien dice rombo para el caso dos, preguntar: ¿el pedido elige uno de los dos caminos o toma los dos?",
+      "fragments": [
+        37,
+        38,
+        39,
+        40,
+        41
+      ]
+    },
+    {
+      "sceneId": "secuencia",
+      "startTime": 42.5,
+      "endTime": 50,
+      "notes": "Cambio de pregunta: ya no qué pasos sigue el proceso, sino qué partes conversan y en qué orden. Fowler, capítulo 4: un diagrama de secuencia captura el comportamiento de un solo escenario; cada participante tiene su línea de vida y los mensajes se leen de arriba abajo. Sommerville (2011, sección 5.2.2) lo usa para detallar un caso de uso. La barra de activación muestra cuándo el participante está trabajando. Retornos discontinuos: Fowler los dibuja solo cuando aportan información, para no ensuciar el diagrama.",
+      "fragments": [
+        44.5,
+        45.5,
+        46.5,
+        47.5,
+        48.5
+      ]
+    },
+    {
+      "sceneId": "secuencia-alt",
+      "startTime": 50,
+      "endTime": 56.5,
+      "notes": "Dos ideas más. Primera: el marco de interacción alt divide una zona en fragmentos con guarda; solo se ejecuta el fragmento cuya guarda es verdadera. Si hubiera un solo fragmento sería opt, y loop repite (Fowler, tabla 4.1). Fowler advierte que la secuencia no es buena para mostrar mucha lógica de control: para eso está el diagrama de actividad. Segunda: punta llena es síncrono, el emisor espera; punta abierta es asíncrono (UML 2). El aviso al comprador no debe detener la aceptación del pedido. El primer mensaje no tiene emisor: Fowler lo llama mensaje encontrado.",
+      "fragments": [
+        52,
+        53,
+        54,
+        55
+      ]
+    },
+    {
+      "sceneId": "componentes",
+      "startTime": 56.5,
+      "endTime": 64,
+      "notes": "Ahora la estructura. Fowler, capítulo 14: los componentes se conectan mediante interfaces provistas y requeridas, con la notación de bola y receptáculo. Sommerville (2011): la interfaz que proporciona es el API del componente; la que requiere dice qué servicios necesita de otros para funcionar, sin decir cómo se proveen. Por eso cambiar de pasarela de pagos solo exige otra pieza que provea IPasarela. Preguntar: si mañana el Marketplace cobra con otra pasarela, ¿qué componentes se tocan?",
+      "fragments": [
+        58.5,
+        59.5,
+        60.5,
+        61.5,
+        62.5
+      ]
+    },
+    {
+      "sceneId": "despliegue",
+      "startTime": 64,
+      "endTime": 71.5,
+      "notes": "Fowler, capítulo 8: el diagrama de despliegue muestra la disposición física, qué software corre en qué hardware. Un nodo puede ser un dispositivo (hardware) o un entorno de ejecución (software que aloja software, como un contenedor). Los artefactos son archivos: ejecutables, .jar, scripts. Las rutas de comunicación se etiquetan con el protocolo. Sommerville (2011, capítulo 7) lo describe como la forma de documentar el entorno objetivo. En la nube, la base de datos suele ir en un servicio gestionado: en PaaS el proveedor administra la base y la seguridad (Sommerville 2020, capítulo 5).",
+      "fragments": [
+        66,
+        67,
+        68,
+        69,
+        70
+      ]
+    },
+    {
+      "sceneId": "escalar",
+      "startTime": 71.5,
+      "endTime": 78,
+      "notes": "Por qué importa dónde corre cada pieza. Sommerville 2020, capítulo 5: escalar hacia afuera es agregar servidores del mismo tipo con copias del software. Un contenedor pesa megabytes y arranca en segundos; una máquina virtual pesa gigabytes y tarda entre 2 y 5 minutos en AWS. Por eso los servicios van en contenedores. Para una base de datos grande y compartida, Sommerville no recomienda contenedores. Las cifras de pedidos por hora son un supuesto del ejemplo.",
+      "fragments": [
+        73.5,
+        74.5,
+        75.5,
+        76.5
+      ]
+    },
+    {
+      "sceneId": "trazabilidad",
+      "startTime": 78,
+      "endTime": 84.5,
+      "notes": "Cierre del contenido: los diagramas se validan entre sí, como en la semana 7 se recorría un caso de uso contra las clases. Regla práctica: cada mensaje del diagrama de secuencia llega a un componente, y cada componente tiene un artefacto desplegado en algún nodo. En este borrador, avisarComprador apunta a Notificaciones, pero ningún nodo aloja su artefacto. El error aparece al dibujar, no en producción un sábado de feria. Este es el criterio de coherencia de TA-2.3.",
+      "fragments": [
+        80,
+        81,
+        82,
+        83
+      ]
+    },
+    {
+      "sceneId": "actividades",
+      "startTime": 84.5,
+      "endTime": 91,
+      "notes": "Fechas: PE-2.3 se hace y se entrega en esta clase, cierra el lunes 14 de diciembre a las 17:00. GA-2.3 y TA-2.3 cierran el domingo 20 de diciembre a las 23:59. Las tres son individuales y se dibujan en draw.io. Los ejemplos de hoy fueron del lado de Santiago; las actividades piden el lado del comprador: comprar y pagar. El módulo 6 del curso ASU Inclusive Mindset, con su quiz, se suma a TA-2.3.",
+      "fragments": [
+        86.5,
+        87.5,
+        88.5,
+        89.5
+      ]
+    },
+    {
+      "sceneId": "cierre",
+      "startTime": 91,
+      "endTime": 94.5,
+      "notes": "Responder la pregunta de la portada. Entre el toque de Santiago y el aviso al comprador hubo un proceso con decisiones y tareas en paralelo, una conversación de mensajes entre servicios, piezas que encajan por interfaces y máquinas en la nube que las alojan. Cada diagrama responde una de esas preguntas, y revisarlos juntos encuentra lo que falta antes de escribir código."
+    }
+  ],
+  "slideSequences": []
+}
+    </script>
+    </hyperframes-slideshow>
+  </body>
+</html>

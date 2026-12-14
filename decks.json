@@ -120,6 +120,11 @@
         "n": 7,
         "slug": "ins-semana-07",
         "tema": "Casos de uso, clases del dominio y validación de modelos"
+      },
+      {
+        "n": 8,
+        "slug": "ins-semana-08",
+        "tema": "Actividad, secuencia, componentes y despliegue en la nube"
       }
     ]
   },
