@@ -290,34 +290,34 @@
       ]
     },
     {
-      "sceneId": "comparacion",
+      "sceneId": "potencias",
       "startTime": 106.5,
-      "endTime": 114,
-      "notes": "Comparar con lo que ya conocen, fila por fila. Arreglo sin ordenar: buscar es O(n), agregar al final O(1) y eliminar O(n); para recorrer en orden hay que ordenarlo antes. Arreglo ordenado: buscar con búsqueda binaria, de la semana 4, es O(log n), pero insertar y eliminar mueven elementos, O(n); recorrer en orden es gratis. Lista enlazada: buscar O(n), insertar al inicio O(1); recorre en el orden en que se insertó. Tabla hash: buscar, insertar y eliminar por clave son O(1) en promedio y O(n) en el peor caso; a cambio no guarda orden y gasta memoria en cubetas vacías y referencias. Esta tabla es la base de la TA-2.3.",
+      "endTime": 113,
+      "notes": "Aquí se resuelve una contradicción que alguien va a notar: en la página 8.1 Joyanes recomienda que m sea primo, pero nuestra tabla y la de Java empiezan en 8 o 16 y duplican, es decir, usan potencias de 2. Al entrar: tres claves Integer, 65536, 131072 y 196608, cuyo hashCode es el propio número. Primer avance: con m = 16, Java no divide; toma los últimos 4 bits con h & 15, que es mucho más barato que una división. Segundo avance: las tres claves solo se diferencian en los bits altos, así que con h & 15 las tres caen en la cubeta 0. Tercer avance: por eso HashMap, antes de calcular el índice, hace h ^ (h >>> 16): baja los 16 bits altos y los mezcla con los bajos, y las claves van a 1, 2 y 3. Está en el método hash del código fuente de java.util.HashMap (JDK 23), junto con la regla de que la capacidad siempre es potencia de 2. El primo y la mezcla resuelven el mismo problema: que la cubeta dependa de todos los bits de la clave.",
       "fragments": [
         108.5,
         109.5,
         110.5,
-        111.5,
-        112.5
+        111.5
       ]
     },
     {
-      "sceneId": "cuando-no",
-      "startTime": 114,
+      "sceneId": "flooding",
+      "startTime": 113,
       "endTime": 119.5,
-      "notes": "Karumanchi (14.16) lista problemas donde la tabla hash no conviene: cuando se necesita orden, buscar por prefijo o claves que se repiten. Al entrar: la lista de chats de WhatsApp va ordenada por la hora del último mensaje. Primer avance: si se recorre la tabla cubeta por cubeta, salen Yostin, Steven, Kevin, Anyela, Diego, Santiago, María José y Paula; ese orden lo decide la función hash, no la hora. Para el historial ordenado hace falta otra estructura, por ejemplo una lista que se mantiene ordenada. Segundo avance: Janneth escribe Ma en el buscador. Un prefijo no es una clave: no hay una cubeta de los que empiezan con Ma, así que hay que revisar los ocho contactos, O(n). Preguntar: ¿qué estructura de las que conocen serviría para buscar por prefijo? Un arreglo ordenado por nombre con búsqueda binaria es un buen comienzo.",
+      "notes": "El peor caso no es solo teoría. El 28 de diciembre de 2011, el aviso oCERT-2011-003, de Alexander Klink y Julian Wälde, mostró que bastaba un formulario web con miles de parámetros cuyos nombres tuvieran el mismo hashCode para dejar un servidor al 100 % de CPU; la lista de afectados incluye Java, todas las versiones, y Python. Al entrar: el truco es real y cualquiera lo puede probar. En Java, \"Aa\" y \"BB\" tienen el mismo hashCode, 2112, y cualquier palabra armada con esos dos bloques también choca. Primer avance: las 9 claves de la izquierda dan -540425984 y forman una sola cadena. Segundo avance: desde Java 8, cuando una cadena pasa de 8 nodos (TREEIFY_THRESHOLD = 8) y la tabla tiene al menos 64 cubetas (MIN_TREEIFY_CAPACITY), HashMap la convierte en un árbol ordenado, un árbol rojo-negro. Tercer avance: buscar BBAaAaAa cuesta 9 comparaciones en la cadena y 4 en el árbol. Python tomó otro camino: desde 2012 el hash de los textos lleva una semilla aleatoria distinta en cada ejecución, para que el atacante no pueda calcular las colisiones. Lo veremos medido en la siguiente diapositiva.",
       "fragments": [
+        115,
         116,
         117,
         118
       ]
     },
     {
-      "sceneId": "actividades",
+      "sceneId": "demo",
       "startTime": 119.5,
       "endTime": 126,
-      "notes": "Antes de las actividades, recuperación en voz alta: qué hace la función hash, qué es una colisión, cómo la resuelven el encadenamiento y el sondeo lineal, qué mide alfa y por qué al redimensionar se recalcula cada índice. GA-2.1 es el cuestionario en clase, el miércoles 16 de diciembre, y vale 1 punto. PE-2.3 también es el miércoles 16 de diciembre y se entrega al final de la clase: programan TablaHash con encadenamiento y redimensionamiento, y ConjuntoHash sobre ella, a partir del archivo de partida de Canvas; vale 2,25 puntos. TA-2.3 es autónoma, hasta el domingo 20 de diciembre: un informe de una página sobre cuándo conviene una tabla hash frente a arreglos y listas, apoyado en la comparación de hoy; vale 2,25 puntos.",
+      "notes": "Demo en vivo. En el computador del aula, descargar https://charliecardenastoledo.github.io/presentaciones-uide/esd-semana-08/DemoColisiones.java, abrir una terminal en esa carpeta y ejecutar javac DemoColisiones.java y luego java DemoColisiones. Tarda unos 10 segundos. Guarda 1000, 4000 y 16000 números de teléfono y mide 2000 búsquedas con tres hashCode: el de String, uno que siempre devuelve 42 con la clave Comparable, y uno que siempre devuelve 42 sin Comparable. Compara una tabla con cadenas como la de la PE contra java.util.HashMap. La tabla muestra la corrida del docente con Java 23 y 16000 números; los valores del aula serán distintos, pero el orden se repite. Primer avance: con un hashCode bueno las dos tardan una décima de milisegundo. Segundo avance: con hashCode constante, la tabla con cadenas se vuelve una lista, más de 100 ms; HashMap se salva con el árbol, 1,5 ms, porque la clave es Comparable y el árbol sabe por dónde bajar. Tercer avance: si la clave no es Comparable, el árbol no puede ordenar y HashMap es incluso más lento que las cadenas: 336 ms. Moraleja: el árbol es una red de seguridad, no un permiso para escribir un hashCode malo.",
       "fragments": [
         121.5,
         122.5,
@@ -326,21 +326,69 @@
       ]
     },
     {
-      "sceneId": "cierre",
+      "sceneId": "sondeo-hoy",
       "startTime": 126,
-      "endTime": 129.5,
+      "endTime": 132.5,
+      "notes": "Cerramos el recorrido por cómo se hace hoy. En la página 8.2 el sondeo lineal quedó como la opción con problemas por el agrupamiento, y lo tiene. Pero muchas tablas modernas guardan todo en el mismo arreglo y sondean, porque recorrer posiciones seguidas de memoria aprovecha la caché del procesador mejor que saltar de nodo en nodo por referencias. Primer avance: Java se quedó con encadenamiento y le agregó el árbol. Segundo avance: el dict de Python guarda las claves en el propio arreglo y, si la posición está ocupada, sondea otra; el código fuente de CPython exige que siempre quede al menos una posición vacía para que la búsqueda termine. Tercer avance: las Swiss Tables de Google, que usa Abseil en C++ y en las que se basa el HashMap de Rust, guardan junto al arreglo un byte de metadatos por posición y revisan 16 a la vez con instrucciones SIMD. La idea es la misma de la clase: calcular la cubeta y resolver los choques; cambia la forma de aprovechar el hardware.",
+      "fragments": [
+        128,
+        129,
+        130,
+        131
+      ]
+    },
+    {
+      "sceneId": "comparacion",
+      "startTime": 132.5,
+      "endTime": 140,
+      "notes": "Comparar con lo que ya conocen, fila por fila. Arreglo sin ordenar: buscar es O(n), agregar al final O(1) y eliminar O(n); para recorrer en orden hay que ordenarlo antes. Arreglo ordenado: buscar con búsqueda binaria, de la semana 4, es O(log n), pero insertar y eliminar mueven elementos, O(n); recorrer en orden es gratis. Lista enlazada: buscar O(n), insertar al inicio O(1); recorre en el orden en que se insertó. Tabla hash: buscar, insertar y eliminar por clave son O(1) en promedio y O(n) en el peor caso; a cambio no guarda orden y gasta memoria en cubetas vacías y referencias. Esta tabla es la base de la TA-2.3.",
+      "fragments": [
+        134.5,
+        135.5,
+        136.5,
+        137.5,
+        138.5
+      ]
+    },
+    {
+      "sceneId": "cuando-no",
+      "startTime": 140,
+      "endTime": 145.5,
+      "notes": "Karumanchi (14.16) lista problemas donde la tabla hash no conviene: cuando se necesita orden, buscar por prefijo o claves que se repiten. Al entrar: la lista de chats de WhatsApp va ordenada por la hora del último mensaje. Primer avance: si se recorre la tabla cubeta por cubeta, salen Yostin, Steven, Kevin, Anyela, Diego, Santiago, María José y Paula; ese orden lo decide la función hash, no la hora. Para el historial ordenado hace falta otra estructura, por ejemplo una lista que se mantiene ordenada. Segundo avance: Janneth escribe Ma en el buscador. Un prefijo no es una clave: no hay una cubeta de los que empiezan con Ma, así que hay que revisar los ocho contactos, O(n). Preguntar: ¿qué estructura de las que conocen serviría para buscar por prefijo? Un arreglo ordenado por nombre con búsqueda binaria es un buen comienzo.",
+      "fragments": [
+        142,
+        143,
+        144
+      ]
+    },
+    {
+      "sceneId": "actividades",
+      "startTime": 145.5,
+      "endTime": 152,
+      "notes": "Antes de las actividades, recuperación en voz alta: qué hace la función hash, qué es una colisión, cómo la resuelven el encadenamiento y el sondeo lineal, qué mide alfa y por qué al redimensionar se recalcula cada índice. GA-2.1 es el cuestionario en clase, el miércoles 16 de diciembre, y vale 1 punto. PE-2.3 también es el miércoles 16 de diciembre y se entrega al final de la clase: programan TablaHash con encadenamiento y redimensionamiento, y ConjuntoHash sobre ella, a partir del archivo de partida de Canvas; vale 2,25 puntos. TA-2.3 es autónoma, hasta el domingo 20 de diciembre: un experimento medido. Escriben una clave con tres hashCode, uno bueno, uno flojo y uno constante, miden su tabla de la PE, HashMap y ArrayList, y en un informe de una página deciden con esos datos; vale 2,25 puntos.",
+      "fragments": [
+        147.5,
+        148.5,
+        149.5,
+        150.5
+      ]
+    },
+    {
+      "sceneId": "cierre",
+      "startTime": 152,
+      "endTime": 155.5,
       "notes": "Volver a la pregunta de la portada: WhatsApp no revisa los 500 contactos. Calcula con una función hash la cubeta que le toca al número y compara solo con los pocos contactos de esa cubeta: O(1) en promedio, tenga Janneth 50 o 5000 contactos. Para que siga así, la función tiene que repartir bien y la tabla tiene que crecer cuando alfa supera 0,75, recalculando cada índice. Lo que se pierde es el orden: por eso los chats por fecha y la búsqueda por nombre usan otras estructuras. Pregunta de salida: en su PE, ¿qué pasa con un contacto si al redimensionar copian el arreglo tal cual?"
     }
   ],
   "slideSequences": []
 }
     </script>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="129.5" data-width="1920" data-height="1080">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="155.5" data-width="1920" data-height="1080">
 
       <section id="portada" class="clip slide dark" data-start="0" data-duration="3.5" data-track-index="0" data-label="Portada" data-frags="0">
         <div class="frame" id="portada-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">01 / 19</span>
+          <span class="num">01 / 23</span>
       <p class="course" data-in="0" style="--i:0">Estructura de Datos · Semana 8</p>
       <h1 class="claim xl" data-in="1" style="--i:1">¿Cómo sabe WhatsApp quién te escribe sin revisar tus 500 contactos?</h1>
       <p class="lead" data-in="2" style="--i:2">Tablas hash: función hash, colisiones, factor de carga y redimensionamiento</p>
@@ -351,13 +399,13 @@
       <section id="ruta" class="clip slide" data-start="3.5" data-duration="3.5" data-track-index="0" data-label="Ruta de la clase" data-frags="0">
         <div class="frame" id="ruta-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">02 / 19</span>
+          <span class="num">02 / 23</span>
       <h1 class="claim" data-in="0" style="--i:0">Hoy Janneth guarda su agenda en una tabla hash, en cinco pasos</h1>
       <ol class="steps">
         <li data-in="1" style="--i:1"><b>1</b><span>Calcular la cubeta de cada número con una función hash</span></li>
         <li data-in="2" style="--i:2"><b>2</b><span>Resolver las colisiones con cadenas o con sondeo lineal</span></li>
         <li data-in="3" style="--i:3"><b>3</b><span>Medir el factor de carga y redimensionar la tabla</span></li>
-        <li data-in="4" style="--i:4"><b>4</b><span>Usar HashMap y HashSet en Java</span></li>
+        <li data-in="4" style="--i:4"><b>4</b><span>Usar HashMap y HashSet, y ver cómo resisten los ataques</span></li>
         <li data-in="5" style="--i:5"><b>5</b><span>Decidir cuándo conviene hash y cuándo un arreglo o una lista</span></li>
       </ol>
         </div>
@@ -366,7 +414,7 @@
       <section id="caso" class="clip slide" data-start="7" data-duration="6.5" data-track-index="0" data-label="El caso de la agenda" data-frags="3">
         <div class="frame" id="caso-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">03 / 19</span>
+          <span class="num">03 / 23</span>
       <h1 class="claim" data-in="0" style="--i:0">Con la agenda como lista, cada mensaje recorre contactos hasta dar con el número</h1>
       <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/caso-lista/caso-lista.html?embed" title="A la izquierda, el número que llega y la agenda como lista de ocho contactos y 492 más; una marca compara fila por fila y un contador llega a 5 para Diego y a 500 para un número que no está. A la derecha, el teléfono de Janneth con WhatsApp: llega un mensaje de Diego y luego uno de un número desconocido, que se muestra como +593 99 999 9999." loading="eager"></iframe>
         </div>
@@ -375,7 +423,7 @@
       <section id="idea" class="clip slide dark" data-start="13.5" data-duration="3.5" data-track-index="0" data-label="La idea" data-frags="0">
         <div class="frame" id="idea-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">04 / 19</span>
+          <span class="num">04 / 23</span>
       <h1 class="claim xl" data-in="0" style="--i:0">Si el número dice en qué cubeta está el contacto, no hace falta recorrer nada</h1>
         </div>
       </section>
@@ -383,7 +431,7 @@
       <section id="funcion" class="clip slide" data-start="17" data-duration="6.5" data-track-index="0" data-label="La función hash" data-frags="3">
         <div class="frame" id="funcion-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">05 / 19</span>
+          <span class="num">05 / 23</span>
       <h1 class="claim" data-in="0" style="--i:0">La función hash convierte el número de Kevin en la cubeta 2</h1>
       <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/funcion-hash/funcion-hash.html?embed" title="El número 0987654321 con sus últimos cuatro dígitos resaltados, 4321; luego 4321 mod 7 = 2, porque 4321 = 7 por 617 más 2; y una fila de siete cubetas de la 0 a la 6 donde Kevin queda en la 2." loading="eager"></iframe>
         </div>
@@ -392,7 +440,7 @@
       <section id="pizarra-mod" class="clip slide" data-start="23.5" data-duration="7.5" data-track-index="0" data-label="Pizarra: h(x) = x mod m" data-frags="4">
         <div class="frame" id="pizarra-mod-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">06 / 19</span>
+          <span class="num">06 / 23</span>
       <h1 class="claim" data-in="0" style="--i:0">La fórmula se escribe, se reemplaza y se opera: h(x) = x mod m</h1>
       <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/pizarra-mod/pizarra-mod.html?embed" title="Pizarra en cinco filas: la fórmula h(x) = x mod m; el reemplazo h(4321) = 4321 mod 7; la operación 4321 entre 7 da 617 y 7 por 617 es 4319; el resultado h(4321) = 2; y el ejercicio con el número de Yostin." loading="eager"></iframe>
         </div>
@@ -401,7 +449,7 @@
       <section id="colisiones" class="clip slide" data-start="31" data-duration="6.5" data-track-index="0" data-label="Colisiones" data-frags="3">
         <div class="frame" id="colisiones-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">07 / 19</span>
+          <span class="num">07 / 23</span>
       <h1 class="claim" data-in="0" style="--i:0">Diego cae en la misma cubeta que Santiago: es una colisión</h1>
       <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/colisiones/colisiones.html?embed" title="Tabla con los ocho contactos, su número, los últimos cuatro dígitos y el resultado mod 7; a la derecha, siete cubetas: Santiago, Diego y Anyela comparten la 3, Kevin y Steven la 2, María José queda en la 4, Paula en la 6 y Yostin en la 0." loading="eager"></iframe>
         </div>
@@ -410,7 +458,7 @@
       <section id="encadenamiento" class="clip slide" data-start="37.5" data-duration="9.5" data-track-index="0" data-label="Encadenamiento separado" data-frags="6">
         <div class="frame" id="encadenamiento-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">08 / 19</span>
+          <span class="num">08 / 23</span>
       <h1 class="claim" data-in="0" style="--i:0">Con encadenamiento, cada cubeta guarda una lista de los contactos que chocan</h1>
       <iframe class="fig" data-in="1" style="--i:1" data-fig="6" src="figuras/encadenamiento/encadenamiento.html?embed" title="Siete cubetas en vertical. Se insertan Kevin en la 2, Paula en la 6, Santiago en la 3, María José en la 4, Diego en la 3 delante de Santiago y Anyela en la 3 delante de Diego; cada cadena termina en null." loading="eager"></iframe>
         </div>
@@ -419,7 +467,7 @@
       <section id="depurar-obtener" class="clip slide" data-start="47" data-duration="11.5" data-track-index="0" data-label="Depurando obtener" data-frags="8">
         <div class="frame" id="depurar-obtener-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">09 / 19</span>
+          <span class="num">09 / 23</span>
       <h1 class="claim" data-in="0" style="--i:0">Para encontrar a Diego, obtener solo recorre la cadena de la cubeta 3</h1>
       <iframe class="fig" data-in="1" style="--i:1" data-fig="8" src="figuras/depurar-obtener/depurar-obtener.html?embed" title="A la izquierda, el código de obtener con la línea que se ejecuta resaltada y las variables clave, i, x y x.clave. En el centro, las siete cubetas y la cadena de la 3: Anyela, Diego y Santiago, con un marco que avanza de Anyela a Diego y un contador que llega a 2 comparaciones. A la derecha, el teléfono muestra el aviso de Diego." loading="eager"></iframe>
         </div>
@@ -428,7 +476,7 @@
       <section id="sondeo" class="clip slide" data-start="58.5" data-duration="10.5" data-track-index="0" data-label="Sondeo lineal" data-frags="7">
         <div class="frame" id="sondeo-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">10 / 19</span>
+          <span class="num">10 / 23</span>
       <h1 class="claim" data-in="0" style="--i:0">Con sondeo lineal, el contacto que choca prueba la cubeta siguiente</h1>
       <iframe class="fig" data-in="1" style="--i:1" data-fig="7" src="figuras/sondeo-lineal/sondeo-lineal.html?embed" title="Siete cubetas con un contacto cada una y una marca que recorre las cubetas revisadas. Kevin queda en la 2, Paula en la 6, Santiago en la 3, María José en la 4, Diego revisa 3, 4 y 5, y Anyela revisa 3, 4, 5, 6 y 0. Al final se resalta el bloque de cubetas ocupadas." loading="eager"></iframe>
         </div>
@@ -437,7 +485,7 @@
       <section id="pizarra-alfa" class="clip slide" data-start="69" data-duration="8.5" data-track-index="0" data-label="Pizarra: α = n / m" data-frags="5">
         <div class="frame" id="pizarra-alfa-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">11 / 19</span>
+          <span class="num">11 / 23</span>
       <h1 class="claim" data-in="0" style="--i:0">La segunda fórmula mide qué tan llena está la tabla: α = n / m</h1>
       <iframe class="fig" data-in="1" style="--i:1" data-fig="5" src="figuras/pizarra-alfa/pizarra-alfa.html?embed" title="Pizarra en seis filas: la fórmula α = n / m; con n = 3 y m = 4, α = 0,75, que no supera el máximo; con n = 4, α = 1,0, que sí lo supera; después de duplicar, α = 4 / 8 = 0,5; y un ejercicio con m = 8 y n = 6." loading="eager"></iframe>
         </div>
@@ -446,7 +494,7 @@
       <section id="redimensionar" class="clip slide" data-start="77.5" data-duration="9.5" data-track-index="0" data-label="Redimensionar" data-frags="6">
         <div class="frame" id="redimensionar-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">12 / 19</span>
+          <span class="num">12 / 23</span>
       <h1 class="claim" data-in="0" style="--i:0">Cuando α supera 0,75, la tabla duplica sus cubetas y reubica cada contacto</h1>
       <iframe class="fig" data-in="1" style="--i:1" data-fig="6" src="figuras/redimensionar/redimensionar.html?embed" title="Un arreglo de 4 cubetas recibe a Kevin en la 1, Paula en la 2, Santiago en la 0 y María José en la 2, delante de Paula, mientras un indicador de carga sube hasta 1,0 y pasa la marca de 0,75. Luego aparece un arreglo de 8 y cada contacto se mueve a su nueva cubeta: Kevin a la 1, María José a la 2, Santiago a la 4 y Paula a la 6." loading="eager"></iframe>
         </div>
@@ -455,7 +503,7 @@
       <section id="copiar" class="clip slide" data-start="87" data-duration="6.5" data-track-index="0" data-label="Copiar tal cual" data-frags="3">
         <div class="frame" id="copiar-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">13 / 19</span>
+          <span class="num">13 / 23</span>
       <h1 class="claim" data-in="0" style="--i:0">Copiar el arreglo tal cual pierde contactos: hay que recalcular cada índice</h1>
       <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/copiar-tal-cual/copiar-tal-cual.html?embed" title="Un arreglo de 8 copiado tal cual, con Santiago en la 0, Kevin en la 1 y María José y Paula en la 2. Llega un mensaje de Paula: 7678 mod 8 = 6 y la cubeta 6 está vacío, así que el teléfono muestra el número. Lo mismo con Santiago en la 4. Con los índices recalculados, Paula está en la 6 y el teléfono muestra su nombre." loading="eager"></iframe>
         </div>
@@ -464,7 +512,7 @@
       <section id="peor-caso" class="clip slide" data-start="93.5" data-duration="6.5" data-track-index="0" data-label="Promedio y peor caso" data-frags="3">
         <div class="frame" id="peor-caso-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">14 / 19</span>
+          <span class="num">14 / 23</span>
       <h1 class="claim" data-in="0" style="--i:0">O(1) es el promedio: con una mala función, la tabla vuelve a ser una lista</h1>
       <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/peor-caso/peor-caso.html?embed" title="Siete cubetas con los ocho contactos repartidos en cadenas de hasta 3. Con la función primer dígito mod 7, los ocho nodos se mueven a la cubeta 0 y forman una cadena de 8; buscar a Kevin recorre los 8 y el contador llega a 8 comparaciones." loading="eager"></iframe>
         </div>
@@ -473,16 +521,67 @@
       <section id="java" class="clip slide" data-start="100" data-duration="6.5" data-track-index="0" data-label="HashMap y HashSet" data-frags="3">
         <div class="frame" id="java-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">15 / 19</span>
+          <span class="num">15 / 23</span>
       <h1 class="claim" data-in="0" style="--i:0">En Java, HashMap y HashSet ya hacen todo esto por dentro</h1>
       <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/java-hashmap/java-hashmap.html?embed" title="Código Java con un HashMap agenda que guarda dos contactos y consulta un número que está y uno que no; un HashSet de bloqueados con dos add del mismo número; y dos String iguales comparados con equals y hashCode. A la derecha, la consola muestra Diego, null, true, false, true y true." loading="eager"></iframe>
         </div>
       </section>
 
-      <section id="comparacion" class="clip slide" data-start="106.5" data-duration="7.5" data-track-index="0" data-label="Comparación" data-frags="4">
+      <section id="potencias" class="clip slide" data-start="106.5" data-duration="6.5" data-track-index="0" data-label="Potencias de 2" data-frags="3">
+        <div class="frame" id="potencias-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">16 / 23</span>
+      <h1 class="claim" data-in="0" style="--i:0">Java no usa un m primo: usa potencias de 2 y mezcla los bits antes</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/potencias-dos/potencias-dos.html?embed" title="Tres claves Integer, 65536, 131072 y 196608, con su hashCode en 32 bits. Con h & 15 las tres caen en la cubeta 0; después de mezclar con h ^ (h >>> 16) caen en las cubetas 1, 2 y 3." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="flooding" class="clip slide" data-start="113" data-duration="6.5" data-track-index="0" data-label="Ataques por colisiones" data-frags="3">
+        <div class="frame" id="flooding-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">17 / 23</span>
+      <h1 class="claim" data-in="0" style="--i:0">Desde 2011 hay ataques que hacen chocar todas las claves; Java 8 responde con un árbol</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/arbol-java/arbol-java.html?embed" title="A la izquierda, nueve claves armadas con Aa y BB que tienen el mismo hashCode, -540425984, forman una cadena de nueve nodos en una sola cubeta. A la derecha, la misma cubeta convertida en un árbol ordenado. Buscar BBAaAaAa revisa los nueve nodos de la cadena y solo cuatro nodos del árbol." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="demo" class="clip slide" data-start="119.5" data-duration="6.5" data-track-index="0" data-label="Demo: hashCode malo" data-frags="3">
+        <div class="frame" id="demo-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">18 / 23</span>
+      <h1 class="claim" data-in="0" style="--i:0">Medido: con un hashCode malo, el árbol de Java solo salva si la clave es Comparable</h1>
+      <table class="data matrix cmp" data-in="1" style="--i:1">
+        <thead><tr><th>hashCode de la clave</th><th>Tabla con cadenas (como la PE)</th><th>java.util.HashMap</th></tr></thead>
+        <tbody>
+          <tr data-f="1"><td>Bueno (el de String)</td><td class="good">0,17 ms</td><td class="good">0,10 ms</td></tr>
+          <tr data-f="2"><td>Siempre 42, clave Comparable</td><td class="bad">112 ms</td><td class="good">1,5 ms</td></tr>
+          <tr data-f="3"><td>Siempre 42, clave no Comparable</td><td class="bad">126 ms</td><td class="bad">336 ms</td></tr>
+        </tbody>
+      </table>
+      <p class="lead dark-ink" style="font-size:30px;margin-top:32px" data-in="2" style="--i:2">2000 búsquedas en una agenda de 16 000 números. Java 23, computador del docente. Programa: DemoColisiones.java</p>
+        </div>
+      </section>
+
+      <section id="sondeo-hoy" class="clip slide" data-start="126" data-duration="6.5" data-track-index="0" data-label="El sondeo hoy" data-frags="3">
+        <div class="frame" id="sondeo-hoy-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">19 / 23</span>
+      <h1 class="claim" data-in="0" style="--i:0">Hoy muchas tablas sondean en el mismo arreglo porque la memoria contigua es más rápida</h1>
+      <table class="data matrix cmp" data-in="1" style="--i:1">
+        <thead><tr><th>Tabla</th><th>Cómo resuelve las colisiones</th><th>Por qué</th></tr></thead>
+        <tbody>
+          <tr data-f="1"><td>HashMap de Java</td><td>Encadenamiento; árbol si la cadena pasa de 8</td><td>Peor caso O(log n) frente a ataques</td></tr>
+          <tr data-f="2"><td>dict de Python</td><td>Sondeo dentro del mismo arreglo</td><td>Sin nodos ni referencias: menos memoria y mejor caché</td></tr>
+          <tr data-f="3"><td>Swiss Tables (Google, Rust)</td><td>Sondeo con un byte de metadatos por posición</td><td>Revisa 16 posiciones a la vez con SIMD</td></tr>
+        </tbody>
+      </table>
+        </div>
+      </section>
+
+      <section id="comparacion" class="clip slide" data-start="132.5" data-duration="7.5" data-track-index="0" data-label="Comparación" data-frags="4">
         <div class="frame" id="comparacion-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">16 / 19</span>
+          <span class="num">20 / 23</span>
       <h1 class="claim" data-in="0" style="--i:0">Frente a arreglos y listas, la tabla hash gana al buscar por clave y pierde el orden</h1>
       <table class="data matrix cmp" data-in="1" style="--i:1">
         <thead><tr><th>Estructura</th><th>Buscar por clave</th><th>Insertar</th><th>Eliminar</th><th>Recorrer en orden</th><th>Memoria extra</th></tr></thead>
@@ -496,38 +595,38 @@
         </div>
       </section>
 
-      <section id="cuando-no" class="clip slide" data-start="114" data-duration="5.5" data-track-index="0" data-label="Cuándo no usar hash" data-frags="2">
+      <section id="cuando-no" class="clip slide" data-start="140" data-duration="5.5" data-track-index="0" data-label="Cuándo no usar hash" data-frags="2">
         <div class="frame" id="cuando-no-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">17 / 19</span>
+          <span class="num">21 / 23</span>
       <h1 class="claim" data-in="0" style="--i:0">La tabla hash no sirve para ordenar los chats ni para buscar por prefijo</h1>
       <iframe class="fig" data-in="1" style="--i:1" data-fig="2" src="figuras/cuando-no/cuando-no.html?embed" title="La tabla de siete cubetas con los ocho contactos en cadenas, numerados en el orden en que se recorren: Yostin, Steven, Kevin, Anyela, Diego, Santiago, María José y Paula. A la derecha, el teléfono muestra los chats ordenados por hora y luego el buscador con Ma, que encuentra a María José después de revisar los ocho contactos." loading="eager"></iframe>
         </div>
       </section>
 
-      <section id="actividades" class="clip slide" data-start="119.5" data-duration="6.5" data-track-index="0" data-label="Actividades" data-frags="3">
+      <section id="actividades" class="clip slide" data-start="145.5" data-duration="6.5" data-track-index="0" data-label="Actividades" data-frags="3">
         <div class="frame" id="actividades-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">18 / 19</span>
+          <span class="num">22 / 23</span>
       <h1 class="claim" data-in="0" style="--i:0">Tres actividades llevan la agenda de Janneth a tu propio código</h1>
       <table class="data matrix" data-in="1" style="--i:1">
         <thead><tr><th>Actividad</th><th>Qué se hace con lo de hoy</th><th>Puntos</th></tr></thead>
         <tbody>
           <tr data-f="1"><td><b>GA-2.1</b>, en clase</td><td>Cuestionario sobre función hash, colisiones y factor de carga</td><td>1</td></tr>
           <tr data-f="2"><td><b>PE-2.3</b>, en clase</td><td>Programar TablaHash con encadenamiento y redimensionamiento, y ConjuntoHash sobre ella</td><td>2,25</td></tr>
-          <tr data-f="3"><td><b>TA-2.3</b>, autónoma</td><td>Informe de una página: cuándo conviene hash frente a arreglos y listas</td><td>2,25</td></tr>
+          <tr data-f="3"><td><b>TA-2.3</b>, autónoma</td><td>Experimento: medir tu tabla, HashMap y ArrayList con tres hashCode y decidir con datos</td><td>2,25</td></tr>
         </tbody>
       </table>
         </div>
       </section>
 
-      <section id="cierre" class="clip slide dark" data-start="126" data-duration="3.5" data-track-index="0" data-label="Cierre" data-frags="0">
+      <section id="cierre" class="clip slide dark" data-start="152" data-duration="3.5" data-track-index="0" data-label="Cierre" data-frags="0">
         <div class="frame" id="cierre-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">19 / 19</span>
+          <span class="num">23 / 23</span>
       <h1 class="claim xl" data-in="0" style="--i:0">WhatsApp calcula la cubeta del número y va directo: no revisa los 500</h1>
       <p class="lead" data-in="1" style="--i:1">Una función hash que reparte bien y una tabla que crece a tiempo dan O(1) en promedio por mensaje.</p>
-      <p class="byline" data-in="2" style="--i:2">Fuentes: Karumanchi (2017) · Joyanes (2008) · Documentación de Java</p>
+      <p class="byline" data-in="2" style="--i:2">Fuentes: Karumanchi (2017) · Joyanes (2008) · Documentación y código de Java (JDK 23) · oCERT-2011-003</p>
         </div>
       </section>
     </div>
@@ -586,7 +685,7 @@
 
       const ENTER = 2;
       const tl = gsap.timeline({ paused: true });
-      tl.to({}, { duration: 129.5 }, 0);
+      tl.to({}, { duration: 155.5 }, 0);
 
       const figSyncs = [];
       const slides = Array.from(document.querySelectorAll(".slide"));

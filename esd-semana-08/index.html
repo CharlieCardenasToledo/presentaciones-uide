@@ -206,34 +206,34 @@
       ]
     },
     {
-      "sceneId": "comparacion",
+      "sceneId": "potencias",
       "startTime": 106.5,
-      "endTime": 114,
-      "notes": "Comparar con lo que ya conocen, fila por fila. Arreglo sin ordenar: buscar es O(n), agregar al final O(1) y eliminar O(n); para recorrer en orden hay que ordenarlo antes. Arreglo ordenado: buscar con búsqueda binaria, de la semana 4, es O(log n), pero insertar y eliminar mueven elementos, O(n); recorrer en orden es gratis. Lista enlazada: buscar O(n), insertar al inicio O(1); recorre en el orden en que se insertó. Tabla hash: buscar, insertar y eliminar por clave son O(1) en promedio y O(n) en el peor caso; a cambio no guarda orden y gasta memoria en cubetas vacías y referencias. Esta tabla es la base de la TA-2.3.",
+      "endTime": 113,
+      "notes": "Aquí se resuelve una contradicción que alguien va a notar: en la página 8.1 Joyanes recomienda que m sea primo, pero nuestra tabla y la de Java empiezan en 8 o 16 y duplican, es decir, usan potencias de 2. Al entrar: tres claves Integer, 65536, 131072 y 196608, cuyo hashCode es el propio número. Primer avance: con m = 16, Java no divide; toma los últimos 4 bits con h & 15, que es mucho más barato que una división. Segundo avance: las tres claves solo se diferencian en los bits altos, así que con h & 15 las tres caen en la cubeta 0. Tercer avance: por eso HashMap, antes de calcular el índice, hace h ^ (h >>> 16): baja los 16 bits altos y los mezcla con los bajos, y las claves van a 1, 2 y 3. Está en el método hash del código fuente de java.util.HashMap (JDK 23), junto con la regla de que la capacidad siempre es potencia de 2. El primo y la mezcla resuelven el mismo problema: que la cubeta dependa de todos los bits de la clave.",
       "fragments": [
         108.5,
         109.5,
         110.5,
-        111.5,
-        112.5
+        111.5
       ]
     },
     {
-      "sceneId": "cuando-no",
-      "startTime": 114,
+      "sceneId": "flooding",
+      "startTime": 113,
       "endTime": 119.5,
-      "notes": "Karumanchi (14.16) lista problemas donde la tabla hash no conviene: cuando se necesita orden, buscar por prefijo o claves que se repiten. Al entrar: la lista de chats de WhatsApp va ordenada por la hora del último mensaje. Primer avance: si se recorre la tabla cubeta por cubeta, salen Yostin, Steven, Kevin, Anyela, Diego, Santiago, María José y Paula; ese orden lo decide la función hash, no la hora. Para el historial ordenado hace falta otra estructura, por ejemplo una lista que se mantiene ordenada. Segundo avance: Janneth escribe Ma en el buscador. Un prefijo no es una clave: no hay una cubeta de los que empiezan con Ma, así que hay que revisar los ocho contactos, O(n). Preguntar: ¿qué estructura de las que conocen serviría para buscar por prefijo? Un arreglo ordenado por nombre con búsqueda binaria es un buen comienzo.",
+      "notes": "El peor caso no es solo teoría. El 28 de diciembre de 2011, el aviso oCERT-2011-003, de Alexander Klink y Julian Wälde, mostró que bastaba un formulario web con miles de parámetros cuyos nombres tuvieran el mismo hashCode para dejar un servidor al 100 % de CPU; la lista de afectados incluye Java, todas las versiones, y Python. Al entrar: el truco es real y cualquiera lo puede probar. En Java, \"Aa\" y \"BB\" tienen el mismo hashCode, 2112, y cualquier palabra armada con esos dos bloques también choca. Primer avance: las 9 claves de la izquierda dan -540425984 y forman una sola cadena. Segundo avance: desde Java 8, cuando una cadena pasa de 8 nodos (TREEIFY_THRESHOLD = 8) y la tabla tiene al menos 64 cubetas (MIN_TREEIFY_CAPACITY), HashMap la convierte en un árbol ordenado, un árbol rojo-negro. Tercer avance: buscar BBAaAaAa cuesta 9 comparaciones en la cadena y 4 en el árbol. Python tomó otro camino: desde 2012 el hash de los textos lleva una semilla aleatoria distinta en cada ejecución, para que el atacante no pueda calcular las colisiones. Lo veremos medido en la siguiente diapositiva.",
       "fragments": [
+        115,
         116,
         117,
         118
       ]
     },
     {
-      "sceneId": "actividades",
+      "sceneId": "demo",
       "startTime": 119.5,
       "endTime": 126,
-      "notes": "Antes de las actividades, recuperación en voz alta: qué hace la función hash, qué es una colisión, cómo la resuelven el encadenamiento y el sondeo lineal, qué mide alfa y por qué al redimensionar se recalcula cada índice. GA-2.1 es el cuestionario en clase, el miércoles 16 de diciembre, y vale 1 punto. PE-2.3 también es el miércoles 16 de diciembre y se entrega al final de la clase: programan TablaHash con encadenamiento y redimensionamiento, y ConjuntoHash sobre ella, a partir del archivo de partida de Canvas; vale 2,25 puntos. TA-2.3 es autónoma, hasta el domingo 20 de diciembre: un informe de una página sobre cuándo conviene una tabla hash frente a arreglos y listas, apoyado en la comparación de hoy; vale 2,25 puntos.",
+      "notes": "Demo en vivo. En el computador del aula, descargar https://charliecardenastoledo.github.io/presentaciones-uide/esd-semana-08/DemoColisiones.java, abrir una terminal en esa carpeta y ejecutar javac DemoColisiones.java y luego java DemoColisiones. Tarda unos 10 segundos. Guarda 1000, 4000 y 16000 números de teléfono y mide 2000 búsquedas con tres hashCode: el de String, uno que siempre devuelve 42 con la clave Comparable, y uno que siempre devuelve 42 sin Comparable. Compara una tabla con cadenas como la de la PE contra java.util.HashMap. La tabla muestra la corrida del docente con Java 23 y 16000 números; los valores del aula serán distintos, pero el orden se repite. Primer avance: con un hashCode bueno las dos tardan una décima de milisegundo. Segundo avance: con hashCode constante, la tabla con cadenas se vuelve una lista, más de 100 ms; HashMap se salva con el árbol, 1,5 ms, porque la clave es Comparable y el árbol sabe por dónde bajar. Tercer avance: si la clave no es Comparable, el árbol no puede ordenar y HashMap es incluso más lento que las cadenas: 336 ms. Moraleja: el árbol es una red de seguridad, no un permiso para escribir un hashCode malo.",
       "fragments": [
         121.5,
         122.5,
@@ -242,9 +242,57 @@
       ]
     },
     {
-      "sceneId": "cierre",
+      "sceneId": "sondeo-hoy",
       "startTime": 126,
-      "endTime": 129.5,
+      "endTime": 132.5,
+      "notes": "Cerramos el recorrido por cómo se hace hoy. En la página 8.2 el sondeo lineal quedó como la opción con problemas por el agrupamiento, y lo tiene. Pero muchas tablas modernas guardan todo en el mismo arreglo y sondean, porque recorrer posiciones seguidas de memoria aprovecha la caché del procesador mejor que saltar de nodo en nodo por referencias. Primer avance: Java se quedó con encadenamiento y le agregó el árbol. Segundo avance: el dict de Python guarda las claves en el propio arreglo y, si la posición está ocupada, sondea otra; el código fuente de CPython exige que siempre quede al menos una posición vacía para que la búsqueda termine. Tercer avance: las Swiss Tables de Google, que usa Abseil en C++ y en las que se basa el HashMap de Rust, guardan junto al arreglo un byte de metadatos por posición y revisan 16 a la vez con instrucciones SIMD. La idea es la misma de la clase: calcular la cubeta y resolver los choques; cambia la forma de aprovechar el hardware.",
+      "fragments": [
+        128,
+        129,
+        130,
+        131
+      ]
+    },
+    {
+      "sceneId": "comparacion",
+      "startTime": 132.5,
+      "endTime": 140,
+      "notes": "Comparar con lo que ya conocen, fila por fila. Arreglo sin ordenar: buscar es O(n), agregar al final O(1) y eliminar O(n); para recorrer en orden hay que ordenarlo antes. Arreglo ordenado: buscar con búsqueda binaria, de la semana 4, es O(log n), pero insertar y eliminar mueven elementos, O(n); recorrer en orden es gratis. Lista enlazada: buscar O(n), insertar al inicio O(1); recorre en el orden en que se insertó. Tabla hash: buscar, insertar y eliminar por clave son O(1) en promedio y O(n) en el peor caso; a cambio no guarda orden y gasta memoria en cubetas vacías y referencias. Esta tabla es la base de la TA-2.3.",
+      "fragments": [
+        134.5,
+        135.5,
+        136.5,
+        137.5,
+        138.5
+      ]
+    },
+    {
+      "sceneId": "cuando-no",
+      "startTime": 140,
+      "endTime": 145.5,
+      "notes": "Karumanchi (14.16) lista problemas donde la tabla hash no conviene: cuando se necesita orden, buscar por prefijo o claves que se repiten. Al entrar: la lista de chats de WhatsApp va ordenada por la hora del último mensaje. Primer avance: si se recorre la tabla cubeta por cubeta, salen Yostin, Steven, Kevin, Anyela, Diego, Santiago, María José y Paula; ese orden lo decide la función hash, no la hora. Para el historial ordenado hace falta otra estructura, por ejemplo una lista que se mantiene ordenada. Segundo avance: Janneth escribe Ma en el buscador. Un prefijo no es una clave: no hay una cubeta de los que empiezan con Ma, así que hay que revisar los ocho contactos, O(n). Preguntar: ¿qué estructura de las que conocen serviría para buscar por prefijo? Un arreglo ordenado por nombre con búsqueda binaria es un buen comienzo.",
+      "fragments": [
+        142,
+        143,
+        144
+      ]
+    },
+    {
+      "sceneId": "actividades",
+      "startTime": 145.5,
+      "endTime": 152,
+      "notes": "Antes de las actividades, recuperación en voz alta: qué hace la función hash, qué es una colisión, cómo la resuelven el encadenamiento y el sondeo lineal, qué mide alfa y por qué al redimensionar se recalcula cada índice. GA-2.1 es el cuestionario en clase, el miércoles 16 de diciembre, y vale 1 punto. PE-2.3 también es el miércoles 16 de diciembre y se entrega al final de la clase: programan TablaHash con encadenamiento y redimensionamiento, y ConjuntoHash sobre ella, a partir del archivo de partida de Canvas; vale 2,25 puntos. TA-2.3 es autónoma, hasta el domingo 20 de diciembre: un experimento medido. Escriben una clave con tres hashCode, uno bueno, uno flojo y uno constante, miden su tabla de la PE, HashMap y ArrayList, y en un informe de una página deciden con esos datos; vale 2,25 puntos.",
+      "fragments": [
+        147.5,
+        148.5,
+        149.5,
+        150.5
+      ]
+    },
+    {
+      "sceneId": "cierre",
+      "startTime": 152,
+      "endTime": 155.5,
       "notes": "Volver a la pregunta de la portada: WhatsApp no revisa los 500 contactos. Calcula con una función hash la cubeta que le toca al número y compara solo con los pocos contactos de esa cubeta: O(1) en promedio, tenga Janneth 50 o 5000 contactos. Para que siga así, la función tiene que repartir bien y la tabla tiene que crecer cuando alfa supera 0,75, recalculando cada índice. Lo que se pierde es el orden: por eso los chats por fecha y la búsqueda por nombre usan otras estructuras. Pregunta de salida: en su PE, ¿qué pasa con un contacto si al redimensionar copian el arreglo tal cual?"
     }
   ],
