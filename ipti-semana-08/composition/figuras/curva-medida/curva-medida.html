@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Speedup ideal, de Amdahl y medido con una prueba de carga</title>
+<style>
+:root{--wine:#910048;--wine-deep:#6d0036;--gold:#e8a920;--teal:#0c6b62;--amber:#7a5200;--ink:#1f1a1d;--muted:#5a5257;--tint:#f6f1f3;--red:#b3261e}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:transparent;font-family:system-ui,"Segoe UI",sans-serif;color:var(--ink);overflow:hidden}
+#st{position:absolute;left:0;top:0;width:1560px;height:720px;transform-origin:0 0}
+.b{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:16px;padding:6px 14px;font-weight:700;font-size:32px;line-height:1.15;background:var(--tint);color:var(--ink)}
+.b small{display:block;font-size:24px;font-weight:600;margin-top:4px}
+.t{position:absolute;font-size:34px;font-weight:700;line-height:1.2}
+.pill{position:absolute;display:flex;align-items:center;justify-content:center;height:52px;padding:0 20px;border-radius:26px;color:#fff;font:800 24px/1 ui-monospace,Consolas,monospace;white-space:nowrap;opacity:0;z-index:5}
+.ln{position:absolute;background:#cfc6ca}
+
+</style></head><body>
+<div id="st">
+<div id="e" style="position:absolute;left:30px;top:20px;width:1500px;height:570px;opacity:0;"><svg width="1500" height="570" viewBox="0 0 1500 570" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,sans-serif"><defs><marker id="fl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6d0036"/></marker><marker id="flt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0c6b62"/></marker></defs><line x1="120" y1="480.0" x2="940" y2="480.0" stroke="#e2dcdf" stroke-width="2"/><text x="106" y="488.0" font-size="22" font-weight="600" fill="#5a5257" text-anchor="end">0</text><line x1="120" y1="372.5" x2="940" y2="372.5" stroke="#e2dcdf" stroke-width="2"/><text x="106" y="380.5" font-size="22" font-weight="600" fill="#5a5257" text-anchor="end">2</text><line x1="120" y1="265.0" x2="940" y2="265.0" stroke="#e2dcdf" stroke-width="2"/><text x="106" y="273.0" font-size="22" font-weight="600" fill="#5a5257" text-anchor="end">4</text><line x1="120" y1="157.5" x2="940" y2="157.5" stroke="#e2dcdf" stroke-width="2"/><text x="106" y="165.5" font-size="22" font-weight="600" fill="#5a5257" text-anchor="end">6</text><line x1="120" y1="50.0" x2="940" y2="50.0" stroke="#e2dcdf" stroke-width="2"/><text x="106" y="58.0" font-size="22" font-weight="600" fill="#5a5257" text-anchor="end">8</text><text x="120.0" y="514" font-size="22" font-weight="600" fill="#5a5257" text-anchor="middle">1</text><text x="284.0" y="514" font-size="22" font-weight="600" fill="#5a5257" text-anchor="middle">4</text><text x="502.6666666666667" y="514" font-size="22" font-weight="600" fill="#5a5257" text-anchor="middle">8</text><text x="721.3333333333333" y="514" font-size="22" font-weight="600" fill="#5a5257" text-anchor="middle">12</text><text x="940.0" y="514" font-size="22" font-weight="600" fill="#5a5257" text-anchor="middle">16</text><text x="530.0" y="548" font-size="24" font-weight="700" fill="#5a5257" text-anchor="middle">réplicas (N)</text><text transform="translate(58 265.0) rotate(-90)" font-size="24" font-weight="700" fill="#5a5257" text-anchor="middle">speedup</text><line x1="120" y1="480" x2="940" y2="480" stroke="#1f1a1d" stroke-width="3"/><line x1="120.0" y1="426.25" x2="502.6666666666667" y2="50.0" stroke="#5a5257" stroke-width="4" stroke-dasharray="10 8"/><text x="512.6666666666667" y="80.0" font-size="24" font-weight="800" fill="#5a5257" text-anchor="start">ideal</text></svg></div>
+<div id="t" style="position:absolute;left:30px;top:20px;width:1500px;height:570px;opacity:0;"><svg width="1500" height="570" viewBox="0 0 1500 570" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,sans-serif"><defs><marker id="fl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6d0036"/></marker><marker id="flt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0c6b62"/></marker></defs><rect x="1000" y="60" width="480" height="300" rx="14" fill="#1f1a1d" /><text x="1018" y="92" font-size="21" font-weight="600" fill="#e9e4e6" font-family="ui-monospace,Consolas,monospace" xml:space="preserve">$ k6 run cierre-lote.js</text><text x="1018" y="122" font-size="21" font-weight="600" fill="#e9e4e6" font-family="ui-monospace,Consolas,monospace" xml:space="preserve"></text><text x="1018" y="152" font-size="21" font-weight="600" fill="#8fd3c8" font-family="ui-monospace,Consolas,monospace" xml:space="preserve"> N    lote (min)   speedup</text><text x="1018" y="182" font-size="21" font-weight="600" fill="#e9e4e6" font-family="ui-monospace,Consolas,monospace" xml:space="preserve"> 1       150,0       1,00</text><text x="1018" y="212" font-size="21" font-weight="600" fill="#e9e4e6" font-family="ui-monospace,Consolas,monospace" xml:space="preserve"> 4        49,2       3,05</text><text x="1018" y="242" font-size="21" font-weight="600" fill="#e9e4e6" font-family="ui-monospace,Consolas,monospace" xml:space="preserve"> 8        35,5       4,22</text><text x="1018" y="272" font-size="21" font-weight="600" fill="#e9e4e6" font-family="ui-monospace,Consolas,monospace" xml:space="preserve">12        33,4       4,49</text><text x="1018" y="302" font-size="21" font-weight="600" fill="#e9e4e6" font-family="ui-monospace,Consolas,monospace" xml:space="preserve">16        34,1       4,40</text></svg></div>
+<div id="a" style="position:absolute;left:30px;top:20px;width:1500px;height:570px;opacity:0;"><svg width="1500" height="570" viewBox="0 0 1500 570" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,sans-serif"><defs><marker id="fl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6d0036"/></marker><marker id="flt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0c6b62"/></marker></defs><polyline points="120.0,426.2 133.7,414.1 147.3,402.5 161.0,391.3 174.7,380.5 188.3,370.1 202.0,360.0 215.7,350.3 229.3,341.0 243.0,332.0 256.7,323.2 270.3,314.8 284.0,306.6 297.7,298.7 311.3,291.0 325.0,283.6 338.7,276.4 352.3,269.4 366.0,262.6 379.7,256.0 393.3,249.6 407.0,243.4 420.7,237.4 434.3,231.5 448.0,225.8 461.7,220.2 475.3,214.8 489.0,209.5 502.7,204.4 516.3,199.3 530.0,194.5 543.7,189.7 557.3,185.0 571.0,180.5 584.7,176.1 598.3,171.7 612.0,167.5 625.7,163.4 639.3,159.3 653.0,155.4 666.7,151.5 680.3,147.8 694.0,144.1 707.7,140.5 721.3,136.9 735.0,133.5 748.7,130.1 762.3,126.7 776.0,123.5 789.7,120.3 803.3,117.2 817.0,114.1 830.7,111.1 844.3,108.2 858.0,105.3 871.7,102.5 885.3,99.7 899.0,97.0 912.7,94.3 926.3,91.7 940.0,89.1" fill="none" stroke="#910048" stroke-width="6"/><text x="932.0" y="73.23750000000001" font-size="24" font-weight="800" fill="#910048" text-anchor="end">Amdahl, p = 0,92</text></svg></div>
+<div id="m" style="position:absolute;left:30px;top:20px;width:1500px;height:570px;opacity:0;"><svg width="1500" height="570" viewBox="0 0 1500 570" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,sans-serif"><defs><marker id="fl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6d0036"/></marker><marker id="flt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0c6b62"/></marker></defs><polyline points="120.0,426.2 174.7,381.6 284.0,316.1 393.3,275.9 502.7,253.2 612.0,242.2 721.3,238.6 940.0,243.7" fill="none" stroke="#0c6b62" stroke-width="5"/><circle cx="120.0" cy="426.2" r="9" fill="#0c6b62"/><circle cx="174.7" cy="381.6" r="9" fill="#0c6b62"/><circle cx="284.0" cy="316.1" r="9" fill="#0c6b62"/><circle cx="393.3" cy="275.9" r="9" fill="#0c6b62"/><circle cx="502.7" cy="253.2" r="9" fill="#0c6b62"/><circle cx="612.0" cy="242.2" r="9" fill="#0c6b62"/><circle cx="721.3" cy="238.6" r="9" fill="#0c6b62"/><circle cx="940.0" cy="243.7" r="9" fill="#0c6b62"/><text x="932.0" y="283.5" font-size="24" font-weight="800" fill="#0c6b62" text-anchor="end">medido</text></svg></div>
+<div id="n" style="position:absolute;left:30px;top:20px;width:1500px;height:570px;opacity:0;"><svg width="1500" height="570" viewBox="0 0 1500 570" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Segoe UI,sans-serif"><defs><marker id="fl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6d0036"/></marker><marker id="flt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0c6b62"/></marker></defs><rect x="1000" y="390" width="480" height="110" rx="16" fill="#fcefc9" /><text x="1240.0" y="442.0" font-size="26" font-weight="800" fill="#7a5200" text-anchor="middle">desde 12 réplicas no mejora</text><text x="1240.0" y="473.90000000000003" font-size="22" font-weight="600" fill="#7a5200" text-anchor="middle">coordinar y competir también cuesta</text></svg></div>
+<div id="k0" class="t" style="left:30px;top:612px;width:1500px;opacity:0;color:#6d0036;font-size:32px">¿Cuánto acelera de verdad repartir el lote del cierre entre réplicas?</div>
+<div id="k1" class="t" style="left:30px;top:612px;width:1500px;opacity:0;color:#6d0036;font-size:32px">No se supone: se mide con una prueba de carga de 12 000 pagos</div>
+<div id="k2" class="t" style="left:30px;top:612px;width:1500px;opacity:0;color:#6d0036;font-size:32px">Amdahl predice el techo con la parte en serie que midió el perfilador</div>
+<div id="k3" class="t" style="left:30px;top:612px;width:1500px;opacity:0;color:#6d0036;font-size:32px">Lo medido queda por debajo de Amdahl y deja de subir</div>
+<div id="k4" class="t" style="left:30px;top:612px;width:1500px;opacity:0;color:#0c6b62;font-size:32px">Esa diferencia es el costo de coordinar: tú la medirás en la PE-S8</div>
+</div>
+<script>
+const N = 4;
+const st = document.getElementById("st");
+function fit() { const k = Math.min(innerWidth / 1560, innerHeight / 720); st.style.transform = "scale(" + k + ")"; }
+fit(); addEventListener("resize", fit);
+const $ = (s) => document.querySelector(s);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const ease = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+const win = (s, a, b) => ease((s - a) / (b - a));
+const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const mix = (a, b, t) => { const x = hex(a), y = hex(b); return "rgb(" + x.map((v, i) => Math.round(v + (y[i] - v) * t)).join(",") + ")"; };
+function lit(el, base, color, t, fg0, fg1) { el.style.background = mix(base, color, t); el.style.color = mix(fg0 || "#1f1a1d", fg1 || "#ffffff", t); }
+function put(el, x, y, a) { el.style.transform = "translate(" + x + "px," + y + "px)"; el.style.opacity = String(a); }
+function route(k, pts) { for (let i = 0; i < pts.length - 1; i++) { if (k <= pts[i + 1][0]) { const t = ease((k - pts[i][0]) / (pts[i + 1][0] - pts[i][0])); return [pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t, pts[i][2] + (pts[i + 1][2] - pts[i][2]) * t]; } } const l = pts[pts.length - 1]; return [l[1], l[2]]; }
+
+function caps(s, n, pref) { for (let k = 0; k <= n; k++) { const a = win(s, k - 0.5, k) * (k < n ? 1 - win(s, k, k + 0.5) : 1); put($("#" + pref + k), 0, 0, clamp(a, 0, 1)); } }
+function show(el, a, dy) { put(el, 0, (1 - a) * (dy === undefined ? 24 : dy), a); }
+
+let u = 0, target = 0, frame = 0, timer = 0, last = 0;
+function draw() { const s = u * N;
+show($("#e"), 1);
+show($("#t"), win(s, 0, 1));
+show($("#a"), win(s, 1, 2));
+show($("#m"), win(s, 2, 3));
+show($("#n"), win(s, 3, 4));
+caps(s, N, "k"); }
+function loop() {
+  clearTimeout(timer); cancelAnimationFrame(frame);
+  const now = performance.now();
+  const dt = last ? Math.min((now - last) / 1000, 1) : 1 / 60; last = now;
+  const speed = 1 / (N * 1.6);
+  u = target > u ? Math.min(target, u + dt * speed) : Math.max(target, u - dt * speed * 2);
+  draw();
+  if (u !== target) { frame = requestAnimationFrame(loop); timer = setTimeout(loop, 80); } else { frame = 0; timer = 0; last = 0; }
+}
+const run = () => { if (!frame && !timer) { last = 0; loop(); } };
+const go = (v) => { target = clamp(v, 0, 1); run(); };
+window.__fig = { set(v) { u = target = clamp(v, 0, 1); draw(); }, go, get u() { return u; } };
+addEventListener("message", (e) => { const m = e.data; if (!m || m.type !== "fig") return; if (m.mode === "set") window.__fig.set(Number(m.value)); else go(Number(m.value)); });
+if (window.parent !== window) {
+  const KEYMAP = { ArrowRight: "ArrowRight", PageDown: "ArrowRight", " ": "ArrowRight", Enter: "ArrowRight", ArrowLeft: "ArrowLeft", PageUp: "ArrowLeft", Backspace: "ArrowLeft" };
+  addEventListener("keydown", (e) => { const k = KEYMAP[e.key]; if (!k) return; e.preventDefault(); e.stopImmediatePropagation(); parent.postMessage({ type: "deck-key", key: k }, "*"); }, true);
+} else {
+  addEventListener("click", () => go(target >= 1 ? 0 : Math.min(1, Math.round(target * N + 1) / N)));
+}
+draw();
+</script></body></html>

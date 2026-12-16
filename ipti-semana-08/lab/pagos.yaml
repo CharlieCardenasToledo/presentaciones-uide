@@ -1,0 +1,37 @@
+# Servicio de pagos de la boletería (PE-S8). Cada pago hace trabajo de CPU, como validar y firmar la transacción.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pagos
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pagos
+  template:
+    metadata:
+      labels:
+        app: pagos
+    spec:
+      containers:
+        - name: pagos
+          image: registry.k8s.io/hpa-example
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: 200m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: pagos
+spec:
+  selector:
+    app: pagos
+  ports:
+    - port: 80

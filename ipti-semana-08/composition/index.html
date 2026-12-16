@@ -39,6 +39,8 @@
 
       .steps { list-style: none; display: grid; gap: 18px; max-width: 1500px; }
       .steps li { display: flex; align-items: center; gap: 30px; font-size: 46px; background: var(--tint); border-radius: 18px; padding: 18px 30px; }
+      .steps.lab li { font-size: 34px; padding: 16px 28px; }
+      .steps code { font-family: Consolas, 'Courier New', monospace; font-size: 0.9em; background: #ffffff; padding: 2px 10px; border-radius: 8px; }
       .steps b { flex: none; width: 72px; height: 72px; border-radius: 50%; background: var(--wine); color: #fff; display: grid; place-items: center; font-size: 40px; }
 
       .cards { display: grid; gap: 30px; }
@@ -111,19 +113,19 @@
       "sceneId": "portada",
       "startTime": 0,
       "endTime": 3.5,
-      "notes": "Abrir con una pregunta sin teoría: el último día de matrícula, ¿a qué hora creen que se paga más? Anotar dos o tres respuestas. Hoy seguimos a Cristina, que está en el equipo de plataforma del sistema de Matrícula y Pagos y tiene que decidir cuántas copias del servicio de pagos hacen falta esa noche. Para responder necesita saber cuánto se gana al repartir un trabajo, cómo se empaqueta un servicio para copiarlo rápido y quién decide cuántas copias poner. Al final ustedes hacen ese cálculo en PE-S8, que se entrega hoy, y toman posición sobre el escalado en TA-S8."
+      "notes": "Dos minutos. Abrir con una pregunta sin teoría: ¿quién ha intentado comprar entradas para un concierto el minuto en que abre la venta? ¿Qué pasó con la página? Anotar dos o tres respuestas. Hoy nos ponemos del lado del equipo que tiene que preparar el servicio de pagos de esa boletería para la apertura. La clase dura unos 45 minutos y luego hacen la PE-S8 en un clúster Kubernetes real, en el navegador, sin instalar nada."
     },
     {
       "sceneId": "ruta",
       "startTime": 3.5,
       "endTime": 7,
-      "notes": "La clase es un solo camino con cinco paradas y cada una responde la pregunta que dejó la anterior. Primera parada: qué significa serial y paralelo, desde el bus del computador hasta los núcleos. Segunda: cuánto se acelera un trabajo al repartirlo, con la ley de Amdahl y el costo de coordinar. Tercera: cómo se empaqueta un servicio para copiarlo rápido, con contenedores y Kubernetes. Cuarta: quién decide cuántas copias poner, con el HorizontalPodAutoscaler. Quinta: lo que ustedes hacen, GA-S8, PE-S8 y TA-S8. Las paradas 2 y 4 son la base de PE-S8 y la parada 5 abre el ensayo de TA-S8. Presentar el mapa en un minuto."
+      "notes": "Un minuto. Cuatro paradas y la práctica. Primera: dónde está hoy el paralelismo, en la CPU y en la GPU. Segunda: cuánto acelera de verdad repartir un trabajo, con Amdahl y con una prueba de carga. Tercera: cómo escala Kubernetes, en tres capas. Cuarta: con qué métrica y en qué momento escalar, y qué pasa con la base de datos. Después, la PE-S8 en un clúster Kubernetes real, en el navegador, donde medirán y escalarán el servicio de pagos."
     },
     {
-      "sceneId": "noche",
+      "sceneId": "venta",
       "startTime": 7,
       "endTime": 14.5,
-      "notes": "Primer avance: así llegan los pagos el último día de matrícula; casi todo se concentra entre las 18:00 y las 21:00, cuando la gente sale del trabajo. Los números de la gráfica son ilustrativos, no datos del sistema real. Segundo avance: hoy el servicio de pagos corre en dos réplicas fijas, dos copias iguales del mismo programa. Tercer avance: en el pico la carga pasa lo que esas dos réplicas atienden; los pagos quedan en cola o se rechazan. Preguntar: ¿alguno ha intentado pagar algo en línea a última hora y la página no respondía? Cuarto avance: la pregunta de hoy tiene dos partes, cuántas réplicas y quién decide cuándo poner o quitar. Puente: antes de copiar servicios, veamos qué significa hacer algo en paralelo dentro del propio computador.",
+      "notes": "Tres minutos. Primer avance: así llegan los pagos el día de la venta; casi todo se concentra desde las 18:00, cuando abre la venta y miles de personas pulsan comprar a la vez. Los números son ilustrativos. Segundo avance: hoy el servicio de pagos corre en dos réplicas fijas, que atienden 160 pagos por minuto. Tercer avance: en el pico llegan más de 350; los pagos quedan en cola o vencen. Preguntar: ¿a alguno se le quedó la página cargando con el pago a medias? ¿Le cobraron? Cuarto avance: la pregunta tiene dos partes, cuántas réplicas y quién decide cuándo. Puente: antes de copiar servicios, veamos cómo reparte el trabajo el propio hardware.",
       "fragments": [
         9,
         10,
@@ -133,10 +135,10 @@
       ]
     },
     {
-      "sceneId": "bus",
+      "sceneId": "cpu-gpu",
       "startTime": 14.5,
       "endTime": 22,
-      "notes": "Dentro del computador los datos también viajan en paralelo o en serie. Primer avance: un bus paralelo manda ocho bits a la vez, uno por conductor. Parece lo más rápido. Segundo avance: pero los ocho deben llegar juntos; si un conductor es un poco más largo o tiene interferencia, todos esperan al más lento. Ledin explica que en un bus paralelo todos los bits deben sincronizarse en cada transferencia. Tercer avance: un bus serial manda un bit tras otro por un par de conductores, sin esperar a nadie, y hace miles de millones de transferencias por segundo. Cuarto avance: por eso la mayoría de las rutas rápidas de un computador moderno son seriales, como PCI Express, USB o SATA; cuando se necesita más, se suman carriles independientes. Preguntar: ¿qué cable de los que usan a diario es serial? Casi todos. Puente: si el reloj del procesador ya no sube, ¿de dónde sale la velocidad? Fuente: Ledin (2022), capítulo 4.",
+      "notes": "Cuatro minutos. Como el reloj del procesador ya no sube, la velocidad sale de hacer muchas cosas a la vez. Primer avance: la CPU tiene pocos núcleos potentes y cada uno corre un trabajo distinto con sus datos; Ledin lo llama MIMD. Es lo que hace un servidor que atiende pagos distintos. Segundo avance: la GPU tiene miles de hilos que aplican la misma operación a muchos datos; Ledin explica que explota el paralelismo de datos y que hoy se usa para entrenar redes neuronales: por eso la inteligencia artificial corre en GPU. Tercer avance: generar 12 000 entradas con su código QR es la misma operación con datos distintos y se reparte muy bien. Cuarto avance: asignar asientos es en serie, porque hay un solo inventario y dos personas no pueden quedarse con el mismo asiento; Ledin advierte que la GPU solo acelera los algoritmos que se pueden paralelizar por datos. Preguntar: ¿qué parte de su app del banco creen que es en serie? Puente: midamos cuánto pesa esa parte en serie. Fuente: Ledin (2022), capítulos 5 y 6.",
       "fragments": [
         16.5,
         17.5,
@@ -146,51 +148,51 @@
       ]
     },
     {
-      "sceneId": "mimd",
+      "sceneId": "cierre-dia",
       "startTime": 22,
-      "endTime": 28.5,
-      "notes": "Desde que la frecuencia del reloj dejó de subir, el procesador gana velocidad haciendo varias cosas a la vez. Primer avance: varios núcleos, cada uno con su propio trabajo y sus propios datos; se llama MIMD, muchas instrucciones sobre muchos datos. Es lo que hace un servidor que atiende muchos pagos distintos. Segundo avance: una sola instrucción aplicada a muchos datos a la vez; se llama SIMD, y es lo que usan las tarjetas gráficas y las instrucciones vectoriales. Tercer avance: el rendimiento solo crece al ritmo de los núcleos si no se estorban; si compiten por la misma memoria, esperan. Esa espera es la idea que vuelve en toda la clase: lo que se comparte no se reparte. Preguntar: ¿qué comparten las réplicas del servicio de pagos? Puente: midamos cuánto se gana al repartir un trabajo real. Fuente: Ledin (2022), capítulo 5.",
+      "endTime": 29.5,
+      "notes": "Tres minutos. Un trabajo nocturno de la boletería: el cierre de ventas del día, que en un solo nodo tarda 100 minutos. Primer avance: 10 minutos no se pueden repartir, leer el lote y cuadrar el inventario de asientos; los otros 90, conciliar cada pago y enviar su entrada, sí. Segundo avance: con dos nodos, 45 cada uno más los 10 fijos, 55 minutos. Tercer avance: con cuatro nodos, 32,5 minutos, no 25. Cuarto avance: la parte en serie sigue ahí. Preguntar: con 10 nodos, ¿cuánto tardaría? 10 más 9, 19 minutos. Puente: hay una fórmula para esto.",
       "fragments": [
         24,
         25,
         26,
-        27
-      ]
-    },
-    {
-      "sceneId": "cierre-dia",
-      "startTime": 28.5,
-      "endTime": 36,
-      "notes": "Cristina mira primero un trabajo nocturno, el cierre del día de matrícula, que en un solo nodo tarda 100 minutos. Primer avance: 10 de esos minutos no se pueden repartir, leer el lote y cerrar la caja se hacen una vez; los otros 90 sí se reparten. Segundo avance: con dos nodos, los 90 se parten en dos, 45 cada uno, más los 10 fijos: 55 minutos. Tercer avance: con cuatro nodos, 22,5 más 10 da 32,5 minutos, no 25. Cuarto avance: la parte en serie sigue ahí y por eso el speedup nunca llega a N. Preguntar: con 10 nodos, ¿cuánto tardaría? 10 más 9, 19 minutos. Puente: ¿hay una fórmula para esto? Sí, la ley de Amdahl.",
-      "fragments": [
-        30.5,
-        31.5,
-        32.5,
-        33.5,
-        34.5
+        27,
+        28
       ]
     },
     {
       "sceneId": "amdahl",
-      "startTime": 36,
-      "endTime": 44.5,
-      "notes": "Primera fórmula de la clase, en la pizarra. S de N es el speedup con N nodos, cuántas veces más rápido; p es la fracción del trabajo que se puede repartir. Primer avance: los datos del cierre, p igual a 90 de 100, 0,9, y N igual a 4. Segundo avance: se opera de adentro hacia afuera, 1 menos 0,9 es 0,1; 0,9 entre 4 es 0,225; la suma es 0,325. Tercer avance: 1 entre 0,325 da 3,08; con cuatro nodos, tres veces más rápido, no cuatro, igual que en las barras. Cuarto avance: si N crece sin fin, p entre N tiende a cero y queda 1 entre 0,1, un techo de 10. Ni con mil nodos se pasa de 10. Quinto avance, ejercicio: p igual a 0,8 y N igual a 4. Dar un minuto. Respuesta: 1 entre 0,2 más 0,2, 1 entre 0,4, S igual a 2,5; el techo es 1 entre 0,2, igual a 5. Esos números vuelven en la TA-S8. Nota: la ley es de Amdahl (1967) y la fórmula no aparece en los libros del curso; lo que sí está en Ledin (2022), capítulo 5, es dividir un trabajo grande en tareas que corren en paralelo y la contención por recursos compartidos.",
+      "startTime": 29.5,
+      "endTime": 38,
+      "notes": "Cinco minutos, en la pizarra. S de N es el speedup con N nodos; p es la fracción que se puede repartir. Primer avance: p igual a 0,9 y N igual a 4. Segundo avance: 1 menos 0,9 es 0,1; 0,9 entre 4 es 0,225; la suma es 0,325. Tercer avance: 1 entre 0,325 da 3,08. Cuarto avance: si N crece sin fin, queda 1 entre 0,1, un techo de 10. Quinto avance, ejercicio de un minuto: p igual a 0,8 y N igual a 4. Respuesta: S igual a 2,5 y techo 5. Esta fórmula es la que usarán en la primera parte de la PE-S8. Nota: la ley es de Amdahl (1967); Ledin (2022), capítulo 5, explica la idea de dividir un trabajo en tareas paralelas y la contención por lo compartido.",
       "fragments": [
-        38,
-        39,
-        40,
-        41,
-        42,
-        43
+        31.5,
+        32.5,
+        33.5,
+        34.5,
+        35.5,
+        36.5
       ]
     },
     {
       "sceneId": "curva",
-      "startTime": 44.5,
-      "endTime": 52,
-      "notes": "Llevamos el cierre a una gráfica con N de 1 a 32 nodos. Primer avance: lo ideal sería que el speedup creciera igual que N, la diagonal. Segundo avance: con Amdahl la curva se aplana y nunca pasa de 10. Tercer avance: en la vida real coordinar cuesta; si cada nodo extra suma 2 minutos de coordinación, la curva sube, llega a un máximo y luego cae. Cuarto avance: pasado ese punto, agregar nodos hace el trabajo más lento. Preguntar: ¿dónde está el mejor número de nodos en esta gráfica? Cerca de 7. Los 2 minutos por nodo son un supuesto de la clase, no un dato medido. Puente: veamos el cálculo con overhead paso a paso.",
+      "startTime": 38,
+      "endTime": 45.5,
+      "notes": "Cuatro minutos. Amdahl es optimista: supone que coordinar no cuesta nada. Primer avance: no se supone, se mide con una prueba de carga del lote de 12 000 pagos, con k6, una herramienta real de pruebas de carga; la tabla muestra el tiempo con 1, 4, 8, 12 y 16 réplicas. Segundo avance: Amdahl, con la parte en serie que midió el perfilador, predice la curva vino. Tercer avance: lo medido queda por debajo y deja de subir. Cuarto avance: desde 12 réplicas no mejora; repartir, esperar respuestas y competir por la base también cuesta. Newman insiste en que sin buenas pruebas de carga las reglas de escalado se descubren en producción. En la PE-S8 cada uno mide su propia tabla con k6 en un clúster real y hace esta comparación. Puente: ¿cómo se crean esas réplicas en segundos?",
       "fragments": [
-        46.5,
+        40,
+        41,
+        42,
+        43,
+        44
+      ]
+    },
+    {
+      "sceneId": "contenedor",
+      "startTime": 45.5,
+      "endTime": 52,
+      "notes": "Tres minutos. Para repartir pagos entre copias, hacen falta copias que nazcan rápido. Primer avance: una máquina virtual virtualiza el hardware y cada una lleva su propio sistema operativo. Segundo avance: un contenedor virtualiza el sistema operativo; todos comparten un kernel. Tercer avance: por eso un contenedor arranca en menos de un segundo. Kubernetes mantiene el número de copias con un bucle de reconciliación: compara lo deseado con lo observado y corrige. Preguntar: ¿qué ventaja tiene una máquina virtual que un contenedor no? Más aislamiento. Fuentes: Poulton (2018), capítulo 7; Burns et al. (2022), capítulo 8.",
+      "fragments": [
         47.5,
         48.5,
         49.5,
@@ -198,38 +200,38 @@
       ]
     },
     {
-      "sceneId": "overhead",
+      "sceneId": "tres-capas",
       "startTime": 52,
-      "endTime": 60.5,
-      "notes": "Segunda fórmula. T de N es el tiempo con N nodos: los 10 minutos en serie, más los 90 repartidos entre N, más 2 minutos por cada nodo extra. Primer avance: con 8 nodos, 10 más 11,25 más 14 da 35,25 minutos. Segundo avance: el speedup compara contra los 100 minutos de un nodo, 100 entre 35,25 es 2,84. Tercer avance: con 16 nodos, 10 más 5,63 más 30 da 45,63 minutos y el speedup baja a 2,19. Cuarto avance: con el doble de nodos el cierre tarda más; el overhead creció más de lo que se ahorró repartiendo. Quinto avance, ejercicio: T y S con N igual a 4. Respuesta: 10 más 22,5 más 6 da 38,5 minutos, y 100 entre 38,5 da 2,60. Esta tabla, en una hoja de cálculo con N de 1 a 32, es la primera parte de PE-S8, con otros números.",
+      "endTime": 59.5,
+      "notes": "Cuatro minutos. En Kubernetes el autoescalado tiene tres capas, según su propia documentación. Primer avance: el HPA pide 6 réplicas, pero en el nodo solo caben 4; dos quedan en Pending con el mensaje real de Kubernetes, Insufficient cpu. Segundo avance: un autoescalador de nodos ve las réplicas pendientes y crea una máquina nueva; la documentación nombra dos, Cluster Autoscaler y Karpenter. Burns lo menciona y lo deja fuera de su capítulo, pero en la nube es lo que se usa. Tercer avance: cuando el nodo arranca, las pendientes corren; eso tarda unos minutos. Cuarto avance: KEDA, un proyecto graduado de la CNCF, escala según eventos, como los mensajes en una cola, o por horario con su escalador cron, y puede bajar hasta cero. Puente: veamos cómo decide el HPA cuántas réplicas pedir. Fuentes: documentación de Kubernetes, Autoscaling Workloads y Node Autoscaling.",
       "fragments": [
         54,
         55,
         56,
         57,
-        58,
-        59
+        58
       ]
     },
     {
-      "sceneId": "contenedor",
-      "startTime": 60.5,
-      "endTime": 67,
-      "notes": "Volvemos al servicio de pagos. Para repartir pagos entre varias copias, Cristina necesita copias que nazcan rápido. Primer avance: una máquina virtual virtualiza el hardware; cada una lleva su propio sistema operativo completo y tarda minutos en arrancar. Segundo avance: un contenedor virtualiza el sistema operativo; todos comparten el mismo kernel y cada uno lleva solo la aplicación y sus dependencias. Tercer avance: por eso un contenedor arranca en menos de un segundo, lo justo para escalar en medio del pico. Poulton lo resume así: los hipervisores virtualizan el hardware y los contenedores virtualizan el sistema operativo; como comparten un solo kernel, arrancan en menos de un segundo. Preguntar: ¿qué ventaja tiene una máquina virtual que un contenedor no? Más aislamiento. Puente: si hay decenas de contenedores, ¿quién los vigila? Fuente: Poulton (2018), capítulo 7.",
+      "sceneId": "hpa-formula",
+      "startTime": 59.5,
+      "endTime": 68,
+      "notes": "Cuatro minutos, segunda fórmula en la pizarra. Primer avance: a las 18:01 hay 3 réplicas y cada una recibe 100 pagos por minuto; el objetivo es 60. Segundo avance: la razón es 100 entre 60, 1,67, y 3 por 1,67 da 5,0. Tercer avance: techo de 5,0 es 5 réplicas; la misma fórmula sirve con CPU o con la cola. Cuarto avance: si la razón queda entre 0,9 y 1,1 no cambia nada, y para bajar espera una ventana de 300 segundos. Quinto avance, ejercicio: 4 réplicas, 90 pagos cada una, objetivo 60. Respuesta: razón 1,5, techo de 6, son 6 réplicas. En la PE-S8 verificarán a mano una decisión real de su HPA: con 1 réplica al 88 % y objetivo 50 %, techo(1 × 1,76) = 2. Fuente: documentación de Kubernetes, Horizontal Pod Autoscaling.",
       "fragments": [
+        61.5,
         62.5,
         63.5,
         64.5,
-        65.5
+        65.5,
+        66.5
       ]
     },
     {
-      "sceneId": "reconciliacion",
-      "startTime": 67,
+      "sceneId": "metrica",
+      "startTime": 68,
       "endTime": 75.5,
-      "notes": "En Kubernetes, Cristina no arranca contenedores a mano: declara cuántas réplicas quiere y el sistema se encarga. Primer avance: un ReplicaSet mantiene tres Pods de pagos corriendo; un Pod es la unidad mínima que Kubernetes programa, con uno o más contenedores. Segundo avance: un nodo falla y se lleva uno de los Pods. Tercer avance: el bucle de control compara el estado deseado, tres, con el observado, dos. Cuarto avance: como no coinciden, actúa y crea un Pod nuevo. Burns y sus coautores llaman a esto reconciliación: observar, comparar y actuar, sin fin. Quinto avance: así se recupera solo, y así también escalará, cambiando el número deseado. Preguntar: ¿qué pasa si Cristina borra un Pod a mano? Kubernetes crea otro. Puente: ¿quién cambia ese número deseado cuando llega el pico? Fuente: Burns et al. (2022), capítulo 8.",
+      "notes": "Tres minutos. Así está configurado hoy el servicio de pagos: HPA por CPU al 60 %. Primer avance: a las 18:00 llega el pico. Segundo avance: la CPU de las réplicas sube, pero no pasa del 60 %. Tercer avance: la razón nunca supera 1,1 y el HPA no agrega réplicas; mientras tanto el p95 llega a 30 segundos y los pagos vencen. Kleppmann recomienda mirar percentiles altos como el p95 porque son los que sienten los usuarios. Cuarto avance: el servicio pasa el tiempo esperando al banco y a la base de datos, no calculando. Por eso se escala con una métrica del negocio, como pagos por minuto o la cola, que el HPA acepta como métrica personalizada o externa. Preguntar: ¿qué métrica usarían para un servicio que envía correos? Fuentes: Kleppmann (2017), capítulo 1; documentación de Kubernetes.",
       "fragments": [
-        69,
         70,
         71,
         72,
@@ -238,10 +240,10 @@
       ]
     },
     {
-      "sceneId": "escalar",
+      "sceneId": "reactivo",
       "startTime": 75.5,
       "endTime": 83,
-      "notes": "Frente al pico hay dos caminos. Primer avance: escalar hacia arriba, o verticalmente, es dar una máquina más potente al mismo servicio. Segundo avance: funciona, pero hay un tope de tamaño y las máquinas grandes cuestan caro. Tercer avance: escalar hacia afuera, u horizontalmente, es agregar más réplicas pequeñas del servicio de pagos; sirve porque el servicio no guarda estado, cualquier réplica atiende cualquier pago. Kleppmann lo describe como repartir la carga entre varias máquinas más pequeñas, y advierte que repartir servicios sin estado es sencillo, pero distribuir datos con estado agrega mucha complejidad. Cuarto avance: pero todas escriben en la misma base de datos, que sí guarda estado y no se copia igual de fácil; esa parte no se reparte igual. Richards y Ford separan la elasticidad, soportar ráfagas de solicitudes como la de esta noche, de la escalabilidad. Preguntar: ¿qué servicio de una app que usan no podría copiarse así de fácil? Puente: ¿quién decide cuántas réplicas? Fuentes: Kleppmann (2017), capítulo 1; Richards y Ford (2020), capítulo 5.",
+      "notes": "Tres minutos. Primer avance: a las 18:00 abre la venta y en un minuto los pagos pasan de 70 a 340. Segundo avance: el escalado reactivo llega tarde; la métrica es el promedio de dos minutos, la réplica tarda un minuto en estar lista y, si falta un nodo, dos minutos y medio más. Los pagos de esa franja vencen. Tercer avance: con preescalado por horario, como el escalador cron de KEDA, las réplicas ya están listas a las 17:30. Cuarto avance: Newman distingue el escalado predictivo, por tendencias conocidas, del reactivo, y advierte que si escalar tarda más que el aviso hay que mantener capacidad de reserva. También recomienda bajar con cuidado. Preguntar: ¿qué otro pico tiene hora fija? El Black Friday a medianoche, el estreno de una serie, el día de pago en la app del banco. Fuente: Newman (2015), capítulo 11.",
       "fragments": [
         77.5,
         78.5,
@@ -251,10 +253,10 @@
       ]
     },
     {
-      "sceneId": "hpa-bucle",
+      "sceneId": "pool",
       "startTime": 83,
       "endTime": 90.5,
-      "notes": "El HorizontalPodAutoscaler, HPA, es otro bucle de Kubernetes, esta vez sobre el número de réplicas. Primer avance: el metrics-server mide la CPU de cada Pod; sin él el HPA no tiene datos y no funciona, como recuerdan Burns y sus coautores; es el error más común al probarlo. Segundo avance: el HPA compara esa CPU con el objetivo, por ejemplo 60 %, y calcula cuántas réplicas hacen falta. Tercer avance: cambia el número deseado del Deployment, y el ReplicaSet que vimos crea o borra Pods. Cuarto avance: y vuelve a mirar cada 15 segundos. Preguntar: ¿por qué usar la CPU como señal y no los pagos por minuto? Se puede usar otra métrica, pero la CPU viene lista. Puente: ¿cómo calcula exactamente cuántas réplicas? Fuentes: Burns et al. (2022), capítulo 8; documentación de Kubernetes, HorizontalPodAutoscaler, consultada el 13 de diciembre de 2026.",
+      "notes": "Cuatro minutos. Primer avance: cada réplica abre un pool de 20 conexiones a PostgreSQL, que acepta 100 en total. Segundo avance: con 7 réplicas se piden 140; las dos últimas reciben el error real de PostgreSQL, sorry, too many clients already, y sus pagos fallan. El autoescalado tumbó la base que lo sostiene. Kleppmann lo advierte: repartir servicios sin estado es sencillo, pero la base de datos con estado no se reparte igual; es la parte en serie. Tercer avance: con un pool de 10, o con PgBouncer, que reparte pocas conexiones reales entre muchos clientes, todas caben. Newman sugiere además réplicas de lectura y colas con workers para la carga en picos. Cuarto avance: cuando hay reintentos, cada pago lleva una clave de idempotencia; Newman explica que una operación idempotente puede repetirse sin efecto adicional, y así no se cobra dos veces. Fuentes: Kleppmann (2017), capítulo 1; Newman (2015), capítulo 11.",
       "fragments": [
         85,
         86,
@@ -264,76 +266,49 @@
       ]
     },
     {
-      "sceneId": "hpa-formula",
+      "sceneId": "laboratorio",
       "startTime": 90.5,
-      "endTime": 99,
-      "notes": "Tercera y última fórmula, la que da la documentación de Kubernetes. Primer avance: son las 18:00, el servicio tiene 3 réplicas con CPU media de 90 % y el objetivo es 60 %. Segundo avance: la razón entre lo que se mide y lo que se quiere es 90 entre 60, 1,5; por 3 réplicas da 4,5. Tercer avance: no existen medias réplicas, así que se toma el techo: 5 réplicas, siempre hacia arriba. Cuarto avance: si la razón queda entre 0,9 y 1,1, el HPA no cambia nada; es la tolerancia de 0,1 y evita que cambie por diferencias pequeñas. Quinto avance, ejercicio: 4 réplicas, CPU 80 %, objetivo 50 %. Respuesta: 80 entre 50 es 1,6; por 4 da 6,4; techo, 7 réplicas. En PE-S8 hacen esto con una noche completa, lectura por lectura, respetando el mínimo, el máximo y la espera para bajar. Fuente: documentación de Kubernetes, HorizontalPodAutoscaler.",
+      "endTime": 98,
+      "notes": "Tres minutos. Hacer la demostración en el proyector, con la cuenta de la docente. Primer avance: entrar a killercoda.com con Google o GitHub y abrir el Kubernetes Playground; es un clúster real con dos nodos de 1 CPU, y la terminal tarda cerca de un minuto en aparecer. La sesión gratuita dura una hora, así que conviene no distraerse. Segundo avance: preparar el clúster con una sola línea, que instala metrics-server y despliega el servicio de pagos; tarda un minuto. Tercer avance: medir con k6 dentro del clúster; cada medición tarda un minuto y queda anotada en resultados.csv. Con 8 réplicas una queda en Pending por falta de CPU: es la capa de nodos que vimos. Cuarto avance: crear el HPA y abrir una segunda pestaña con el botón + para verlo mientras corre la apertura, que dura seis minutos. En la prueba de la docente, el HPA reactivo atendió 1255 pagos con p95 de 6,6 s y el preescalado 3327 con p95 de 3,9 s; no decirlo antes de que lo midan.",
       "fragments": [
         92.5,
         93.5,
         94.5,
         95.5,
-        96.5,
-        97.5
-      ]
-    },
-    {
-      "sceneId": "noche-hpa",
-      "startTime": 99,
-      "endTime": 106.5,
-      "notes": "Volvemos a la noche de matrícula, ahora con un HPA en el servicio de pagos, mínimo 2 y máximo 10. Primer avance: las réplicas suben en escalones a los pocos minutos de subir la carga. Segundo avance: nunca pasan del máximo que Cristina configuró; si el pico pide más, el máximo manda. Elegir el máximo es una decisión de costo y de lo que aguanta la base de datos. Tercer avance: al bajar la carga, el HPA espera la ventana de estabilización, 300 segundos por defecto, antes de quitar réplicas, para no subir y bajar a cada rato. Cuarto avance: de madrugada vuelve al mínimo; solo se paga el pico mientras dura. Preguntar: ¿qué pasaría sin la espera de 300 segundos si la carga sube y baja cada minuto? Puente: con 10 réplicas, ¿el pago es 5 veces más rápido que con 2?",
-      "fragments": [
-        101,
-        102,
-        103,
-        104,
-        105
-      ]
-    },
-    {
-      "sceneId": "limite",
-      "startTime": 106.5,
-      "endTime": 114,
-      "notes": "El HPA resuelve las réplicas, pero no todo. Primer avance: con el máximo, Cristina tiene 10 réplicas atendiendo pagos. Segundo avance: todas escriben cada pago en la misma base de datos, y ahí hacen fila. Tercer avance: esa escritura es la parte en serie de cada pago, y la ley de Amdahl vuelve a aplicar: si el 20 % del trabajo de un pago es esa escritura, el techo es 5, aunque haya 10 réplicas. Es la misma idea de la memoria compartida entre núcleos, ahora a escala de servicios. Cuarto avance: ¿cuánto acelera de verdad pasar de 2 a 10 réplicas? Esa es la pregunta del ensayo de TA-S8: tomar posición, hacer el cálculo con Amdahl y apoyarse en una fuente. Preguntar a una persona del grupo qué haría con la base de datos. No dar la respuesta: es del ensayo.",
-      "fragments": [
-        108.5,
-        109.5,
-        110.5,
-        111.5,
-        112.5
+        96.5
       ]
     },
     {
       "sceneId": "actividades",
-      "startTime": 114,
-      "endTime": 120.5,
-      "notes": "Las consignas completas, las plantillas y las rúbricas están en Canvas. GA-S8 es un quiz individual de 1 punto, con un intento de 30 minutos, abierto desde el lunes 14 hasta el domingo 20 de diciembre a las 23:59. PE-S8 vale 2,25 puntos y se entrega al terminar la clase de hoy, miércoles 16 de diciembre a las 18:00: arman en una hoja de cálculo el tiempo y el speedup con Amdahl y con overhead para N de 1 a 32, con su gráfica, y calculan a mano las réplicas que pide el HPA en una noche completa; Killercoda es opcional para verlo en un clúster real. TA-S8 vale 2,25 puntos y cierra el domingo 20 de diciembre a las 23:59: un ensayo de una o dos páginas con su posición sobre escalar horizontalmente el servicio de pagos en matrícula, con el cálculo de Amdahl y al menos una fuente.",
+      "startTime": 98,
+      "endTime": 104.5,
+      "notes": "Dos minutos. PE-S8, unos 60 minutos, se entrega hoy a las 18:00, en un clúster real de Killercoda: primera parte, medir el servicio de pagos con 1, 2, 4, 6 y 8 réplicas y calcular el speedup; segunda parte, crear el HPA y simular la apertura de la venta mientras lo observan; tercera parte, repetir la apertura con preescalado y comparar. GA-S8 es el quiz de 1 punto hasta el domingo. TA-S8, hasta el domingo 20 a las 23:59: un ensayo que defiende réplicas fijas o autoescalado con los datos que midieron hoy y una fuente.",
       "fragments": [
-        116,
-        117,
-        118,
-        119
+        100,
+        101,
+        102,
+        103
       ]
     },
     {
       "sceneId": "cierre",
-      "startTime": 120.5,
-      "endTime": 124,
-      "notes": "Cerrar volviendo a la pregunta del inicio: ¿cuántas réplicas necesita el servicio de pagos? Las que pida el HPA según la carga, entre el mínimo y el máximo que Cristina configure. Pero más réplicas solo aceleran la parte que se reparte; lo que pasa por una sola base de datos pone un techo, el mismo que puso el bus paralelo al bit más lento y la memoria compartida a los núcleos. Pedir que escriban en una frase qué parte en serie tiene un sistema que usan a diario. Recordar abrir la plantilla de PE-S8 para empezar."
+      "startTime": 104.5,
+      "endTime": 108,
+      "notes": "Un minuto. Volver a la pregunta del inicio: ¿cómo aguanta el servicio de pagos cuando abre la venta? Con réplicas que escalan por una métrica del negocio, preparadas antes del pico, con nodos que crecen con ellas y sin abrir más conexiones de las que la base soporta. Más réplicas solo aceleran la parte que se reparte; la base de datos sigue siendo la parte en serie. Pedir que entren a Killercoda, abran el Kubernetes Playground y empiecen la PE-S8."
     }
   ],
   "slideSequences": []
 }
     </script>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="124" data-width="1920" data-height="1080">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="108" data-width="1920" data-height="1080">
 
       <section id="portada" class="clip slide dark" data-start="0" data-duration="3.5" data-track-index="0" data-label="Portada" data-frags="0">
         <div class="frame" id="portada-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">01 / 18</span>
+          <span class="num">01 / 16</span>
       <p class="course" data-in="0" style="--i:0">PP_08_IPTI · Semana 8</p>
-      <h1 class="claim xl" data-in="1" style="--i:1">¿Cuántas réplicas necesita el servicio de pagos la noche de matrícula?</h1>
-      <p class="lead" data-in="2" style="--i:2">Arquitecturas serial y paralela, contenedores y escalado horizontal</p>
+      <h1 class="claim xl" data-in="1" style="--i:1">¿Cómo aguanta el servicio de pagos cuando abre la venta de entradas?</h1>
+      <p class="lead" data-in="2" style="--i:2">Paralelismo, ley de Amdahl, Kubernetes y autoescalado como se usan hoy</p>
       <p class="byline" data-in="3" style="--i:3">Arquitectura e Integración de Plataformas de TI · Charlie Cárdenas Toledo</p>
         </div>
       </section>
@@ -341,167 +316,155 @@
       <section id="ruta" class="clip slide" data-start="3.5" data-duration="3.5" data-track-index="0" data-label="Ruta de la clase" data-frags="0">
         <div class="frame" id="ruta-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">02 / 18</span>
-      <h1 class="claim" data-in="0" style="--i:0">Cristina va del pico de pagos al número de réplicas en cinco paradas</h1>
+          <span class="num">02 / 16</span>
+      <h1 class="claim" data-in="0" style="--i:0">El servicio de pagos se prepara en cuatro paradas</h1>
       <ol class="steps">
-        <li data-in="1" style="--i:1"><b>1</b><span>Distinguir lo serial de lo paralelo, del bus a los núcleos</span></li>
-        <li data-in="2" style="--i:2"><b>2</b><span>Medir cuánto acelera repartir: ley de Amdahl y overhead</span></li>
-        <li data-in="3" style="--i:3"><b>3</b><span>Empaquetar el servicio en contenedores y dejarlo a Kubernetes</span></li>
-        <li data-in="4" style="--i:4"><b>4</b><span>Decidir las réplicas con el HorizontalPodAutoscaler</span></li>
-        <li data-in="5" style="--i:5"><b>5</b><span>Hacerlo tú en GA-S8, PE-S8 y TA-S8</span></li>
+        <li data-in="1" style="--i:1"><b>1</b><span>Ver dónde está hoy el paralelismo: CPU y GPU</span></li>
+        <li data-in="2" style="--i:2"><b>2</b><span>Medir cuánto acelera repartir: Amdahl y una prueba de carga</span></li>
+        <li data-in="3" style="--i:3"><b>3</b><span>Escalar en Kubernetes: réplicas, nodos y eventos</span></li>
+        <li data-in="4" style="--i:4"><b>4</b><span>Elegir la métrica y el momento, sin tumbar la base de datos</span></li>
+        <li data-in="5" style="--i:5"><b>5</b><span>Probarlo tú en un clúster real: PE-S8</span></li>
       </ol>
         </div>
       </section>
 
-      <section id="noche" class="clip slide" data-start="7" data-duration="7.5" data-track-index="0" data-label="La noche de matrícula" data-frags="4">
-        <div class="frame" id="noche-frame">
+      <section id="venta" class="clip slide" data-start="7" data-duration="7.5" data-track-index="0" data-label="El día de la venta" data-frags="4">
+        <div class="frame" id="venta-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">03 / 18</span>
-      <h1 class="claim" data-in="0" style="--i:0">En el pico de matrícula, dos réplicas fijas no alcanzan</h1>
-      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/noche-matricula/noche-matricula.html?embed" title="Gráfica de pagos por minuto a lo largo del último día de matrícula, con un pico entre las 18:00 y las 21:00 que supera la capacidad de dos réplicas fijas." loading="eager"></iframe>
+          <span class="num">03 / 16</span>
+      <h1 class="claim" data-in="0" style="--i:0">Cuando abre la venta, dos réplicas fijas no alcanzan</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/venta-entradas/venta-entradas.html?embed" title="Gráfica de pagos por minuto a lo largo del día de la venta, con un pico desde las 18:00 que supera la capacidad de dos réplicas fijas." loading="eager"></iframe>
         </div>
       </section>
 
-      <section id="bus" class="clip slide" data-start="14.5" data-duration="7.5" data-track-index="0" data-label="Bus serial y paralelo" data-frags="4">
-        <div class="frame" id="bus-frame">
+      <section id="cpu-gpu" class="clip slide" data-start="14.5" data-duration="7.5" data-track-index="0" data-label="CPU y GPU" data-frags="4">
+        <div class="frame" id="cpu-gpu-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">04 / 18</span>
-      <h1 class="claim" data-in="0" style="--i:0">El bus serial ganó porque no espera al bit más lento</h1>
-      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/bus-serial-paralelo/bus-serial-paralelo.html?embed" title="Un bus paralelo con ocho conductores que deben llegar juntos frente a un bus serial que manda un bit tras otro por un par de conductores." loading="eager"></iframe>
+          <span class="num">04 / 16</span>
+      <h1 class="claim" data-in="0" style="--i:0">La GPU gana cuando todos los datos reciben la misma operación</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/cpu-gpu/cpu-gpu.html?embed" title="Una CPU con ocho núcleos que corren trabajos distintos frente a una GPU con cientos de hilos iguales; abajo, las entradas con QR que se reparten bien y la asignación de asientos que es en serie." loading="eager"></iframe>
         </div>
       </section>
 
-      <section id="mimd" class="clip slide" data-start="22" data-duration="6.5" data-track-index="0" data-label="MIMD y SIMD" data-frags="3">
-        <div class="frame" id="mimd-frame">
-          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">05 / 18</span>
-      <h1 class="claim" data-in="0" style="--i:0">Hoy la velocidad sale de hacer varias cosas a la vez</h1>
-      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/mimd-simd/mimd-simd.html?embed" title="Cuatro núcleos con trabajos distintos (MIMD), una instrucción sobre varios datos (SIMD) y núcleos que esperan al competir por la misma memoria." loading="eager"></iframe>
-        </div>
-      </section>
-
-      <section id="cierre-dia" class="clip slide" data-start="28.5" data-duration="7.5" data-track-index="0" data-label="El cierre del día" data-frags="4">
+      <section id="cierre-dia" class="clip slide" data-start="22" data-duration="7.5" data-track-index="0" data-label="El cierre del día" data-frags="4">
         <div class="frame" id="cierre-dia-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">06 / 18</span>
+          <span class="num">05 / 16</span>
       <h1 class="claim" data-in="0" style="--i:0">Con cuatro nodos el cierre no tarda la cuarta parte</h1>
-      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/cierre-serie-paralelo/cierre-serie-paralelo.html?embed" title="Barras del cierre del día con 1, 2 y 4 nodos: 10 minutos en serie que no cambian y 90 minutos repartidos, que dan 100, 55 y 32,5 minutos." loading="eager"></iframe>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/cierre-serie-paralelo/cierre-serie-paralelo.html?embed" title="Barras del cierre de ventas con 1, 2 y 4 nodos: 10 minutos en serie que no cambian y 90 minutos repartidos, que dan 100, 55 y 32,5 minutos." loading="eager"></iframe>
         </div>
       </section>
 
-      <section id="amdahl" class="clip slide" data-start="36" data-duration="8.5" data-track-index="0" data-label="Ley de Amdahl" data-frags="5">
+      <section id="amdahl" class="clip slide" data-start="29.5" data-duration="8.5" data-track-index="0" data-label="Ley de Amdahl" data-frags="5">
         <div class="frame" id="amdahl-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">07 / 18</span>
+          <span class="num">06 / 16</span>
       <h1 class="claim" data-in="0" style="--i:0">La parte en serie pone un techo al speedup</h1>
       <iframe class="fig" data-in="1" style="--i:1" data-fig="5" src="figuras/amdahl-pizarra/amdahl-pizarra.html?embed" title="Pizarra con la ley de Amdahl, el reemplazo con p igual a 0,9 y N igual a 4, el resultado de 3,08, el techo de 10 y un ejercicio con p igual a 0,8." loading="eager"></iframe>
         </div>
       </section>
 
-      <section id="curva" class="clip slide" data-start="44.5" data-duration="7.5" data-track-index="0" data-label="La curva del speedup" data-frags="4">
+      <section id="curva" class="clip slide" data-start="38" data-duration="7.5" data-track-index="0" data-label="La curva medida" data-frags="4">
         <div class="frame" id="curva-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">08 / 18</span>
-      <h1 class="claim" data-in="0" style="--i:0">Con overhead, más nodos llegan a hacer el trabajo más lento</h1>
-      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/curva-speedup/curva-speedup.html?embed" title="Gráfica del speedup contra el número de nodos: la diagonal ideal, la curva de Amdahl que se aplana en 10 y la curva con overhead que sube y luego cae." loading="eager"></iframe>
+          <span class="num">07 / 16</span>
+      <h1 class="claim" data-in="0" style="--i:0">La curva real se mide con una prueba de carga, no se supone</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/curva-medida/curva-medida.html?embed" title="Gráfica del speedup contra el número de réplicas: la diagonal ideal, la curva de Amdahl con p igual a 0,92 y los puntos medidos con k6, que se aplanan cerca de 4,5." loading="eager"></iframe>
         </div>
       </section>
 
-      <section id="overhead" class="clip slide" data-start="52" data-duration="8.5" data-track-index="0" data-label="Tiempo con overhead" data-frags="5">
-        <div class="frame" id="overhead-frame">
-          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">09 / 18</span>
-      <h1 class="claim" data-in="0" style="--i:0">El overhead se suma al tiempo y crece con cada nodo</h1>
-      <iframe class="fig" data-in="1" style="--i:1" data-fig="5" src="figuras/overhead-pizarra/overhead-pizarra.html?embed" title="Pizarra con la fórmula del tiempo con overhead, el cálculo con 8 y 16 nodos, el speedup de cada uno y un ejercicio con N igual a 4." loading="eager"></iframe>
-        </div>
-      </section>
-
-      <section id="contenedor" class="clip slide" data-start="60.5" data-duration="6.5" data-track-index="0" data-label="Máquina virtual y contenedor" data-frags="3">
+      <section id="contenedor" class="clip slide" data-start="45.5" data-duration="6.5" data-track-index="0" data-label="Máquina virtual y contenedor" data-frags="3">
         <div class="frame" id="contenedor-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">10 / 18</span>
+          <span class="num">08 / 16</span>
       <h1 class="claim" data-in="0" style="--i:0">Un contenedor arranca en segundos porque comparte el kernel</h1>
-      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/vm-contenedor/vm-contenedor.html?embed" title="Un servidor con dos máquinas virtuales, cada una con su sistema operativo, frente al mismo servidor con varios contenedores que comparten un kernel." loading="eager"></iframe>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/vm-contenedor/vm-contenedor.html?embed" title="Un servidor con máquinas virtuales, cada una con su sistema operativo, frente al mismo servidor con contenedores que comparten un kernel." loading="eager"></iframe>
         </div>
       </section>
 
-      <section id="reconciliacion" class="clip slide" data-start="67" data-duration="8.5" data-track-index="0" data-label="El bucle de reconciliación" data-frags="5">
-        <div class="frame" id="reconciliacion-frame">
+      <section id="tres-capas" class="clip slide" data-start="52" data-duration="7.5" data-track-index="0" data-label="Las tres capas del autoescalado" data-frags="4">
+        <div class="frame" id="tres-capas-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">11 / 18</span>
-      <h1 class="claim" data-in="0" style="--i:0">Kubernetes compara lo deseado con lo observado y corrige</h1>
-      <iframe class="fig" data-in="1" style="--i:1" data-fig="5" src="figuras/reconciliacion/reconciliacion.html?embed" title="Un ReplicaSet con tres Pods de pagos; uno cae con su nodo, el bucle compara tres deseados con dos observados y crea un Pod nuevo." loading="eager"></iframe>
+          <span class="num">09 / 16</span>
+      <h1 class="claim" data-in="0" style="--i:0">Más réplicas necesitan más nodos: el autoescalado tiene tres capas</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/tres-capas/tres-capas.html?embed" title="Tres franjas: réplicas con dos en Pending, nodos con un nodo nuevo que arranca en 150 segundos, y eventos de KEDA con la cola, el horario y el escalado a cero." loading="eager"></iframe>
         </div>
       </section>
 
-      <section id="escalar" class="clip slide" data-start="75.5" data-duration="7.5" data-track-index="0" data-label="Hacia arriba o hacia afuera" data-frags="4">
-        <div class="frame" id="escalar-frame">
-          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">12 / 18</span>
-      <h1 class="claim" data-in="0" style="--i:0">Escalar hacia afuera copia el servicio, no la base de datos</h1>
-      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/escalar/escalar.html?embed" title="A la izquierda una sola máquina más potente para el servicio de pagos; a la derecha seis réplicas pequeñas que escriben en una misma base de datos." loading="eager"></iframe>
-        </div>
-      </section>
-
-      <section id="hpa-bucle" class="clip slide" data-start="83" data-duration="7.5" data-track-index="0" data-label="El bucle del HPA" data-frags="4">
-        <div class="frame" id="hpa-bucle-frame">
-          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">13 / 18</span>
-      <h1 class="claim" data-in="0" style="--i:0">El HPA mide la CPU y cambia el número de réplicas</h1>
-      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/hpa-bucle/hpa-bucle.html?embed" title="Un bucle con el metrics-server que mide la CPU de los Pods, el HPA que calcula las réplicas y el Deployment que crea o borra Pods, cada 15 segundos." loading="eager"></iframe>
-        </div>
-      </section>
-
-      <section id="hpa-formula" class="clip slide" data-start="90.5" data-duration="8.5" data-track-index="0" data-label="La fórmula del HPA" data-frags="5">
+      <section id="hpa-formula" class="clip slide" data-start="59.5" data-duration="8.5" data-track-index="0" data-label="La fórmula del HPA" data-frags="5">
         <div class="frame" id="hpa-formula-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">14 / 18</span>
+          <span class="num">10 / 16</span>
       <h1 class="claim" data-in="0" style="--i:0">El HPA multiplica por la razón y redondea hacia arriba</h1>
-      <iframe class="fig" data-in="1" style="--i:1" data-fig="5" src="figuras/hpa-pizarra/hpa-pizarra.html?embed" title="Pizarra con la fórmula del HPA, el cálculo con 3 réplicas al 90 % y objetivo 60 % que da 5 réplicas, la tolerancia y un ejercicio." loading="eager"></iframe>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="5" src="figuras/hpa-pizarra/hpa-pizarra.html?embed" title="Pizarra con la fórmula del HPA, el cálculo con 3 réplicas a 100 pagos por minuto y objetivo 60 que da 5 réplicas, la tolerancia y un ejercicio." loading="eager"></iframe>
         </div>
       </section>
 
-      <section id="noche-hpa" class="clip slide" data-start="99" data-duration="7.5" data-track-index="0" data-label="La noche con HPA" data-frags="4">
-        <div class="frame" id="noche-hpa-frame">
+      <section id="metrica" class="clip slide" data-start="68" data-duration="7.5" data-track-index="0" data-label="La CPU no avisa" data-frags="4">
+        <div class="frame" id="metrica-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">15 / 18</span>
-      <h1 class="claim" data-in="0" style="--i:0">Con HPA las réplicas siguen a la carga, entre un mínimo y un máximo</h1>
-      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/noche-hpa/noche-hpa.html?embed" title="La misma noche de matrícula con las réplicas en escalones que suben con la carga hasta un máximo de 10, esperan 300 segundos y bajan hasta el mínimo de 2." loading="eager"></iframe>
+          <span class="num">11 / 16</span>
+      <h1 class="claim" data-in="0" style="--i:0">Si el servicio espera al banco, la CPU no avisa del pico</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/metrica-cpu/metrica-cpu.html?embed" title="Dos paneles: la CPU media se queda en 60 % bajo el objetivo del HPA mientras el tiempo de respuesta p95 salta a 30 segundos a las 18:00." loading="eager"></iframe>
         </div>
       </section>
 
-      <section id="limite" class="clip slide" data-start="106.5" data-duration="7.5" data-track-index="0" data-label="El límite: la base de datos" data-frags="4">
-        <div class="frame" id="limite-frame">
+      <section id="reactivo" class="clip slide" data-start="75.5" data-duration="7.5" data-track-index="0" data-label="Reactivo o preescalado" data-frags="4">
+        <div class="frame" id="reactivo-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">16 / 18</span>
-      <h1 class="claim" data-in="0" style="--i:0">Más réplicas no aceleran lo que pasa por una sola base de datos</h1>
-      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/limite-bd/limite-bd.html?embed" title="Diez réplicas del servicio de pagos que escriben en una sola base de datos; las escrituras hacen fila y son la parte en serie de cada pago." loading="eager"></iframe>
+          <span class="num">12 / 16</span>
+      <h1 class="claim" data-in="0" style="--i:0">La venta tiene hora de apertura: se preescala antes, no después</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/reactivo-predictivo/reactivo-predictivo.html?embed" title="Entre las 17:30 y las 18:30, la carga salta a las 18:00 cuando abre la venta; la capacidad reactiva sube en escalones con una franja roja de pagos vencidos, y el preescalado de las 17:30 la cubre." loading="eager"></iframe>
         </div>
       </section>
 
-      <section id="actividades" class="clip slide" data-start="114" data-duration="6.5" data-track-index="0" data-label="Actividades" data-frags="3">
+      <section id="pool" class="clip slide" data-start="83" data-duration="7.5" data-track-index="0" data-label="Pool de conexiones e idempotencia" data-frags="4">
+        <div class="frame" id="pool-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">13 / 16</span>
+      <h1 class="claim" data-in="0" style="--i:0">Diez réplicas pueden tumbar la base de datos que las sostiene</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/pool-conexiones/pool-conexiones.html?embed" title="Siete réplicas con un pool de 20 conexiones frente a una base con 100: dos fallan con too many clients; con un pool de 10 todas caben, y la clave de idempotencia evita un cobro doble." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="laboratorio" class="clip slide" data-start="90.5" data-duration="7.5" data-track-index="0" data-label="El laboratorio" data-frags="4">
+        <div class="frame" id="laboratorio-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">14 / 16</span>
+      <h1 class="claim" data-in="0" style="--i:0">El laboratorio: un clúster de verdad, en el navegador</h1>
+      <ol class="steps lab">
+        <li data-in="1" style="--i:1" data-f="1"><b>1</b><span>killercoda.com, Kubernetes Playground: dos nodos de 1 CPU, una hora de sesión</span></li>
+        <li data-in="2" style="--i:2" data-f="2"><b>2</b><span><code>curl -fsSL https://charliecardenastoledo.github.io/presentaciones-uide/ipti-semana-08/lab/preparar.sh | bash</code></span></li>
+        <li data-in="3" style="--i:3" data-f="3"><b>3</b><span><code>./medir.sh 1</code>, luego 2, 4, 6 y 8 réplicas: k6 mide pagos por segundo y p95</span></li>
+        <li data-in="4" style="--i:4" data-f="4"><b>4</b><span><code>kubectl autoscale</code>, <code>./apertura.sh</code> y, en otra pestaña, <code>./ver_hpa.sh</code></span></li>
+      </ol>
+        </div>
+      </section>
+
+      <section id="actividades" class="clip slide" data-start="98" data-duration="6.5" data-track-index="0" data-label="Actividades" data-frags="3">
         <div class="frame" id="actividades-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">17 / 18</span>
-      <h1 class="claim" data-in="0" style="--i:0">Hoy calculas réplicas y esta semana defiendes una posición</h1>
+          <span class="num">15 / 16</span>
+      <h1 class="claim" data-in="0" style="--i:0">Ahora lo pruebas tú en un clúster Kubernetes real</h1>
       <table class="data matrix" data-in="1" style="--i:1">
         <thead><tr><th>Actividad</th><th>Qué se hace con lo de hoy</th><th>Puntos</th></tr></thead>
         <tbody>
-          <tr data-f="1"><td><b>GA-S8</b>, quiz en Canvas</td><td>Serial y paralelo, Amdahl, contenedores y escalado horizontal</td><td>1</td></tr>
-          <tr data-f="2"><td><b>PE-S8</b>, hoy en clase</td><td>La hoja de speedup con Amdahl y overhead, y las réplicas del HPA en una noche completa</td><td>2,25</td></tr>
-          <tr data-f="3"><td><b>TA-S8</b>, autónoma</td><td>Un ensayo corto sobre escalar el servicio de pagos, con el cálculo de Amdahl y una fuente</td><td>2,25</td></tr>
+          <tr data-f="1"><td><b>PE-S8</b>, hoy en clase</td><td>Medir el speedup con k6 y ver al HPA escalar en la apertura de la venta</td><td>2,25</td></tr>
+          <tr data-f="2"><td><b>GA-S8</b>, quiz en Canvas</td><td>Paralelismo, Amdahl, HPA, métricas y límites de la base de datos</td><td>1</td></tr>
+          <tr data-f="3"><td><b>TA-S8</b>, autónoma</td><td>Un ensayo que defiende réplicas fijas o autoescalado con tus datos y una fuente</td><td>2,25</td></tr>
         </tbody>
       </table>
+      <p class="lead dark-ink" data-in="2" style="--i:2" style="margin-top: 72px; font-size: 38px;">Los pasos y los comandos están en la PE-S8, en Canvas</p>
         </div>
       </section>
 
-      <section id="cierre" class="clip slide dark" data-start="120.5" data-duration="3.5" data-track-index="0" data-label="Cierre" data-frags="0">
+      <section id="cierre" class="clip slide dark" data-start="104.5" data-duration="3.5" data-track-index="0" data-label="Cierre" data-frags="0">
         <div class="frame" id="cierre-frame">
           <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
-          <span class="num">18 / 18</span>
-      <h1 class="claim xl" data-in="0" style="--i:0">Las que pida el HPA, entre 2 y 10: más réplicas no aceleran lo que pasa por una sola base de datos</h1>
-      <p class="lead" data-in="1" style="--i:1">PE-S8: arma la hoja de speedup y calcula las réplicas de una noche completa</p>
-      <p class="byline" data-in="2" style="--i:2">Fuentes: Ledin (2022), capítulos 4 y 5 · Kleppmann (2017), capítulo 1 · Poulton (2018), capítulo 7 · Burns et al. (2022), capítulo 8 · Documentación de Kubernetes</p>
+          <span class="num">16 / 16</span>
+      <h1 class="claim xl" data-in="0" style="--i:0">Escalar por pagos, antes del pico y sin pasar el límite de la base de datos</h1>
+      <p class="lead" data-in="1" style="--i:1">PE-S8: entra a Killercoda y prepara tu clúster</p>
+      <p class="byline" data-in="2" style="--i:2">Fuentes: Ledin (2022) · Kleppmann (2017) · Poulton (2018) · Burns et al. (2022) · Newman (2015) · Documentación de Kubernetes y de KEDA</p>
         </div>
       </section>
     </div>
@@ -560,7 +523,7 @@
 
       const ENTER = 2;
       const tl = gsap.timeline({ paused: true });
-      tl.to({}, { duration: 124 }, 0);
+      tl.to({}, { duration: 108 }, 0);
 
       const figSyncs = [];
       const slides = Array.from(document.querySelectorAll(".slide"));

@@ -205,7 +205,7 @@
       {
         "n": 8,
         "slug": "ipti-semana-08",
-        "tema": "Arquitecturas serial y paralela, ley de Amdahl, contenedores, Kubernetes y escalado horizontal con HPA"
+        "tema": "Paralelismo en CPU y GPU, ley de Amdahl medida, Kubernetes y autoescalado con HPA, KEDA y nodos"
       }
     ]
   },
