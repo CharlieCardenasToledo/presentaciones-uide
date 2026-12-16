@@ -19,7 +19,11 @@ kubectl apply -f pagos.yaml
 kubectl rollout status deployment pagos --timeout=180s
 
 echo "== 3/3 imagen de k6 (la prueba de carga corre dentro del clúster) =="
-kubectl run k6-calentar --rm -i --restart=Never --image=grafana/k6 --command -- k6 version || true
+if kubectl run k6-calentar --rm -i --restart=Never --image=grafana/k6 --command -- k6 version >/dev/null 2>&1; then
+  echo "k6 listo"
+else
+  echo "k6 se terminará de descargar en la primera medición"
+fi
 
 echo
 echo "Listo. Nodos del clúster:"
