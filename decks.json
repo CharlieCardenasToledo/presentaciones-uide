@@ -208,28 +208,5 @@
         "tema": "Paralelismo en CPU y GPU, ley de Amdahl medida, Kubernetes y autoescalado con HPA, KEDA y nodos"
       }
     ]
-  },
-  {
-    "codigo": "CC05A_IFT202",
-    "nombre": "Fundamentos de Seguridad",
-    "color": "#e8a920",
-    "texto": "#1f1a1d",
-    "semanas": [
-      {
-        "n": 1,
-        "slug": "ift202-semana-01",
-        "tema": "Tríada CIA, activos, amenazas, riesgo, ética y análisis de incidentes reales"
-      },
-      {
-        "n": 2,
-        "slug": "ift202-semana-02",
-        "tema": "Marco NIST CSF 2.0: funciones, categorías, perfiles, niveles y guías de seguridad"
-      },
-      {
-        "n": 3,
-        "slug": "ift202-semana-03",
-        "tema": "Identificación y autenticación"
-      }
-    ]
   }
 ]
