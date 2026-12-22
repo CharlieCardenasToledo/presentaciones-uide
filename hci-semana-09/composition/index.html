@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Semana 9 · Computación ubicua, contexto y predefensa del proyecto</title>
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      :root {
+        /* Colores tomados del logotipo UIDE: vino #910048 y dorado #E8A920. Sin degradados. */
+        --paper: #ffffff; --ink: #1f1a1d; --muted: #5a5257; --wine: #910048; --wine-deep: #6d0036; --gold: #e8a920;
+        --teal: #0c6b62; --teal-soft: #e3f2f0; --amber: #7a5200; --amber-soft: #fcefc9; --card: #ffffff; --line: #e2dcdf; --tint: #f6f1f3;
+      }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--paper); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: system-ui, sans-serif; color: var(--ink); }
+      .slide { position: absolute; inset: 0; }
+      .frame { position: absolute; inset: 0; padding: 92px 120px 150px; display: flex; flex-direction: column; justify-content: center; opacity: 0; background: var(--paper); }
+      .dark .frame { background: var(--wine); color: #fff; }
+      .logo { position: absolute; top: 44px; right: 96px; height: 92px; width: auto; }
+      .dark .logo { top: 0; right: 96px; height: 150px; padding: 26px 30px 22px; background: #fff; border-radius: 0 0 18px 18px; box-sizing: border-box; }
+      .num { position: absolute; bottom: 52px; left: 120px; font-size: 26px; letter-spacing: 0.14em; color: var(--muted); font-variant-numeric: tabular-nums; }
+      .dark .num { color: #f1d3e0; }
+      .course { font-size: 34px; font-weight: 600; color: var(--gold); margin-bottom: 30px; }
+      .claim { font-family: ui-serif, serif; font-weight: 700; font-size: 74px; line-height: 1.08; letter-spacing: -0.015em; max-width: 1480px; margin-bottom: 44px; }
+      .claim.long { font-size: 62px; max-width: 1640px; }
+      .claim.xl { font-size: 96px; max-width: 1500px; }
+      .lead { font-size: 48px; line-height: 1.25; color: #ffffff; max-width: 1400px; }
+      .lead.dark-ink { color: var(--muted); margin-top: -14px; margin-bottom: 40px; }
+      .byline { font-size: 32px; color: #f6dfe9; margin-top: 70px; }
+      .source { font-size: 30px; color: var(--muted); margin-top: 34px; }
+      .punch { font-family: ui-serif, serif; font-size: 56px; font-weight: 700; color: var(--wine); margin-top: 44px; }
+      .punch.soft { color: var(--ink); font-size: 46px; margin-top: 18px; }
+      .punch.good { color: var(--teal); }
+
+      .steps { list-style: none; display: grid; gap: 18px; max-width: 1500px; }
+      .steps li { display: flex; align-items: center; gap: 30px; font-size: 46px; background: var(--tint); border-radius: 18px; padding: 18px 30px; }
+      .steps b { flex: none; width: 72px; height: 72px; border-radius: 50%; background: var(--wine); color: #fff; display: grid; place-items: center; font-size: 40px; }
+
+      .cards { display: grid; gap: 30px; }
+      .cards.three { grid-template-columns: repeat(3, 1fr); }
+      .cards.two { grid-template-columns: repeat(2, 1fr); }
+      .cards.four { grid-template-columns: repeat(4, 1fr); }
+      .cards.grid2 { grid-template-columns: repeat(2, 1fr); gap: 26px; }
+      .cards.tight { margin-top: 30px; }
+      .card { background: var(--tint); border-radius: 22px; padding: 36px 40px; display: flex; flex-direction: column; gap: 14px; }
+      .card strong { font-size: 48px; line-height: 1.12; font-weight: 800; }
+      .card em { font-style: normal; font-size: 40px; line-height: 1.2; color: var(--muted); }
+      .card .tag, .panel .tag { align-self: flex-start; font-size: 34px; font-weight: 600; color: var(--wine); }
+      .card.file strong { font-family: ui-monospace, monospace; font-size: 46px; }
+      .card.empty, .card.warn { background: var(--amber-soft); }
+      .card.warn strong { color: var(--amber); }
+      .card.pill { align-items: center; text-align: center; padding: 30px 20px; }
+      .card.pill b { width: 68px; height: 68px; border-radius: 50%; background: var(--wine); color: #fff; display: grid; place-items: center; font-size: 38px; }
+      .cards.tall .card { min-height: 300px; }
+      .verdict { margin-top: auto; padding: 14px 18px; border-radius: 12px; background: #fbe3a6; color: var(--amber) !important; font-weight: 700; }
+      .verdict.good { background: #cfe9e5; color: var(--teal) !important; }
+
+      table.data { border-collapse: collapse; width: 100%; background: var(--tint); border-radius: 20px; overflow: hidden; }
+      table.data th { text-align: left; font-size: 30px; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; background: var(--wine-deep); padding: 20px 28px; }
+      table.data td { font-size: 42px; padding: 22px 28px; border-top: 3px solid #ffffff; font-variant-numeric: tabular-nums; }
+      table.data.matrix td { font-size: 40px; padding: 24px 28px; }
+      table.data.matrix b { color: var(--wine); }
+      table.data.cmp th { font-size: 24px; letter-spacing: 0.06em; padding: 18px 20px; }
+      table.data.cmp td { font-size: 31px; padding: 18px 20px; line-height: 1.2; }
+      table.data.cmp td:first-child { font-weight: 700; }
+      table.data.cmp td.good { color: var(--teal); font-weight: 700; }
+      table.data.cmp td.bad { color: #b3261e; }
+      .chips { display: flex; gap: 22px; margin-top: 36px; flex-wrap: wrap; }
+      .chip { font-size: 40px; font-weight: 700; padding: 16px 28px; border-radius: 999px; background: var(--amber-soft); color: var(--amber); }
+
+      .split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+      .panel { background: var(--tint); border-radius: 22px; padding: 30px 34px; display: flex; flex-direction: column; gap: 18px; }
+      .panel.good { background: var(--teal-soft); }
+      .panel.good .tag { color: var(--teal); }
+      .box { font-size: 40px; padding: 18px 24px; border-radius: 14px; background: #ffffff; }
+      .box i { font-style: normal; color: var(--amber); font-weight: 700; }
+      .box.strong { background: var(--teal); color: #fff; font-weight: 700; }
+      .box.new { background: var(--teal-soft); color: var(--teal); font-weight: 700; }
+      .schema { font-family: ui-monospace, monospace; font-size: 44px; font-weight: 700; padding: 26px 32px; border-radius: 18px; background: var(--tint); }
+      .schema.main { font-size: 50px; background: var(--wine-deep); color: #fff; }
+      .schema.small { font-size: 40px; background: #ffffff; }
+      .schema u { text-decoration-thickness: 5px; text-underline-offset: 8px; }
+
+      .layers { display: grid; gap: 22px; max-width: 1500px; }
+      .layer { display: flex; align-items: baseline; gap: 34px; padding: 30px 38px; border-radius: 20px; background: var(--wine); color: #fff; }
+      .layer.mid { background: #7f003f; margin-left: 70px; }
+      .layer.low { background: var(--wine-deep); margin-left: 140px; }
+      .layer strong { font-size: 50px; flex: none; width: 430px; }
+      .layer em { font-style: normal; font-size: 40px; color: #ffffff; }
+
+      .timeline { display: grid; gap: 14px; }
+      .timeline .row { display: grid; grid-template-columns: 170px 560px 1fr; align-items: center; gap: 30px; background: var(--tint); border-radius: 16px; padding: 14px 28px; }
+      .timeline b { font-family: ui-serif, serif; font-size: 52px; color: var(--wine); font-variant-numeric: tabular-nums; }
+      .timeline strong { font-size: 42px; }
+      .timeline em { font-style: normal; font-size: 40px; color: var(--muted); }
+
+      img.shot { flex: none; height: 640px; width: auto; align-self: center; margin-top: -10px; }
+      iframe.fig { flex: none; width: 1560px; height: 720px; border: 0; background: transparent; align-self: center; margin-top: -24px; }
+
+      /* Transiciones solo al presentar en vivo: el reproductor salta entre
+         puntos de la línea de tiempo y el navegador suaviza el cambio. */
+      html.live .frame { transition: opacity 0.45s ease; }
+      html.live [data-in], html.live [data-f] { transition: opacity 0.5s ease, transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: calc(var(--i, 0) * 70ms); }
+      html.live [data-hl] { transition: background-color 0.4s ease, color 0.4s ease; }
+    </style>
+  </head>
+  <body>
+    <script type="application/hyperframes-slideshow+json">
+{
+  "slides": [
+    {
+      "sceneId": "portada",
+      "startTime": 0,
+      "endTime": 3.5,
+      "notes": "Abrir con una pregunta a la clase: ¿a quién le ha pasado que el celular hizo algo solo, sin que lo pidieran? Rotar la pantalla, el modo conducción, un aviso de tráfico al salir de casa. Recoger dos o tres ejemplos. Luego presentar el caso de la semana: Evelyn sube al carro y su celular silencia las notificaciones y le lee los mensajes en voz alta. Ella no tocó nada. La pregunta de la portada tiene dos partes: cómo lo supo, y qué pasa el día que se equivoca. La respuesta llega en el cierre."
+    },
+    {
+      "sceneId": "ruta",
+      "startTime": 3.5,
+      "endTime": 7,
+      "notes": "La ruta sigue las páginas 9.1, 9.2 y 9.3. Primero cómo funciona un sistema que observa al usuario con sensores; después cómo se mide cuando se equivoca y qué riesgos trae; al final la predefensa del martes 5 de enero. Recordar que la PE-2.4 se hace en esta misma clase con el laboratorio de contexto, así que lo de hoy se usa enseguida. Textos base: Harrison, Tatar y Sengers (2007); MacKenzie (2013), secciones 3.2.3 y 3.7; Parasuraman y Wisdom (1985); Wickens y Carswell (2006); Shneiderman (2022)."
+    },
+    {
+      "sceneId": "caso",
+      "startTime": 7,
+      "endTime": 13.5,
+      "notes": "Es el caso de la página 9.1. Al entrar: la pantalla de bloqueo de Evelyn con notificaciones reales, WhatsApp de su mamá, un correo de Canvas, Instagram. Primer avance: el carro arranca y el GPS marca 32 km/h por más de 10 segundos; más rápido que una persona caminando, así que el teléfono supone que va manejando. Segundo avance: silencia las notificaciones, le lee el mensaje de la mamá y muestra un aviso con un botón No estoy manejando. Tercer avance: la idea de la clase. El celular observó la situación con un sensor y cambió la interfaz sin que nadie lo pidiera. Preguntar: ¿qué dato usó? ¿Qué otro dato podría haber usado? La página menciona la conexión al Bluetooth del carro.",
+      "fragments": [
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "sceneId": "idea",
+      "startTime": 13.5,
+      "endTime": 17,
+      "notes": "Harrison, Tatar y Sengers (2007, pp. 6-8) describen tres paradigmas de la HCI. En el primero, la pregunta era cómo acoplar a la persona con la máquina; en el segundo, cómo procesa información la mente; en el tercero, la interacción ocurre en el mundo, y la computación ubicua y móvil pone en el centro el contexto dinámico de uso: lugares, momentos y situaciones sociales que cambian. Su ejemplo: teléfonos que notan que están en una sala de cine o que su dueño conversa con alguien. Preguntar: ¿qué cambia para el diseñador cuando la interfaz ya no se usa sentado frente a un escritorio?"
+    },
+    {
+      "sceneId": "sensores",
+      "startTime": 17,
+      "endTime": 23.5,
+      "notes": "MacKenzie (2013, sección 3.7): celulares y tabletas traen cámaras, sensores de luz, motores de vibración, acelerómetros, giroscopios y GPS. Al entrar: el celular con sus sensores. Primer avance: el acelerómetro detecta hacia dónde está inclinado el teléfono. Segundo avance: la interfaz gira a horizontal; la rotación de pantalla es el sistema de contexto que todos usan sin pensarlo. Tercer avance: la misma inclinación se ha usado para desplazar documentos, hacer zoom o recorrer menús, y en las pantallas conscientes del espacio mover el teléfono es como mover una ventana sobre un mapa más grande. Pedir que saquen el celular y giren la pantalla con un video abierto.",
+      "fragments": [
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "sceneId": "piezas",
+      "startTime": 23.5,
+      "endTime": 31,
+      "notes": "Página 9.1: todo sistema sensible al contexto tiene las mismas cuatro piezas. Revelar una por avance. Sensor o dato: el GPS da una lectura por segundo. Regla: convierte las lecturas en una inferencia sobre la persona, va manejando. Acción: lo que cambia en la interfaz, silencia y lee en voz alta. Corrección: una forma de que el usuario vea qué pasó y lo deshaga. La cuarta pieza es la que más se olvida, y es la que Shneiderman pide al final de la clase. Estas cuatro piezas son la estructura de la PE-2.4 y del modelo de contexto de la TA-2.4.",
+      "fragments": [
+        25.5,
+        26.5,
+        27.5,
+        28.5,
+        29.5
+      ]
+    },
+    {
+      "sceneId": "apps",
+      "startTime": 31,
+      "endTime": 38.5,
+      "notes": "La tabla de la página 9.1. Revelar fila por fila y pedir antes de cada una que adivinen el sensor y la inferencia. Modo conducción: velocidad del GPS o conexión al Bluetooth del carro, va manejando, silencia y lee en voz alta. Pantalla del celular: acelerómetro, está de lado, gira a horizontal. Google Maps: GPS y hora, va al trabajo a la hora de siempre, muestra el tráfico de esa ruta. Reloj inteligente: acelerómetro y ritmo cardíaco, empezó a correr, pregunta si quiere registrar el ejercicio. Preguntar al final: ¿en cuál de estas cuatro apps han visto la pieza de corrección?",
+      "fragments": [
+        33,
+        34,
+        35,
+        36,
+        37
+      ]
+    },
+    {
+      "sceneId": "regla",
+      "startTime": 38.5,
+      "endTime": 46,
+      "notes": "La regla casi nunca es una lectura suelta, porque los sensores tienen ruido. Al entrar: la gráfica de velocidad en el tiempo con el umbral de 20 km/h y el código de la página 9.1. Primer avance: a los 8 segundos hay una lectura de 25 km/h; Evelyn todavía camina; es un error del GPS y no debe cambiar nada. Segundo avance: por eso la regla pide que la condición se mantenga 10 segundos seguidos; en el código, la variable desde guarda cuándo empezó. Tercer avance: a los 30 segundos se cumple y el contexto pasa a conduciendo. Cuarto avance: los dos números son decisiones de diseño. Con 10 km/h también se activa en bicicleta; con 30 segundos, Evelyn ya manejó medio minuto con el teléfono sonando. Preguntar: ¿qué número elegirían ustedes?",
+      "fragments": [
+        40.5,
+        41.5,
+        42.5,
+        43.5,
+        44.5
+      ]
+    },
+    {
+      "sceneId": "laboratorio",
+      "startTime": 46,
+      "endTime": 52.5,
+      "notes": "Ejemplo resuelto de la página 9.1, para hacer en vivo. Abrir el laboratorio de contexto en un celular: presentaciones-uide, hci-semana-09, lab, sensado.html. Tocar Usar sensores del celular y aceptar el permiso. Dejar la regla como viene: movimiento mayor que 1,5 durante 3 segundos, contexto caminando. Primer avance: teléfono quieto sobre la mesa, el movimiento queda cerca de 0,1 y la pantalla dice Indicaciones en pantalla. Segundo avance: al caminar con el teléfono en la mano, el movimiento pasa de 2. Tercer avance: a los 3 segundos aparece Vas caminando: te leo la siguiente indicación en voz alta. Si el navegador no entrega el acelerómetro, usar Simular datos y mover el control. Es la misma herramienta de la PE-2.4.",
+      "fragments": [
+        48,
+        49,
+        50,
+        51
+      ]
+    },
+    {
+      "sceneId": "tu-turno",
+      "startTime": 52.5,
+      "endTime": 60,
+      "notes": "Ejercicio de la página 9.1, en parejas, tres minutos. Una app baja el brillo y pasa a modo oscuro cuando la persona está leyendo en la cama de noche. Escriban las cuatro piezas. Pista: la hora sola no basta, alguien puede estar en una fiesta a las 23:00; combinen dos datos. Revelar fila por fila después de escuchar respuestas. Sensores: luz ambiente y hora, y opcionalmente el acelerómetro para saber que el teléfono está casi quieto. Regla: menos de 10 lux, después de las 22:00 y poco movimiento, durante 30 segundos. Acción: modo oscuro y brillo al mínimo. Corrección: un aviso discreto, Activamos el modo noche, con un botón Deshacer. Si alguien se traba: empezar por la acción y preguntarse qué debe ser verdad en el mundo para que ese cambio tenga sentido.",
+      "fragments": [
+        54.5,
+        55.5,
+        56.5,
+        57.5,
+        58.5
+      ]
+    },
+    {
+      "sceneId": "bus",
+      "startTime": 60,
+      "endTime": 66.5,
+      "notes": "Página 9.2. Al entrar: una tarde Evelyn va de pasajera en un bus y su celular activa el modo conducción. Primer avance: no ve los mensajes de su mamá durante 40 minutos. El sistema infirió algo que no era cierto. Segundo avance: la teoría de detección de señales ordena los resultados en cuatro. Si el contexto está y el sistema lo detecta, acierto; si está y no lo detecta, omisión; si no está y el sistema cree que sí, falsa alarma; si no está y no hace nada, rechazo correcto. Parasuraman y Wisdom (1985): todo sistema que decide con incertidumbre enfrenta un intercambio entre aciertos y falsas alarmas al fijar su criterio. Tercer avance: los dos errores no cuestan lo mismo. Preguntar: en el modo conducción, ¿cuál es peor?",
+      "fragments": [
+        62,
+        63,
+        64,
+        65
+      ]
+    },
+    {
+      "sceneId": "tasas",
+      "startTime": 66.5,
+      "endTime": 74,
+      "notes": "Diapositiva de pizarra, con los datos del ejemplo de la página 9.2. Al entrar: las dos fórmulas. Primer avance: diez ensayos del laboratorio, cinco con el contexto presente y cinco sin él; en la primera fila 4 aciertos y 1 omisión; en la segunda 1 falsa alarma y 4 rechazos correctos. Segundo avance: cada tasa divide para los ensayos de su propia fila; es el error más común, dividir para 10. Reemplazar: 4 / (4 + 1) y 1 / (1 + 4). Tercer avance: 0,80 y 0,20. Cuarto avance: ejercicio. Con 6 aciertos, 2 omisiones, 1 falsa alarma y 7 rechazos correctos: tasa de aciertos 6 / (6 + 2) = 0,75; tasa de falsas alarmas 1 / (1 + 7) = 0,125. Darles un minuto antes de decir la respuesta. El laboratorio calcula estas dos tasas en la sección 5. Resultados.",
+      "fragments": [
+        68.5,
+        69.5,
+        70.5,
+        71.5,
+        72.5
+      ]
+    },
+    {
+      "sceneId": "lobo",
+      "startTime": 74,
+      "endTime": 80.5,
+      "notes": "Wickens y Carswell (2006, capítulo 5) advierten qué pasa cuando un diseñador mueve el criterio para no perderse nunca una señal. Al entrar: el umbral baja a 10 km/h. Primer avance: en la semana de Evelyn, dos aciertos y cinco falsas alarmas: bus, taxi, bicicleta. Segundo avance: deja de confiar y lo apaga para siempre; el jueves maneja y el teléfono suena. Es el efecto de que viene el lobo. Tercer avance: la recomendación de los autores es mostrar los datos en que se basa la alerta o usar alertas con grados de certeza. Un aviso que dice por qué y pregunta cuando hay duda. Preguntar: ¿qué alerta de su celular ya ignoran por costumbre?",
+      "fragments": [
+        76,
+        77,
+        78,
+        79
+      ]
+    },
+    {
+      "sceneId": "latencia",
+      "startTime": 80.5,
+      "endTime": 87,
+      "notes": "MacKenzie (2013, sección 3.2.3) define la latencia como el retardo entre la acción del usuario y la respuesta del sistema. Primer avance: en un experimento de apuntar y seleccionar, 75 ms de retardo aumentaron el tiempo de movimiento en 16 % y los errores en 36 %. Segundo avance: con 225 ms, el tiempo subió 64 % y los errores 214 %. Unas décimas de segundo ya se notan. Tercer avance: en un sistema de contexto la latencia es de segundos y en parte la elige el diseñador: es la duración de la regla. Mientras la regla espera, el teléfono sigue sonando. Más duración da menos falsas alarmas, pero el sistema reacciona más tarde. Es el mismo intercambio de la diapositiva anterior, visto desde el tiempo.",
+      "fragments": [
+        82.5,
+        83.5,
+        84.5,
+        85.5
+      ]
+    },
+    {
+      "sceneId": "ajuste",
+      "startTime": 87,
+      "endTime": 92.5,
+      "notes": "Ejemplo resuelto de la página 9.2. El grupo de Evelyn probó su regla con 10 ensayos. Al entrar: con más de 20 km/h durante 10 segundos obtuvo 4 aciertos, 1 falsa alarma, 1 omisión y una latencia media de 10,8 s; las tasas son 0,80 y 0,20. Primer avance: con 5 segundos obtuvo 5 aciertos, 2 falsas alarmas, 0 omisiones y 5,6 s; tasas 1,00 y 0,40. Mejora en aciertos y latencia, pero duplica las falsas alarmas. Segundo avance: eligieron 10 segundos, porque una omisión deja sonar el teléfono unos segundos más, pero una falsa alarma esconde mensajes durante todo un viaje en bus y hace que la persona apague la función. Esto es lo que pide la PE-2.4: un ajuste, sus resultados y qué error prefieren evitar.",
+      "fragments": [
+        89,
+        90,
+        91
+      ]
+    },
+    {
+      "sceneId": "privacidad",
+      "startTime": 92.5,
+      "endTime": 99,
+      "notes": "Los dos últimos riesgos de la página 9.2. Shneiderman (2022) describe cómo el seguimiento continuo por GPS y el registro de rutas alimentan un perfil digital que se usa para hacer inferencias sobre la persona. Al entrar: un archivo con una fila por segundo, latitud y longitud, 1 740 filas de un solo viaje. Primer avance: la regla de diseño, guardar la inferencia y no el dato crudo: conduciendo de 18:02 a 18:31. Segundo avance: las cuatro preguntas que el sistema debe poder responder: qué datos recoge, dónde los guarda y cuánto tiempo, quién los ve, cómo dio su consentimiento. Tercer avance: control. Shneiderman advierte que las interfaces que ocultan la lógica de la automatización llevan a una confianza mal ubicada; propone interfaces que expliquen lo que hacen y dejen comprender, verificar y corregir. El aviso dice por qué se activó y ofrece No estoy manejando.",
+      "fragments": [
+        94.5,
+        95.5,
+        96.5,
+        97.5
+      ]
+    },
+    {
+      "sceneId": "predefensa",
+      "startTime": 99,
+      "endTime": 105.5,
+      "notes": "Página 9.3. El martes 5 de enero cada grupo presenta su predefensa: es la parte 1 de la GA-2.5 y vale 1 punto; la entrega de la Fase II en la semana 10 vale 4. Al entrar: lo que se revisa, semana por semana, ya corregido con la retroalimentación de Canvas y aplicado a su sistema. Primer avance: la coherencia es lo que más se pregunta. La tarea que modelaron con KLM debe ser la que miden en la Fase I; el mecanismo de la Unidad 2 debe atender un problema que se vea en esa tarea; y la medida de la Fase II debe poder mostrar si el mecanismo ayudó. Antes de la clase sigan la tarea por todos los artefactos. Segundo avance: de 15:00 a 16:30 hacen la PE-2.4; desde las 16:40 presentan en orden por sorteo, 8 minutos y 4 de preguntas, hablan todos. Tercer avance: lo que se observe entra a la Fase II. Preguntas posibles: ¿cuánto se parece la predicción de KLM al tiempo medido? ¿Qué amenaza a la validez les preocupa más? ¿Qué registra su sistema para medir el efecto? ¿Con cuántas personas harán el piloto?",
+      "fragments": [
+        101,
+        102,
+        103,
+        104
+      ]
+    },
+    {
+      "sceneId": "actividades",
+      "startTime": 105.5,
+      "endTime": 112,
+      "notes": "Antes de las actividades, recuperación en voz alta: las cuatro piezas, la diferencia entre falsa alarma y omisión, cómo se calcula cada tasa y por qué una duración más larga da más latencia. PE-2.4: grupal con los grupos del proyecto, se hace en esta clase el martes 5 de enero de 15:00 a 16:30 con el laboratorio y cierra a las 19:00; contexto, sensor y adaptación de su sistema, regla con razones, al menos 5 ensayos con el contexto y 5 sin él, el CSV y un ajuste; 2,25 puntos. TA-2.4: individual, hasta el domingo 10 de enero a las 23:59; modelo de contexto con tres elementos, una falsa alarma y una omisión con su costo, privacidad, latencia y control, y tres afirmaciones con lecturas citadas; 2,25 puntos. GA-2.5 parte 1: la predefensa, grupal; una persona sube las diapositivas y la plantilla en PDF hasta las 15:00 del martes 5; se presenta desde las 16:40; 1 punto.",
+      "fragments": [
+        107.5,
+        108.5,
+        109.5,
+        110.5
+      ]
+    },
+    {
+      "sceneId": "cierre",
+      "startTime": 112,
+      "endTime": 115.5,
+      "notes": "Volver a la pregunta de la portada. Cómo lo supo: un sensor, el GPS, y una regla que pide más de 20 km/h durante 10 segundos. Qué pasa cuando se equivoca: una falsa alarma en el bus esconde mensajes 40 minutos, y si se repite, Evelyn apaga la función. Por eso el diseño no termina en la regla: hay que medir aciertos y falsas alarmas, elegir qué error evitar, cuidar los datos y dejar que la persona corrija. Pregunta de salida: en el sistema de su grupo, ¿qué situación del usuario podría detectar y cuál sería su falsa alarma más cara?"
+    }
+  ],
+  "slideSequences": []
+}
+    </script>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="115.5" data-width="1920" data-height="1080">
+
+      <section id="portada" class="clip slide dark" data-start="0" data-duration="3.5" data-track-index="0" data-label="Portada" data-frags="0">
+        <div class="frame" id="portada-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">01 / 19</span>
+      <p class="course" data-in="0" style="--i:0">LTI_05U_IHC · Semana 9</p>
+      <h1 class="claim xl" data-in="1" style="--i:1">El celular de Evelyn silenció todo sin que ella lo tocara. ¿Cómo lo supo, y qué pasa cuando se equivoca?</h1>
+      <p class="lead" data-in="2" style="--i:2">Computación ubicua, sistemas sensibles al contexto, errores de inferencia y predefensa del proyecto</p>
+      <p class="byline" data-in="3" style="--i:3">Interacción Hombre Computadora · Charlie Cárdenas Toledo</p>
+        </div>
+      </section>
+
+      <section id="ruta" class="clip slide" data-start="3.5" data-duration="3.5" data-track-index="0" data-label="Ruta de la clase" data-frags="0">
+        <div class="frame" id="ruta-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">02 / 19</span>
+      <h1 class="claim" data-in="0" style="--i:0">Hoy se arma y se pone a prueba el modo conducción de Evelyn, en cinco pasos</h1>
+      <ol class="steps">
+        <li data-in="1" style="--i:1"><b>1</b><span>Ver qué observa el celular y con qué sensores</span></li>
+        <li data-in="2" style="--i:2"><b>2</b><span>Escribir la regla que convierte lecturas en una inferencia</span></li>
+        <li data-in="3" style="--i:3"><b>3</b><span>Medir los errores: falsas alarmas, omisiones y latencia</span></li>
+        <li data-in="4" style="--i:4"><b>4</b><span>Cuidar la privacidad y devolverle el control a la persona</span></li>
+        <li data-in="5" style="--i:5"><b>5</b><span>Preparar la predefensa con lo trabajado de la semana 1 a la 9</span></li>
+      </ol>
+        </div>
+      </section>
+
+      <section id="caso" class="clip slide" data-start="7" data-duration="6.5" data-track-index="0" data-label="El modo conducción" data-frags="3">
+        <div class="frame" id="caso-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">03 / 19</span>
+      <h1 class="claim" data-in="0" style="--i:0">El celular notó que Evelyn iba a 32 km/h y cambió la interfaz sin que ella tocara nada</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/caso/caso.html?embed" title="Pantalla de bloqueo con notificaciones de WhatsApp, Gmail e Instagram. La velocidad del GPS pasa de 4 a 32 km/h y las notificaciones se reemplazan por el aviso Modo conducción activado, con el botón No estoy manejando, y el mensaje de la mamá leído en voz alta." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="idea" class="clip slide dark" data-start="13.5" data-duration="3.5" data-track-index="0" data-label="La idea" data-frags="0">
+        <div class="frame" id="idea-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">04 / 19</span>
+      <h1 class="claim xl" data-in="0" style="--i:0">La interacción ya no ocurre solo frente a una pantalla: el sistema observa el mundo donde está la persona</h1>
+        </div>
+      </section>
+
+      <section id="sensores" class="clip slide" data-start="17" data-duration="6.5" data-track-index="0" data-label="Los sensores" data-frags="3">
+        <div class="frame" id="sensores-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">05 / 19</span>
+      <h1 class="claim" data-in="0" style="--i:0">Un celular trae seis sensores, y el más cotidiano gira la pantalla sin que nadie lo pida</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/sensores/sensores.html?embed" title="Un celular con sus sensores señalados: cámara, sensor de luz, GPS, acelerómetro, giroscopio y vibración. El acelerómetro detecta que el teléfono quedó de lado y el video pasa a pantalla completa en horizontal. Al final, una ventana que se mueve sobre un mapa." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="piezas" class="clip slide" data-start="23.5" data-duration="7.5" data-track-index="0" data-label="Cuatro piezas" data-frags="4">
+        <div class="frame" id="piezas-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">06 / 19</span>
+      <h1 class="claim" data-in="0" style="--i:0">Todo sistema sensible al contexto tiene cuatro piezas, y la cuarta es la que más se olvida</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/piezas/piezas.html?embed" title="Cuatro pasos numerados en una línea: sensor o dato, el GPS con 32 km/h; regla, velocidad mayor que 20 durante 10 segundos, que infiere va manejando; acción, el celular silencia y lee en voz alta; y corrección, el aviso con el botón No estoy manejando." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="apps" class="clip slide" data-start="31" data-duration="7.5" data-track-index="0" data-label="En apps que usas" data-frags="4">
+        <div class="frame" id="apps-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">07 / 19</span>
+      <h1 class="claim" data-in="0" style="--i:0">Las mismas piezas aparecen en las apps que usas todos los días</h1>
+      <table class="data matrix cmp" data-in="1" style="--i:1">
+        <thead><tr><th>App</th><th>Sensor o dato</th><th>Inferencia</th><th>Acción</th></tr></thead>
+        <tbody>
+          <tr data-f="1"><td>Modo conducción</td><td>Velocidad del GPS o Bluetooth del carro</td><td>Va manejando</td><td>Silencia y lee los mensajes en voz alta</td></tr>
+          <tr data-f="2"><td>Pantalla del celular</td><td>Acelerómetro</td><td>Está de lado</td><td>Gira la interfaz a horizontal</td></tr>
+          <tr data-f="3"><td>Google Maps</td><td>GPS y hora</td><td>Va al trabajo a la hora de siempre</td><td>Muestra el tráfico de esa ruta</td></tr>
+          <tr data-f="4"><td>Reloj inteligente</td><td>Acelerómetro y ritmo cardíaco</td><td>Empezó a correr</td><td>Pregunta si registra el ejercicio</td></tr>
+        </tbody>
+      </table>
+        </div>
+      </section>
+
+      <section id="regla" class="clip slide" data-start="38.5" data-duration="7.5" data-track-index="0" data-label="La regla" data-frags="4">
+        <div class="frame" id="regla-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">08 / 19</span>
+      <h1 class="claim" data-in="0" style="--i:0">La regla pide que la condición dure, porque una sola lectura del sensor puede ser ruido</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/regla/regla.html?embed" title="Gráfica de velocidad en km/h durante 60 segundos con una línea de umbral en 20 km/h. Una lectura suelta de 25 km/h a los 8 segundos no cambia nada; desde los 20 segundos la velocidad se mantiene sobre el umbral, se marca una ventana de 10 segundos y a los 30 aparece conduciendo. A la derecha, el código Python de la regla." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="laboratorio" class="clip slide" data-start="46" data-duration="6.5" data-track-index="0" data-label="El laboratorio" data-frags="3">
+        <div class="frame" id="laboratorio-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">09 / 19</span>
+      <h1 class="claim" data-in="0" style="--i:0">En el laboratorio, el acelerómetro de tu celular pone a prueba una regla real</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/laboratorio/laboratorio.html?embed" title="El laboratorio de contexto en un celular, con los botones Usar sensores del celular y Simular datos, la regla movimiento mayor que 1,5 durante 3 segundos y la interfaz adaptada. A la derecha, la gráfica del movimiento: cerca de 0,1 con el teléfono quieto y sobre 2 al caminar; después de 3 segundos la pantalla dice Vas caminando." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="tu-turno" class="clip slide" data-start="52.5" data-duration="7.5" data-track-index="0" data-label="Tu turno: modo noche" data-frags="4">
+        <div class="frame" id="tu-turno-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">10 / 19</span>
+      <h1 class="claim" data-in="0" style="--i:0">Tu turno: arma las cuatro piezas de un modo noche para leer en la cama</h1>
+      <table class="data matrix cmp" data-in="1" style="--i:1">
+        <thead><tr><th>Pieza</th><th>Modo noche</th></tr></thead>
+        <tbody>
+          <tr data-f="1"><td>Sensor o dato</td><td>Luz ambiente y hora; el acelerómetro dice si el teléfono está casi quieto</td></tr>
+          <tr data-f="2"><td>Regla</td><td>Menos de 10 lux, después de las 22:00 y poco movimiento, durante 30 segundos</td></tr>
+          <tr data-f="3"><td>Acción</td><td>Modo oscuro y brillo al mínimo</td></tr>
+          <tr data-f="4"><td>Corrección</td><td class="good">Aviso Activamos el modo noche, con un botón Deshacer</td></tr>
+        </tbody>
+      </table>
+        </div>
+      </section>
+
+      <section id="bus" class="clip slide" data-start="60" data-duration="6.5" data-track-index="0" data-label="La falsa alarma" data-frags="3">
+        <div class="frame" id="bus-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">11 / 19</span>
+      <h1 class="claim" data-in="0" style="--i:0">Un sistema que se adapta solo puede equivocarse de dos maneras, y no cuestan lo mismo</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/bus/bus.html?embed" title="Pantalla de bloqueo a las 18:31 con el modo conducción activado y tres mensajes de la mamá en silencio desde las 17:51; Evelyn iba en bus. A la derecha, una tabla de cuatro celdas: acierto, omisión cuando el teléfono suena mientras maneja, falsa alarma cuando no ve los mensajes y rechazo correcto; se resalta la falsa alarma." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="tasas" class="clip slide" data-start="66.5" data-duration="7.5" data-track-index="0" data-label="Las dos tasas" data-frags="4">
+        <div class="frame" id="tasas-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">12 / 19</span>
+      <h1 class="claim" data-in="0" style="--i:0">Cada tasa divide para los ensayos de su fila: con 10 ensayos salen 0,80 y 0,20</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/tasas/tasas.html?embed" title="Dos filas de cinco ensayos: contexto presente con cuatro aciertos y una omisión, y contexto ausente con una falsa alarma y cuatro rechazos correctos. En la pizarra, la tasa de aciertos es aciertos sobre aciertos más omisiones, 4 sobre 5, 0,80; la de falsas alarmas es falsas alarmas sobre falsas alarmas más rechazos correctos, 1 sobre 5, 0,20. Al final, un ejercicio." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="lobo" class="clip slide" data-start="74" data-duration="6.5" data-track-index="0" data-label="Que viene el lobo" data-frags="3">
+        <div class="frame" id="lobo-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">13 / 19</span>
+      <h1 class="claim" data-in="0" style="--i:0">Si las falsas alarmas se repiten, la persona apaga la función y deja de servir cuando sí hace falta</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/lobo/lobo.html?embed" title="Una semana de Evelyn con el umbral en 10 km/h: lunes y jueves maneja, acierto; martes, miércoles, viernes, sábado y domingo va en bus, taxi o bicicleta, falsa alarma. Luego la pantalla de Ajustes con el modo conducción apagado. Al final, un aviso que pregunta ¿Vas manejando? y muestra que el celular va a 32 km/h desde hace 10 segundos." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="latencia" class="clip slide" data-start="80.5" data-duration="6.5" data-track-index="0" data-label="Latencia" data-frags="3">
+        <div class="frame" id="latencia-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">14 / 19</span>
+      <h1 class="claim" data-in="0" style="--i:0">Unas décimas de retardo ya suben los errores, y en el modo conducción la espera es de segundos</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/latencia/latencia.html?embed" title="Barras del aumento al apuntar con retardo: con 75 ms, el tiempo sube 16 % y los errores 36 %; con 225 ms, el tiempo sube 64 % y los errores 214 %. A la derecha, una línea de tiempo del modo conducción: el teléfono sigue sonando desde que arranca el carro hasta que el modo se activa a los 10,8 segundos." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="ajuste" class="clip slide" data-start="87" data-duration="5.5" data-track-index="0" data-label="Ajustar la regla" data-frags="2">
+        <div class="frame" id="ajuste-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">15 / 19</span>
+      <h1 class="claim" data-in="0" style="--i:0">Con 5 segundos la regla acierta más, pero duplica las falsas alarmas: el grupo eligió 10</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="2" src="figuras/ajuste/ajuste.html?embed" title="Dos paneles de resultados del laboratorio. Con velocidad mayor que 20 durante 10 segundos: 4 aciertos, 1 falsa alarma, 1 omisión, 4 rechazos correctos, tasas 0,80 y 0,20 y latencia media de 10,8 s. Con 5 segundos: 5, 2, 0 y 3, tasas 1,00 y 0,40 y 5,6 s. Se marca como elegida la regla de 10 segundos." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="privacidad" class="clip slide" data-start="92.5" data-duration="6.5" data-track-index="0" data-label="Privacidad y control" data-frags="3">
+        <div class="frame" id="privacidad-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">16 / 19</span>
+      <h1 class="claim" data-in="0" style="--i:0">Guardar la inferencia y no la ruta, y explicar lo que hizo con un botón para deshacerlo</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/privacidad/privacidad.html?embed" title="El archivo ubicaciones.csv con una fila por segundo de hora, latitud, longitud y velocidad, y 1 740 filas más, marcado en rojo; al lado, contexto.csv con una sola fila: 18:02, 18:31, conduciendo. A la derecha, cuatro preguntas sobre los datos. Abajo, el aviso Modo conducción activado, porque vas a más de 20 km/h desde hace 10 segundos, con el botón No estoy manejando." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="predefensa" class="clip slide" data-start="99" data-duration="6.5" data-track-index="0" data-label="Predefensa" data-frags="3">
+        <div class="frame" id="predefensa-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">17 / 19</span>
+      <h1 class="claim" data-in="0" style="--i:0">En la predefensa, la misma tarea debe seguirse sin cambiar desde KLM hasta el plan de la Fase II</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/predefensa/predefensa.html?embed" title="Seis bloques: semanas 1 y 2, bucle de interacción y factor humano; semana 3, GOMS o KLM; semana 4, Fitts o Hick; semana 5, Fase I corregida; semanas 6 a 9, mecanismo de la Unidad 2; y Fase II, plan de evaluación. Debajo, una cadena de la misma tarea de KLM a la Fase I, al mecanismo y a la medida de la Fase II; luego una barra de 8 minutos de presentación y 4 de preguntas." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="actividades" class="clip slide" data-start="105.5" data-duration="6.5" data-track-index="0" data-label="Actividades" data-frags="3">
+        <div class="frame" id="actividades-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">18 / 19</span>
+      <h1 class="claim" data-in="0" style="--i:0">Tres actividades llevan el contexto y la predefensa al sistema de cada grupo</h1>
+      <table class="data matrix" data-in="1" style="--i:1">
+        <thead><tr><th>Actividad</th><th>Qué se hace con lo de hoy</th><th>Puntos</th></tr></thead>
+        <tbody>
+          <tr data-f="1"><td><b>PE-2.4</b>, grupal en clase</td><td>Regla de contexto de su sistema probada en el laboratorio, con 10 ensayos y un ajuste</td><td>2,25</td></tr>
+          <tr data-f="2"><td><b>TA-2.4</b>, individual</td><td>Modelo de contexto, falsas inferencias, privacidad, latencia y control de su sistema</td><td>2,25</td></tr>
+          <tr data-f="3"><td><b>GA-2.5</b>, parte 1, grupal</td><td>Predefensa: 8 minutos con lo de las semanas 1 a 9 corregido y 4 de preguntas</td><td>1</td></tr>
+        </tbody>
+      </table>
+        </div>
+      </section>
+
+      <section id="cierre" class="clip slide dark" data-start="112" data-duration="3.5" data-track-index="0" data-label="Cierre" data-frags="0">
+        <div class="frame" id="cierre-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">19 / 19</span>
+      <h1 class="claim xl" data-in="0" style="--i:0">Lo supo por un sensor y una regla; cuando se equivoca, el diseño decide cuánto le cuesta a Evelyn</h1>
+      <p class="lead" data-in="1" style="--i:1">Medir las falsas alarmas, cuidar los datos y dejar corregir es parte de la interfaz.</p>
+      <p class="byline" data-in="2" style="--i:2">Fuentes: Harrison, Tatar y Sengers (2007) · MacKenzie (2013) · Parasuraman y Wisdom (1985) · Wickens y Carswell (2006) · Shneiderman (2022)</p>
+        </div>
+      </section>
+    </div>
+    <script>
+      // Con el motor de HyperFrames (check, Studio) el registro ya existe.
+      // Al presentar, el reproductor mueve esta línea de tiempo directamente.
+      const engineHosted = Object.prototype.hasOwnProperty.call(window, "__timelines");
+      window.__timelines = window.__timelines || {};
+      if (!engineHosted) document.documentElement.classList.add("live");
+
+      // Las figuras incrustadas reenvían las flechas aquí: se les quita el foco y se entrega la tecla
+      // al documento donde el reproductor la escucha, para que las flechas siempre controlen el deck.
+      window.addEventListener("message", (ev) => {
+        const m = ev.data;
+        if (!m || m.type !== "deck-key") return;
+        let w = window;
+        for (;;) {
+          try { if (w.document.activeElement && w.document.activeElement !== w.document.body) w.document.activeElement.blur(); } catch (e) {}
+          if (w === w.parent) break;
+          w = w.parent;
+        }
+        try { w.focus(); w.document.dispatchEvent(new KeyboardEvent("keydown", { key: m.key, bubbles: true, cancelable: true })); } catch (e) {}
+      });
+
+      // El reproductor retrocede de diapositiva en diapositiva. Se reemplaza prev() del controlador para
+      // que teclado, botón y deslizamiento deshagan un avance a la vez: de un avance al anterior y,
+      // desde el primero, al último avance de la diapositiva previa.
+      (function installStepBack() {
+        let w = window, host = null;
+        for (;;) {
+          try { host = w.document.querySelector("hyperframes-slideshow"); } catch (e) {}
+          if (host || w === w.parent) break;
+          w = w.parent;
+        }
+        if (!host) return;
+        const patch = () => {
+          const c = host.controller;
+          if (!c) return false;
+          if (c.__stepBack) return true;
+          c.__stepBack = true;
+          const original = c.prev.bind(c);
+          c.prev = () => {
+            const f = c.frame;
+            if (c.stack.length > 1) return original();
+            if (f.fragmentIndex > 0) c.resumeSlide(f.slideIndex, f.fragmentIndex - 1);
+            else if (f.slideIndex > 0) {
+              const p = f.slideIndex - 1, n = c.show.slides[p].fragments.length;
+              c.resumeSlide(p, n > 0 ? n - 1 : -1);
+            }
+          };
+          return true;
+        };
+        setInterval(patch, 300);
+        patch();
+      })();
+
+      const ENTER = 2;
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 115.5 }, 0);
+
+      const figSyncs = [];
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      slides.forEach((slide, index) => {
+        const start = Number(slide.dataset.start);
+        const end = start + Number(slide.dataset.duration);
+        const frame = slide.querySelector(".frame");
+        tl.set(frame, { opacity: 1 }, start);
+        if (index < slides.length - 1) tl.set(frame, { opacity: 0 }, end);
+
+        slide.querySelectorAll("[data-in]").forEach((el) => {
+          const i = Number(el.dataset.in);
+          tl.fromTo(el, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, start + 0.12 + i * 0.07);
+        });
+        slide.querySelectorAll("[data-f]").forEach((el) => {
+          const hold = start + ENTER + Number(el.dataset.f);
+          tl.fromTo(el, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, hold - 0.6);
+        });
+        slide.querySelectorAll("iframe[data-fig]").forEach((el) => {
+          // La figura corre en su propio documento: en vivo anima sola hacia el estado pedido;
+          // con el motor (check, Studio) sigue la línea de tiempo cuadro a cuadro.
+          // El estado se calcula desde el tiempo de la línea de tiempo, así responde igual
+          // al avanzar, al retroceder y al saltar entre diapositivas.
+          const steps = Number(el.dataset.fig);
+          let sent = -1;
+          const wanted = () => {
+            const t = tl.time();
+            let u = 0;
+            for (let step = 1; step <= steps; step++) u += Math.min(1, Math.max(0, (t - (start + ENTER + step - 0.6)) / 0.6));
+            return engineHosted ? u / steps : Math.round(u) / steps;
+          };
+          const send = (force) => {
+            const value = wanted();
+            if (!el.contentWindow || (!force && value === sent)) return;
+            sent = value;
+            el.contentWindow.postMessage({ type: "fig", mode: engineHosted ? "set" : "go", value }, "*");
+          };
+          figSyncs.push(send);
+          el.addEventListener("load", () => send(true));
+        });
+        slide.querySelectorAll("[data-hl]").forEach((el) => {
+          const hold = start + ENTER + Number(el.dataset.hl);
+          tl.to(el, { backgroundColor: "#fbe3a6", color: "#5c3d00", duration: 0.4 }, hold - 0.5);
+        });
+      });
+
+      tl.eventCallback("onUpdate", () => figSyncs.forEach((sync) => sync()));
+      // En vivo el reproductor puede mover la línea de tiempo sin emitir eventos: se revisa en cada tic de GSAP.
+      if (!engineHosted) gsap.ticker.add(() => figSyncs.forEach((sync) => sync()));
+
+      window.__timelines["main"] = tl;
+    </script>
+    <script>
+      // Solo al presentar en vivo: en check, Studio o render la capa no existe.
+      if (document.documentElement.classList.contains("live")) {
+        const annotate = document.createElement("script");
+        annotate.src = "assets/annotate.js";
+        document.body.appendChild(annotate);
+      }
+    </script>
+  </body>
+</html>

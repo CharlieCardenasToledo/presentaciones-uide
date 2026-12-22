@@ -183,6 +183,11 @@
         "n": 8,
         "slug": "hci-semana-08",
         "tema": "CSCW y computación social: modelo de cuadrantes, awareness, coordinación y conflicto en el trabajo en grupo"
+      },
+      {
+        "n": 9,
+        "slug": "hci-semana-09",
+        "tema": "Computación ubicua y contexto: sensores, reglas, falsas alarmas, latencia, privacidad y predefensa del proyecto"
       }
     ]
   },
