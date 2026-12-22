@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CC05A_IFT200 · Semana 9: SQL avanzado, conexión con Python y predefensa</title>
+    <script>
+      // El modo público se distingue en la pestaña del navegador.
+      if (new URLSearchParams(location.search).get("mode") === "audience") {
+        document.title = "CC05A_IFT200 · Semana 9: SQL avanzado, conexión con Python y predefensa" + " (pantalla del público)";
+      }
+    </script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { height: 100%; background: #0a0a0a; overflow: hidden; }
+      hyperframes-slideshow { display: block; position: relative; width: 100vw; height: 100vh; }
+      hyperframes-player { position: absolute; inset: 0; }
+    </style>
+    <script src="../vendor/hyperframes-player.global.js"></script>
+    <script src="../vendor/hyperframes-slideshow.global.js"></script>
+  </head>
+  <body>
+    <hyperframes-slideshow tabindex="0" notes-storage-key="bd-semana-09">
+      <hyperframes-player interactive src="composition/index.html"></hyperframes-player>
+      <script type="application/hyperframes-slideshow+json">
+{
+  "slides": [
+    {
+      "sceneId": "portada",
+      "startTime": 0,
+      "endTime": 3.5,
+      "notes": "Abrir con una pregunta: la base de la biblioteca quedó creada y cargada la semana pasada, con sus restricciones. La bibliotecaria le pregunta a Anahí cuántas veces se prestó cada libro y qué libros nunca salieron. ¿La base ya puede responder eso? ¿Y puede usarla alguien que nunca abrió MySQL Workbench? Recoger respuestas sin corregirlas. La clase muestra que guardar datos no es lo mismo que responder preguntas: hacen falta consultas que crucen tablas y un programa que hable con la base."
+    },
+    {
+      "sceneId": "ruta",
+      "startTime": 3.5,
+      "endTime": 7,
+      "notes": "Presentar la ruta en un minuto. Anahí trabaja hoy con la biblioteca de la semana 8, ahora con cuatro libros, cinco ejemplares y tres préstamos. Primero responde preguntas que cruzan tablas; después resume con GROUP BY y HAVING; luego busca lo que nunca pasó con subconsultas; después conecta la base a un programa en Python, y al final se explica la predefensa del jueves. Texto base: Elmasri y Navathe (2016), sección 7.1 para las consultas y capítulo 10 para la programación con bases de datos."
+    },
+    {
+      "sceneId": "pregunta",
+      "startTime": 7,
+      "endTime": 12.5,
+      "notes": "Arranca con la pregunta de la bibliotecaria. Primer avance: el título del libro está en libro, pero las veces que se prestó están en prestamo_ejemplar, una fila por cada ejemplar en cada préstamo. Segundo avance: lo que las une es el isbn, la clave foránea que declaramos la semana pasada. Preguntar: ¿con un SELECT de una sola tabla se puede responder? No. La semana 8 terminó con SELECT sobre una tabla; hoy se cruzan.",
+      "fragments": [
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "sceneId": "join",
+      "startTime": 12.5,
+      "endTime": 19,
+      "notes": "JOIN ... ON escribe la unión dentro del FROM, separada de las demás condiciones del WHERE, y por eso la consulta se lee mejor (Elmasri y Navathe, sección 7.1.6). Primer avance: cada ejemplar se empareja con el libro que tiene su mismo isbn; el ON casi siempre compara la clave foránea con la primaria que referencia. Segundo: el resultado tiene una fila por pareja, cinco. Tercero: Redes de computadoras desaparece, porque todavía no tiene ejemplares. Preguntar antes del tercer avance: ¿cuántos libros hay y cuántos títulos distintos ven en el resultado?",
+      "fragments": [
+        14.5,
+        15.5,
+        16.5,
+        17.5
+      ]
+    },
+    {
+      "sceneId": "left-join",
+      "startTime": 19,
+      "endTime": 24.5,
+      "notes": "El JOIN por omisión es un INNER JOIN: una fila entra solo si encuentra pareja. Primer avance: con LEFT JOIN entran todas las filas de la tabla de la izquierda, libro, y el resultado pasa de cinco a seis filas. Segundo avance: la fila de Redes de computadoras se completa con NULL en las columnas de ejemplar. Mencionar que existe RIGHT JOIN, el caso simétrico, y CROSS JOIN, que combina todo con todo y se usa con mucho cuidado. Preguntar: en su proyecto, ¿qué reporte necesita mostrar también lo que está vacío?",
+      "fragments": [
+        21,
+        22,
+        23
+      ]
+    },
+    {
+      "sceneId": "agrupar",
+      "startTime": 24.5,
+      "endTime": 31,
+      "notes": "Muchas preguntas piden un número y no una lista. Primer avance: GROUP BY reparte las filas del LEFT JOIN en grupos que comparten el libro. Segundo: COUNT se calcula en cada grupo y queda una fila por libro; las columnas de agrupación van también en el SELECT para saber de qué grupo es cada número. Tercer avance: Redes de computadoras da 0, porque COUNT de una columna descarta los NULL; COUNT(*) habría dado 1, porque cuenta filas y no valores. Lo comprobamos en MySQL 8.0.46. Elmasri y Navathe, secciones 7.1.7 y 7.1.8.",
+      "fragments": [
+        26.5,
+        27.5,
+        28.5,
+        29.5
+      ]
+    },
+    {
+      "sceneId": "having",
+      "startTime": 31,
+      "endTime": 37.5,
+      "notes": "Arriba está el orden en que el motor procesa la consulta. Primer avance: el JOIN con prestamo_ejemplar da una fila por cada vez que se prestó un libro, cuatro. Segundo: GROUP BY las junta, Fundamentos 3 y Modelado 1. Tercero: HAVING elige grupos enteros y queda solo Fundamentos. La diferencia con WHERE es el momento: WHERE se aplica antes y elige filas sueltas; HAVING, después de agrupar. Si escriben COUNT en el WHERE, MySQL responde con el error 1111, Invalid use of group function. Preguntar: ¿qué pregunta de su cliente pide un umbral sobre un conteo o una suma?",
+      "fragments": [
+        33,
+        34,
+        35,
+        36
+      ]
+    },
+    {
+      "sceneId": "subconsulta",
+      "startTime": 37.5,
+      "endTime": 44,
+      "notes": "Hay preguntas que ninguna unión responde directo: lo que no ha pasado nunca. Una subconsulta es un SELECT completo dentro de otra consulta; aquí va en el WHERE. Primer avance: corre la subconsulta y devuelve los isbn que aparecen en algún préstamo, dos valores distintos. Segundo: cada libro se compara con ese conjunto y NOT IN deja pasar los que no están. Tercero: Redes de computadoras y SQL basico nunca se prestaron. Elmasri y Navathe, sección 7.1.2. Pedir que anticipen el resultado antes del tercer avance.",
+      "fragments": [
+        39.5,
+        40.5,
+        41.5,
+        42.5
+      ]
+    },
+    {
+      "sceneId": "exists",
+      "startTime": 44,
+      "endTime": 50.5,
+      "notes": "Ahora la subconsulta usa una columna de afuera, l.isbn: está correlacionada y se evalúa una vez por cada libro. Primer avance: señalar l.isbn dentro de la subconsulta. Segundo: para cada libro se buscan sus ejemplares disponibles; NOT EXISTS es verdadero si no aparece ninguno. Tercero: quedan SQL basico, cuyo único ejemplar está en reparación, y Redes de computadoras, que no tiene ejemplares. La tabla del medio no la muestra Workbench: es la manera de pensar lo que hace el motor. Elmasri y Navathe, secciones 7.1.3 y 7.1.4. Consejo para todas: alias en cada tabla y cada columna con su alias.",
+      "fragments": [
+        46,
+        47,
+        48,
+        49
+      ]
+    },
+    {
+      "sceneId": "conexion",
+      "startTime": 50.5,
+      "endTime": 57,
+      "notes": "La bibliotecaria no va a abrir MySQL Workbench para registrar un préstamo: usa una aplicación que habla con la base por detrás. De las tres formas de usar SQL desde un programa (SQL embebido, biblioteca de funciones y lenguaje propio de la base), hoy usamos la segunda: mysql-connector-python, como JDBC en Java (Elmasri y Navathe, sección 10.1.1). Primer avance: un usuario solo para el programa, con SELECT, INSERT, UPDATE y DELETE sobre biblioteca; no se conecta como root, porque no necesita crear ni borrar tablas. Segundo: connect abre la conexión; la contraseña no está escrita en el código, se lee de una variable de entorno ($env:DB_PASSWORD en PowerShell). Tercero: el programa envía sentencias y cierra la conexión. Instalación: pip install mysql-connector-python.",
+      "fragments": [
+        52.5,
+        53.5,
+        54.5,
+        55.5
+      ]
+    },
+    {
+      "sceneId": "cursor",
+      "startTime": 57,
+      "endTime": 63.5,
+      "notes": "Aquí aparece el desajuste de impedancia: una consulta devuelve una tabla completa y el programa trabaja con un valor a la vez, con tipos distintos (Elmasri y Navathe, sección 10.1.2). Se resuelve con un cursor y una correspondencia de tipos. Primer avance: la primera fila llega como una tupla. Segundo: la segunda también; VARCHAR llega como str, INT como int y una columna DATE como datetime.date. Tercer avance: la salida real del programa. Notar que el valor disponible no está pegado en la sentencia: va aparte, con %s; en un momento veremos por qué.",
+      "fragments": [
+        59,
+        60,
+        61,
+        62
+      ]
+    },
+    {
+      "sceneId": "transaccion",
+      "startTime": 63.5,
+      "endTime": 70,
+      "notes": "Un préstamo no es una sentencia: es el préstamo y una línea por cada ejemplar. Primer avance: las dos primeras se ejecutan, pero el conector trabaja sin autocommit, así que todavía no están guardadas. Segundo: la tercera falla con el error 1452, porque el ejemplar 2 de SQL basico no existe; es la clave foránea de la semana 8 protegiendo los datos. Tercero: rollback deshace todo y el préstamo 121 no queda a medias; lo comprobamos con COUNT(*), que da 0. Una transacción se ejecuta completa o no tiene ningún efecto (Elmasri y Navathe, capítulo 20). Preguntar: en su proyecto, ¿cuál es la operación principal que guarda una fila y sus filas dependientes?",
+      "fragments": [
+        65.5,
+        66.5,
+        67.5,
+        68.5
+      ]
+    },
+    {
+      "sceneId": "inyeccion",
+      "startTime": 70,
+      "endTime": 76.5,
+      "notes": "Primer avance: si el programa pega lo que escribió el usuario dentro del texto SQL, x' OR '1'='1 cierra la comilla y agrega una condición que siempre es verdadera. Segundo: la consulta devuelve los cuatro libros; con un DELETE, el mismo truco borraría la tabla completa. Esto es la inyección SQL (Elmasri y Navathe, sección 11.3.2). Tercer avance: con %s el valor viaja aparte; el conector escapa las comillas y MySQL busca un título que se llama exactamente así: cero filas. La sentencia que llega es la que muestra cursor.statement. Regla de la PE y la TA: nunca f-string ni concatenación con valores del usuario.",
+      "fragments": [
+        72,
+        73,
+        74,
+        75
+      ]
+    },
+    {
+      "sceneId": "predefensa",
+      "startTime": 76.5,
+      "endTime": 83,
+      "notes": "La semana 10 es la defensa de la Fase II; esta semana hay una predefensa. Primer avance: el documento GA-2.3 reúne lo de cada semana, ya corregido con las observaciones de la Fase I y del GA-2.2: problema y requisitos, diccionario, ER, EER, esquema relacional y la base creada en MySQL. Segundo: siete minutos de presentación y tres de preguntas; hablan todos y cualquiera puede recibir una pregunta sobre cualquier parte. Diapositivas con el diagrama, las tablas y la base en Workbench, no párrafos. Lleven la base cargada para una consulta en vivo; si ya tienen una consulta con JOIN o un programa que registra la operación principal, muéstrenlo. Tercero: las observaciones se corrigen antes de la defensa. Fechas: jueves 7 de enero; paralelo B a las 9:00 y paralelo A a las 11:00. El orden de los grupos se sortea.",
+      "fragments": [
+        78.5,
+        79.5,
+        80.5,
+        81.5
+      ]
+    },
+    {
+      "sceneId": "actividades",
+      "startTime": 83,
+      "endTime": 89.5,
+      "notes": "PE-2.4 se hace en clase el primer día de la semana (B el lunes 4 de enero de 9:00 a 11:00; A el martes 5 de 7:00 a 9:00), sobre la base del proyecto de cada grupo: cuatro consultas para el cliente y un programa en Python que hace SELECT, INSERT, UPDATE y DELETE con parámetros y captura un error. TA-2.4 es autónoma, hasta el domingo 10: la operación principal del sistema en una transacción con commit y rollback, tres consultas nuevas y una bitácora con al menos un error real y su solución. GA-2.3 es la predefensa grupal del jueves 7: el documento y las diapositivas se suben antes de la clase. Las plantillas están en el módulo de la semana 9 en Canvas.",
+      "fragments": [
+        85,
+        86,
+        87,
+        88
+      ]
+    },
+    {
+      "sceneId": "cierre",
+      "startTime": 89.5,
+      "endTime": 93,
+      "notes": "Volver a la pregunta de la portada: ¿la base ya respondía lo que pregunta el cliente? Guardar los datos no alcanzaba. Responde cuando las consultas cruzan las tablas por sus claves, agrupan y buscan lo que falta, y cuando un programa la usa con su propio usuario, en transacciones y con parámetros. Pregunta de salida: ¿cuál es la pregunta más difícil que su cliente le haría a su base, y qué tablas cruza?"
+    }
+  ],
+  "slideSequences": []
+}
+    </script>
+    </hyperframes-slideshow>
+  </body>
+</html>

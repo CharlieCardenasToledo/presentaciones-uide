@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Semana 9 · SQL avanzado, conexión con Python y predefensa</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      :root {
+        /* Colores tomados del logotipo UIDE: vino #910048 y dorado #E8A920. Sin degradados. */
+        --paper: #ffffff; --ink: #1f1a1d; --muted: #5a5257; --wine: #910048; --wine-deep: #6d0036; --gold: #e8a920;
+        --teal: #0c6b62; --teal-soft: #e3f2f0; --amber: #7a5200; --amber-soft: #fcefc9; --card: #ffffff; --line: #e2dcdf; --tint: #f6f1f3;
+      }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--paper); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: system-ui, sans-serif; color: var(--ink); }
+      .slide { position: absolute; inset: 0; }
+      .frame { position: absolute; inset: 0; padding: 92px 120px 150px; display: flex; flex-direction: column; justify-content: center; opacity: 0; background: var(--paper); }
+      .frame::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 22px; background: var(--wine); }
+      .frame::after { content: ""; position: absolute; left: 22px; top: 0; bottom: 0; width: 8px; background: var(--gold); }
+      .dark .frame { background: var(--wine); color: #fff; }
+      .dark .frame::before { background: var(--gold); }
+      .dark .frame::after { display: none; }
+      .logo { position: absolute; top: 44px; right: 96px; height: 92px; width: auto; }
+      .dark .logo { top: 0; right: 96px; height: 150px; padding: 26px 30px 22px; background: #fff; border-radius: 0 0 18px 18px; box-sizing: border-box; }
+      .num { position: absolute; bottom: 52px; left: 120px; font-size: 26px; letter-spacing: 0.14em; color: var(--muted); font-variant-numeric: tabular-nums; }
+      .dark .num { color: #f1d3e0; }
+      .course { font-size: 34px; font-weight: 600; color: var(--gold); margin-bottom: 30px; }
+      .claim { font-family: ui-serif, serif; font-weight: 700; font-size: 74px; line-height: 1.08; letter-spacing: -0.015em; max-width: 1480px; margin-bottom: 44px; }
+      .claim.long { font-size: 62px; max-width: 1640px; }
+      .claim.xl { font-size: 96px; max-width: 1500px; }
+      .lead { font-size: 48px; line-height: 1.25; color: #ffffff; max-width: 1400px; }
+      .lead.dark-ink { color: var(--muted); margin-top: -14px; margin-bottom: 40px; }
+      .byline { font-size: 32px; color: #f6dfe9; margin-top: 70px; }
+      .source { font-size: 30px; color: var(--muted); margin-top: 34px; }
+      .punch { font-family: ui-serif, serif; font-size: 56px; font-weight: 700; color: var(--wine); margin-top: 44px; }
+      .punch.soft { color: var(--ink); font-size: 46px; margin-top: 18px; }
+      .punch.good { color: var(--teal); }
+
+      .steps { list-style: none; display: grid; gap: 18px; max-width: 1500px; }
+      .steps li { display: flex; align-items: center; gap: 30px; font-size: 46px; background: var(--tint); border-radius: 18px; padding: 18px 30px; }
+      .steps b { flex: none; width: 72px; height: 72px; border-radius: 50%; background: var(--wine); color: #fff; display: grid; place-items: center; font-size: 40px; }
+
+      .cards { display: grid; gap: 30px; }
+      .cards.three { grid-template-columns: repeat(3, 1fr); }
+      .cards.two { grid-template-columns: repeat(2, 1fr); }
+      .cards.four { grid-template-columns: repeat(4, 1fr); }
+      .cards.grid2 { grid-template-columns: repeat(2, 1fr); gap: 26px; }
+      .cards.tight { margin-top: 30px; }
+      .card { background: var(--tint); border-radius: 22px; padding: 36px 40px; display: flex; flex-direction: column; gap: 14px; }
+      .card strong { font-size: 48px; line-height: 1.12; font-weight: 800; }
+      .card em { font-style: normal; font-size: 40px; line-height: 1.2; color: var(--muted); }
+      .card .tag, .panel .tag { align-self: flex-start; font-size: 34px; font-weight: 600; color: var(--wine); }
+      .card.file strong { font-family: ui-monospace, monospace; font-size: 46px; }
+      .card.empty, .card.warn { background: var(--amber-soft); }
+      .card.warn strong { color: var(--amber); }
+      .card.pill { align-items: center; text-align: center; padding: 30px 20px; }
+      .card.pill b { width: 68px; height: 68px; border-radius: 50%; background: var(--wine); color: #fff; display: grid; place-items: center; font-size: 38px; }
+      .cards.tall .card { min-height: 300px; }
+      .verdict { margin-top: auto; padding: 14px 18px; border-radius: 12px; background: #fbe3a6; color: var(--amber) !important; font-weight: 700; }
+      .verdict.good { background: #cfe9e5; color: var(--teal) !important; }
+
+      table.data { border-collapse: collapse; width: 100%; background: var(--tint); border-radius: 20px; overflow: hidden; }
+      table.data th { text-align: left; font-size: 30px; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; background: var(--wine-deep); padding: 20px 28px; }
+      table.data td { font-size: 42px; padding: 22px 28px; border-top: 3px solid #ffffff; font-variant-numeric: tabular-nums; }
+      table.data.matrix td { font-size: 40px; padding: 24px 28px; }
+      table.data.matrix b { color: var(--wine); }
+      .chips { display: flex; gap: 22px; margin-top: 36px; flex-wrap: wrap; }
+      .chip { font-size: 40px; font-weight: 700; padding: 16px 28px; border-radius: 999px; background: var(--amber-soft); color: var(--amber); }
+
+      .split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+      .panel { background: var(--tint); border-radius: 22px; padding: 30px 34px; display: flex; flex-direction: column; gap: 18px; }
+      .panel.good { background: var(--teal-soft); }
+      .panel.good .tag { color: var(--teal); }
+      .box { font-size: 40px; padding: 18px 24px; border-radius: 14px; background: #ffffff; }
+      .box i { font-style: normal; color: var(--amber); font-weight: 700; }
+      .box.strong { background: var(--teal); color: #fff; font-weight: 700; }
+      .box.new { background: var(--teal-soft); color: var(--teal); font-weight: 700; }
+      .schema { font-family: ui-monospace, monospace; font-size: 44px; font-weight: 700; padding: 26px 32px; border-radius: 18px; background: var(--tint); }
+      .schema.main { font-size: 50px; background: var(--wine-deep); color: #fff; }
+      .schema.small { font-size: 40px; background: #ffffff; }
+      .schema u { text-decoration-thickness: 5px; text-underline-offset: 8px; }
+
+      .layers { display: grid; gap: 22px; max-width: 1500px; }
+      .layer { display: flex; align-items: baseline; gap: 34px; padding: 30px 38px; border-radius: 20px; background: var(--wine); color: #fff; }
+      .layer.mid { background: #7f003f; margin-left: 70px; }
+      .layer.low { background: var(--wine-deep); margin-left: 140px; }
+      .layer strong { font-size: 50px; flex: none; width: 430px; }
+      .layer em { font-style: normal; font-size: 40px; color: #ffffff; }
+
+      .timeline { display: grid; gap: 14px; }
+      .timeline .row { display: grid; grid-template-columns: 170px 560px 1fr; align-items: center; gap: 30px; background: var(--tint); border-radius: 16px; padding: 14px 28px; }
+      .timeline b { font-family: ui-serif, serif; font-size: 52px; color: var(--wine); font-variant-numeric: tabular-nums; }
+      .timeline strong { font-size: 42px; }
+      .timeline em { font-style: normal; font-size: 40px; color: var(--muted); }
+
+      img.shot { flex: none; height: 640px; width: auto; align-self: center; margin-top: -10px; }
+      iframe.fig { flex: none; width: 1560px; height: 720px; border: 0; background: transparent; align-self: center; margin-top: -24px; }
+
+      /* Transiciones solo al presentar en vivo: el reproductor salta entre
+         puntos de la línea de tiempo y el navegador suaviza el cambio. */
+      html.live .frame { transition: opacity 0.45s ease; }
+      html.live [data-in], html.live [data-f] { transition: opacity 0.5s ease, transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: calc(var(--i, 0) * 70ms); }
+      html.live [data-hl] { transition: background-color 0.4s ease, color 0.4s ease; }
+    </style>
+  </head>
+  <body>
+    <script type="application/hyperframes-slideshow+json">
+{
+  "slides": [
+    {
+      "sceneId": "portada",
+      "startTime": 0,
+      "endTime": 3.5,
+      "notes": "Abrir con una pregunta: la base de la biblioteca quedó creada y cargada la semana pasada, con sus restricciones. La bibliotecaria le pregunta a Anahí cuántas veces se prestó cada libro y qué libros nunca salieron. ¿La base ya puede responder eso? ¿Y puede usarla alguien que nunca abrió MySQL Workbench? Recoger respuestas sin corregirlas. La clase muestra que guardar datos no es lo mismo que responder preguntas: hacen falta consultas que crucen tablas y un programa que hable con la base."
+    },
+    {
+      "sceneId": "ruta",
+      "startTime": 3.5,
+      "endTime": 7,
+      "notes": "Presentar la ruta en un minuto. Anahí trabaja hoy con la biblioteca de la semana 8, ahora con cuatro libros, cinco ejemplares y tres préstamos. Primero responde preguntas que cruzan tablas; después resume con GROUP BY y HAVING; luego busca lo que nunca pasó con subconsultas; después conecta la base a un programa en Python, y al final se explica la predefensa del jueves. Texto base: Elmasri y Navathe (2016), sección 7.1 para las consultas y capítulo 10 para la programación con bases de datos."
+    },
+    {
+      "sceneId": "pregunta",
+      "startTime": 7,
+      "endTime": 12.5,
+      "notes": "Arranca con la pregunta de la bibliotecaria. Primer avance: el título del libro está en libro, pero las veces que se prestó están en prestamo_ejemplar, una fila por cada ejemplar en cada préstamo. Segundo avance: lo que las une es el isbn, la clave foránea que declaramos la semana pasada. Preguntar: ¿con un SELECT de una sola tabla se puede responder? No. La semana 8 terminó con SELECT sobre una tabla; hoy se cruzan.",
+      "fragments": [
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "sceneId": "join",
+      "startTime": 12.5,
+      "endTime": 19,
+      "notes": "JOIN ... ON escribe la unión dentro del FROM, separada de las demás condiciones del WHERE, y por eso la consulta se lee mejor (Elmasri y Navathe, sección 7.1.6). Primer avance: cada ejemplar se empareja con el libro que tiene su mismo isbn; el ON casi siempre compara la clave foránea con la primaria que referencia. Segundo: el resultado tiene una fila por pareja, cinco. Tercero: Redes de computadoras desaparece, porque todavía no tiene ejemplares. Preguntar antes del tercer avance: ¿cuántos libros hay y cuántos títulos distintos ven en el resultado?",
+      "fragments": [
+        14.5,
+        15.5,
+        16.5,
+        17.5
+      ]
+    },
+    {
+      "sceneId": "left-join",
+      "startTime": 19,
+      "endTime": 24.5,
+      "notes": "El JOIN por omisión es un INNER JOIN: una fila entra solo si encuentra pareja. Primer avance: con LEFT JOIN entran todas las filas de la tabla de la izquierda, libro, y el resultado pasa de cinco a seis filas. Segundo avance: la fila de Redes de computadoras se completa con NULL en las columnas de ejemplar. Mencionar que existe RIGHT JOIN, el caso simétrico, y CROSS JOIN, que combina todo con todo y se usa con mucho cuidado. Preguntar: en su proyecto, ¿qué reporte necesita mostrar también lo que está vacío?",
+      "fragments": [
+        21,
+        22,
+        23
+      ]
+    },
+    {
+      "sceneId": "agrupar",
+      "startTime": 24.5,
+      "endTime": 31,
+      "notes": "Muchas preguntas piden un número y no una lista. Primer avance: GROUP BY reparte las filas del LEFT JOIN en grupos que comparten el libro. Segundo: COUNT se calcula en cada grupo y queda una fila por libro; las columnas de agrupación van también en el SELECT para saber de qué grupo es cada número. Tercer avance: Redes de computadoras da 0, porque COUNT de una columna descarta los NULL; COUNT(*) habría dado 1, porque cuenta filas y no valores. Lo comprobamos en MySQL 8.0.46. Elmasri y Navathe, secciones 7.1.7 y 7.1.8.",
+      "fragments": [
+        26.5,
+        27.5,
+        28.5,
+        29.5
+      ]
+    },
+    {
+      "sceneId": "having",
+      "startTime": 31,
+      "endTime": 37.5,
+      "notes": "Arriba está el orden en que el motor procesa la consulta. Primer avance: el JOIN con prestamo_ejemplar da una fila por cada vez que se prestó un libro, cuatro. Segundo: GROUP BY las junta, Fundamentos 3 y Modelado 1. Tercero: HAVING elige grupos enteros y queda solo Fundamentos. La diferencia con WHERE es el momento: WHERE se aplica antes y elige filas sueltas; HAVING, después de agrupar. Si escriben COUNT en el WHERE, MySQL responde con el error 1111, Invalid use of group function. Preguntar: ¿qué pregunta de su cliente pide un umbral sobre un conteo o una suma?",
+      "fragments": [
+        33,
+        34,
+        35,
+        36
+      ]
+    },
+    {
+      "sceneId": "subconsulta",
+      "startTime": 37.5,
+      "endTime": 44,
+      "notes": "Hay preguntas que ninguna unión responde directo: lo que no ha pasado nunca. Una subconsulta es un SELECT completo dentro de otra consulta; aquí va en el WHERE. Primer avance: corre la subconsulta y devuelve los isbn que aparecen en algún préstamo, dos valores distintos. Segundo: cada libro se compara con ese conjunto y NOT IN deja pasar los que no están. Tercero: Redes de computadoras y SQL basico nunca se prestaron. Elmasri y Navathe, sección 7.1.2. Pedir que anticipen el resultado antes del tercer avance.",
+      "fragments": [
+        39.5,
+        40.5,
+        41.5,
+        42.5
+      ]
+    },
+    {
+      "sceneId": "exists",
+      "startTime": 44,
+      "endTime": 50.5,
+      "notes": "Ahora la subconsulta usa una columna de afuera, l.isbn: está correlacionada y se evalúa una vez por cada libro. Primer avance: señalar l.isbn dentro de la subconsulta. Segundo: para cada libro se buscan sus ejemplares disponibles; NOT EXISTS es verdadero si no aparece ninguno. Tercero: quedan SQL basico, cuyo único ejemplar está en reparación, y Redes de computadoras, que no tiene ejemplares. La tabla del medio no la muestra Workbench: es la manera de pensar lo que hace el motor. Elmasri y Navathe, secciones 7.1.3 y 7.1.4. Consejo para todas: alias en cada tabla y cada columna con su alias.",
+      "fragments": [
+        46,
+        47,
+        48,
+        49
+      ]
+    },
+    {
+      "sceneId": "conexion",
+      "startTime": 50.5,
+      "endTime": 57,
+      "notes": "La bibliotecaria no va a abrir MySQL Workbench para registrar un préstamo: usa una aplicación que habla con la base por detrás. De las tres formas de usar SQL desde un programa (SQL embebido, biblioteca de funciones y lenguaje propio de la base), hoy usamos la segunda: mysql-connector-python, como JDBC en Java (Elmasri y Navathe, sección 10.1.1). Primer avance: un usuario solo para el programa, con SELECT, INSERT, UPDATE y DELETE sobre biblioteca; no se conecta como root, porque no necesita crear ni borrar tablas. Segundo: connect abre la conexión; la contraseña no está escrita en el código, se lee de una variable de entorno ($env:DB_PASSWORD en PowerShell). Tercero: el programa envía sentencias y cierra la conexión. Instalación: pip install mysql-connector-python.",
+      "fragments": [
+        52.5,
+        53.5,
+        54.5,
+        55.5
+      ]
+    },
+    {
+      "sceneId": "cursor",
+      "startTime": 57,
+      "endTime": 63.5,
+      "notes": "Aquí aparece el desajuste de impedancia: una consulta devuelve una tabla completa y el programa trabaja con un valor a la vez, con tipos distintos (Elmasri y Navathe, sección 10.1.2). Se resuelve con un cursor y una correspondencia de tipos. Primer avance: la primera fila llega como una tupla. Segundo: la segunda también; VARCHAR llega como str, INT como int y una columna DATE como datetime.date. Tercer avance: la salida real del programa. Notar que el valor disponible no está pegado en la sentencia: va aparte, con %s; en un momento veremos por qué.",
+      "fragments": [
+        59,
+        60,
+        61,
+        62
+      ]
+    },
+    {
+      "sceneId": "transaccion",
+      "startTime": 63.5,
+      "endTime": 70,
+      "notes": "Un préstamo no es una sentencia: es el préstamo y una línea por cada ejemplar. Primer avance: las dos primeras se ejecutan, pero el conector trabaja sin autocommit, así que todavía no están guardadas. Segundo: la tercera falla con el error 1452, porque el ejemplar 2 de SQL basico no existe; es la clave foránea de la semana 8 protegiendo los datos. Tercero: rollback deshace todo y el préstamo 121 no queda a medias; lo comprobamos con COUNT(*), que da 0. Una transacción se ejecuta completa o no tiene ningún efecto (Elmasri y Navathe, capítulo 20). Preguntar: en su proyecto, ¿cuál es la operación principal que guarda una fila y sus filas dependientes?",
+      "fragments": [
+        65.5,
+        66.5,
+        67.5,
+        68.5
+      ]
+    },
+    {
+      "sceneId": "inyeccion",
+      "startTime": 70,
+      "endTime": 76.5,
+      "notes": "Primer avance: si el programa pega lo que escribió el usuario dentro del texto SQL, x' OR '1'='1 cierra la comilla y agrega una condición que siempre es verdadera. Segundo: la consulta devuelve los cuatro libros; con un DELETE, el mismo truco borraría la tabla completa. Esto es la inyección SQL (Elmasri y Navathe, sección 11.3.2). Tercer avance: con %s el valor viaja aparte; el conector escapa las comillas y MySQL busca un título que se llama exactamente así: cero filas. La sentencia que llega es la que muestra cursor.statement. Regla de la PE y la TA: nunca f-string ni concatenación con valores del usuario.",
+      "fragments": [
+        72,
+        73,
+        74,
+        75
+      ]
+    },
+    {
+      "sceneId": "predefensa",
+      "startTime": 76.5,
+      "endTime": 83,
+      "notes": "La semana 10 es la defensa de la Fase II; esta semana hay una predefensa. Primer avance: el documento GA-2.3 reúne lo de cada semana, ya corregido con las observaciones de la Fase I y del GA-2.2: problema y requisitos, diccionario, ER, EER, esquema relacional y la base creada en MySQL. Segundo: siete minutos de presentación y tres de preguntas; hablan todos y cualquiera puede recibir una pregunta sobre cualquier parte. Diapositivas con el diagrama, las tablas y la base en Workbench, no párrafos. Lleven la base cargada para una consulta en vivo; si ya tienen una consulta con JOIN o un programa que registra la operación principal, muéstrenlo. Tercero: las observaciones se corrigen antes de la defensa. Fechas: jueves 7 de enero; paralelo B a las 9:00 y paralelo A a las 11:00. El orden de los grupos se sortea.",
+      "fragments": [
+        78.5,
+        79.5,
+        80.5,
+        81.5
+      ]
+    },
+    {
+      "sceneId": "actividades",
+      "startTime": 83,
+      "endTime": 89.5,
+      "notes": "PE-2.4 se hace en clase el primer día de la semana (B el lunes 4 de enero de 9:00 a 11:00; A el martes 5 de 7:00 a 9:00), sobre la base del proyecto de cada grupo: cuatro consultas para el cliente y un programa en Python que hace SELECT, INSERT, UPDATE y DELETE con parámetros y captura un error. TA-2.4 es autónoma, hasta el domingo 10: la operación principal del sistema en una transacción con commit y rollback, tres consultas nuevas y una bitácora con al menos un error real y su solución. GA-2.3 es la predefensa grupal del jueves 7: el documento y las diapositivas se suben antes de la clase. Las plantillas están en el módulo de la semana 9 en Canvas.",
+      "fragments": [
+        85,
+        86,
+        87,
+        88
+      ]
+    },
+    {
+      "sceneId": "cierre",
+      "startTime": 89.5,
+      "endTime": 93,
+      "notes": "Volver a la pregunta de la portada: ¿la base ya respondía lo que pregunta el cliente? Guardar los datos no alcanzaba. Responde cuando las consultas cruzan las tablas por sus claves, agrupan y buscan lo que falta, y cuando un programa la usa con su propio usuario, en transacciones y con parámetros. Pregunta de salida: ¿cuál es la pregunta más difícil que su cliente le haría a su base, y qué tablas cruza?"
+    }
+  ],
+  "slideSequences": []
+}
+    </script>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="93" data-width="1920" data-height="1080">
+
+      <section id="portada" class="clip slide dark" data-start="0" data-duration="3.5" data-track-index="0" data-label="Portada" data-frags="0">
+        <div class="frame" id="portada-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">01 / 16</span>
+      <p class="course" data-in="0" style="--i:0">CC05A_IFT200 · Semana 9</p>
+      <h1 class="claim xl" data-in="1" style="--i:1">La base ya guarda los datos. ¿Ya responde lo que pregunta el cliente?</h1>
+      <p class="lead" data-in="2" style="--i:2">Consultas que cruzan tablas, un programa en Python que usa la base y la predefensa del proyecto</p>
+      <p class="byline" data-in="3" style="--i:3">Estructura, modelado, almacenamiento de BDD · Charlie Cárdenas Toledo</p>
+        </div>
+      </section>
+
+      <section id="ruta" class="clip slide" data-start="3.5" data-duration="3.5" data-track-index="0" data-label="Ruta de la clase" data-frags="0">
+        <div class="frame" id="ruta-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">02 / 16</span>
+      <h1 class="claim" data-in="0" style="--i:0">Anahí hace que la biblioteca responda preguntas y la conecta a un programa</h1>
+      <ol class="steps">
+        <li data-in="1" style="--i:1"><b>1</b><span>Cruzar tablas con JOIN y LEFT JOIN</span></li>
+        <li data-in="2" style="--i:2"><b>2</b><span>Resumir con GROUP BY y elegir grupos con HAVING</span></li>
+        <li data-in="3" style="--i:3"><b>3</b><span>Buscar lo que nunca pasó con subconsultas</span></li>
+        <li data-in="4" style="--i:4"><b>4</b><span>Conectar la base a Python: cursor, transacciones y parámetros</span></li>
+        <li data-in="5" style="--i:5"><b>5</b><span>Presentar el proyecto completo en la predefensa</span></li>
+      </ol>
+        </div>
+      </section>
+
+      <section id="pregunta" class="clip slide" data-start="7" data-duration="5.5" data-track-index="0" data-label="Una pregunta, dos tablas" data-frags="2">
+        <div class="frame" id="pregunta-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">03 / 16</span>
+      <h1 class="claim" data-in="0" style="--i:0">La pregunta de la bibliotecaria no cabe en una sola tabla</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="2" src="figuras/pregunta/pregunta.html?embed" title="La tabla libro con cuatro títulos y la tabla prestamo_ejemplar con cuatro préstamos; el título está en una y los préstamos en la otra, unidas por la columna isbn." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="join" class="clip slide" data-start="12.5" data-duration="6.5" data-track-index="0" data-label="JOIN" data-frags="3">
+        <div class="frame" id="join-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">04 / 16</span>
+      <h1 class="claim" data-in="0" style="--i:0">JOIN une cada fila con la que comparte su clave</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/join/join.html?embed" title="Las tablas libro y ejemplar con líneas que unen cada ejemplar con su libro por el isbn; la consulta JOIN y su resultado de cinco filas, donde falta Redes de computadoras porque no tiene ejemplares." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="left-join" class="clip slide" data-start="19" data-duration="5.5" data-track-index="0" data-label="LEFT JOIN" data-frags="2">
+        <div class="frame" id="left-join-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">05 / 16</span>
+      <h1 class="claim" data-in="0" style="--i:0">LEFT JOIN conserva también las filas que no tienen pareja</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="2" src="figuras/left-join/left-join.html?embed" title="La consulta con LEFT JOIN y su resultado de seis filas; la fila de Redes de computadoras aparece con numero_ejemplar en NULL." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="agrupar" class="clip slide" data-start="24.5" data-duration="6.5" data-track-index="0" data-label="GROUP BY" data-frags="3">
+        <div class="frame" id="agrupar-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">06 / 16</span>
+      <h1 class="claim" data-in="0" style="--i:0">GROUP BY convierte la lista en un número por libro</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/agrupar/agrupar.html?embed" title="Las seis filas del LEFT JOIN se reparten en cuatro grupos, uno por libro; COUNT da 3, 1, 1 y 0; Redes de computadoras da 0 porque COUNT de una columna no cuenta los NULL." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="having" class="clip slide" data-start="31" data-duration="6.5" data-track-index="0" data-label="HAVING" data-frags="3">
+        <div class="frame" id="having-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">07 / 16</span>
+      <h1 class="claim" data-in="0" style="--i:0">WHERE elige filas antes de agrupar; HAVING elige grupos después</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/having/having.html?embed" title="El orden de las cláusulas FROM, WHERE, GROUP BY, HAVING y SELECT; las cuatro filas de préstamos, los dos grupos con 3 y 1, y HAVING COUNT(*) >= 2 que deja solo Fundamentos de bases de datos." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="subconsulta" class="clip slide" data-start="37.5" data-duration="6.5" data-track-index="0" data-label="Subconsulta" data-frags="3">
+        <div class="frame" id="subconsulta-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">08 / 16</span>
+      <h1 class="claim" data-in="0" style="--i:0">Lo que nunca pasó se encuentra con una subconsulta</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/subconsulta/subconsulta.html?embed" title="La consulta con NOT IN; la subconsulta devuelve los isbn prestados; cada libro se compara con ese conjunto y el resultado es Redes de computadoras y SQL basico." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="exists" class="clip slide" data-start="44" data-duration="6.5" data-track-index="0" data-label="NOT EXISTS" data-frags="3">
+        <div class="frame" id="exists-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">09 / 16</span>
+      <h1 class="claim" data-in="0" style="--i:0">Una subconsulta correlacionada se evalúa una vez por cada fila</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/exists/exists.html?embed" title="La consulta con NOT EXISTS y l.isbn señalado dentro de la subconsulta; una tabla con cada libro, sus ejemplares disponibles y el valor de NOT EXISTS; el resultado es Redes de computadoras y SQL basico." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="conexion" class="clip slide" data-start="50.5" data-duration="6.5" data-track-index="0" data-label="Conectar desde Python" data-frags="3">
+        <div class="frame" id="conexion-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">10 / 16</span>
+      <h1 class="claim" data-in="0" style="--i:0">El cliente no abre Workbench: un programa habla con la base</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/conexion/conexion.html?embed" title="El programa biblioteca_app.py con la llamada a connect; en Workbench, el usuario app_biblioteca con permisos solo sobre biblioteca; y la secuencia connect, execute y close entre el programa y el servidor." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="cursor" class="clip slide" data-start="57" data-duration="6.5" data-track-index="0" data-label="Cursor" data-frags="3">
+        <div class="frame" id="cursor-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">11 / 16</span>
+      <h1 class="claim" data-in="0" style="--i:0">El cursor entrega el resultado al programa fila por fila</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/cursor/cursor.html?embed" title="El código con cursor.execute y un for; el Result Grid con dos ejemplares disponibles y cada fila convertida en una tupla de Python; la salida del programa en PowerShell." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="transaccion" class="clip slide" data-start="63.5" data-duration="6.5" data-track-index="0" data-label="Commit y rollback" data-frags="3">
+        <div class="frame" id="transaccion-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">12 / 16</span>
+      <h1 class="claim" data-in="0" style="--i:0">Una operación se guarda completa o no se guarda</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/transaccion/transaccion.html?embed" title="Tres INSERT dentro de un try: los dos primeros quedan sin confirmar, el tercero falla con el error 1452 y rollback deshace todo; COUNT(*) del préstamo 121 da 0." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="inyeccion" class="clip slide" data-start="70" data-duration="6.5" data-track-index="0" data-label="Inyección SQL" data-frags="3">
+        <div class="frame" id="inyeccion-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">13 / 16</span>
+      <h1 class="claim" data-in="0" style="--i:0">Un texto pegado dentro del SQL cambia lo que hace la sentencia</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/inyeccion/inyeccion.html?embed" title="El buscador recibe x' OR '1'='1; pegado en el SQL devuelve los cuatro libros; enviado como parámetro, el conector escapa las comillas y la consulta devuelve cero filas." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="predefensa" class="clip slide" data-start="76.5" data-duration="6.5" data-track-index="0" data-label="Predefensa" data-frags="3">
+        <div class="frame" id="predefensa-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">14 / 16</span>
+      <h1 class="claim" data-in="0" style="--i:0">En la predefensa, el proyecto de las semanas 1 a 8 se presenta completo</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/predefensa/predefensa.html?embed" title="Una línea de tiempo con lo que dejó cada semana, de la 1 a la 8, que se reúne en el documento GA-2.3; siete minutos de presentación y tres de preguntas; las observaciones van a la defensa de la semana 10." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="actividades" class="clip slide" data-start="83" data-duration="6.5" data-track-index="0" data-label="Actividades" data-frags="3">
+        <div class="frame" id="actividades-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">15 / 16</span>
+      <h1 class="claim" data-in="0" style="--i:0">Tres actividades llevan lo de hoy a la base de su proyecto</h1>
+      <table class="data matrix" data-in="1" style="--i:1">
+        <thead><tr><th>Actividad</th><th>Qué se hace con lo de hoy</th><th>Puntos</th></tr></thead>
+        <tbody>
+          <tr data-f="1"><td><b>PE-2.4</b>, en clase</td><td>Consultas con JOIN, GROUP BY, HAVING y subconsulta, y un programa en Python con parámetros</td><td>2</td></tr>
+          <tr data-f="2"><td><b>TA-2.4</b>, autónoma</td><td>La operación principal en una transacción, con su bitácora de integración</td><td>2</td></tr>
+          <tr data-f="3"><td><b>GA-2.3</b>, en grupo</td><td>Predefensa: el proyecto de las semanas 1 a 8, presentado y defendido</td><td>1</td></tr>
+        </tbody>
+      </table>
+        </div>
+      </section>
+
+      <section id="cierre" class="clip slide dark" data-start="89.5" data-duration="3.5" data-track-index="0" data-label="Cierre" data-frags="0">
+        <div class="frame" id="cierre-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">16 / 16</span>
+      <h1 class="claim xl" data-in="0" style="--i:0">Ahora sí responde: las consultas cruzan las tablas y un programa la usa</h1>
+      <p class="lead" data-in="1" style="--i:1">Guardar los datos era el comienzo. La base responde cuando se cruza por sus claves, y la aplicación la usa sin dejar operaciones a medias ni abrirle la puerta a un texto malicioso.</p>
+        </div>
+      </section>
+    </div>
+    <script>
+      // Con el motor de HyperFrames (check, Studio) el registro ya existe.
+      // Al presentar, el reproductor mueve esta línea de tiempo directamente.
+      const engineHosted = Object.prototype.hasOwnProperty.call(window, "__timelines");
+      window.__timelines = window.__timelines || {};
+      if (!engineHosted) document.documentElement.classList.add("live");
+
+      // Las figuras incrustadas reenvían las flechas aquí: se les quita el foco y se entrega la tecla
+      // al documento donde el reproductor la escucha, para que las flechas siempre controlen el deck.
+      window.addEventListener("message", (ev) => {
+        const m = ev.data;
+        if (!m || m.type !== "deck-key") return;
+        let w = window;
+        for (;;) {
+          try { if (w.document.activeElement && w.document.activeElement !== w.document.body) w.document.activeElement.blur(); } catch (e) {}
+          if (w === w.parent) break;
+          w = w.parent;
+        }
+        try { w.focus(); w.document.dispatchEvent(new KeyboardEvent("keydown", { key: m.key, bubbles: true, cancelable: true })); } catch (e) {}
+      });
+
+      // El reproductor retrocede de diapositiva en diapositiva. Se reemplaza prev() del controlador para
+      // que teclado, botón y deslizamiento deshagan un avance a la vez: de un avance al anterior y,
+      // desde el primero, al último avance de la diapositiva previa.
+      (function installStepBack() {
+        let w = window, host = null;
+        for (;;) {
+          try { host = w.document.querySelector("hyperframes-slideshow"); } catch (e) {}
+          if (host || w === w.parent) break;
+          w = w.parent;
+        }
+        if (!host) return;
+        const patch = () => {
+          const c = host.controller;
+          if (!c) return false;
+          if (c.__stepBack) return true;
+          c.__stepBack = true;
+          const original = c.prev.bind(c);
+          c.prev = () => {
+            const f = c.frame;
+            if (c.stack.length > 1) return original();
+            if (f.fragmentIndex > 0) c.resumeSlide(f.slideIndex, f.fragmentIndex - 1);
+            else if (f.slideIndex > 0) {
+              const p = f.slideIndex - 1, n = c.show.slides[p].fragments.length;
+              c.resumeSlide(p, n > 0 ? n - 1 : -1);
+            }
+          };
+          return true;
+        };
+        setInterval(patch, 300);
+        patch();
+      })();
+
+      const ENTER = 2;
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 93 }, 0);
+
+      const figSyncs = [];
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      slides.forEach((slide, index) => {
+        const start = Number(slide.dataset.start);
+        const end = start + Number(slide.dataset.duration);
+        const frame = slide.querySelector(".frame");
+        tl.set(frame, { opacity: 1 }, start);
+        if (index < slides.length - 1) tl.set(frame, { opacity: 0 }, end);
+
+        slide.querySelectorAll("[data-in]").forEach((el) => {
+          const i = Number(el.dataset.in);
+          tl.fromTo(el, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, start + 0.12 + i * 0.07);
+        });
+        slide.querySelectorAll("[data-f]").forEach((el) => {
+          const hold = start + ENTER + Number(el.dataset.f);
+          tl.fromTo(el, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, hold - 0.6);
+        });
+        slide.querySelectorAll("iframe[data-fig]").forEach((el) => {
+          // La figura corre en su propio documento: en vivo anima sola hacia el estado pedido;
+          // con el motor (check, Studio) sigue la línea de tiempo cuadro a cuadro.
+          // El estado se calcula desde el tiempo de la línea de tiempo, así responde igual
+          // al avanzar, al retroceder y al saltar entre diapositivas.
+          const steps = Number(el.dataset.fig);
+          let sent = -1;
+          const wanted = () => {
+            const t = tl.time();
+            let u = 0;
+            for (let step = 1; step <= steps; step++) u += Math.min(1, Math.max(0, (t - (start + ENTER + step - 0.6)) / 0.6));
+            return engineHosted ? u / steps : Math.round(u) / steps;
+          };
+          const send = (force) => {
+            const value = wanted();
+            if (!el.contentWindow || (!force && value === sent)) return;
+            sent = value;
+            el.contentWindow.postMessage({ type: "fig", mode: engineHosted ? "set" : "go", value }, "*");
+          };
+          figSyncs.push(send);
+          el.addEventListener("load", () => send(true));
+        });
+        slide.querySelectorAll("[data-hl]").forEach((el) => {
+          const hold = start + ENTER + Number(el.dataset.hl);
+          tl.to(el, { backgroundColor: "#fbe3a6", color: "#5c3d00", duration: 0.4 }, hold - 0.5);
+        });
+      });
+
+      tl.eventCallback("onUpdate", () => figSyncs.forEach((sync) => sync()));
+      // En vivo el reproductor puede mover la línea de tiempo sin emitir eventos: se revisa en cada tic de GSAP.
+      if (!engineHosted) gsap.ticker.add(() => figSyncs.forEach((sync) => sync()));
+
+      window.__timelines["main"] = tl;
+    </script>
+    <script>
+      // Solo al presentar en vivo: en check, Studio o render la capa no existe.
+      if (document.documentElement.classList.contains("live")) {
+        const annotate = document.createElement("script");
+        annotate.src = "assets/annotate.js";
+        document.body.appendChild(annotate);
+      }
+    </script>
+  </body>
+</html>

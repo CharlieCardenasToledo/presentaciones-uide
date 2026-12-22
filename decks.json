@@ -39,6 +39,11 @@
         "n": 8,
         "slug": "bd-semana-08",
         "tema": "SQL DDL y DML en MySQL Workbench"
+      },
+      {
+        "n": 9,
+        "slug": "bd-semana-09",
+        "tema": "SQL avanzado, conexión con Python y predefensa"
       }
     ]
   },
