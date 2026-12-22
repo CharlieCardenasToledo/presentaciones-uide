@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Semana 9 · FPGA y CPLD, Kafka, Lambda y Kappa, y predefensa del proyecto</title>
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      :root {
+        /* Colores tomados del logotipo UIDE: vino #910048 y dorado #E8A920. Sin degradados. */
+        --paper: #ffffff; --ink: #1f1a1d; --muted: #5a5257; --wine: #910048; --wine-deep: #6d0036; --gold: #e8a920;
+        --teal: #0c6b62; --teal-soft: #e3f2f0; --amber: #7a5200; --amber-soft: #fcefc9; --card: #ffffff; --line: #e2dcdf; --tint: #f6f1f3;
+      }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--paper); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: system-ui, sans-serif; color: var(--ink); }
+      .slide { position: absolute; inset: 0; }
+      .frame { position: absolute; inset: 0; padding: 92px 120px 150px; display: flex; flex-direction: column; justify-content: center; opacity: 0; background: var(--paper); }
+      .dark .frame { background: var(--wine); color: #fff; }
+      .logo { position: absolute; top: 44px; right: 96px; height: 92px; width: auto; }
+      .dark .logo { top: 0; right: 96px; height: 150px; padding: 26px 30px 22px; background: #fff; border-radius: 0 0 18px 18px; box-sizing: border-box; }
+      .num { position: absolute; bottom: 52px; left: 120px; font-size: 26px; letter-spacing: 0.14em; color: var(--muted); font-variant-numeric: tabular-nums; }
+      .dark .num { color: #f1d3e0; }
+      .course { font-size: 34px; font-weight: 600; color: var(--gold); margin-bottom: 30px; }
+      .claim { font-family: ui-serif, serif; font-weight: 700; font-size: 74px; line-height: 1.08; letter-spacing: -0.015em; max-width: 1480px; margin-bottom: 44px; }
+      .claim.long { font-size: 62px; max-width: 1640px; }
+      .claim.xl { font-size: 96px; max-width: 1500px; }
+      .lead { font-size: 48px; line-height: 1.25; color: #ffffff; max-width: 1400px; }
+      .lead.dark-ink { color: var(--muted); margin-top: -14px; margin-bottom: 40px; }
+      .byline { font-size: 32px; color: #f6dfe9; margin-top: 70px; }
+      .source { font-size: 30px; color: var(--muted); margin-top: 34px; }
+      .punch { font-family: ui-serif, serif; font-size: 56px; font-weight: 700; color: var(--wine); margin-top: 44px; }
+      .punch.soft { color: var(--ink); font-size: 46px; margin-top: 18px; }
+      .punch.good { color: var(--teal); }
+
+      .steps { list-style: none; display: grid; gap: 18px; max-width: 1500px; }
+      .steps li { display: flex; align-items: center; gap: 30px; font-size: 46px; background: var(--tint); border-radius: 18px; padding: 18px 30px; }
+      .steps b { flex: none; width: 72px; height: 72px; border-radius: 50%; background: var(--wine); color: #fff; display: grid; place-items: center; font-size: 40px; }
+
+      .cards { display: grid; gap: 30px; }
+      .cards.three { grid-template-columns: repeat(3, 1fr); }
+      .cards.two { grid-template-columns: repeat(2, 1fr); }
+      .cards.four { grid-template-columns: repeat(4, 1fr); }
+      .cards.grid2 { grid-template-columns: repeat(2, 1fr); gap: 26px; }
+      .cards.tight { margin-top: 30px; }
+      .card { background: var(--tint); border-radius: 22px; padding: 36px 40px; display: flex; flex-direction: column; gap: 14px; }
+      .card strong { font-size: 48px; line-height: 1.12; font-weight: 800; }
+      .card em { font-style: normal; font-size: 40px; line-height: 1.2; color: var(--muted); }
+      .card .tag, .panel .tag { align-self: flex-start; font-size: 34px; font-weight: 600; color: var(--wine); }
+      .card.file strong { font-family: ui-monospace, monospace; font-size: 46px; }
+      .card.empty, .card.warn { background: var(--amber-soft); }
+      .card.warn strong { color: var(--amber); }
+      .card.pill { align-items: center; text-align: center; padding: 30px 20px; }
+      .card.pill b { width: 68px; height: 68px; border-radius: 50%; background: var(--wine); color: #fff; display: grid; place-items: center; font-size: 38px; }
+      .cards.tall .card { min-height: 300px; }
+      .verdict { margin-top: auto; padding: 14px 18px; border-radius: 12px; background: #fbe3a6; color: var(--amber) !important; font-weight: 700; }
+      .verdict.good { background: #cfe9e5; color: var(--teal) !important; }
+
+      table.data { border-collapse: collapse; width: 100%; background: var(--tint); border-radius: 20px; overflow: hidden; }
+      table.data th { text-align: left; font-size: 30px; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; background: var(--wine-deep); padding: 20px 28px; }
+      table.data td { font-size: 42px; padding: 22px 28px; border-top: 3px solid #ffffff; font-variant-numeric: tabular-nums; }
+      table.data.matrix td { font-size: 40px; padding: 24px 28px; }
+      table.data.matrix b { color: var(--wine); }
+      table.data.cmp th { font-size: 24px; letter-spacing: 0.06em; padding: 18px 20px; }
+      table.data.cmp td { font-size: 31px; padding: 18px 20px; line-height: 1.2; }
+      table.data.cmp td:first-child { font-weight: 700; }
+      table.data.cmp td.good { color: var(--teal); font-weight: 700; }
+      table.data.cmp td.bad { color: #b3261e; }
+      .chips { display: flex; gap: 22px; margin-top: 36px; flex-wrap: wrap; }
+      .chip { font-size: 40px; font-weight: 700; padding: 16px 28px; border-radius: 999px; background: var(--amber-soft); color: var(--amber); }
+
+      .split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+      .panel { background: var(--tint); border-radius: 22px; padding: 30px 34px; display: flex; flex-direction: column; gap: 18px; }
+      .panel.good { background: var(--teal-soft); }
+      .panel.good .tag { color: var(--teal); }
+      .box { font-size: 40px; padding: 18px 24px; border-radius: 14px; background: #ffffff; }
+      .box i { font-style: normal; color: var(--amber); font-weight: 700; }
+      .box.strong { background: var(--teal); color: #fff; font-weight: 700; }
+      .box.new { background: var(--teal-soft); color: var(--teal); font-weight: 700; }
+      .schema { font-family: ui-monospace, monospace; font-size: 44px; font-weight: 700; padding: 26px 32px; border-radius: 18px; background: var(--tint); }
+      .schema.main { font-size: 50px; background: var(--wine-deep); color: #fff; }
+      .schema.small { font-size: 40px; background: #ffffff; }
+      .schema u { text-decoration-thickness: 5px; text-underline-offset: 8px; }
+
+      .layers { display: grid; gap: 22px; max-width: 1500px; }
+      .layer { display: flex; align-items: baseline; gap: 34px; padding: 30px 38px; border-radius: 20px; background: var(--wine); color: #fff; }
+      .layer.mid { background: #7f003f; margin-left: 70px; }
+      .layer.low { background: var(--wine-deep); margin-left: 140px; }
+      .layer strong { font-size: 50px; flex: none; width: 430px; }
+      .layer em { font-style: normal; font-size: 40px; color: #ffffff; }
+
+      .timeline { display: grid; gap: 14px; }
+      .timeline .row { display: grid; grid-template-columns: 170px 560px 1fr; align-items: center; gap: 30px; background: var(--tint); border-radius: 16px; padding: 14px 28px; }
+      .timeline b { font-family: ui-serif, serif; font-size: 52px; color: var(--wine); font-variant-numeric: tabular-nums; }
+      .timeline strong { font-size: 42px; }
+      .timeline em { font-style: normal; font-size: 40px; color: var(--muted); }
+
+      img.shot { flex: none; height: 640px; width: auto; align-self: center; margin-top: -10px; }
+      iframe.fig { flex: none; width: 1560px; height: 720px; border: 0; background: transparent; align-self: center; margin-top: -24px; }
+
+      /* Transiciones solo al presentar en vivo: el reproductor salta entre
+         puntos de la línea de tiempo y el navegador suaviza el cambio. */
+      html.live .frame { transition: opacity 0.45s ease; }
+      html.live [data-in], html.live [data-f] { transition: opacity 0.5s ease, transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: calc(var(--i, 0) * 70ms); }
+      html.live [data-hl] { transition: background-color 0.4s ease, color 0.4s ease; }
+    </style>
+  </head>
+  <body>
+    <script type="application/hyperframes-slideshow+json">
+{
+  "slides": [
+    {
+      "sceneId": "portada",
+      "startTime": 0,
+      "endTime": 3.5,
+      "notes": "Abrir con el caso de la semana. La venta de entradas de un concierto abre a las 18:00 y en el primer minuto llegan miles de compras. Cada compra tiene que llegar a cobros, al correo que envía la entrada, al aforo por zona y a los reportes. El día del concierto, en la puerta del estadio, un torniquete lee el QR y tiene que abrir en el acto. Preguntar: ¿qué es más urgente, que el torniquete abra o que el reporte de ventas esté al día? Recoger respuestas. La pregunta de la portada se responde en el cierre: cada necesidad pide una plataforma distinta."
+    },
+    {
+      "sceneId": "ruta",
+      "startTime": 3.5,
+      "endTime": 7,
+      "notes": "La ruta sigue las páginas 9.1, 9.2 y 9.3, y al final la 9.4 con la predefensa del miércoles 6 de enero. Primero el hardware programable, que sirve donde se necesitan nanosegundos; después Kafka, que sirve para repartir cada compra a varios sistemas; luego cómo se calculan vistas en tiempo real y exactas a la vez. La PE-S9 usa el laboratorio de Kafka en Killercoda, así que lo de hoy se usa enseguida. Textos base: Ledin (2020), capítulos 2 y 11; Microchip, hoja de datos del ATF1500A; AMD, guía UG892 de Vivado; documentación de Apache Kafka; Kleppmann (2017); Kreps (2014)."
+    },
+    {
+      "sceneId": "circuito",
+      "startTime": 7,
+      "endTime": 13.5,
+      "notes": "Página 9.1, citando a Ledin (2020, cap. 2). Antes del torniquete, un ejemplo más simple: el botón de un cruce peatonal. Al entrar: un procesador resuelve el problema con instrucciones en orden, una por ciclo: leer el botón, leer el sensor, negar, calcular, escribir. Primer avance: un circuito no tiene pasos; la luz del peatón es boton AND NOT sensor_auto, y esa expresión está hecha con cables y compuertas. Segundo avance: alguien presiona el botón y no viene auto; la salida cambia en cuanto cambian las entradas, en nanosegundos. Tercer avance: la pregunta de la semana. Fabricar un chip para cada circuito es caro y lento; la respuesta es el hardware que se programa. Preguntar: ¿qué ventaja tiene el procesador frente al circuito? La respuesta: se cambia el programa sin tocar el hardware.",
+      "fragments": [
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "sceneId": "lut",
+      "startTime": 13.5,
+      "endTime": 20,
+      "notes": "Página 9.1, con Ledin (2020, cap. 2). Al entrar: la tabla de verdad del cruce; la luz vale 1 solo con botón en 1 y sensor en 0. Primer avance: una FPGA no trae compuertas fijas, trae tablas de búsqueda, LUT. Una LUT es una pequeña memoria: las entradas eligen la fila y la fila guarda la salida. Cargar la tabla de verdad en la LUT es lo mismo que construir el circuito. Segundo avance: la LUT de la Artix-7 tiene 6 entradas y 64 bits de memoria, porque 2 a la 6 es 64; puede ser cualquier circuito combinacional de 6 entradas. Tercer avance: la Artix-7 de la placa Arty A7 trae 5 200 bloques lógicos con 4 LUT y 8 flip-flops cada uno: 41 600 flip-flops, suficiente para un procesador RISC-V completo. Preguntar: ¿qué pasa si el circuito necesita 8 entradas? Se encadenan varias LUT.",
+      "fragments": [
+        15.5,
+        16.5,
+        17.5,
+        18.5
+      ]
+    },
+    {
+      "sceneId": "cpld-fpga",
+      "startTime": 20,
+      "endTime": 27.5,
+      "notes": "La tabla de la página 9.1. Revelar fila por fila. Bloques lógicos: la CPLD ATF1500A tiene 32 macroceldas; la FPGA tiene miles de LUT y flip-flops. Tiempos: la CPLD tiene un retardo fijo y conocido, 7,5 ns de pin a pin, hasta 125 MHz, porque la ruta es siempre la misma; en la FPGA el retardo depende de cómo se ubicó y enrutó el diseño, y hay que revisarlo. Configuración: la CPLD guarda la lógica en flash, 20 años de retención, y funciona en cuanto recibe energía; la FPGA suele cargarse desde una memoria externa al arrancar. Uso típico: la CPLD para lógica pequeña de pegamento, por ejemplo habilitar una memoria con cuatro compuertas; la FPGA para procesar video, señales o un procesador completo. Preguntar con el torniquete: ¿qué lógica es pequeña y fija, y qué lógica es grande?",
+      "fragments": [
+        22,
+        23,
+        24,
+        25,
+        26
+      ]
+    },
+    {
+      "sceneId": "vhdl",
+      "startTime": 27.5,
+      "endTime": 33,
+      "notes": "Página 9.1. El circuito no se dibuja a mano: se describe en un lenguaje de hardware como VHDL. Al entrar: entity declara los pines del chip, dos entradas y una salida, todas std_logic. Primer avance: la arquitectura tiene una sola línea, luz_peaton recibe boton and not sensor_auto. No es una instrucción que se ejecuta en orden: dice qué conexión existe. Segundo avance, tu turno: un agente de tránsito necesita encender la luz con un interruptor manual pase lo que pase. Dar un minuto antes de avanzar. Respuesta: luz_peaton recibe (boton and not sensor_auto) or manual, y se agrega manual como entrada en el port. Preguntar: ¿qué pasa si se olvida declarar manual en el port? La herramienta de síntesis marca el error.",
+      "fragments": [
+        29.5,
+        30.5,
+        31.5
+      ]
+    },
+    {
+      "sceneId": "flujo",
+      "startTime": 33,
+      "endTime": 39.5,
+      "notes": "Página 9.1, con la guía UG892 de AMD Vivado. Al entrar: las siete etapas del flujo de diseño y el script Tcl que las ejecuta en modo batch, tomado del tutorial de Vivado. Primero se leen el VHDL y el archivo XDC, que dice qué pin del chip es cada señal y qué reloj se usa. Primer avance: la síntesis traduce el texto a compuertas y LUT y lo optimiza. Segundo avance: place_design ubica cada LUT en un lugar del chip y route_design tiende los cables; luego el reporte de tiempos dice si el diseño cumple el reloj. Tercer avance: write_bitstream genera el archivo .bit, que se carga en la FPGA. Preguntar: si el reporte de tiempos falla, ¿en qué etapa se vuelve? Se ajusta el diseño o las restricciones y se vuelve a sintetizar.",
+      "fragments": [
+        35,
+        36,
+        37,
+        38
+      ]
+    },
+    {
+      "sceneId": "idea",
+      "startTime": 39.5,
+      "endTime": 43,
+      "notes": "Transición de la página 9.1 a la 9.2. El torniquete necesita nanosegundos y eso lo resuelve el hardware. La tienda de entradas tiene otro problema: no es la velocidad de una compra, es que cada compra le interesa a varios sistemas a la vez. Kleppmann (2017, pp. 447-450) llama a esto procesamiento de flujos: los eventos se publican una vez y cada interesado los lee. Preguntar: si la tienda llama directamente a cobros, correo, aforo y reportes, ¿qué pasa el día que el correo se cae?"
+    },
+    {
+      "sceneId": "acople",
+      "startTime": 43,
+      "endTime": 49.5,
+      "notes": "Página 9.2. Al entrar: a las 18:00 abre la venta y cada compra le interesa a cuatro aplicaciones. Primer avance: si la tienda llama a cada una, queda acoplada a todas; cuando el correo no responde, la tienda espera y la compra falla, aunque el cobro estaba bien. Segundo avance: con Kafka, la tienda publica la compra una sola vez como un evento en el tópico compras. Un evento tiene clave, valor, marca de tiempo y cabeceras opcionales; aquí la clave es la zona y el valor es el pedido en JSON. Tercer avance: cada aplicación lee el tópico a su ritmo. Si el correo se cae, la tienda sigue vendiendo, y cuando vuelve lee desde donde se quedó, porque Kafka no borra el evento al leerlo: lo guarda el tiempo de retención configurado.",
+      "fragments": [
+        45,
+        46,
+        47,
+        48
+      ]
+    },
+    {
+      "sceneId": "log",
+      "startTime": 49.5,
+      "endTime": 56,
+      "notes": "Página 9.2, con la documentación de Kafka y Kleppmann. Al entrar: un log es una secuencia de registros a la que solo se agrega al final, y el consumidor la lee en orden. Primer avance: el tópico compras tiene 3 particiones; cada partición es un log propio y cada mensaje recibe un número creciente, el offset. Segundo avance: Kafka manda la misma clave a la misma partición. En el laboratorio, vip cayó en la 0, general en la 1 y preferencia en la 2. Por eso las compras de una zona quedan en orden, pero no hay orden entre zonas distintas. Tercer avance: el comando producir de la PE-S9 envía las 30 compras de compras.txt; quedan 11, 11 y 8 por partición. Preguntar: si dos compras de la zona vip llegan a la vez, ¿cuál se procesa primero? La que tenga el offset menor en la partición 0.",
+      "fragments": [
+        51.5,
+        52.5,
+        53.5,
+        54.5
+      ]
+    },
+    {
+      "sceneId": "grupo",
+      "startTime": 56,
+      "endTime": 62.5,
+      "notes": "Página 9.2. Al entrar: para repartir el trabajo de cobros, varios consumidores forman un grupo, cobros2. Primer avance: el broker reparte particiones completas, nunca partes de una. En el laboratorio, con 2 consumidores, uno leyó la partición 2 con 8 eventos y el otro la 0 y la 1 con 22. Segundo avance: si se agregan consumidores hasta 4 con 3 particiones, uno queda en espera; más consumidores que particiones no suman velocidad. Tercer avance: el broker guarda el offset de cada partición para el grupo; si un consumidor falla, otro toma su partición y sigue desde ese offset, sin perder ni repetir compras. Preguntar: ¿qué hay que cambiar para tener 6 consumidores trabajando? Crear el tópico con al menos 6 particiones.",
+      "fragments": [
+        58,
+        59,
+        60,
+        61
+      ]
+    },
+    {
+      "sceneId": "lag",
+      "startTime": 62.5,
+      "endTime": 68,
+      "notes": "Página 9.2. Al entrar: llegan 6 compras más con clave vip2; en el laboratorio también cayeron en la partición 0. Primer avance: el comando atraso muestra, por partición, el offset del grupo, el fin del log y la diferencia, LAG. En la partición 0, 17 menos 11 da 6 compras sin leer. Segundo avance: Kleppmann recomienda vigilar el atraso y alertar si crece. Es la métrica que une la semana 7, donde se definió un umbral de alerta, con la semana 8, donde se escala con una métrica: aquí se escala agregando consumidores, hasta 3, uno por partición. Preguntar: si el atraso crece solo en la partición 0, ¿sirve agregar consumidores? No, porque una partición la lee un solo consumidor; el problema es que una clave concentra la carga.",
+      "fragments": [
+        64.5,
+        65.5,
+        66.5
+      ]
+    },
+    {
+      "sceneId": "tu-turno",
+      "startTime": 68,
+      "endTime": 73.5,
+      "notes": "Ejercicio de la página 9.2, en parejas, tres minutos. Un banco registra depósitos y retiros en un tópico con 6 particiones. Pregunta 1: ¿qué clave usarían? Dejar que respondan antes de revelar. Respuesta: el número de cuenta, para que todos los movimientos de una cuenta queden en la misma partición y en orden. Si usaran la hora como clave, un retiro podría procesarse antes que el depósito que lo cubre y el saldo saldría negativo por un momento. Pregunta 2: el grupo tiene 2 consumidores y el tópico 3 particiones; agregan 2 consumidores más, ¿cuántos trabajan? Respuesta: 3 trabajan y el cuarto espera; para que trabajen los 4 hacen falta al menos 4 particiones.",
+      "fragments": [
+        70,
+        71,
+        72
+      ]
+    },
+    {
+      "sceneId": "lambda",
+      "startTime": 73.5,
+      "endTime": 80,
+      "notes": "Página 9.3, con Kleppmann (2017, pp. 497-498). Al entrar: con las mismas compras se hacen dos preguntas distintas. El aforo por zona se necesita al instante; el reporte de ventas del día debe ser exacto, aunque llegue al día siguiente. Primer avance: la arquitectura Lambda guarda los eventos como datos inmutables y los procesa por dos caminos en paralelo: uno rápido que procesa cada evento al llegar y uno por lotes que recalcula todo. Segundo avance: el camino rápido da una vista aproximada y el de lotes la corrige después; los números de la figura son ilustrativos. Tercer avance: los problemas que señala Kleppmann. La misma lógica se escribe en dos sistemas distintos, hay que unir las dos salidas, y reprocesar todo es costoso. Preguntar: ¿qué pasa si alguien corrige la regla en el camino rápido y olvida el de lotes?",
+      "fragments": [
+        75.5,
+        76.5,
+        77.5,
+        78.5
+      ]
+    },
+    {
+      "sceneId": "kappa",
+      "startTime": 80,
+      "endTime": 87.5,
+      "notes": "Página 9.3, con Kreps (2014). Al entrar: Kappa usa un solo camino; el trabajo cobros lee el tópico y escribe su tabla. Primer avance: se descubre un error, por ejemplo la comisión de entrega mal calculada; se corrige el código como cobros-v2. Segundo avance: se lanza una segunda instancia que lee el tópico desde el offset 0 y llena una tabla nueva, mientras la v1 sigue atendiendo. En el laboratorio, el comando reprocesar crea el grupo cobros-v2 y lee las 36 compras desde el inicio. Tercer avance: cuando la v2 alcanza el final, con LAG 0, la aplicación cambia a la tabla nueva y se borra la vieja. Cuarto avance: el requisito. El tópico debe retener los eventos el tiempo que se quiera recalcular, y el sistema necesita relectura, procesamiento exactamente una vez y ventanas por hora del evento. A cambio, un solo sistema y una sola lógica.",
+      "fragments": [
+        82,
+        83,
+        84,
+        85,
+        86
+      ]
+    },
+    {
+      "sceneId": "lambda-kappa",
+      "startTime": 87.5,
+      "endTime": 95,
+      "notes": "La tabla de la página 9.3. Revelar fila por fila. Sistemas: Lambda usa dos, uno de flujo y otro de lotes; Kappa uno solo. Código de la lógica: Lambda la escribe dos veces; Kappa una. Recalcular tras un error: Lambda vuelve a correr el camino por lotes sobre todos los datos; Kappa lanza otra instancia que relee el log. Requisito: Lambda necesita guardar los eventos inmutables y unir las salidas; Kappa necesita retención suficiente, relectura y procesamiento exactamente una vez. Preguntar con la venta de entradas: ¿cuál elegirían para el aforo y el reporte? Es la pregunta de la TA-S9; no dar la respuesta, pedir que la defiendan con el requisito.",
+      "fragments": [
+        89.5,
+        90.5,
+        91.5,
+        92.5,
+        93.5
+      ]
+    },
+    {
+      "sceneId": "analogia",
+      "startTime": 95,
+      "endTime": 101.5,
+      "notes": "Página 9.3. Une las dos mitades de la clase. Al entrar: las dos ideas se parecen; en ambas los datos fluyen por etapas encadenadas, del sensor a las LUT a la salida, de la tienda al tópico a cobros a la tabla. Primer avance: en ambas, la lógica se define afuera y se carga; en la FPGA es el bitstream, en Kafka es el trabajo consumidor, como cobros-v2. Segundo avance: las diferencias. Tiempo: nanosegundos en la FPGA, 7,5 ns en la CPLD, frente a milisegundos con disco y red en Kafka. Cambio: la FPGA se reprograma; en Kafka se lanza un grupo nuevo sin detener nada. Memoria: la FPGA deja pasar los datos; Kafka guarda el log días o semanas. Tercer avance: por eso el torniquete usa hardware programable y el reporte de ventas usa Kafka. Preguntar: ¿qué parte del torniquete podría publicar un evento en Kafka? El registro de cada entrada al estadio, para el aforo.",
+      "fragments": [
+        97,
+        98,
+        99,
+        100
+      ]
+    },
+    {
+      "sceneId": "tu-turno-reproceso",
+      "startTime": 101.5,
+      "endTime": 107,
+      "notes": "Ejercicio de la página 9.3, dos minutos. Durante dos semanas el trabajo de cobros calculó mal la comisión de entrega. ¿Cómo se corrige con Kappa? Escuchar respuestas antes de revelar. Respuesta: se corrige el código, se lanza una segunda instancia que relee el tópico desde antes del error y llena una tabla nueva, y cuando alcanza el final la aplicación cambia de tabla. Segunda pregunta: ¿qué debe cumplir el tópico? Su retención debe cubrir al menos esas dos semanas; si la retención es de 7 días, las compras más viejas ya no están y no se pueden recalcular.",
+      "fragments": [
+        103.5,
+        104.5,
+        105.5
+      ]
+    },
+    {
+      "sceneId": "predefensa",
+      "startTime": 107,
+      "endTime": 113.5,
+      "notes": "Página 9.4. Cada estudiante continúa la integración que le tocó en la página 5.1 de la semana 5. Al entrar: lo que se revisa, ya corregido con la retroalimentación de Canvas. Semanas 1 a 5: la Fase I corregida, con los diagramas C4 de contexto y contenedores, el contrato con un ejemplo y su versionado, las fallas con idempotencia y la elección CP o AP, la infraestructura como código y dos ADR. Semana 6: arranque seguro y Zero Trust. Semana 7: estados, métricas y umbral. Semana 8: qué escala, con qué métrica, el mínimo y qué parte sigue en serie. Semana 9: qué eventos publica su integración, en qué tópico, con qué clave, y si usaría Lambda o Kappa. Primer avance: 6 minutos de exposición y 3 de preguntas. Segundo avance: miércoles 6 de enero, revisión de 16:00 a 16:30 y exposiciones desde las 16:30 en el orden de la Fase I; diapositivas y plantilla subidas hasta las 16:00. Tercer avance: vale 1 punto de la GA-S10 y la Fase II de la semana 10 vale 5. Preguntas posibles: ¿qué pasa si el otro sistema no responde en 3 segundos? ¿Qué métrica avisa antes de una caída? ¿Escalan por CPU o por cola? ¿Qué clave usan y qué orden garantiza? ¿Qué decisión de la Fase I cambiarían hoy?",
+      "fragments": [
+        109,
+        110,
+        111,
+        112
+      ]
+    },
+    {
+      "sceneId": "actividades",
+      "startTime": 113.5,
+      "endTime": 120,
+      "notes": "Antes de las actividades, recuperación en voz alta: por qué la CPLD tiene tiempos fijos, qué guarda una LUT, qué decide la clave de un evento y qué mide el atraso. PE-S9: individual, hasta el domingo 10 de enero a las 23:59; el laboratorio en Killercoda con el tópico compras, el grupo, el atraso y el reproceso; un tópico propio con clave y 6 eventos; un diagrama en draw.io de los dos flujos y el análisis; 2,25 puntos. TA-S9: individual, hasta el domingo 10 de enero; el torniquete con lector QR en cada puerta del estadio: tabla FPGA frente a CPLD, qué dispositivo abre y cuál lee el QR, qué va en FPGA y qué en Kafka, Lambda o Kappa para el aforo y el reporte, y tres citas; 2,25 puntos. GA-S10 parte 1: la predefensa, individual, se sube hasta las 16:00 del miércoles 6 de enero; 1 punto.",
+      "fragments": [
+        115.5,
+        116.5,
+        117.5,
+        118.5
+      ]
+    },
+    {
+      "sceneId": "cierre",
+      "startTime": 120,
+      "endTime": 123.5,
+      "notes": "Volver a la pregunta de la portada. El torniquete necesita abrir en el acto y con tiempos que no varían: eso lo da un circuito en hardware programable, una CPLD para la lógica pequeña de abrir y una FPGA si hay que procesar la imagen del QR. Cada compra que debe llegar a cuatro sistemas se publica una vez en Kafka, con la zona como clave, y cada sistema la lee a su ritmo; el atraso dice si alguno se queda atrás. El aforo al instante y el reporte exacto se calculan con Lambda o con Kappa, según se acepte escribir la lógica dos veces o se garantice la retención del log. Pregunta de salida: en la integración que te tocó, ¿qué evento publicarías y con qué clave?"
+    }
+  ],
+  "slideSequences": []
+}
+    </script>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="123.5" data-width="1920" data-height="1080">
+
+      <section id="portada" class="clip slide dark" data-start="0" data-duration="3.5" data-track-index="0" data-label="Portada" data-frags="0">
+        <div class="frame" id="portada-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">01 / 21</span>
+      <p class="course" data-in="0" style="--i:0">PP_08_IPTI · Semana 9</p>
+      <h1 class="claim xl" data-in="1" style="--i:1">Cada compra va a cuatro sistemas y el torniquete abre al instante: ¿qué plataforma sirve a cada uno?</h1>
+      <p class="lead" data-in="2" style="--i:2">Hardware programable con FPGA y CPLD, eventos con Kafka, arquitecturas Lambda y Kappa, y predefensa del proyecto</p>
+      <p class="byline" data-in="3" style="--i:3">Arquitectura e Integración de Plataformas de TI · Charlie Cárdenas Toledo</p>
+        </div>
+      </section>
+
+      <section id="ruta" class="clip slide" data-start="3.5" data-duration="3.5" data-track-index="0" data-label="Ruta de la clase" data-frags="0">
+        <div class="frame" id="ruta-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">02 / 21</span>
+      <h1 class="claim" data-in="0" style="--i:0">Hoy se recorre la venta de entradas desde el torniquete hasta el reporte, en cinco pasos</h1>
+      <ol class="steps">
+        <li data-in="1" style="--i:1"><b>1</b><span>Ver por qué un circuito responde más rápido que un programa</span></li>
+        <li data-in="2" style="--i:2"><b>2</b><span>Comparar FPGA y CPLD, y llevar un circuito del VHDL al chip</span></li>
+        <li data-in="3" style="--i:3"><b>3</b><span>Repartir cada compra con Kafka: tópicos, particiones y grupos</span></li>
+        <li data-in="4" style="--i:4"><b>4</b><span>Calcular el aforo al instante y el reporte exacto con Lambda o Kappa</span></li>
+        <li data-in="5" style="--i:5"><b>5</b><span>Preparar la predefensa con lo trabajado de la semana 1 a la 9</span></li>
+      </ol>
+        </div>
+      </section>
+
+      <section id="circuito" class="clip slide" data-start="7" data-duration="6.5" data-track-index="0" data-label="Procesador y circuito" data-frags="3">
+        <div class="frame" id="circuito-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">03 / 21</span>
+      <h1 class="claim" data-in="0" style="--i:0">Un procesador sigue pasos uno tras otro; un circuito calcula todas sus salidas a la vez</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/circuito/circuito.html?embed" title="A la izquierda, cinco pasos numerados de un procesador: leer el botón, leer el sensor, negar el sensor, calcular el AND y escribir la luz. A la derecha, el circuito del cruce: boton y sensor_auto, una compuerta NOT, una compuerta AND y la luz del peatón, que se enciende cuando el botón vale 1 y el sensor vale 0." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="lut" class="clip slide" data-start="13.5" data-duration="6.5" data-track-index="0" data-label="La LUT" data-frags="3">
+        <div class="frame" id="lut-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">04 / 21</span>
+      <h1 class="claim" data-in="0" style="--i:0">Una FPGA no trae compuertas fijas: trae tablas pequeñas que se llenan con la tabla de verdad</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/lut/lut.html?embed" title="La tabla de verdad del cruce con cuatro filas. Una LUT de dos entradas guarda los valores 0, 0, 1 y 0 y entrega la luz. Luego una rejilla de 64 celdas representa la LUT de 6 entradas, y al final un chip Artix-7 XC7A35T con un bloque resaltado: 4 LUT y 8 flip-flops por bloque, 5 200 bloques y 41 600 flip-flops." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="cpld-fpga" class="clip slide" data-start="20" data-duration="7.5" data-track-index="0" data-label="CPLD y FPGA" data-frags="4">
+        <div class="frame" id="cpld-fpga-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">05 / 21</span>
+      <h1 class="claim" data-in="0" style="--i:0">La CPLD es pequeña, de tiempos fijos y lista al encender; la FPGA es grande y hace mucho más</h1>
+      <table class="data matrix cmp" data-in="1" style="--i:1">
+        <thead><tr><th>Aspecto</th><th>CPLD (ATF1500A)</th><th>FPGA (Artix-7)</th></tr></thead>
+        <tbody>
+          <tr data-f="1"><td>Bloques lógicos</td><td>32 macroceldas</td><td>Miles de LUT de 6 entradas y 41 600 flip-flops</td></tr>
+          <tr data-f="2"><td>Tiempos</td><td class="good">Fijos: 7,5 ns de pin a pin, hasta 125 MHz</td><td>Dependen de cómo se ubica y enruta el diseño</td></tr>
+          <tr data-f="3"><td>Configuración</td><td class="good">Flash interna: funciona al recibir energía</td><td>Se carga desde una memoria externa al arrancar</td></tr>
+          <tr data-f="4"><td>Uso típico</td><td>Lógica pequeña: habilitar una memoria, decodificar direcciones</td><td class="good">Video en alta definición, señales, un procesador RISC-V</td></tr>
+        </tbody>
+      </table>
+        </div>
+      </section>
+
+      <section id="vhdl" class="clip slide" data-start="27.5" data-duration="5.5" data-track-index="0" data-label="El cruce en VHDL" data-frags="2">
+        <div class="frame" id="vhdl-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">06 / 21</span>
+      <h1 class="claim" data-in="0" style="--i:0">En VHDL se describe la conexión, no los pasos: una línea es todo el circuito del cruce</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="2" src="figuras/vhdl/vhdl.html?embed" title="Editor con el archivo cruce.vhd: library, entity cruce con los puertos boton y sensor_auto de entrada y luz_peaton de salida, y la arquitectura con la línea luz_peaton recibe boton and not sensor_auto. Al lado, el circuito equivalente. En el segundo paso la línea cambia a (boton and not sensor_auto) or manual y el circuito suma una compuerta OR con la entrada manual." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="flujo" class="clip slide" data-start="33" data-duration="6.5" data-track-index="0" data-label="Del RTL al bitstream" data-frags="3">
+        <div class="frame" id="flujo-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">07 / 21</span>
+      <h1 class="claim" data-in="0" style="--i:0">Del VHDL al chip hay un flujo: sintetizar, ubicar, enrutar, revisar tiempos y generar el bitstream</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/flujo/flujo.html?embed" title="Siete etapas en fila: describir en VHDL, pines y relojes, síntesis, simulación, ubicar y enrutar, bitstream y programar. Debajo, el script run_bft_kintex7_batch.tcl con read_vhdl, read_xdc, synth_design, opt_design, place_design, route_design, report_timing_summary y write_bitstream; cada grupo de líneas se resalta con su etapa y al final aparece el archivo bft.bit y la FPGA programada." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="idea" class="clip slide dark" data-start="39.5" data-duration="3.5" data-track-index="0" data-label="La idea" data-frags="0">
+        <div class="frame" id="idea-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">08 / 21</span>
+      <h1 class="claim xl" data-in="0" style="--i:0">La tienda no debería llamar a cada sistema: basta con publicar cada compra una vez</h1>
+        </div>
+      </section>
+
+      <section id="acople" class="clip slide" data-start="43" data-duration="6.5" data-track-index="0" data-label="Publicar una vez" data-frags="3">
+        <div class="frame" id="acople-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">09 / 21</span>
+      <h1 class="claim" data-in="0" style="--i:0">Con Kafka la tienda publica la compra una vez y cada sistema la lee a su ritmo</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/acople/acople.html?embed" title="La tienda de entradas con flechas directas a cobros, correo con la entrada, aforo por zona y reportes; el correo falla y la compra falla. Luego la tienda publica en el tópico compras un evento con clave vip y valor en JSON, y las cuatro aplicaciones leen desde el tópico; el correo caído lee después desde donde se quedó." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="log" class="clip slide" data-start="49.5" data-duration="6.5" data-track-index="0" data-label="Particiones y claves" data-frags="3">
+        <div class="frame" id="log-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">10 / 21</span>
+      <h1 class="claim" data-in="0" style="--i:0">La misma clave cae siempre en la misma partición, y dentro de cada partición se respeta el orden</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/log/log.html?embed" title="Un log con offsets de 0 a 9 que crece al final. Luego tres particiones del tópico compras con 11, 11 y 8 mensajes; la partición 0 lleva la clave vip, la 1 la clave general y la 2 la clave preferencia. Al final, la terminal de Killercoda: producir compras compras.txt, enviados 30 eventos, compras:0:11, compras:1:11 y compras:2:8." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="grupo" class="clip slide" data-start="56" data-duration="6.5" data-track-index="0" data-label="Grupo de consumidores" data-frags="3">
+        <div class="frame" id="grupo-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">11 / 21</span>
+      <h1 class="claim" data-in="0" style="--i:0">Un grupo reparte particiones completas: más consumidores que particiones dejan a alguno sin trabajo</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/grupo/grupo.html?embed" title="Tres particiones P0, P1 y P2. En el grupo cobros2, el consumidor 1 lee P2 con 8 eventos y el consumidor 2 lee P0 y P1 con 22 eventos. Luego cuatro consumidores: tres leen una partición cada uno y el cuarto queda en espera. Al final el consumidor 1 falla y el consumidor 4 toma la partición 0 desde el offset 11." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="lag" class="clip slide" data-start="62.5" data-duration="5.5" data-track-index="0" data-label="El atraso" data-frags="2">
+        <div class="frame" id="lag-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">12 / 21</span>
+      <h1 class="claim" data-in="0" style="--i:0">El atraso cuenta lo que falta leer: si crece, se alerta o se escala</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="2" src="figuras/lag/lag.html?embed" title="La partición 0 con 11 eventos leídos y 6 compras nuevas con clave vip2. El offset del grupo es 11 y el fin del log 17: LAG igual a 6. La terminal muestra atraso cobros2 con LAG 6, 0 y 0. Al final, un gráfico del atraso que crece y cruza un umbral de alerta, con las notas de la semana 7 y la semana 8." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="tu-turno" class="clip slide" data-start="68" data-duration="5.5" data-track-index="0" data-label="Tu turno: banco" data-frags="2">
+        <div class="frame" id="tu-turno-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">13 / 21</span>
+      <h1 class="claim" data-in="0" style="--i:0">Tu turno: elige la clave de un banco y cuenta cuántos consumidores trabajan</h1>
+      <table class="data matrix cmp" data-in="1" style="--i:1">
+        <thead><tr><th>Pregunta</th><th>Respuesta</th></tr></thead>
+        <tbody>
+          <tr data-f="1"><td>Banco con 6 particiones: ¿qué clave usar para depósitos y retiros?</td><td class="good">El número de cuenta: sus movimientos quedan en una partición y en orden; con la hora, un retiro podría ir antes que su depósito</td></tr>
+          <tr data-f="2"><td>2 consumidores y 3 particiones; se agregan 2 más: ¿cuántos trabajan?</td><td class="good">3 trabajan y el cuarto espera; para 4 hacen falta al menos 4 particiones</td></tr>
+        </tbody>
+      </table>
+        </div>
+      </section>
+
+      <section id="lambda" class="clip slide" data-start="73.5" data-duration="6.5" data-track-index="0" data-label="Arquitectura Lambda" data-frags="3">
+        <div class="frame" id="lambda-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">14 / 21</span>
+      <h1 class="claim" data-in="0" style="--i:0">Lambda calcula dos veces: rápido y aproximado, y luego por lotes y exacto</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/lambda/lambda.html?embed" title="El tópico compras alimenta dos caminos: el camino rápido, que procesa cada evento al llegar y da una vista aproximada del aforo, y el camino por lotes, que recalcula todo cada noche y da la vista corregida del reporte, que corrige a la aproximada. Al final, dos notas: la misma lógica escrita dos veces y dos salidas que hay que unir." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="kappa" class="clip slide" data-start="80" data-duration="7.5" data-track-index="0" data-label="Arquitectura Kappa" data-frags="4">
+        <div class="frame" id="kappa-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">15 / 21</span>
+      <h1 class="claim" data-in="0" style="--i:0">Kappa corrige releyendo el log con una versión nueva del trabajo, sin detener la anterior</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/kappa/kappa.html?embed" title="El tópico compras alimenta cobros v1 y su tabla; aparece un error en la comisión de entrega. cobros v2 lee el tópico desde el offset 0 y llena tabla_cobros_v2; la terminal muestra reprocesar compras cobros-v2 con LAG 0 en las tres particiones. La aplicación cambia a la tabla nueva y la vieja desaparece. Al final, el requisito de retención y la ventaja de un solo sistema." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="lambda-kappa" class="clip slide" data-start="87.5" data-duration="7.5" data-track-index="0" data-label="Lambda y Kappa" data-frags="4">
+        <div class="frame" id="lambda-kappa-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">16 / 21</span>
+      <h1 class="claim" data-in="0" style="--i:0">Kappa evita escribir la lógica dos veces, pero exige que el log guarde los eventos</h1>
+      <table class="data matrix cmp" data-in="1" style="--i:1">
+        <thead><tr><th>Aspecto</th><th>Lambda</th><th>Kappa</th></tr></thead>
+        <tbody>
+          <tr data-f="1"><td>Sistemas</td><td>Dos: flujo y lotes</td><td class="good">Uno: el de flujo</td></tr>
+          <tr data-f="2"><td>Código de la lógica</td><td class="bad">Escrito dos veces</td><td class="good">Escrito una vez</td></tr>
+          <tr data-f="3"><td>Recalcular tras un error</td><td>Correr otra vez el camino por lotes</td><td>Otra instancia relee el log desde el inicio</td></tr>
+          <tr data-f="4"><td>Requisito</td><td>Eventos inmutables y unir las dos salidas</td><td>Retención suficiente, relectura y exactamente una vez</td></tr>
+        </tbody>
+      </table>
+        </div>
+      </section>
+
+      <section id="analogia" class="clip slide" data-start="95" data-duration="6.5" data-track-index="0" data-label="FPGA y Kafka" data-frags="3">
+        <div class="frame" id="analogia-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">17 / 21</span>
+      <h1 class="claim" data-in="0" style="--i:0">FPGA y Kafka encadenan etapas, pero una responde en nanosegundos y la otra guarda la historia</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/analogia/analogia.html?embed" title="Dos filas de etapas: FPGA con sensor, LUT, LUT y salida; Kafka con tienda, compras, cobros y tabla. Al lado, la lógica que se carga: bft.bit y cobros-v2. Debajo, tres diferencias: tiempo, nanosegundos frente a milisegundos; cambio, reprogramar el chip frente a un grupo nuevo sin detener nada; memoria, deja pasar los datos frente a guardar el log días o semanas." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="tu-turno-reproceso" class="clip slide" data-start="101.5" data-duration="5.5" data-track-index="0" data-label="Tu turno: reprocesar" data-frags="2">
+        <div class="frame" id="tu-turno-reproceso-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">18 / 21</span>
+      <h1 class="claim" data-in="0" style="--i:0">Tu turno: dos semanas de comisiones mal calculadas, ¿cómo se corrigen con Kappa?</h1>
+      <table class="data matrix cmp" data-in="1" style="--i:1">
+        <thead><tr><th>Pregunta</th><th>Respuesta</th></tr></thead>
+        <tbody>
+          <tr data-f="1"><td>¿Qué se hace?</td><td class="good">Corregir el código, lanzar otra instancia que relea desde antes del error en una tabla nueva y cambiar de tabla al alcanzar el final</td></tr>
+          <tr data-f="2"><td>¿Qué debe cumplir el tópico?</td><td class="good">Retener al menos dos semanas; con 7 días de retención, las compras más viejas ya no se pueden releer</td></tr>
+        </tbody>
+      </table>
+        </div>
+      </section>
+
+      <section id="predefensa" class="clip slide" data-start="107" data-duration="6.5" data-track-index="0" data-label="Predefensa" data-frags="3">
+        <div class="frame" id="predefensa-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">19 / 21</span>
+      <h1 class="claim" data-in="0" style="--i:0">En la predefensa, tu integración debe mostrar lo visto de la semana 1 a la 9, ya corregido</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/predefensa/predefensa.html?embed" title="Cinco filas: semanas 1 a 5, Fase I corregida con C4, contrato, fallas, IaC y dos ADR; semana 6, arranque seguro y Zero Trust; semana 7, estados, métricas y umbral; semana 8, qué escala, con qué métrica y qué sigue en serie; semana 9, eventos, tópico, clave, Lambda o Kappa. Luego 6 minutos de exposición y 3 de preguntas, el miércoles 6 de enero con revisión a las 16:00 y exposiciones desde las 16:30, y la GA-S10 parte 1 de 1 punto antes de la Fase II de 5 puntos." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="actividades" class="clip slide" data-start="113.5" data-duration="6.5" data-track-index="0" data-label="Actividades" data-frags="3">
+        <div class="frame" id="actividades-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">20 / 21</span>
+      <h1 class="claim" data-in="0" style="--i:0">Tres actividades llevan el hardware, los eventos y la predefensa a tu trabajo</h1>
+      <table class="data matrix" data-in="1" style="--i:1">
+        <thead><tr><th>Actividad</th><th>Qué se hace con lo de hoy</th><th>Puntos</th></tr></thead>
+        <tbody>
+          <tr data-f="1"><td><b>PE-S9</b>, individual</td><td>Laboratorio de Kafka en Killercoda, un tópico propio con clave y el diagrama de los dos flujos</td><td>2,25</td></tr>
+          <tr data-f="2"><td><b>TA-S9</b>, individual</td><td>El torniquete del estadio: FPGA o CPLD, qué va en Kafka y Lambda o Kappa para aforo y reporte</td><td>2,25</td></tr>
+          <tr data-f="3"><td><b>GA-S10</b>, parte 1, individual</td><td>Predefensa: 6 minutos con lo de las semanas 1 a 9 corregido y 3 de preguntas</td><td>1</td></tr>
+        </tbody>
+      </table>
+        </div>
+      </section>
+
+      <section id="cierre" class="clip slide dark" data-start="120" data-duration="3.5" data-track-index="0" data-label="Cierre" data-frags="0">
+        <div class="frame" id="cierre-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">21 / 21</span>
+      <h1 class="claim xl" data-in="0" style="--i:0">El torniquete pide un circuito de nanosegundos; las compras, un log que todos leen</h1>
+      <p class="lead" data-in="1" style="--i:1">Elegir la plataforma es elegir qué importa más: el tiempo de respuesta, el reparto o la historia de los datos.</p>
+      <p class="byline" data-in="2" style="--i:2">Fuentes: Ledin (2020) · Microchip (s. f.) · AMD (2026) · Apache Kafka (s. f.) · Kleppmann (2017) · Kreps (2014)</p>
+        </div>
+      </section>
+    </div>
+    <script>
+      // Con el motor de HyperFrames (check, Studio) el registro ya existe.
+      // Al presentar, el reproductor mueve esta línea de tiempo directamente.
+      const engineHosted = Object.prototype.hasOwnProperty.call(window, "__timelines");
+      window.__timelines = window.__timelines || {};
+      if (!engineHosted) document.documentElement.classList.add("live");
+
+      // Las figuras incrustadas reenvían las flechas aquí: se les quita el foco y se entrega la tecla
+      // al documento donde el reproductor la escucha, para que las flechas siempre controlen el deck.
+      window.addEventListener("message", (ev) => {
+        const m = ev.data;
+        if (!m || m.type !== "deck-key") return;
+        let w = window;
+        for (;;) {
+          try { if (w.document.activeElement && w.document.activeElement !== w.document.body) w.document.activeElement.blur(); } catch (e) {}
+          if (w === w.parent) break;
+          w = w.parent;
+        }
+        try { w.focus(); w.document.dispatchEvent(new KeyboardEvent("keydown", { key: m.key, bubbles: true, cancelable: true })); } catch (e) {}
+      });
+
+      // El reproductor retrocede de diapositiva en diapositiva. Se reemplaza prev() del controlador para
+      // que teclado, botón y deslizamiento deshagan un avance a la vez: de un avance al anterior y,
+      // desde el primero, al último avance de la diapositiva previa.
+      (function installStepBack() {
+        let w = window, host = null;
+        for (;;) {
+          try { host = w.document.querySelector("hyperframes-slideshow"); } catch (e) {}
+          if (host || w === w.parent) break;
+          w = w.parent;
+        }
+        if (!host) return;
+        const patch = () => {
+          const c = host.controller;
+          if (!c) return false;
+          if (c.__stepBack) return true;
+          c.__stepBack = true;
+          const original = c.prev.bind(c);
+          c.prev = () => {
+            const f = c.frame;
+            if (c.stack.length > 1) return original();
+            if (f.fragmentIndex > 0) c.resumeSlide(f.slideIndex, f.fragmentIndex - 1);
+            else if (f.slideIndex > 0) {
+              const p = f.slideIndex - 1, n = c.show.slides[p].fragments.length;
+              c.resumeSlide(p, n > 0 ? n - 1 : -1);
+            }
+          };
+          return true;
+        };
+        setInterval(patch, 300);
+        patch();
+      })();
+
+      const ENTER = 2;
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 123.5 }, 0);
+
+      const figSyncs = [];
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      slides.forEach((slide, index) => {
+        const start = Number(slide.dataset.start);
+        const end = start + Number(slide.dataset.duration);
+        const frame = slide.querySelector(".frame");
+        tl.set(frame, { opacity: 1 }, start);
+        if (index < slides.length - 1) tl.set(frame, { opacity: 0 }, end);
+
+        slide.querySelectorAll("[data-in]").forEach((el) => {
+          const i = Number(el.dataset.in);
+          tl.fromTo(el, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, start + 0.12 + i * 0.07);
+        });
+        slide.querySelectorAll("[data-f]").forEach((el) => {
+          const hold = start + ENTER + Number(el.dataset.f);
+          tl.fromTo(el, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, hold - 0.6);
+        });
+        slide.querySelectorAll("iframe[data-fig]").forEach((el) => {
+          // La figura corre en su propio documento: en vivo anima sola hacia el estado pedido;
+          // con el motor (check, Studio) sigue la línea de tiempo cuadro a cuadro.
+          // El estado se calcula desde el tiempo de la línea de tiempo, así responde igual
+          // al avanzar, al retroceder y al saltar entre diapositivas.
+          const steps = Number(el.dataset.fig);
+          let sent = -1;
+          const wanted = () => {
+            const t = tl.time();
+            let u = 0;
+            for (let step = 1; step <= steps; step++) u += Math.min(1, Math.max(0, (t - (start + ENTER + step - 0.6)) / 0.6));
+            return engineHosted ? u / steps : Math.round(u) / steps;
+          };
+          const send = (force) => {
+            const value = wanted();
+            if (!el.contentWindow || (!force && value === sent)) return;
+            sent = value;
+            el.contentWindow.postMessage({ type: "fig", mode: engineHosted ? "set" : "go", value }, "*");
+          };
+          figSyncs.push(send);
+          el.addEventListener("load", () => send(true));
+        });
+        slide.querySelectorAll("[data-hl]").forEach((el) => {
+          const hold = start + ENTER + Number(el.dataset.hl);
+          tl.to(el, { backgroundColor: "#fbe3a6", color: "#5c3d00", duration: 0.4 }, hold - 0.5);
+        });
+      });
+
+      tl.eventCallback("onUpdate", () => figSyncs.forEach((sync) => sync()));
+      // En vivo el reproductor puede mover la línea de tiempo sin emitir eventos: se revisa en cada tic de GSAP.
+      if (!engineHosted) gsap.ticker.add(() => figSyncs.forEach((sync) => sync()));
+
+      window.__timelines["main"] = tl;
+    </script>
+    <script>
+      // Solo al presentar en vivo: en check, Studio o render la capa no existe.
+      if (document.documentElement.classList.contains("live")) {
+        const annotate = document.createElement("script");
+        annotate.src = "assets/annotate.js";
+        document.body.appendChild(annotate);
+      }
+    </script>
+  </body>
+</html>

@@ -226,6 +226,11 @@
         "n": 8,
         "slug": "ipti-semana-08",
         "tema": "Paralelismo en CPU y GPU, ley de Amdahl medida, Kubernetes y autoescalado con HPA, KEDA y nodos"
+      },
+      {
+        "n": 9,
+        "slug": "ipti-semana-09",
+        "tema": "FPGA y CPLD, eventos con Kafka, arquitecturas Lambda y Kappa, y predefensa del proyecto"
       }
     ]
   }

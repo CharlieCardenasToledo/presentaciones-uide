@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PP_08_IPTI · Semana 9: FPGA y CPLD, Kafka, Lambda y Kappa</title>
+    <script>
+      // El modo público se distingue en la pestaña del navegador.
+      if (new URLSearchParams(location.search).get("mode") === "audience") {
+        document.title = "PP_08_IPTI · Semana 9: FPGA y CPLD, Kafka, Lambda y Kappa" + " (pantalla del público)";
+      }
+    </script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { height: 100%; background: #0a0a0a; overflow: hidden; }
+      hyperframes-slideshow { display: block; position: relative; width: 100vw; height: 100vh; }
+      hyperframes-player { position: absolute; inset: 0; }
+    </style>
+    <script src="../vendor/hyperframes-player.global.js"></script>
+    <script src="../vendor/hyperframes-slideshow.global.js"></script>
+  </head>
+  <body>
+    <hyperframes-slideshow tabindex="0" notes-storage-key="ipti-semana-09">
+      <hyperframes-player interactive src="composition/index.html"></hyperframes-player>
+      <script type="application/hyperframes-slideshow+json">
+{
+  "slides": [
+    {
+      "sceneId": "portada",
+      "startTime": 0,
+      "endTime": 3.5,
+      "notes": "Abrir con el caso de la semana. La venta de entradas de un concierto abre a las 18:00 y en el primer minuto llegan miles de compras. Cada compra tiene que llegar a cobros, al correo que envía la entrada, al aforo por zona y a los reportes. El día del concierto, en la puerta del estadio, un torniquete lee el QR y tiene que abrir en el acto. Preguntar: ¿qué es más urgente, que el torniquete abra o que el reporte de ventas esté al día? Recoger respuestas. La pregunta de la portada se responde en el cierre: cada necesidad pide una plataforma distinta."
+    },
+    {
+      "sceneId": "ruta",
+      "startTime": 3.5,
+      "endTime": 7,
+      "notes": "La ruta sigue las páginas 9.1, 9.2 y 9.3, y al final la 9.4 con la predefensa del miércoles 6 de enero. Primero el hardware programable, que sirve donde se necesitan nanosegundos; después Kafka, que sirve para repartir cada compra a varios sistemas; luego cómo se calculan vistas en tiempo real y exactas a la vez. La PE-S9 usa el laboratorio de Kafka en Killercoda, así que lo de hoy se usa enseguida. Textos base: Ledin (2020), capítulos 2 y 11; Microchip, hoja de datos del ATF1500A; AMD, guía UG892 de Vivado; documentación de Apache Kafka; Kleppmann (2017); Kreps (2014)."
+    },
+    {
+      "sceneId": "circuito",
+      "startTime": 7,
+      "endTime": 13.5,
+      "notes": "Página 9.1, citando a Ledin (2020, cap. 2). Antes del torniquete, un ejemplo más simple: el botón de un cruce peatonal. Al entrar: un procesador resuelve el problema con instrucciones en orden, una por ciclo: leer el botón, leer el sensor, negar, calcular, escribir. Primer avance: un circuito no tiene pasos; la luz del peatón es boton AND NOT sensor_auto, y esa expresión está hecha con cables y compuertas. Segundo avance: alguien presiona el botón y no viene auto; la salida cambia en cuanto cambian las entradas, en nanosegundos. Tercer avance: la pregunta de la semana. Fabricar un chip para cada circuito es caro y lento; la respuesta es el hardware que se programa. Preguntar: ¿qué ventaja tiene el procesador frente al circuito? La respuesta: se cambia el programa sin tocar el hardware.",
+      "fragments": [
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "sceneId": "lut",
+      "startTime": 13.5,
+      "endTime": 20,
+      "notes": "Página 9.1, con Ledin (2020, cap. 2). Al entrar: la tabla de verdad del cruce; la luz vale 1 solo con botón en 1 y sensor en 0. Primer avance: una FPGA no trae compuertas fijas, trae tablas de búsqueda, LUT. Una LUT es una pequeña memoria: las entradas eligen la fila y la fila guarda la salida. Cargar la tabla de verdad en la LUT es lo mismo que construir el circuito. Segundo avance: la LUT de la Artix-7 tiene 6 entradas y 64 bits de memoria, porque 2 a la 6 es 64; puede ser cualquier circuito combinacional de 6 entradas. Tercer avance: la Artix-7 de la placa Arty A7 trae 5 200 bloques lógicos con 4 LUT y 8 flip-flops cada uno: 41 600 flip-flops, suficiente para un procesador RISC-V completo. Preguntar: ¿qué pasa si el circuito necesita 8 entradas? Se encadenan varias LUT.",
+      "fragments": [
+        15.5,
+        16.5,
+        17.5,
+        18.5
+      ]
+    },
+    {
+      "sceneId": "cpld-fpga",
+      "startTime": 20,
+      "endTime": 27.5,
+      "notes": "La tabla de la página 9.1. Revelar fila por fila. Bloques lógicos: la CPLD ATF1500A tiene 32 macroceldas; la FPGA tiene miles de LUT y flip-flops. Tiempos: la CPLD tiene un retardo fijo y conocido, 7,5 ns de pin a pin, hasta 125 MHz, porque la ruta es siempre la misma; en la FPGA el retardo depende de cómo se ubicó y enrutó el diseño, y hay que revisarlo. Configuración: la CPLD guarda la lógica en flash, 20 años de retención, y funciona en cuanto recibe energía; la FPGA suele cargarse desde una memoria externa al arrancar. Uso típico: la CPLD para lógica pequeña de pegamento, por ejemplo habilitar una memoria con cuatro compuertas; la FPGA para procesar video, señales o un procesador completo. Preguntar con el torniquete: ¿qué lógica es pequeña y fija, y qué lógica es grande?",
+      "fragments": [
+        22,
+        23,
+        24,
+        25,
+        26
+      ]
+    },
+    {
+      "sceneId": "vhdl",
+      "startTime": 27.5,
+      "endTime": 33,
+      "notes": "Página 9.1. El circuito no se dibuja a mano: se describe en un lenguaje de hardware como VHDL. Al entrar: entity declara los pines del chip, dos entradas y una salida, todas std_logic. Primer avance: la arquitectura tiene una sola línea, luz_peaton recibe boton and not sensor_auto. No es una instrucción que se ejecuta en orden: dice qué conexión existe. Segundo avance, tu turno: un agente de tránsito necesita encender la luz con un interruptor manual pase lo que pase. Dar un minuto antes de avanzar. Respuesta: luz_peaton recibe (boton and not sensor_auto) or manual, y se agrega manual como entrada en el port. Preguntar: ¿qué pasa si se olvida declarar manual en el port? La herramienta de síntesis marca el error.",
+      "fragments": [
+        29.5,
+        30.5,
+        31.5
+      ]
+    },
+    {
+      "sceneId": "flujo",
+      "startTime": 33,
+      "endTime": 39.5,
+      "notes": "Página 9.1, con la guía UG892 de AMD Vivado. Al entrar: las siete etapas del flujo de diseño y el script Tcl que las ejecuta en modo batch, tomado del tutorial de Vivado. Primero se leen el VHDL y el archivo XDC, que dice qué pin del chip es cada señal y qué reloj se usa. Primer avance: la síntesis traduce el texto a compuertas y LUT y lo optimiza. Segundo avance: place_design ubica cada LUT en un lugar del chip y route_design tiende los cables; luego el reporte de tiempos dice si el diseño cumple el reloj. Tercer avance: write_bitstream genera el archivo .bit, que se carga en la FPGA. Preguntar: si el reporte de tiempos falla, ¿en qué etapa se vuelve? Se ajusta el diseño o las restricciones y se vuelve a sintetizar.",
+      "fragments": [
+        35,
+        36,
+        37,
+        38
+      ]
+    },
+    {
+      "sceneId": "idea",
+      "startTime": 39.5,
+      "endTime": 43,
+      "notes": "Transición de la página 9.1 a la 9.2. El torniquete necesita nanosegundos y eso lo resuelve el hardware. La tienda de entradas tiene otro problema: no es la velocidad de una compra, es que cada compra le interesa a varios sistemas a la vez. Kleppmann (2017, pp. 447-450) llama a esto procesamiento de flujos: los eventos se publican una vez y cada interesado los lee. Preguntar: si la tienda llama directamente a cobros, correo, aforo y reportes, ¿qué pasa el día que el correo se cae?"
+    },
+    {
+      "sceneId": "acople",
+      "startTime": 43,
+      "endTime": 49.5,
+      "notes": "Página 9.2. Al entrar: a las 18:00 abre la venta y cada compra le interesa a cuatro aplicaciones. Primer avance: si la tienda llama a cada una, queda acoplada a todas; cuando el correo no responde, la tienda espera y la compra falla, aunque el cobro estaba bien. Segundo avance: con Kafka, la tienda publica la compra una sola vez como un evento en el tópico compras. Un evento tiene clave, valor, marca de tiempo y cabeceras opcionales; aquí la clave es la zona y el valor es el pedido en JSON. Tercer avance: cada aplicación lee el tópico a su ritmo. Si el correo se cae, la tienda sigue vendiendo, y cuando vuelve lee desde donde se quedó, porque Kafka no borra el evento al leerlo: lo guarda el tiempo de retención configurado.",
+      "fragments": [
+        45,
+        46,
+        47,
+        48
+      ]
+    },
+    {
+      "sceneId": "log",
+      "startTime": 49.5,
+      "endTime": 56,
+      "notes": "Página 9.2, con la documentación de Kafka y Kleppmann. Al entrar: un log es una secuencia de registros a la que solo se agrega al final, y el consumidor la lee en orden. Primer avance: el tópico compras tiene 3 particiones; cada partición es un log propio y cada mensaje recibe un número creciente, el offset. Segundo avance: Kafka manda la misma clave a la misma partición. En el laboratorio, vip cayó en la 0, general en la 1 y preferencia en la 2. Por eso las compras de una zona quedan en orden, pero no hay orden entre zonas distintas. Tercer avance: el comando producir de la PE-S9 envía las 30 compras de compras.txt; quedan 11, 11 y 8 por partición. Preguntar: si dos compras de la zona vip llegan a la vez, ¿cuál se procesa primero? La que tenga el offset menor en la partición 0.",
+      "fragments": [
+        51.5,
+        52.5,
+        53.5,
+        54.5
+      ]
+    },
+    {
+      "sceneId": "grupo",
+      "startTime": 56,
+      "endTime": 62.5,
+      "notes": "Página 9.2. Al entrar: para repartir el trabajo de cobros, varios consumidores forman un grupo, cobros2. Primer avance: el broker reparte particiones completas, nunca partes de una. En el laboratorio, con 2 consumidores, uno leyó la partición 2 con 8 eventos y el otro la 0 y la 1 con 22. Segundo avance: si se agregan consumidores hasta 4 con 3 particiones, uno queda en espera; más consumidores que particiones no suman velocidad. Tercer avance: el broker guarda el offset de cada partición para el grupo; si un consumidor falla, otro toma su partición y sigue desde ese offset, sin perder ni repetir compras. Preguntar: ¿qué hay que cambiar para tener 6 consumidores trabajando? Crear el tópico con al menos 6 particiones.",
+      "fragments": [
+        58,
+        59,
+        60,
+        61
+      ]
+    },
+    {
+      "sceneId": "lag",
+      "startTime": 62.5,
+      "endTime": 68,
+      "notes": "Página 9.2. Al entrar: llegan 6 compras más con clave vip2; en el laboratorio también cayeron en la partición 0. Primer avance: el comando atraso muestra, por partición, el offset del grupo, el fin del log y la diferencia, LAG. En la partición 0, 17 menos 11 da 6 compras sin leer. Segundo avance: Kleppmann recomienda vigilar el atraso y alertar si crece. Es la métrica que une la semana 7, donde se definió un umbral de alerta, con la semana 8, donde se escala con una métrica: aquí se escala agregando consumidores, hasta 3, uno por partición. Preguntar: si el atraso crece solo en la partición 0, ¿sirve agregar consumidores? No, porque una partición la lee un solo consumidor; el problema es que una clave concentra la carga.",
+      "fragments": [
+        64.5,
+        65.5,
+        66.5
+      ]
+    },
+    {
+      "sceneId": "tu-turno",
+      "startTime": 68,
+      "endTime": 73.5,
+      "notes": "Ejercicio de la página 9.2, en parejas, tres minutos. Un banco registra depósitos y retiros en un tópico con 6 particiones. Pregunta 1: ¿qué clave usarían? Dejar que respondan antes de revelar. Respuesta: el número de cuenta, para que todos los movimientos de una cuenta queden en la misma partición y en orden. Si usaran la hora como clave, un retiro podría procesarse antes que el depósito que lo cubre y el saldo saldría negativo por un momento. Pregunta 2: el grupo tiene 2 consumidores y el tópico 3 particiones; agregan 2 consumidores más, ¿cuántos trabajan? Respuesta: 3 trabajan y el cuarto espera; para que trabajen los 4 hacen falta al menos 4 particiones.",
+      "fragments": [
+        70,
+        71,
+        72
+      ]
+    },
+    {
+      "sceneId": "lambda",
+      "startTime": 73.5,
+      "endTime": 80,
+      "notes": "Página 9.3, con Kleppmann (2017, pp. 497-498). Al entrar: con las mismas compras se hacen dos preguntas distintas. El aforo por zona se necesita al instante; el reporte de ventas del día debe ser exacto, aunque llegue al día siguiente. Primer avance: la arquitectura Lambda guarda los eventos como datos inmutables y los procesa por dos caminos en paralelo: uno rápido que procesa cada evento al llegar y uno por lotes que recalcula todo. Segundo avance: el camino rápido da una vista aproximada y el de lotes la corrige después; los números de la figura son ilustrativos. Tercer avance: los problemas que señala Kleppmann. La misma lógica se escribe en dos sistemas distintos, hay que unir las dos salidas, y reprocesar todo es costoso. Preguntar: ¿qué pasa si alguien corrige la regla en el camino rápido y olvida el de lotes?",
+      "fragments": [
+        75.5,
+        76.5,
+        77.5,
+        78.5
+      ]
+    },
+    {
+      "sceneId": "kappa",
+      "startTime": 80,
+      "endTime": 87.5,
+      "notes": "Página 9.3, con Kreps (2014). Al entrar: Kappa usa un solo camino; el trabajo cobros lee el tópico y escribe su tabla. Primer avance: se descubre un error, por ejemplo la comisión de entrega mal calculada; se corrige el código como cobros-v2. Segundo avance: se lanza una segunda instancia que lee el tópico desde el offset 0 y llena una tabla nueva, mientras la v1 sigue atendiendo. En el laboratorio, el comando reprocesar crea el grupo cobros-v2 y lee las 36 compras desde el inicio. Tercer avance: cuando la v2 alcanza el final, con LAG 0, la aplicación cambia a la tabla nueva y se borra la vieja. Cuarto avance: el requisito. El tópico debe retener los eventos el tiempo que se quiera recalcular, y el sistema necesita relectura, procesamiento exactamente una vez y ventanas por hora del evento. A cambio, un solo sistema y una sola lógica.",
+      "fragments": [
+        82,
+        83,
+        84,
+        85,
+        86
+      ]
+    },
+    {
+      "sceneId": "lambda-kappa",
+      "startTime": 87.5,
+      "endTime": 95,
+      "notes": "La tabla de la página 9.3. Revelar fila por fila. Sistemas: Lambda usa dos, uno de flujo y otro de lotes; Kappa uno solo. Código de la lógica: Lambda la escribe dos veces; Kappa una. Recalcular tras un error: Lambda vuelve a correr el camino por lotes sobre todos los datos; Kappa lanza otra instancia que relee el log. Requisito: Lambda necesita guardar los eventos inmutables y unir las salidas; Kappa necesita retención suficiente, relectura y procesamiento exactamente una vez. Preguntar con la venta de entradas: ¿cuál elegirían para el aforo y el reporte? Es la pregunta de la TA-S9; no dar la respuesta, pedir que la defiendan con el requisito.",
+      "fragments": [
+        89.5,
+        90.5,
+        91.5,
+        92.5,
+        93.5
+      ]
+    },
+    {
+      "sceneId": "analogia",
+      "startTime": 95,
+      "endTime": 101.5,
+      "notes": "Página 9.3. Une las dos mitades de la clase. Al entrar: las dos ideas se parecen; en ambas los datos fluyen por etapas encadenadas, del sensor a las LUT a la salida, de la tienda al tópico a cobros a la tabla. Primer avance: en ambas, la lógica se define afuera y se carga; en la FPGA es el bitstream, en Kafka es el trabajo consumidor, como cobros-v2. Segundo avance: las diferencias. Tiempo: nanosegundos en la FPGA, 7,5 ns en la CPLD, frente a milisegundos con disco y red en Kafka. Cambio: la FPGA se reprograma; en Kafka se lanza un grupo nuevo sin detener nada. Memoria: la FPGA deja pasar los datos; Kafka guarda el log días o semanas. Tercer avance: por eso el torniquete usa hardware programable y el reporte de ventas usa Kafka. Preguntar: ¿qué parte del torniquete podría publicar un evento en Kafka? El registro de cada entrada al estadio, para el aforo.",
+      "fragments": [
+        97,
+        98,
+        99,
+        100
+      ]
+    },
+    {
+      "sceneId": "tu-turno-reproceso",
+      "startTime": 101.5,
+      "endTime": 107,
+      "notes": "Ejercicio de la página 9.3, dos minutos. Durante dos semanas el trabajo de cobros calculó mal la comisión de entrega. ¿Cómo se corrige con Kappa? Escuchar respuestas antes de revelar. Respuesta: se corrige el código, se lanza una segunda instancia que relee el tópico desde antes del error y llena una tabla nueva, y cuando alcanza el final la aplicación cambia de tabla. Segunda pregunta: ¿qué debe cumplir el tópico? Su retención debe cubrir al menos esas dos semanas; si la retención es de 7 días, las compras más viejas ya no están y no se pueden recalcular.",
+      "fragments": [
+        103.5,
+        104.5,
+        105.5
+      ]
+    },
+    {
+      "sceneId": "predefensa",
+      "startTime": 107,
+      "endTime": 113.5,
+      "notes": "Página 9.4. Cada estudiante continúa la integración que le tocó en la página 5.1 de la semana 5. Al entrar: lo que se revisa, ya corregido con la retroalimentación de Canvas. Semanas 1 a 5: la Fase I corregida, con los diagramas C4 de contexto y contenedores, el contrato con un ejemplo y su versionado, las fallas con idempotencia y la elección CP o AP, la infraestructura como código y dos ADR. Semana 6: arranque seguro y Zero Trust. Semana 7: estados, métricas y umbral. Semana 8: qué escala, con qué métrica, el mínimo y qué parte sigue en serie. Semana 9: qué eventos publica su integración, en qué tópico, con qué clave, y si usaría Lambda o Kappa. Primer avance: 6 minutos de exposición y 3 de preguntas. Segundo avance: miércoles 6 de enero, revisión de 16:00 a 16:30 y exposiciones desde las 16:30 en el orden de la Fase I; diapositivas y plantilla subidas hasta las 16:00. Tercer avance: vale 1 punto de la GA-S10 y la Fase II de la semana 10 vale 5. Preguntas posibles: ¿qué pasa si el otro sistema no responde en 3 segundos? ¿Qué métrica avisa antes de una caída? ¿Escalan por CPU o por cola? ¿Qué clave usan y qué orden garantiza? ¿Qué decisión de la Fase I cambiarían hoy?",
+      "fragments": [
+        109,
+        110,
+        111,
+        112
+      ]
+    },
+    {
+      "sceneId": "actividades",
+      "startTime": 113.5,
+      "endTime": 120,
+      "notes": "Antes de las actividades, recuperación en voz alta: por qué la CPLD tiene tiempos fijos, qué guarda una LUT, qué decide la clave de un evento y qué mide el atraso. PE-S9: individual, hasta el domingo 10 de enero a las 23:59; el laboratorio en Killercoda con el tópico compras, el grupo, el atraso y el reproceso; un tópico propio con clave y 6 eventos; un diagrama en draw.io de los dos flujos y el análisis; 2,25 puntos. TA-S9: individual, hasta el domingo 10 de enero; el torniquete con lector QR en cada puerta del estadio: tabla FPGA frente a CPLD, qué dispositivo abre y cuál lee el QR, qué va en FPGA y qué en Kafka, Lambda o Kappa para el aforo y el reporte, y tres citas; 2,25 puntos. GA-S10 parte 1: la predefensa, individual, se sube hasta las 16:00 del miércoles 6 de enero; 1 punto.",
+      "fragments": [
+        115.5,
+        116.5,
+        117.5,
+        118.5
+      ]
+    },
+    {
+      "sceneId": "cierre",
+      "startTime": 120,
+      "endTime": 123.5,
+      "notes": "Volver a la pregunta de la portada. El torniquete necesita abrir en el acto y con tiempos que no varían: eso lo da un circuito en hardware programable, una CPLD para la lógica pequeña de abrir y una FPGA si hay que procesar la imagen del QR. Cada compra que debe llegar a cuatro sistemas se publica una vez en Kafka, con la zona como clave, y cada sistema la lee a su ritmo; el atraso dice si alguno se queda atrás. El aforo al instante y el reporte exacto se calculan con Lambda o con Kappa, según se acepte escribir la lógica dos veces o se garantice la retención del log. Pregunta de salida: en la integración que te tocó, ¿qué evento publicarías y con qué clave?"
+    }
+  ],
+  "slideSequences": []
+}
+    </script>
+    </hyperframes-slideshow>
+  </body>
+</html>

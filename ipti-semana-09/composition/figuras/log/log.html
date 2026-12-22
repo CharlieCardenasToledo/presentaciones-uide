@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Log, particiones y offsets</title>
+<style>
+:root{--wine:#910048;--wine-deep:#6d0036;--gold:#e8a920;--teal:#0c6b62;--amber:#7a5200;--ink:#1f1a1d;--muted:#5a5257;--tint:#f6f1f3;--red:#b3261e}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:transparent;font-family:system-ui,"Segoe UI",sans-serif;color:var(--ink);overflow:hidden}
+#st{position:absolute;left:0;top:0;width:1560px;height:720px;transform-origin:0 0}
+.b{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:16px;padding:6px 14px;font-weight:700;font-size:32px;line-height:1.15;background:var(--tint);color:var(--ink)}
+.b small{display:block;font-size:24px;font-weight:600;margin-top:4px}
+.t{position:absolute;font-size:34px;font-weight:700;line-height:1.2}
+.pill{position:absolute;display:flex;align-items:center;justify-content:center;height:52px;padding:0 20px;border-radius:26px;color:#fff;font:800 24px/1 ui-monospace,Consolas,monospace;white-space:nowrap;opacity:0;z-index:5}
+.ln{position:absolute;background:#cfc6ca}
+
+</style></head><body>
+<div id="st">
+<div id="e1" style="position:absolute;left:40px;top:168px;width:200px;opacity:0;color:#1f1a1d;font-size:26px;font-weight:800;text-align:left;line-height:1.2;">log</div>
+<div id="e2" class="b" style="left:260px;top:150px;width:56px;height:60px;opacity:0;background:#fff;color:#1f1a1d;border:2px solid #cfc6ca;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">0</div>
+<div id="e3" class="b" style="left:320px;top:150px;width:56px;height:60px;opacity:0;background:#fff;color:#1f1a1d;border:2px solid #cfc6ca;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">1</div>
+<div id="e4" class="b" style="left:380px;top:150px;width:56px;height:60px;opacity:0;background:#fff;color:#1f1a1d;border:2px solid #cfc6ca;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">2</div>
+<div id="e5" class="b" style="left:440px;top:150px;width:56px;height:60px;opacity:0;background:#fff;color:#1f1a1d;border:2px solid #cfc6ca;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">3</div>
+<div id="e6" class="b" style="left:500px;top:150px;width:56px;height:60px;opacity:0;background:#fff;color:#1f1a1d;border:2px solid #cfc6ca;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">4</div>
+<div id="e7" class="b" style="left:560px;top:150px;width:56px;height:60px;opacity:0;background:#fff;color:#1f1a1d;border:2px solid #cfc6ca;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">5</div>
+<div id="e8" class="b" style="left:620px;top:150px;width:56px;height:60px;opacity:0;background:#fff;color:#1f1a1d;border:2px solid #cfc6ca;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">6</div>
+<div id="e9" class="b" style="left:680px;top:150px;width:56px;height:60px;opacity:0;background:#fff;color:#1f1a1d;border:2px solid #cfc6ca;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">7</div>
+<div id="e10" class="b" style="left:740px;top:150px;width:56px;height:60px;opacity:0;background:#fff;color:#1f1a1d;border:2px solid #cfc6ca;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">8</div>
+<div id="e11" class="b" style="left:800px;top:150px;width:56px;height:60px;opacity:0;background:#fff;color:#1f1a1d;border:2px solid #cfc6ca;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">9</div>
+<svg id="e12" style="position:absolute;left:0;top:0;width:1560px;height:720px;overflow:visible;opacity:0" viewBox="0 0 1560 720"><line x1="870.0" y1="180.0" x2="968.0" y2="180.0" stroke="#910048" stroke-width="5"/><polygon points="980.0,180.0 964.0,171.0 964.0,189.0" fill="#910048"/></svg>
+<div id="e13" style="position:absolute;left:990px;top:164px;width:300px;opacity:0;color:#910048;font-size:24px;font-weight:800;text-align:left;line-height:1.2;">se agrega al final</div>
+<svg id="e14" style="position:absolute;left:0;top:0;width:1560px;height:720px;overflow:visible;opacity:0" viewBox="0 0 1560 720"><line x1="260.0" y1="250.0" x2="588.0" y2="250.0" stroke="#0c6b62" stroke-width="5"/><polygon points="600.0,250.0 584.0,241.0 584.0,259.0" fill="#0c6b62"/></svg>
+<div id="e15" style="position:absolute;left:260px;top:266px;width:500px;opacity:0;color:#0c6b62;font-size:22px;font-weight:800;text-align:left;line-height:1.2;">el consumidor lee en orden</div>
+<div id="e16" style="position:absolute;left:40px;top:106px;width:210px;opacity:0;color:#1f1a1d;font-size:24px;font-weight:800;text-align:left;line-height:1.2;">Partición 0</div>
+<div id="e17" class="b" style="left:260px;top:90px;width:56px;height:60px;opacity:0;background:#fff;color:#1f1a1d;border:2px solid #cfc6ca;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">0</div>
+<div id="e18" class="b" style="left:320px;top:90px;width:56px;height:60px;opacity:0;background:#fff;color:#1f1a1d;border:2px solid #cfc6ca;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">1</div>
+<div id="e19" class="b" style="left:380px;top:90px;width:56px;height:60px;opacity:0;background:#fff;color:#1f1a1d;border:2px solid #cfc6ca;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">2</div>
+<div id="e20" class="b" style="left:440px;top:90px;width:56px;height:60px;opacity:0;background:#fff;color:#1f1a1d;border:2px solid #cfc6ca;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">3</div>
+<div id="e21" class="b" style="left:500px;top:90px;width:56px;height:60px;opacity:0;background:#fff;color:#1f1a1d;border:2px solid #cfc6ca;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">4</div>
+<div id="e22" class="b" style="left:560px;top:90px;width:56px;height:60px;opacity:0;background:#fff;color:#1f1a1d;border:2px solid #cfc6ca;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">5</div>
+<div id="e23" class="b" style="left:620px;top:90px;width:56px;height:60px;opacity:0;background:#fff;color:#1f1a1d;border:2px solid #cfc6ca;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">6</div>
+<div id="e24" class="b" style="left:680px;top:90px;width:56px;height:60px;opacity:0;background:#fff;color:#1f1a1d;border:2px solid #cfc6ca;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">7</div>
+<div id="e25" class="b" style="left:740px;top:90px;width:56px;height:60px;opacity:0;background:#fff;color:#1f1a1d;border:2px solid #cfc6ca;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">8</div>
+<div id="e26" class="b" style="left:800px;top:90px;width:56px;height:60px;opacity:0;background:#fff;color:#1f1a1d;border:2px solid #cfc6ca;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">9</div>
+<div id="e27" class="b" style="left:860px;top:90px;width:56px;height:60px;opacity:0;background:#fff;color:#1f1a1d;border:2px solid #cfc6ca;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">10</div>
+<div id="e28" class="b" style="left:260px;top:90px;width:56px;height:60px;opacity:0;background:#910048;color:#fff;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">0</div>
+<div id="e29" class="b" style="left:320px;top:90px;width:56px;height:60px;opacity:0;background:#910048;color:#fff;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">1</div>
+<div id="e30" class="b" style="left:380px;top:90px;width:56px;height:60px;opacity:0;background:#910048;color:#fff;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">2</div>
+<div id="e31" class="b" style="left:440px;top:90px;width:56px;height:60px;opacity:0;background:#910048;color:#fff;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">3</div>
+<div id="e32" class="b" style="left:500px;top:90px;width:56px;height:60px;opacity:0;background:#910048;color:#fff;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">4</div>
+<div id="e33" class="b" style="left:560px;top:90px;width:56px;height:60px;opacity:0;background:#910048;color:#fff;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">5</div>
+<div id="e34" class="b" style="left:620px;top:90px;width:56px;height:60px;opacity:0;background:#910048;color:#fff;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">6</div>
+<div id="e35" class="b" style="left:680px;top:90px;width:56px;height:60px;opacity:0;background:#910048;color:#fff;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">7</div>
+<div id="e36" class="b" style="left:740px;top:90px;width:56px;height:60px;opacity:0;background:#910048;color:#fff;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">8</div>
+<div id="e37" class="b" style="left:800px;top:90px;width:56px;height:60px;opacity:0;background:#910048;color:#fff;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">9</div>
+<div id="e38" class="b" style="left:860px;top:90px;width:56px;height:60px;opacity:0;background:#910048;color:#fff;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">10</div>
+<div id="e39" class="b" style="left:940px;top:96px;width:230px;height:48px;opacity:0;background:#910048;color:#fff;font:800 21px system-ui,'Segoe UI',sans-serif;border-radius:24px">clave vip</div>
+<div id="e40" style="position:absolute;left:1200px;top:106px;width:200px;opacity:0;color:#1f1a1d;font-size:24px;font-weight:800;text-align:left;line-height:1.2;">11 eventos</div>
+<div id="e41" style="position:absolute;left:40px;top:206px;width:210px;opacity:0;color:#1f1a1d;font-size:24px;font-weight:800;text-align:left;line-height:1.2;">Partición 1</div>
+<div id="e42" class="b" style="left:260px;top:190px;width:56px;height:60px;opacity:0;background:#fff;color:#1f1a1d;border:2px solid #cfc6ca;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">0</div>
+<div id="e43" class="b" style="left:320px;top:190px;width:56px;height:60px;opacity:0;background:#fff;color:#1f1a1d;border:2px solid #cfc6ca;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">1</div>
+<div id="e44" class="b" style="left:380px;top:190px;width:56px;height:60px;opacity:0;background:#fff;color:#1f1a1d;border:2px solid #cfc6ca;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">2</div>
+<div id="e45" class="b" style="left:440px;top:190px;width:56px;height:60px;opacity:0;background:#fff;color:#1f1a1d;border:2px solid #cfc6ca;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">3</div>
+<div id="e46" class="b" style="left:500px;top:190px;width:56px;height:60px;opacity:0;background:#fff;color:#1f1a1d;border:2px solid #cfc6ca;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">4</div>
+<div id="e47" class="b" style="left:560px;top:190px;width:56px;height:60px;opacity:0;background:#fff;color:#1f1a1d;border:2px solid #cfc6ca;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">5</div>
+<div id="e48" class="b" style="left:620px;top:190px;width:56px;height:60px;opacity:0;background:#fff;color:#1f1a1d;border:2px solid #cfc6ca;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">6</div>
+<div id="e49" class="b" style="left:680px;top:190px;width:56px;height:60px;opacity:0;background:#fff;color:#1f1a1d;border:2px solid #cfc6ca;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">7</div>
+<div id="e50" class="b" style="left:740px;top:190px;width:56px;height:60px;opacity:0;background:#fff;color:#1f1a1d;border:2px solid #cfc6ca;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">8</div>
+<div id="e51" class="b" style="left:800px;top:190px;width:56px;height:60px;opacity:0;background:#fff;color:#1f1a1d;border:2px solid #cfc6ca;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">9</div>
+<div id="e52" class="b" style="left:860px;top:190px;width:56px;height:60px;opacity:0;background:#fff;color:#1f1a1d;border:2px solid #cfc6ca;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">10</div>
+<div id="e53" class="b" style="left:260px;top:190px;width:56px;height:60px;opacity:0;background:#0c6b62;color:#fff;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">0</div>
+<div id="e54" class="b" style="left:320px;top:190px;width:56px;height:60px;opacity:0;background:#0c6b62;color:#fff;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">1</div>
+<div id="e55" class="b" style="left:380px;top:190px;width:56px;height:60px;opacity:0;background:#0c6b62;color:#fff;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">2</div>
+<div id="e56" class="b" style="left:440px;top:190px;width:56px;height:60px;opacity:0;background:#0c6b62;color:#fff;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">3</div>
+<div id="e57" class="b" style="left:500px;top:190px;width:56px;height:60px;opacity:0;background:#0c6b62;color:#fff;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">4</div>
+<div id="e58" class="b" style="left:560px;top:190px;width:56px;height:60px;opacity:0;background:#0c6b62;color:#fff;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">5</div>
+<div id="e59" class="b" style="left:620px;top:190px;width:56px;height:60px;opacity:0;background:#0c6b62;color:#fff;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">6</div>
+<div id="e60" class="b" style="left:680px;top:190px;width:56px;height:60px;opacity:0;background:#0c6b62;color:#fff;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">7</div>
+<div id="e61" class="b" style="left:740px;top:190px;width:56px;height:60px;opacity:0;background:#0c6b62;color:#fff;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">8</div>
+<div id="e62" class="b" style="left:800px;top:190px;width:56px;height:60px;opacity:0;background:#0c6b62;color:#fff;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">9</div>
+<div id="e63" class="b" style="left:860px;top:190px;width:56px;height:60px;opacity:0;background:#0c6b62;color:#fff;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">10</div>
+<div id="e64" class="b" style="left:940px;top:196px;width:230px;height:48px;opacity:0;background:#0c6b62;color:#fff;font:800 21px system-ui,'Segoe UI',sans-serif;border-radius:24px">clave general</div>
+<div id="e65" style="position:absolute;left:1200px;top:206px;width:200px;opacity:0;color:#1f1a1d;font-size:24px;font-weight:800;text-align:left;line-height:1.2;">11 eventos</div>
+<div id="e66" style="position:absolute;left:40px;top:306px;width:210px;opacity:0;color:#1f1a1d;font-size:24px;font-weight:800;text-align:left;line-height:1.2;">Partición 2</div>
+<div id="e67" class="b" style="left:260px;top:290px;width:56px;height:60px;opacity:0;background:#fff;color:#1f1a1d;border:2px solid #cfc6ca;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">0</div>
+<div id="e68" class="b" style="left:320px;top:290px;width:56px;height:60px;opacity:0;background:#fff;color:#1f1a1d;border:2px solid #cfc6ca;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">1</div>
+<div id="e69" class="b" style="left:380px;top:290px;width:56px;height:60px;opacity:0;background:#fff;color:#1f1a1d;border:2px solid #cfc6ca;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">2</div>
+<div id="e70" class="b" style="left:440px;top:290px;width:56px;height:60px;opacity:0;background:#fff;color:#1f1a1d;border:2px solid #cfc6ca;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">3</div>
+<div id="e71" class="b" style="left:500px;top:290px;width:56px;height:60px;opacity:0;background:#fff;color:#1f1a1d;border:2px solid #cfc6ca;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">4</div>
+<div id="e72" class="b" style="left:560px;top:290px;width:56px;height:60px;opacity:0;background:#fff;color:#1f1a1d;border:2px solid #cfc6ca;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">5</div>
+<div id="e73" class="b" style="left:620px;top:290px;width:56px;height:60px;opacity:0;background:#fff;color:#1f1a1d;border:2px solid #cfc6ca;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">6</div>
+<div id="e74" class="b" style="left:680px;top:290px;width:56px;height:60px;opacity:0;background:#fff;color:#1f1a1d;border:2px solid #cfc6ca;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">7</div>
+<div id="e75" class="b" style="left:260px;top:290px;width:56px;height:60px;opacity:0;background:#e8a920;color:#1f1a1d;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">0</div>
+<div id="e76" class="b" style="left:320px;top:290px;width:56px;height:60px;opacity:0;background:#e8a920;color:#1f1a1d;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">1</div>
+<div id="e77" class="b" style="left:380px;top:290px;width:56px;height:60px;opacity:0;background:#e8a920;color:#1f1a1d;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">2</div>
+<div id="e78" class="b" style="left:440px;top:290px;width:56px;height:60px;opacity:0;background:#e8a920;color:#1f1a1d;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">3</div>
+<div id="e79" class="b" style="left:500px;top:290px;width:56px;height:60px;opacity:0;background:#e8a920;color:#1f1a1d;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">4</div>
+<div id="e80" class="b" style="left:560px;top:290px;width:56px;height:60px;opacity:0;background:#e8a920;color:#1f1a1d;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">5</div>
+<div id="e81" class="b" style="left:620px;top:290px;width:56px;height:60px;opacity:0;background:#e8a920;color:#1f1a1d;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">6</div>
+<div id="e82" class="b" style="left:680px;top:290px;width:56px;height:60px;opacity:0;background:#e8a920;color:#1f1a1d;font:800 20px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:6px;padding:0">7</div>
+<div id="e83" class="b" style="left:940px;top:296px;width:230px;height:48px;opacity:0;background:#e8a920;color:#1f1a1d;font:800 21px system-ui,'Segoe UI',sans-serif;border-radius:24px">clave preferencia</div>
+<div id="e84" style="position:absolute;left:1200px;top:306px;width:200px;opacity:0;color:#1f1a1d;font-size:24px;font-weight:800;text-align:left;line-height:1.2;">8 eventos</div>
+<div id="e85" class="b" style="left:820px;top:24px;width:700px;height:50px;opacity:0;background:#f6f1f3;color:#1f1a1d;font-size:21px;border-radius:12px;font-weight:700">Orden total dentro de cada partición; entre particiones, no</div>
+<div id="e86" style="position:absolute;left:260px;top:400px;width:900px;height:212px;background:#0c0c0c;border:2px solid #3a3a3a;border-radius:8px;overflow:hidden;opacity:0"><div style="height:40px;background:#1f1f1f;display:flex;align-items:center;padding-left:16px;font:600 18px system-ui,'Segoe UI',sans-serif;color:#cfcfcf">Killercoda · Terminal</div></div>
+<div id="e87" style="position:absolute;left:278px;top:450px;width:864px;height:30px;display:flex;align-items:center;font:600 19px ui-monospace,Consolas,'Cascadia Mono',monospace;white-space:pre;color:#e6e6e6;opacity:0">$ ./kafka.sh producir compras compras.txt</div>
+<div id="e88" style="position:absolute;left:278px;top:480px;width:864px;height:30px;display:flex;align-items:center;font:600 19px ui-monospace,Consolas,'Cascadia Mono',monospace;white-space:pre;color:#e6e6e6;opacity:0">Enviados 30 eventos a compras</div>
+<div id="e89" style="position:absolute;left:278px;top:510px;width:864px;height:30px;display:flex;align-items:center;font:600 19px ui-monospace,Consolas,'Cascadia Mono',monospace;white-space:pre;color:#e6e6e6;opacity:0">compras:0:11</div>
+<div id="e90" style="position:absolute;left:278px;top:540px;width:864px;height:30px;display:flex;align-items:center;font:600 19px ui-monospace,Consolas,'Cascadia Mono',monospace;white-space:pre;color:#e6e6e6;opacity:0">compras:1:11</div>
+<div id="e91" style="position:absolute;left:278px;top:570px;width:864px;height:30px;display:flex;align-items:center;font:600 19px ui-monospace,Consolas,'Cascadia Mono',monospace;white-space:pre;color:#e6e6e6;opacity:0">compras:2:8</div>
+<div id="k0" class="t" style="left:30px;top:634px;width:1500px;opacity:0;color:var(--wine-deep);font-size:32px">Un log es una secuencia de registros a la que solo se agrega al final</div>
+<div id="k1" class="t" style="left:30px;top:634px;width:1500px;opacity:0;color:var(--wine-deep);font-size:32px">El tópico compras tiene 3 particiones, y cada mensaje recibe un offset creciente</div>
+<div id="k2" class="t" style="left:30px;top:634px;width:1500px;opacity:0;color:var(--wine-deep);font-size:32px">Kafka manda la misma clave a la misma partición: vip a la 0, general a la 1, preferencia a la 2</div>
+<div id="k3" class="t" style="left:30px;top:634px;width:1500px;opacity:0;color:var(--teal);font-size:32px">30 compras enviadas: 11, 11 y 8 por partición, cada una en el orden de su hora</div>
+</div>
+<script>
+const N = 3;
+const st = document.getElementById("st");
+function fit() { const k = Math.min(innerWidth / 1560, innerHeight / 720); st.style.transform = "scale(" + k + ")"; }
+fit(); addEventListener("resize", fit);
+const $ = (s) => document.querySelector(s);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const ease = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+const win = (s, a, b) => ease((s - a) / (b - a));
+const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const mix = (a, b, t) => { const x = hex(a), y = hex(b); return "rgb(" + x.map((v, i) => Math.round(v + (y[i] - v) * t)).join(",") + ")"; };
+function lit(el, base, color, t, fg0, fg1) { el.style.background = mix(base, color, t); el.style.color = mix(fg0 || "#1f1a1d", fg1 || "#ffffff", t); }
+function put(el, x, y, a) { el.style.transform = "translate(" + x + "px," + y + "px)"; el.style.opacity = String(a); }
+function route(k, pts) { for (let i = 0; i < pts.length - 1; i++) { if (k <= pts[i + 1][0]) { const t = ease((k - pts[i][0]) / (pts[i + 1][0] - pts[i][0])); return [pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t, pts[i][2] + (pts[i + 1][2] - pts[i][2]) * t]; } } const l = pts[pts.length - 1]; return [l[1], l[2]]; }
+
+function caps(s, n, pref) { for (let k = 0; k <= n; k++) { const a = win(s, k - 0.5, k) * (k < n ? 1 - win(s, k, k + 0.5) : 1); put($("#" + pref + k), 0, 0, clamp(a, 0, 1)); } }
+function vis(s, id, a, b, c, d) { const el = document.getElementById(id); let o = win(s, a, b); if (c !== null) o *= 1 - win(s, c, d); el.style.opacity = String(o); el.style.transform = "translateY(" + ((1 - Math.min(1, win(s, a, b))) * 14) + "px)"; el.style.pointerEvents = "none"; }
+const REV = [["e1", -1, 0, 0.5, 0.8], ["e2", -1, 0, 0.5, 0.8], ["e3", -1, 0, 0.5, 0.8], ["e4", -1, 0, 0.5, 0.8], ["e5", -1, 0, 0.5, 0.8], ["e6", -1, 0, 0.5, 0.8], ["e7", -1, 0, 0.5, 0.8], ["e8", -1, 0, 0.5, 0.8], ["e9", -1, 0, 0.5, 0.8], ["e10", -1, 0, 0.5, 0.8], ["e11", -1, 0, 0.5, 0.8], ["e12", -1, 0, 0.5, 0.8], ["e13", -1, 0, 0.5, 0.8], ["e14", -1, 0, 0.5, 0.8], ["e15", -1, 0, 0.5, 0.8], ["e16", 0.6, 1, null, null], ["e17", 0.7, 1, 1.3, 1.6], ["e18", 0.7, 1, 1.3, 1.6], ["e19", 0.7, 1, 1.3, 1.6], ["e20", 0.7, 1, 1.3, 1.6], ["e21", 0.7, 1, 1.3, 1.6], ["e22", 0.7, 1, 1.3, 1.6], ["e23", 0.7, 1, 1.3, 1.6], ["e24", 0.7, 1, 1.3, 1.6], ["e25", 0.7, 1, 1.3, 1.6], ["e26", 0.7, 1, 1.3, 1.6], ["e27", 0.7, 1, 1.3, 1.6], ["e28", 1.3, 2, null, null], ["e29", 1.3, 2, null, null], ["e30", 1.3, 2, null, null], ["e31", 1.3, 2, null, null], ["e32", 1.3, 2, null, null], ["e33", 1.3, 2, null, null], ["e34", 1.3, 2, null, null], ["e35", 1.3, 2, null, null], ["e36", 1.3, 2, null, null], ["e37", 1.3, 2, null, null], ["e38", 1.3, 2, null, null], ["e39", 1.4, 2, null, null], ["e40", 2.3, 3, null, null], ["e41", 0.6, 1, null, null], ["e42", 0.7, 1, 1.3, 1.6], ["e43", 0.7, 1, 1.3, 1.6], ["e44", 0.7, 1, 1.3, 1.6], ["e45", 0.7, 1, 1.3, 1.6], ["e46", 0.7, 1, 1.3, 1.6], ["e47", 0.7, 1, 1.3, 1.6], ["e48", 0.7, 1, 1.3, 1.6], ["e49", 0.7, 1, 1.3, 1.6], ["e50", 0.7, 1, 1.3, 1.6], ["e51", 0.7, 1, 1.3, 1.6], ["e52", 0.7, 1, 1.3, 1.6], ["e53", 1.3, 2, null, null], ["e54", 1.3, 2, null, null], ["e55", 1.3, 2, null, null], ["e56", 1.3, 2, null, null], ["e57", 1.3, 2, null, null], ["e58", 1.3, 2, null, null], ["e59", 1.3, 2, null, null], ["e60", 1.3, 2, null, null], ["e61", 1.3, 2, null, null], ["e62", 1.3, 2, null, null], ["e63", 1.3, 2, null, null], ["e64", 1.5499999999999998, 2, null, null], ["e65", 2.3, 3, null, null], ["e66", 0.6, 1, null, null], ["e67", 0.7, 1, 1.3, 1.6], ["e68", 0.7, 1, 1.3, 1.6], ["e69", 0.7, 1, 1.3, 1.6], ["e70", 0.7, 1, 1.3, 1.6], ["e71", 0.7, 1, 1.3, 1.6], ["e72", 0.7, 1, 1.3, 1.6], ["e73", 0.7, 1, 1.3, 1.6], ["e74", 0.7, 1, 1.3, 1.6], ["e75", 1.3, 2, null, null], ["e76", 1.3, 2, null, null], ["e77", 1.3, 2, null, null], ["e78", 1.3, 2, null, null], ["e79", 1.3, 2, null, null], ["e80", 1.3, 2, null, null], ["e81", 1.3, 2, null, null], ["e82", 1.3, 2, null, null], ["e83", 1.7, 2, null, null], ["e84", 2.3, 3, null, null], ["e85", 1.7, 2, null, null], ["e86", 2.2, 3, null, null], ["e87", 2.2, 3, null, null], ["e88", 2.2, 3, null, null], ["e89", 2.2, 3, null, null], ["e90", 2.2, 3, null, null], ["e91", 2.2, 3, null, null]];
+let u = 0, target = 0, frame = 0, timer = 0, last = 0;
+function draw() { const s = u * N;
+for (const r of REV) vis(s, r[0], r[1], r[2], r[3], r[4]);
+
+caps(s, 3, "k"); }
+function loop() {
+  clearTimeout(timer); cancelAnimationFrame(frame);
+  const now = performance.now();
+  const dt = last ? Math.min((now - last) / 1000, 1) : 1 / 60; last = now;
+  const speed = 1 / (N * 1.6);
+  u = target > u ? Math.min(target, u + dt * speed) : Math.max(target, u - dt * speed * 2);
+  draw();
+  if (u !== target) { frame = requestAnimationFrame(loop); timer = setTimeout(loop, 80); } else { frame = 0; timer = 0; last = 0; }
+}
+const run = () => { if (!frame && !timer) { last = 0; loop(); } };
+const go = (v) => { target = clamp(v, 0, 1); run(); };
+window.__fig = { set(v) { u = target = clamp(v, 0, 1); draw(); }, go, get u() { return u; } };
+addEventListener("message", (e) => { const m = e.data; if (!m || m.type !== "fig") return; if (m.mode === "set") window.__fig.set(Number(m.value)); else go(Number(m.value)); });
+if (window.parent !== window) {
+  const KEYMAP = { ArrowRight: "ArrowRight", PageDown: "ArrowRight", " ": "ArrowRight", Enter: "ArrowRight", ArrowLeft: "ArrowLeft", PageUp: "ArrowLeft", Backspace: "ArrowLeft" };
+  addEventListener("keydown", (e) => { const k = KEYMAP[e.key]; if (!k) return; e.preventDefault(); e.stopImmediatePropagation(); parent.postMessage({ type: "deck-key", key: k }, "*"); }, true);
+} else {
+  addEventListener("click", () => go(target >= 1 ? 0 : Math.min(1, Math.round(target * N + 1) / N)));
+}
+draw();
+</script></body></html>

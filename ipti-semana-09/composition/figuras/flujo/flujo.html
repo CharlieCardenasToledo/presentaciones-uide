@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Del RTL al bitstream</title>
+<style>
+:root{--wine:#910048;--wine-deep:#6d0036;--gold:#e8a920;--teal:#0c6b62;--amber:#7a5200;--ink:#1f1a1d;--muted:#5a5257;--tint:#f6f1f3;--red:#b3261e}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:transparent;font-family:system-ui,"Segoe UI",sans-serif;color:var(--ink);overflow:hidden}
+#st{position:absolute;left:0;top:0;width:1560px;height:720px;transform-origin:0 0}
+.b{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:16px;padding:6px 14px;font-weight:700;font-size:32px;line-height:1.15;background:var(--tint);color:var(--ink)}
+.b small{display:block;font-size:24px;font-weight:600;margin-top:4px}
+.t{position:absolute;font-size:34px;font-weight:700;line-height:1.2}
+.pill{position:absolute;display:flex;align-items:center;justify-content:center;height:52px;padding:0 20px;border-radius:26px;color:#fff;font:800 24px/1 ui-monospace,Consolas,monospace;white-space:nowrap;opacity:0;z-index:5}
+.ln{position:absolute;background:#cfc6ca}
+
+</style></head><body>
+<div id="st">
+<div id="e1" class="b" style="left:30px;top:20px;width:206px;height:80px;opacity:1;background:#f6f1f3;color:#1f1a1d;font:800 22px system-ui,'Segoe UI',sans-serif;border-radius:10px;text-align:center">Describir en VHDL</div>
+<svg id="e2" style="position:absolute;left:0;top:0;width:1560px;height:720px;overflow:visible;opacity:1" viewBox="0 0 1560 720"><line x1="234.0" y1="60.0" x2="232.0" y2="60.0" stroke="#1f1a1d" stroke-width="3"/><polygon points="244.0,60.0 228.0,51.0 228.0,69.0" fill="#1f1a1d"/></svg>
+<div id="e3" class="b" style="left:244px;top:20px;width:206px;height:80px;opacity:1;background:#f6f1f3;color:#1f1a1d;font:800 22px system-ui,'Segoe UI',sans-serif;border-radius:10px;text-align:center">Pines y relojes</div>
+<svg id="e4" style="position:absolute;left:0;top:0;width:1560px;height:720px;overflow:visible;opacity:1" viewBox="0 0 1560 720"><line x1="448.0" y1="60.0" x2="446.0" y2="60.0" stroke="#1f1a1d" stroke-width="3"/><polygon points="458.0,60.0 442.0,51.0 442.0,69.0" fill="#1f1a1d"/></svg>
+<div id="e5" class="b" style="left:458px;top:20px;width:206px;height:80px;opacity:1;background:#f6f1f3;color:#1f1a1d;font:800 22px system-ui,'Segoe UI',sans-serif;border-radius:10px;text-align:center">Síntesis</div>
+<svg id="e6" style="position:absolute;left:0;top:0;width:1560px;height:720px;overflow:visible;opacity:1" viewBox="0 0 1560 720"><line x1="662.0" y1="60.0" x2="660.0" y2="60.0" stroke="#1f1a1d" stroke-width="3"/><polygon points="672.0,60.0 656.0,51.0 656.0,69.0" fill="#1f1a1d"/></svg>
+<div id="e7" class="b" style="left:672px;top:20px;width:206px;height:80px;opacity:1;background:#f6f1f3;color:#1f1a1d;font:800 22px system-ui,'Segoe UI',sans-serif;border-radius:10px;text-align:center">Simulación</div>
+<svg id="e8" style="position:absolute;left:0;top:0;width:1560px;height:720px;overflow:visible;opacity:1" viewBox="0 0 1560 720"><line x1="876.0" y1="60.0" x2="874.0" y2="60.0" stroke="#1f1a1d" stroke-width="3"/><polygon points="886.0,60.0 870.0,51.0 870.0,69.0" fill="#1f1a1d"/></svg>
+<div id="e9" class="b" style="left:886px;top:20px;width:206px;height:80px;opacity:1;background:#f6f1f3;color:#1f1a1d;font:800 22px system-ui,'Segoe UI',sans-serif;border-radius:10px;text-align:center">Ubicar y enrutar</div>
+<svg id="e10" style="position:absolute;left:0;top:0;width:1560px;height:720px;overflow:visible;opacity:1" viewBox="0 0 1560 720"><line x1="1090.0" y1="60.0" x2="1088.0" y2="60.0" stroke="#1f1a1d" stroke-width="3"/><polygon points="1100.0,60.0 1084.0,51.0 1084.0,69.0" fill="#1f1a1d"/></svg>
+<div id="e11" class="b" style="left:1100px;top:20px;width:206px;height:80px;opacity:1;background:#f6f1f3;color:#1f1a1d;font:800 22px system-ui,'Segoe UI',sans-serif;border-radius:10px;text-align:center">Bitstream</div>
+<svg id="e12" style="position:absolute;left:0;top:0;width:1560px;height:720px;overflow:visible;opacity:1" viewBox="0 0 1560 720"><line x1="1304.0" y1="60.0" x2="1302.0" y2="60.0" stroke="#1f1a1d" stroke-width="3"/><polygon points="1314.0,60.0 1298.0,51.0 1298.0,69.0" fill="#1f1a1d"/></svg>
+<div id="e13" class="b" style="left:1314px;top:20px;width:206px;height:80px;opacity:1;background:#f6f1f3;color:#1f1a1d;font:800 22px system-ui,'Segoe UI',sans-serif;border-radius:10px;text-align:center">Programar</div>
+<div id="e14" style="position:absolute;left:24px;top:14px;width:432px;height:92px;border:5px solid #910048;border-radius:14px;opacity:0;pointer-events:none"></div>
+<div id="e15" style="position:absolute;left:452px;top:14px;width:432px;height:92px;border:5px solid #910048;border-radius:14px;opacity:0;pointer-events:none"></div>
+<div id="e16" style="position:absolute;left:880px;top:14px;width:218px;height:92px;border:5px solid #910048;border-radius:14px;opacity:0;pointer-events:none"></div>
+<div id="e17" style="position:absolute;left:1094px;top:14px;width:432px;height:92px;border:5px solid #910048;border-radius:14px;opacity:0;pointer-events:none"></div>
+<div id="e18" style="position:absolute;left:30px;top:150px;width:1000px;height:382px;background:#fff;border:2px solid #d6d6d6;border-radius:8px;overflow:hidden;opacity:1"><div style="height:44px;background:#f3f3f3;border-bottom:2px solid #d6d6d6;display:flex;align-items:flex-end;padding-left:12px"><div style="background:#fff;border:2px solid #d6d6d6;border-bottom:0;border-radius:6px 6px 0 0;padding:6px 18px;font:600 20px system-ui,'Segoe UI',sans-serif;color:#333">run_bft_kintex7_batch.tcl</div></div><div style="position:absolute;left:0;top:44px;bottom:0;width:58px;background:#f3f3f3;border-right:1px solid #d6d6d6"></div></div>
+<div id="e19" class="b" style="left:90px;top:202px;width:936px;height:40px;opacity:0;background:#fcefc9;border-radius:4px"></div>
+<div id="e20" class="b" style="left:90px;top:242px;width:936px;height:40px;opacity:0;background:#fcefc9;border-radius:4px"></div>
+<div id="e21" class="b" style="left:90px;top:282px;width:936px;height:40px;opacity:0;background:#fcefc9;border-radius:4px"></div>
+<div id="e22" class="b" style="left:90px;top:322px;width:936px;height:40px;opacity:0;background:#fcefc9;border-radius:4px"></div>
+<div id="e23" class="b" style="left:90px;top:362px;width:936px;height:40px;opacity:0;background:#fcefc9;border-radius:4px"></div>
+<div id="e24" class="b" style="left:90px;top:402px;width:936px;height:40px;opacity:0;background:#fcefc9;border-radius:4px"></div>
+<div id="e25" class="b" style="left:90px;top:442px;width:936px;height:40px;opacity:0;background:#fcefc9;border-radius:4px"></div>
+<div id="e26" class="b" style="left:90px;top:482px;width:936px;height:40px;opacity:0;background:#e3f2f0;border-radius:4px"></div>
+<div id="e27" style="position:absolute;left:32px;top:202px;width:994px;height:40px;display:flex;align-items:center;font:600 20px ui-monospace,Consolas,'Cascadia Mono',monospace;white-space:pre;opacity:1"><span style="width:56px;flex:none;text-align:right;padding-right:12px;color:#9a9a9a;font-size:16px">1</span><span style="padding-left:14px"><span style="color:#1d55b3;font-weight:800">read_vhdl</span>&nbsp;./<span style="color:#1f1a1d">Sources</span>/<span style="color:#1f1a1d">hdl</span>/<span style="color:#1f1a1d">bft</span>.<span style="color:#1f1a1d">vhdl</span></span></div>
+<div id="e28" style="position:absolute;left:32px;top:242px;width:994px;height:40px;display:flex;align-items:center;font:600 20px ui-monospace,Consolas,'Cascadia Mono',monospace;white-space:pre;opacity:1"><span style="width:56px;flex:none;text-align:right;padding-right:12px;color:#9a9a9a;font-size:16px">2</span><span style="padding-left:14px"><span style="color:#1d55b3;font-weight:800">read_xdc</span>&nbsp;./<span style="color:#1f1a1d">Sources</span>/<span style="color:#1f1a1d">bft_full_kintex7</span>.<span style="color:#1f1a1d">xdc</span></span></div>
+<div id="e29" style="position:absolute;left:32px;top:282px;width:994px;height:40px;display:flex;align-items:center;font:600 20px ui-monospace,Consolas,'Cascadia Mono',monospace;white-space:pre;opacity:1"><span style="width:56px;flex:none;text-align:right;padding-right:12px;color:#9a9a9a;font-size:16px">3</span><span style="padding-left:14px"><span style="color:#1d55b3;font-weight:800">synth_design</span>&nbsp;-<span style="color:#1f1a1d">top</span>&nbsp;<span style="color:#1f1a1d">bft</span>&nbsp;-<span style="color:#1f1a1d">part</span>&nbsp;<span style="color:#1f1a1d">xc7k70tfbg484</span>-<span style="color:#0a7d55">2</span></span></div>
+<div id="e30" style="position:absolute;left:32px;top:322px;width:994px;height:40px;display:flex;align-items:center;font:600 20px ui-monospace,Consolas,'Cascadia Mono',monospace;white-space:pre;opacity:1"><span style="width:56px;flex:none;text-align:right;padding-right:12px;color:#9a9a9a;font-size:16px">4</span><span style="padding-left:14px"><span style="color:#1d55b3;font-weight:800">opt_design</span></span></div>
+<div id="e31" style="position:absolute;left:32px;top:362px;width:994px;height:40px;display:flex;align-items:center;font:600 20px ui-monospace,Consolas,'Cascadia Mono',monospace;white-space:pre;opacity:1"><span style="width:56px;flex:none;text-align:right;padding-right:12px;color:#9a9a9a;font-size:16px">5</span><span style="padding-left:14px"><span style="color:#1d55b3;font-weight:800">place_design</span></span></div>
+<div id="e32" style="position:absolute;left:32px;top:402px;width:994px;height:40px;display:flex;align-items:center;font:600 20px ui-monospace,Consolas,'Cascadia Mono',monospace;white-space:pre;opacity:1"><span style="width:56px;flex:none;text-align:right;padding-right:12px;color:#9a9a9a;font-size:16px">6</span><span style="padding-left:14px"><span style="color:#1d55b3;font-weight:800">route_design</span></span></div>
+<div id="e33" style="position:absolute;left:32px;top:442px;width:994px;height:40px;display:flex;align-items:center;font:600 20px ui-monospace,Consolas,'Cascadia Mono',monospace;white-space:pre;opacity:1"><span style="width:56px;flex:none;text-align:right;padding-right:12px;color:#9a9a9a;font-size:16px">7</span><span style="padding-left:14px"><span style="color:#1d55b3;font-weight:800">report_timing_summary</span>&nbsp;-<span style="color:#1f1a1d">file</span>&nbsp;<span style="color:#1f1a1d">post_route_timing_summary</span>.<span style="color:#1f1a1d">rpt</span></span></div>
+<div id="e34" style="position:absolute;left:32px;top:482px;width:994px;height:40px;display:flex;align-items:center;font:600 20px ui-monospace,Consolas,'Cascadia Mono',monospace;white-space:pre;opacity:1"><span style="width:56px;flex:none;text-align:right;padding-right:12px;color:#9a9a9a;font-size:16px">8</span><span style="padding-left:14px"><span style="color:#1d55b3;font-weight:800">write_bitstream</span>&nbsp;-<span style="color:#1f1a1d">force</span>&nbsp;<span style="color:#1f1a1d">bft</span>.<span style="color:#1f1a1d">bit</span></span></div>
+<div id="e35" class="b" style="left:1070px;top:170px;width:460px;height:88px;opacity:0;background:#f6f1f3;color:#1f1a1d;font-size:23px;border-radius:12px;font-weight:700">El texto y los pines entran a la herramienta</div>
+<div id="e36" class="b" style="left:1070px;top:170px;width:460px;height:60px;opacity:0;background:#f6f1f3;color:#1f1a1d;font-size:24px;border-radius:12px;font-weight:700">VHDL → compuertas y LUT</div>
+<div id="e37" class="b" style="left:1070px;top:170px;width:460px;height:88px;opacity:0;background:#f6f1f3;color:#1f1a1d;font-size:23px;border-radius:12px;font-weight:700">Cada LUT a un lugar del chip; luego se revisa si cumple el reloj</div>
+<div id="e38" class="b" style="left:1140px;top:190px;width:300px;height:90px;opacity:0;background:#0c6b62;color:#fff;font:800 30px ui-monospace,Consolas,'Cascadia Mono',monospace;border-radius:12px">bft.bit</div>
+<svg id="e39" style="position:absolute;left:0;top:0;width:1560px;height:720px;overflow:visible;opacity:0" viewBox="0 0 1560 720"><line x1="1290.0" y1="290.0" x2="1290.0" y2="348.0" stroke="#0c6b62" stroke-width="5"/><polygon points="1290.0,360.0 1299.0,344.0 1281.0,344.0" fill="#0c6b62"/></svg>
+<div id="e40" class="b" style="left:1140px;top:370px;width:300px;height:80px;opacity:0;background:#e3f2f0;color:#0c6b62;font:800 24px system-ui,'Segoe UI',sans-serif;border-radius:12px">FPGA programada</div>
+<div id="e41" class="b" style="left:1070px;top:480px;width:460px;height:88px;opacity:0;background:#fcefc9;color:#7a5200;font-size:22px;border-radius:12px;font-weight:700">Lo que preocupa: que quepa en el chip y cumpla los tiempos</div>
+<div id="k0" class="t" style="left:30px;top:634px;width:1500px;opacity:0;color:var(--wine-deep);font-size:32px">Del VHDL al chip hay un flujo de diseño: del RTL al bitstream</div>
+<div id="k1" class="t" style="left:30px;top:634px;width:1500px;opacity:0;color:var(--wine-deep);font-size:32px">Síntesis: el texto se traduce a compuertas y LUT, y se optimiza</div>
+<div id="k2" class="t" style="left:30px;top:634px;width:1500px;opacity:0;color:var(--wine-deep);font-size:32px">Se ubica y enruta en los recursos físicos del chip, y se revisan los tiempos</div>
+<div id="k3" class="t" style="left:30px;top:634px;width:1500px;opacity:0;color:var(--teal);font-size:32px">Se genera el bitstream y se programa el dispositivo</div>
+</div>
+<script>
+const N = 3;
+const st = document.getElementById("st");
+function fit() { const k = Math.min(innerWidth / 1560, innerHeight / 720); st.style.transform = "scale(" + k + ")"; }
+fit(); addEventListener("resize", fit);
+const $ = (s) => document.querySelector(s);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const ease = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+const win = (s, a, b) => ease((s - a) / (b - a));
+const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const mix = (a, b, t) => { const x = hex(a), y = hex(b); return "rgb(" + x.map((v, i) => Math.round(v + (y[i] - v) * t)).join(",") + ")"; };
+function lit(el, base, color, t, fg0, fg1) { el.style.background = mix(base, color, t); el.style.color = mix(fg0 || "#1f1a1d", fg1 || "#ffffff", t); }
+function put(el, x, y, a) { el.style.transform = "translate(" + x + "px," + y + "px)"; el.style.opacity = String(a); }
+function route(k, pts) { for (let i = 0; i < pts.length - 1; i++) { if (k <= pts[i + 1][0]) { const t = ease((k - pts[i][0]) / (pts[i + 1][0] - pts[i][0])); return [pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t, pts[i][2] + (pts[i + 1][2] - pts[i][2]) * t]; } } const l = pts[pts.length - 1]; return [l[1], l[2]]; }
+
+function caps(s, n, pref) { for (let k = 0; k <= n; k++) { const a = win(s, k - 0.5, k) * (k < n ? 1 - win(s, k, k + 0.5) : 1); put($("#" + pref + k), 0, 0, clamp(a, 0, 1)); } }
+function vis(s, id, a, b, c, d) { const el = document.getElementById(id); let o = win(s, a, b); if (c !== null) o *= 1 - win(s, c, d); el.style.opacity = String(o); el.style.transform = "translateY(" + ((1 - Math.min(1, win(s, a, b))) * 14) + "px)"; el.style.pointerEvents = "none"; }
+const REV = [["e14", -1, 0, 0.6, 0.9], ["e15", 0.5, 1, 1.6, 1.9], ["e16", 1.5, 2, 2.6, 2.9], ["e17", 2.5, 3, null, null], ["e19", -1, 0, 0.6, 0.9], ["e20", -1, 0, 0.6, 0.9], ["e21", 0.6, 1, 1.6, 1.9], ["e22", 0.6, 1, 1.6, 1.9], ["e23", 1.6, 2, 2.6, 2.9], ["e24", 1.6, 2, 2.6, 2.9], ["e25", 1.6, 2, 2.6, 2.9], ["e26", 2.6, 3, null, null], ["e35", -1, 0, 0.6, 0.9], ["e36", 0.6, 1, 1.6, 1.9], ["e37", 1.6, 2, 2.6, 2.9], ["e38", 2.6, 3, null, null], ["e39", 2.7, 3, null, null], ["e40", 2.8, 3, null, null], ["e41", 2.8, 3, null, null]];
+let u = 0, target = 0, frame = 0, timer = 0, last = 0;
+function draw() { const s = u * N;
+for (const r of REV) vis(s, r[0], r[1], r[2], r[3], r[4]);
+
+caps(s, 3, "k"); }
+function loop() {
+  clearTimeout(timer); cancelAnimationFrame(frame);
+  const now = performance.now();
+  const dt = last ? Math.min((now - last) / 1000, 1) : 1 / 60; last = now;
+  const speed = 1 / (N * 1.6);
+  u = target > u ? Math.min(target, u + dt * speed) : Math.max(target, u - dt * speed * 2);
+  draw();
+  if (u !== target) { frame = requestAnimationFrame(loop); timer = setTimeout(loop, 80); } else { frame = 0; timer = 0; last = 0; }
+}
+const run = () => { if (!frame && !timer) { last = 0; loop(); } };
+const go = (v) => { target = clamp(v, 0, 1); run(); };
+window.__fig = { set(v) { u = target = clamp(v, 0, 1); draw(); }, go, get u() { return u; } };
+addEventListener("message", (e) => { const m = e.data; if (!m || m.type !== "fig") return; if (m.mode === "set") window.__fig.set(Number(m.value)); else go(Number(m.value)); });
+if (window.parent !== window) {
+  const KEYMAP = { ArrowRight: "ArrowRight", PageDown: "ArrowRight", " ": "ArrowRight", Enter: "ArrowRight", ArrowLeft: "ArrowLeft", PageUp: "ArrowLeft", Backspace: "ArrowLeft" };
+  addEventListener("keydown", (e) => { const k = KEYMAP[e.key]; if (!k) return; e.preventDefault(); e.stopImmediatePropagation(); parent.postMessage({ type: "deck-key", key: k }, "*"); }, true);
+} else {
+  addEventListener("click", () => go(target >= 1 ? 0 : Math.min(1, Math.round(target * N + 1) / N)));
+}
+draw();
+</script></body></html>
