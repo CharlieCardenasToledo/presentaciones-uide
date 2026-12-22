@@ -135,6 +135,11 @@
         "n": 8,
         "slug": "ins-semana-08",
         "tema": "Actividad, secuencia, componentes y despliegue en la nube"
+      },
+      {
+        "n": 9,
+        "slug": "ins-semana-09",
+        "tema": "Patrones de arquitectura, revisión de código y predefensa del proyecto"
       }
     ]
   },

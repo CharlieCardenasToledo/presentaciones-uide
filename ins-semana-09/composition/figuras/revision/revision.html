@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>La revisión</title>
+<style>
+:root{--wine:#910048;--wine-deep:#6d0036;--gold:#e8a920;--teal:#0c6b62;--amber:#7a5200;--ink:#1f1a1d;--muted:#5a5257;--tint:#f6f1f3;--red:#b3261e}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:transparent;font-family:system-ui,"Segoe UI",sans-serif;color:var(--ink);overflow:hidden}
+#st{position:absolute;left:0;top:0;width:1560px;height:720px;transform-origin:0 0}
+.b{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:16px;padding:6px 14px;font-weight:700;font-size:32px;line-height:1.15;background:var(--tint);color:var(--ink)}
+.b small{display:block;font-size:24px;font-weight:600;margin-top:4px}
+.t{position:absolute;font-size:34px;font-weight:700;line-height:1.2}
+.pill{position:absolute;display:flex;align-items:center;justify-content:center;height:52px;padding:0 20px;border-radius:26px;color:#fff;font:800 24px/1 ui-monospace,Consolas,monospace;white-space:nowrap;opacity:0;z-index:5}
+.ln{position:absolute;background:#cfc6ca}
+
+</style></head><body>
+<div id="st">
+<div id="e1" class="b" style="left:20px;top:10px;width:1520px;height:48px;opacity:1;background:#f6f8fa;color:#1f1a1d;border:2px solid #d0d7de;font:700 21px ui-monospace,Consolas,'Cascadia Mono',monospace;justify-content:flex-start;padding-left:18px;border-radius:8px 8px 0 0">CatalogoService.java</div>
+<div id="e2" class="b" style="left:20px;top:56px;width:1520px;height:244px;opacity:1;background:#fff;border:2px solid #d0d7de;border-top:0;border-radius:0 0 8px 8px;padding:0"></div>
+<div id="e3" class="b" style="left:22px;top:58px;width:1516px;height:40px;opacity:1;background:#fff;border-radius:0;padding:0"></div>
+<div id="e4" style="position:absolute;left:30px;top:58px;height:40px;display:flex;align-items:center;font:600 20px ui-monospace,Consolas,'Cascadia Mono',monospace;white-space:pre;opacity:1"><span style="width:50px;color:#8c959f;text-align:right">39</span><span style="width:34px;text-align:center;color:#1f883d"></span><span style="color:#1d55b3;font-weight:800">public</span>&nbsp;<span style="color:#1f1a1d">Producto</span>&nbsp;<span style="color:#1f1a1d">publicar</span>(<span style="color:#1f1a1d">Producto</span>&nbsp;<span style="color:#1f1a1d">p</span>)&nbsp;{</div>
+<div id="e5" class="b" style="left:22px;top:98px;width:1516px;height:40px;opacity:1;background:#fff;border-radius:0;padding:0"></div>
+<div id="e6" style="position:absolute;left:30px;top:98px;height:40px;display:flex;align-items:center;font:600 20px ui-monospace,Consolas,'Cascadia Mono',monospace;white-space:pre;opacity:1"><span style="width:50px;color:#8c959f;text-align:right">40</span><span style="width:34px;text-align:center;color:#1f883d"></span>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#1f1a1d">validarCuentaActiva</span>(<span style="color:#1f1a1d">p</span>.<span style="color:#1f1a1d">getProductor</span>());</div>
+<div id="e7" class="b" style="left:22px;top:138px;width:1516px;height:40px;opacity:1;background:#dafbe1;border-radius:0;padding:0"></div>
+<div id="e8" style="position:absolute;left:30px;top:138px;height:40px;display:flex;align-items:center;font:600 20px ui-monospace,Consolas,'Cascadia Mono',monospace;white-space:pre;opacity:1"><span style="width:50px;color:#8c959f;text-align:right">41</span><span style="width:34px;text-align:center;color:#1f883d">+</span>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#1d55b3;font-weight:800">if</span>&nbsp;(<span style="color:#1f1a1d">p</span>.<span style="color:#1f1a1d">getPrecio</span>().<span style="color:#1f1a1d">compareTo</span>(<span style="color:#1f1a1d">BigDecimal</span>.<span style="color:#1f1a1d">ZERO</span>)&nbsp;&lt;=&nbsp;<span style="color:#0a7d55">0</span>)&nbsp;{</div>
+<div id="e9" class="b" style="left:22px;top:178px;width:1516px;height:40px;opacity:1;background:#dafbe1;border-radius:0;padding:0"></div>
+<div id="e10" style="position:absolute;left:30px;top:178px;height:40px;display:flex;align-items:center;font:600 20px ui-monospace,Consolas,'Cascadia Mono',monospace;white-space:pre;opacity:1"><span style="width:50px;color:#8c959f;text-align:right">42</span><span style="width:34px;text-align:center;color:#1f883d">+</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#1d55b3;font-weight:800">throw</span>&nbsp;<span style="color:#1d55b3;font-weight:800">new</span>&nbsp;<span style="color:#1f1a1d">PrecioInvalidoException</span>(<span style="color:#a0522d">&quot;El precio debe ser mayor que cero&quot;</span>);</div>
+<div id="e11" class="b" style="left:22px;top:218px;width:1516px;height:40px;opacity:1;background:#dafbe1;border-radius:0;padding:0"></div>
+<div id="e12" style="position:absolute;left:30px;top:218px;height:40px;display:flex;align-items:center;font:600 20px ui-monospace,Consolas,'Cascadia Mono',monospace;white-space:pre;opacity:1"><span style="width:50px;color:#8c959f;text-align:right">43</span><span style="width:34px;text-align:center;color:#1f883d">+</span>&nbsp;&nbsp;&nbsp;&nbsp;}</div>
+<div id="e13" class="b" style="left:22px;top:258px;width:1516px;height:40px;opacity:1;background:#fff;border-radius:0;padding:0"></div>
+<div id="e14" style="position:absolute;left:30px;top:258px;height:40px;display:flex;align-items:center;font:600 20px ui-monospace,Consolas,'Cascadia Mono',monospace;white-space:pre;opacity:1"><span style="width:50px;color:#8c959f;text-align:right">44</span><span style="width:34px;text-align:center;color:#1f883d"></span>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#1d55b3;font-weight:800">return</span>&nbsp;<span style="color:#1f1a1d">repo</span>.<span style="color:#1f1a1d">guardar</span>(<span style="color:#1f1a1d">p</span>);</div>
+<div id="e15" class="b" style="left:110px;top:320px;width:860px;height:210px;opacity:0;background:#fff;border:2px solid #d0d7de;border-radius:10px;padding:0"></div>
+<div id="e16" style="position:absolute;left:130px;top:334px;width:600px;opacity:0;color:#5a5257;font-size:20px;font-weight:600;text-align:left;line-height:1.2;"><b>Paula</b> comentó en la línea 41</div>
+<div id="e17" style="position:absolute;left:130px;top:372px;width:820px;opacity:0;color:#1f1a1d;font-size:22px;font-weight:600;text-align:left;line-height:1.2;">Si precio llega como null, esta comparación lanza NullPointerException y la app muestra un error genérico. ¿Lo validamos al inicio del método con un mensaje claro? También falta una prueba para ese caso.</div>
+<div id="e18" style="position:absolute;left:102px;top:134px;width:1430px;height:48px;border:4px solid #e8a920;border-radius:6px;opacity:0;pointer-events:none"></div>
+<div id="e19" class="b" style="left:1020px;top:320px;width:500px;height:80px;opacity:0;background:#fbe1de;color:#b3261e;font:700 24px system-ui,'Segoe UI',sans-serif;border-radius:10px;text-decoration:line-through">Te olvidaste del null.</div>
+<div id="e20" class="b" style="left:1020px;top:420px;width:500px;height:80px;opacity:0;background:#e3f2f0;color:#0c6b62;font:700 22px system-ui,'Segoe UI',sans-serif;border-radius:10px">Esta comparación lanza NullPointerException</div>
+<div id="e21" style="position:absolute;left:1020px;top:504px;width:240px;opacity:0;color:#b3261e;font-size:20px;font-weight:700;text-align:left;line-height:1.2;">de la persona</div>
+<div id="e22" style="position:absolute;left:1280px;top:504px;width:240px;opacity:0;color:#0c6b62;font-size:20px;font-weight:700;text-align:right;line-height:1.2;">del código</div>
+<div id="e23" class="b" style="left:110px;top:550px;width:1410px;height:64px;opacity:0;background:#f6f8fa;border:2px solid #d0d7de;border-radius:10px;padding:0"></div>
+<div id="e24" style="position:absolute;left:130px;top:568px;width:1000px;opacity:0;color:#1f1a1d;font-size:21px;font-weight:600;text-align:left;line-height:1.2;"><b>Jhosty</b> agregó un commit: <span style='font-family:ui-monospace,Consolas,'Cascadia Mono',monospace'>Valida precio nulo y agrega la prueba</span></div>
+<svg id="e25" style="position:absolute;left:0;top:0;width:1560px;height:720px;overflow:visible;opacity:0" viewBox="0 0 1560 720"><circle cx="1200" cy="582" r="17" fill="#1f883d"/><path d="M1192.35 582 L1198.3 588.46 L1208.5 576.05" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div id="e26" style="position:absolute;left:1226px;top:568px;width:280px;opacity:0;color:#1f883d;font-size:22px;font-weight:800;text-align:left;line-height:1.2;">Paula aprobó</div>
+<div id="k0" class="t" style="left:30px;top:634px;width:1500px;opacity:0;color:var(--wine-deep);font-size:32px">Paula revisa el cambio en la pestaña Files changed: las líneas verdes son las nuevas</div>
+<div id="k1" class="t" style="left:30px;top:634px;width:1500px;opacity:0;color:var(--wine-deep);font-size:32px">Su comentario señala una línea, dice qué pasa y propone algo</div>
+<div id="k2" class="t" style="left:30px;top:634px;width:1500px;opacity:0;color:var(--wine-deep);font-size:32px">Habla del código y no de la persona: dice esta comparación lanza, no te olvidaste</div>
+<div id="k3" class="t" style="left:30px;top:634px;width:1500px;opacity:0;color:var(--teal);font-size:32px">Jhosty responde con un commit que valida el nulo y agrega la prueba; Paula aprueba</div>
+</div>
+<script>
+const N = 3;
+const st = document.getElementById("st");
+function fit() { const k = Math.min(innerWidth / 1560, innerHeight / 720); st.style.transform = "scale(" + k + ")"; }
+fit(); addEventListener("resize", fit);
+const $ = (s) => document.querySelector(s);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const ease = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+const win = (s, a, b) => ease((s - a) / (b - a));
+const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const mix = (a, b, t) => { const x = hex(a), y = hex(b); return "rgb(" + x.map((v, i) => Math.round(v + (y[i] - v) * t)).join(",") + ")"; };
+function lit(el, base, color, t, fg0, fg1) { el.style.background = mix(base, color, t); el.style.color = mix(fg0 || "#1f1a1d", fg1 || "#ffffff", t); }
+function put(el, x, y, a) { el.style.transform = "translate(" + x + "px," + y + "px)"; el.style.opacity = String(a); }
+function route(k, pts) { for (let i = 0; i < pts.length - 1; i++) { if (k <= pts[i + 1][0]) { const t = ease((k - pts[i][0]) / (pts[i + 1][0] - pts[i][0])); return [pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t, pts[i][2] + (pts[i + 1][2] - pts[i][2]) * t]; } } const l = pts[pts.length - 1]; return [l[1], l[2]]; }
+
+function caps(s, n, pref) { for (let k = 0; k <= n; k++) { const a = win(s, k - 0.5, k) * (k < n ? 1 - win(s, k, k + 0.5) : 1); put($("#" + pref + k), 0, 0, clamp(a, 0, 1)); } }
+function vis(s, id, a, b, c, d) { const el = document.getElementById(id); let o = win(s, a, b); if (c !== null) o *= 1 - win(s, c, d); el.style.opacity = String(o); el.style.transform = "translateY(" + ((1 - Math.min(1, win(s, a, b))) * 14) + "px)"; el.style.pointerEvents = "none"; }
+const REV = [["e15", 0.3, 1, null, null], ["e16", 0.3, 1, null, null], ["e17", 0.3, 1, null, null], ["e18", 0.4, 1, 2.3, 2.6], ["e19", 1.3, 2, null, null], ["e20", 1.5, 2, null, null], ["e21", 1.3, 2, null, null], ["e22", 1.5, 2, null, null], ["e23", 2.3, 3, null, null], ["e24", 2.3, 3, null, null], ["e25", 2.6, 3, null, null], ["e26", 2.6, 3, null, null]];
+let u = 0, target = 0, frame = 0, timer = 0, last = 0;
+function draw() { const s = u * N;
+for (const r of REV) vis(s, r[0], r[1], r[2], r[3], r[4]);
+
+caps(s, 3, "k"); }
+function loop() {
+  clearTimeout(timer); cancelAnimationFrame(frame);
+  const now = performance.now();
+  const dt = last ? Math.min((now - last) / 1000, 1) : 1 / 60; last = now;
+  const speed = 1 / (N * 1.6);
+  u = target > u ? Math.min(target, u + dt * speed) : Math.max(target, u - dt * speed * 2);
+  draw();
+  if (u !== target) { frame = requestAnimationFrame(loop); timer = setTimeout(loop, 80); } else { frame = 0; timer = 0; last = 0; }
+}
+const run = () => { if (!frame && !timer) { last = 0; loop(); } };
+const go = (v) => { target = clamp(v, 0, 1); run(); };
+window.__fig = { set(v) { u = target = clamp(v, 0, 1); draw(); }, go, get u() { return u; } };
+addEventListener("message", (e) => { const m = e.data; if (!m || m.type !== "fig") return; if (m.mode === "set") window.__fig.set(Number(m.value)); else go(Number(m.value)); });
+if (window.parent !== window) {
+  const KEYMAP = { ArrowRight: "ArrowRight", PageDown: "ArrowRight", " ": "ArrowRight", Enter: "ArrowRight", ArrowLeft: "ArrowLeft", PageUp: "ArrowLeft", Backspace: "ArrowLeft" };
+  addEventListener("keydown", (e) => { const k = KEYMAP[e.key]; if (!k) return; e.preventDefault(); e.stopImmediatePropagation(); parent.postMessage({ type: "deck-key", key: k }, "*"); }, true);
+} else {
+  addEventListener("click", () => go(target >= 1 ? 0 : Math.min(1, Math.round(target * N + 1) / N)));
+}
+draw();
+</script></body></html>

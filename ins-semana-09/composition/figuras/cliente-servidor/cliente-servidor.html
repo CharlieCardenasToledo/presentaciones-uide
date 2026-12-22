@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cliente-servidor</title>
+<style>
+:root{--wine:#910048;--wine-deep:#6d0036;--gold:#e8a920;--teal:#0c6b62;--amber:#7a5200;--ink:#1f1a1d;--muted:#5a5257;--tint:#f6f1f3;--red:#b3261e}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:transparent;font-family:system-ui,"Segoe UI",sans-serif;color:var(--ink);overflow:hidden}
+#st{position:absolute;left:0;top:0;width:1560px;height:720px;transform-origin:0 0}
+.b{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:16px;padding:6px 14px;font-weight:700;font-size:32px;line-height:1.15;background:var(--tint);color:var(--ink)}
+.b small{display:block;font-size:24px;font-weight:600;margin-top:4px}
+.t{position:absolute;font-size:34px;font-weight:700;line-height:1.2}
+.pill{position:absolute;display:flex;align-items:center;justify-content:center;height:52px;padding:0 20px;border-radius:26px;color:#fff;font:800 24px/1 ui-monospace,Consolas,monospace;white-space:nowrap;opacity:0;z-index:5}
+.ln{position:absolute;background:#cfc6ca}
+
+</style></head><body>
+<div id="st">
+<div id="e1" class="b" style="left:40px;top:30px;width:300px;height:130px;opacity:1;background:#f6f1f3;color:#1f1a1d;font:800 26px system-ui,'Segoe UI',sans-serif;border-radius:16px">App de Aurora</div>
+<div id="e2" class="b" style="left:40px;top:210px;width:300px;height:130px;opacity:1;background:#f6f1f3;color:#1f1a1d;font:800 26px system-ui,'Segoe UI',sans-serif;border-radius:16px">App del comprador</div>
+<div id="e3" class="b" style="left:40px;top:390px;width:300px;height:130px;opacity:1;background:#f6f1f3;color:#1f1a1d;font:800 26px system-ui,'Segoe UI',sans-serif;border-radius:16px">Navegador</div>
+<div id="e4" style="position:absolute;left:40px;top:540px;width:300px;opacity:1;color:#910048;font-size:28px;font-weight:800;text-align:center;line-height:1.2;">Clientes</div>
+<div id="e5" class="b" style="left:470px;top:230px;width:220px;height:120px;opacity:1;background:#fff;color:#5a5257;border:3px dashed #cfc6ca;font:700 24px system-ui,'Segoe UI',sans-serif;border-radius:60px">Red (Internet)</div>
+<svg id="e6" style="position:absolute;left:0;top:0;width:1560px;height:720px;overflow:visible;opacity:0" viewBox="0 0 1560 720"><line x1="345.0" y1="95.0" x2="458.7" y2="279.8" stroke="#910048" stroke-width="4"/><polygon points="465.0,290.0 464.3,271.7 448.9,281.1" fill="#910048"/></svg>
+<svg id="e7" style="position:absolute;left:0;top:0;width:1560px;height:720px;overflow:visible;opacity:0" viewBox="0 0 1560 720"><line x1="345.0" y1="275.0" x2="453.1" y2="288.5" stroke="#910048" stroke-width="4"/><polygon points="465.0,290.0 450.2,279.1 448.0,296.9" fill="#910048"/></svg>
+<svg id="e8" style="position:absolute;left:0;top:0;width:1560px;height:720px;overflow:visible;opacity:0" viewBox="0 0 1560 720"><line x1="345.0" y1="455.0" x2="457.9" y2="299.7" stroke="#910048" stroke-width="4"/><polygon points="465.0,290.0 448.3,297.6 462.9,308.2" fill="#910048"/></svg>
+<svg id="e9" style="position:absolute;left:0;top:0;width:1560px;height:720px;overflow:visible;opacity:0" viewBox="0 0 1560 720"><line x1="695.0" y1="290.0" x2="833.0" y2="290.0" stroke="#910048" stroke-width="4"/><polygon points="845.0,290.0 829.0,281.0 829.0,299.0" fill="#910048"/></svg>
+<div id="e10" class="b" style="left:860px;top:20px;width:660px;height:560px;opacity:1;background:#f6f1f3;border-radius:16px;padding:0"></div>
+<div id="e11" style="position:absolute;left:890px;top:40px;width:320px;opacity:1;color:#910048;font-size:28px;font-weight:800;text-align:left;line-height:1.2;">Servidor en la nube</div>
+<div id="e12" class="b" style="left:900px;top:110px;width:270px;height:100px;opacity:1;background:#910048;color:#fff;font:800 28px system-ui,'Segoe UI',sans-serif;border-radius:12px">Catálogo</div>
+<div id="e13" class="b" style="left:1210px;top:110px;width:270px;height:100px;opacity:0;background:#910048;color:#fff;font:800 24px system-ui,'Segoe UI',sans-serif;border-radius:12px">Catálogo (réplica)</div>
+<div id="e14" class="b" style="left:900px;top:250px;width:270px;height:100px;opacity:1;background:#910048;color:#fff;font:800 28px system-ui,'Segoe UI',sans-serif;border-radius:12px">Pedidos</div>
+<div id="e15" class="b" style="left:1210px;top:250px;width:270px;height:100px;opacity:1;background:#910048;color:#fff;font:800 28px system-ui,'Segoe UI',sans-serif;border-radius:12px">Pagos</div>
+<div id="e16" class="b" style="left:1000px;top:420px;width:380px;height:100px;opacity:1;background:#e3f2f0;color:#0c6b62;font:800 28px system-ui,'Segoe UI',sans-serif;border-radius:12px">PostgreSQL compartida</div>
+<svg id="e17" style="position:absolute;left:0;top:0;width:1560px;height:720px;overflow:visible;opacity:1" viewBox="0 0 1560 720"><polyline points="900,160 880,160 880,470 1000,470" fill="none" stroke="#3a3337" stroke-width="3"/><line x1="1035" y1="350" x2="1120" y2="420" stroke="#3a3337" stroke-width="3"/><line x1="1345" y1="350" x2="1260" y2="420" stroke="#3a3337" stroke-width="3"/></svg>
+<svg id="e18" style="position:absolute;left:0;top:0;width:1560px;height:720px;overflow:visible;opacity:0" viewBox="0 0 1560 720"><polyline points="1480,160 1500,160 1500,470 1380,470" fill="none" stroke="#3a3337" stroke-width="3"/></svg>
+<div id="e19" class="b" style="left:1210px;top:40px;width:270px;height:44px;opacity:0;background:#e3f2f0;color:#0c6b62;font-size:20px;border-radius:12px;font-weight:700">más carga: otra réplica</div>
+<div id="e20" style="position:absolute;left:462px;top:222px;width:236px;height:136px;border:5px solid #b3261e;border-radius:64px;opacity:0;pointer-events:none"></div>
+<div id="e21" style="position:absolute;left:992px;top:412px;width:396px;height:116px;border:5px solid #b3261e;border-radius:16px;opacity:0;pointer-events:none"></div>
+<div id="e22" class="b" style="left:430px;top:380px;width:300px;height:52px;opacity:0;background:#fbe1de;color:#b3261e;font-size:22px;border-radius:12px;font-weight:700">rendimiento impredecible</div>
+<div id="e23" class="b" style="left:1040px;top:528px;width:300px;height:44px;opacity:0;background:#fbe1de;color:#b3261e;font-size:22px;border-radius:12px;font-weight:700">punto único de falla</div>
+<div id="k0" class="t" style="left:30px;top:634px;width:1500px;opacity:0;color:var(--wine-deep);font-size:32px">Cliente-servidor: muchos clientes piden servicios a servidores por la red</div>
+<div id="k1" class="t" style="left:30px;top:634px;width:1500px;opacity:0;color:var(--wine-deep);font-size:32px">El celular de Aurora, el de un comprador y un navegador son clientes; ninguno guarda el catálogo</div>
+<div id="k2" class="t" style="left:30px;top:634px;width:1500px;opacity:0;color:var(--wine-deep);font-size:32px">Si la carga crece, por ejemplo en la feria de fin de semana, el servidor de catálogo se replica</div>
+<div id="k3" class="t" style="left:30px;top:634px;width:1500px;opacity:0;color:var(--teal);font-size:32px">Lo que se acepta: una red impredecible y una base compartida que es punto único de falla</div>
+</div>
+<script>
+const N = 3;
+const st = document.getElementById("st");
+function fit() { const k = Math.min(innerWidth / 1560, innerHeight / 720); st.style.transform = "scale(" + k + ")"; }
+fit(); addEventListener("resize", fit);
+const $ = (s) => document.querySelector(s);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const ease = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+const win = (s, a, b) => ease((s - a) / (b - a));
+const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const mix = (a, b, t) => { const x = hex(a), y = hex(b); return "rgb(" + x.map((v, i) => Math.round(v + (y[i] - v) * t)).join(",") + ")"; };
+function lit(el, base, color, t, fg0, fg1) { el.style.background = mix(base, color, t); el.style.color = mix(fg0 || "#1f1a1d", fg1 || "#ffffff", t); }
+function put(el, x, y, a) { el.style.transform = "translate(" + x + "px," + y + "px)"; el.style.opacity = String(a); }
+function route(k, pts) { for (let i = 0; i < pts.length - 1; i++) { if (k <= pts[i + 1][0]) { const t = ease((k - pts[i][0]) / (pts[i + 1][0] - pts[i][0])); return [pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t, pts[i][2] + (pts[i + 1][2] - pts[i][2]) * t]; } } const l = pts[pts.length - 1]; return [l[1], l[2]]; }
+
+function caps(s, n, pref) { for (let k = 0; k <= n; k++) { const a = win(s, k - 0.5, k) * (k < n ? 1 - win(s, k, k + 0.5) : 1); put($("#" + pref + k), 0, 0, clamp(a, 0, 1)); } }
+function vis(s, id, a, b, c, d) { const el = document.getElementById(id); let o = win(s, a, b); if (c !== null) o *= 1 - win(s, c, d); el.style.opacity = String(o); el.style.transform = "translateY(" + ((1 - Math.min(1, win(s, a, b))) * 14) + "px)"; el.style.pointerEvents = "none"; }
+const REV = [["e6", 0.3, 1, null, null], ["e7", 0.3, 1, null, null], ["e8", 0.3, 1, null, null], ["e9", 0.5, 1, null, null], ["e13", 1.3, 2, null, null], ["e18", 1.3, 2, null, null], ["e19", 1.5, 2, null, null], ["e20", 2.3, 3, null, null], ["e21", 2.4, 3, null, null], ["e22", 2.4, 3, null, null], ["e23", 2.5, 3, null, null]];
+let u = 0, target = 0, frame = 0, timer = 0, last = 0;
+function draw() { const s = u * N;
+for (const r of REV) vis(s, r[0], r[1], r[2], r[3], r[4]);
+
+caps(s, 3, "k"); }
+function loop() {
+  clearTimeout(timer); cancelAnimationFrame(frame);
+  const now = performance.now();
+  const dt = last ? Math.min((now - last) / 1000, 1) : 1 / 60; last = now;
+  const speed = 1 / (N * 1.6);
+  u = target > u ? Math.min(target, u + dt * speed) : Math.max(target, u - dt * speed * 2);
+  draw();
+  if (u !== target) { frame = requestAnimationFrame(loop); timer = setTimeout(loop, 80); } else { frame = 0; timer = 0; last = 0; }
+}
+const run = () => { if (!frame && !timer) { last = 0; loop(); } };
+const go = (v) => { target = clamp(v, 0, 1); run(); };
+window.__fig = { set(v) { u = target = clamp(v, 0, 1); draw(); }, go, get u() { return u; } };
+addEventListener("message", (e) => { const m = e.data; if (!m || m.type !== "fig") return; if (m.mode === "set") window.__fig.set(Number(m.value)); else go(Number(m.value)); });
+if (window.parent !== window) {
+  const KEYMAP = { ArrowRight: "ArrowRight", PageDown: "ArrowRight", " ": "ArrowRight", Enter: "ArrowRight", ArrowLeft: "ArrowLeft", PageUp: "ArrowLeft", Backspace: "ArrowLeft" };
+  addEventListener("keydown", (e) => { const k = KEYMAP[e.key]; if (!k) return; e.preventDefault(); e.stopImmediatePropagation(); parent.postMessage({ type: "deck-key", key: k }, "*"); }, true);
+} else {
+  addEventListener("click", () => go(target >= 1 ? 0 : Math.min(1, Math.round(target * N + 1) / N)));
+}
+draw();
+</script></body></html>

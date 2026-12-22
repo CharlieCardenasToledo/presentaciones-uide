@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LTI_05A_INS · Semana 9: Ingeniería del Software</title>
+    <script>
+      // El modo público se distingue en la pestaña del navegador.
+      if (new URLSearchParams(location.search).get("mode") === "audience") {
+        document.title = "LTI_05A_INS · Semana 9: Ingeniería del Software" + " (pantalla del público)";
+      }
+    </script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { height: 100%; background: #0a0a0a; overflow: hidden; }
+      hyperframes-slideshow { display: block; position: relative; width: 100vw; height: 100vh; }
+      hyperframes-player { position: absolute; inset: 0; }
+    </style>
+    <script src="../vendor/hyperframes-player.global.js"></script>
+    <script src="../vendor/hyperframes-slideshow.global.js"></script>
+  </head>
+  <body>
+    <hyperframes-slideshow tabindex="0" notes-storage-key="ins-semana-09">
+      <hyperframes-player interactive src="composition/index.html"></hyperframes-player>
+      <script type="application/hyperframes-slideshow+json">
+{
+  "slides": [
+    {
+      "sceneId": "portada",
+      "startTime": 0,
+      "endTime": 3.5,
+      "notes": "Abrir con el caso. Aurora vende café tostado en el Marketplace Agrícola desde Vilcabamba. Publica una libra a 6,50 dólares, pero escribe -6,50, y el café aparece así en el catálogo. Preguntar: ¿de quién es la culpa? Recoger respuestas sin corregir: alguien dirá 'de Aurora', otro 'del programador'. La clase muestra que el problema tiene dos respuestas: qué parte del código debía rechazar el precio (arquitectura) y quién debía notarlo antes de que el cambio llegara a main (revisión de código). La pregunta se responde en la última diapositiva."
+    },
+    {
+      "sceneId": "ruta",
+      "startTime": 3.5,
+      "endTime": 7,
+      "notes": "Presentar la ruta en un minuto. Es la secuencia de las páginas 9.1, 9.2 y 9.3. Hasta la semana 8 dibujaron qué piezas tiene el Marketplace y en qué máquinas corren; falta la regla de qué código puede llamar a cuál. Primero tres patrones de arquitectura: capas, cliente-servidor y MVC. Después cómo integrar el trabajo de varias personas: ramas cortas, pull requests y revisión. Al final, la predefensa del lunes 4 de enero. Textos base: Sommerville (2011), capítulo 6; Sommerville (2020), sección 9.5; y Kim et al. (2016), The DevOps Handbook, capítulos 11 y 18."
+    },
+    {
+      "sceneId": "caso",
+      "startTime": 7,
+      "endTime": 12.5,
+      "notes": "Es el caso que recorre las páginas 9.1 y 9.2. Al entrar: el formulario de Aurora con el precio -6,50, un error de tipeo cualquiera. Primer avance: el café aparece en el catálogo del comprador a -6,50. Nadie revisó el precio. Segundo avance: la pregunta de hoy. No basta con decir 'hay que validar'; hay que decidir en qué parte del código se valida, para que nadie se la salte, y cómo se revisa un cambio antes de que llegue a main. Preguntar: ¿la pantalla debería validar el precio? Sí, que no esté vacío; pero la regla de negocio no puede depender de la pantalla.",
+      "fragments": [
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "sceneId": "idea",
+      "startTime": 12.5,
+      "endTime": 16,
+      "notes": "Aquí aparece el nombre técnico. Sommerville (2011, capítulo 6) llama patrón de arquitectura a la descripción de una buena práctica, probada en distintos sistemas, de cómo organizar un sistema. La idea de fondo es la separación y la independencia: si las partes están separadas, un cambio queda en un solo lugar. Los tres de hoy: capas, cliente-servidor y MVC. Lo que el equipo decide no es solo qué piezas hay, sino qué pieza puede llamar a cuál."
+    },
+    {
+      "sceneId": "capas",
+      "startTime": 16,
+      "endTime": 23.5,
+      "notes": "Sommerville 2011, 6.3.1: cada capa se apoya solo en los servicios de la capa inmediatamente inferior; si su interfaz no cambia, se puede reemplazar; un cambio de interfaz solo afecta a la capa vecina. El número de capas es arbitrario; para el Marketplace bastan tres. Es el ejemplo resuelto de la página 9.1. Primer avance: Aurora corrige a 6,50; el controlador comprueba que nombre y precio no estén vacíos. Segundo: CatalogoService revisa que el precio sea mayor que cero y que la cuenta de productora esté activa. Tercero: ProductoRepository guarda la fila en PostgreSQL y devuelve el id 318. Cuarto: la respuesta sube por el mismo camino. Preguntar: ¿dónde habría que validar el -6,50? En negocio.",
+      "fragments": [
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "sceneId": "violacion",
+      "startTime": 23.5,
+      "endTime": 29,
+      "notes": "Así entró el -6,50. Al entrar: el controlador, que vive en presentación, llama directo al repositorio. A la izquierda abajo, la estructura de carpetas: el nombre de cada carpeta dice en qué capa vive cada clase. Primer avance: la flecha roja se salta negocio, que es donde se valida, y el precio negativo llega a la base. Sommerville menciona justo esta desventaja de las capas: en la práctica cuesta mantener la separación limpia y una capa de arriba termina llamando a una de abajo. Segundo avance: corregido, el controlador llama a catalogoService.publicar. Una sola línea cambia, pero ahora es imposible publicar sin pasar por la validación.",
+      "fragments": [
+        25.5,
+        26.5,
+        27.5
+      ]
+    },
+    {
+      "sceneId": "cliente-servidor",
+      "startTime": 29,
+      "endTime": 35.5,
+      "notes": "Sommerville 2011, 6.3.3: servidores que ofrecen servicios, clientes que los piden, muchos a la vez, y la red que los conecta. Primer avance: el celular de Aurora, el de un comprador y un navegador son clientes. Su diagrama de despliegue de la TA-2.3 ya es una vista cliente-servidor. Segundo avance: se recomienda cuando una base compartida se usa desde varios lugares o cuando la carga varía, porque los servidores se replican; en la feria del fin de semana el catálogo puede tener una réplica. Tercer avance: las desventajas que se aceptan: cada servicio es un punto único de falla, el rendimiento depende de la red y es impredecible, y la administración se complica si los servidores son de distintas organizaciones.",
+      "fragments": [
+        31,
+        32,
+        33,
+        34
+      ]
+    },
+    {
+      "sceneId": "mvc",
+      "startTime": 35.5,
+      "endTime": 42,
+      "notes": "Sommerville 2011, figura 6.2: el modelo maneja los datos y sus operaciones; la vista define cómo se muestran; el controlador recibe la interacción del usuario y la pasa al modelo y a la vista. Conviene cuando hay varias formas de ver los mismos datos. Primer avance: la lista del comprador y el panel de ventas de Aurora son dos vistas del mismo modelo. Segundo avance: un comprador toca Comprar 2 lb; el controlador pide al modelo descontar el stock. Tercer avance: el modelo cambia una vez y las dos vistas muestran 18 lb. Desventaja: agrega código cuando los datos y la interacción son simples.",
+      "fragments": [
+        37.5,
+        38.5,
+        39.5,
+        40.5
+      ]
+    },
+    {
+      "sceneId": "combinados",
+      "startTime": 42,
+      "endTime": 48.5,
+      "notes": "Los tres patrones no compiten: se combinan. Primer avance: por fuera, cliente-servidor. Segundo avance: dentro del servidor, capas: presentación, negocio y datos, con los servicios y repositorios del Marketplace. Tercer avance: la capa de presentación usa MVC. Cada patrón responde una pregunta distinta: capas, quién llama a quién; cliente-servidor, qué corre en el dispositivo y qué en la nube; MVC, cómo se separa la pantalla de los datos. Lo importante es que el equipo lo escriba y lo cumpla: eso es lo que pide la PE-2.4, con un ADR que diga qué desventaja aceptan.",
+      "fragments": [
+        44,
+        45,
+        46,
+        47
+      ]
+    },
+    {
+      "sceneId": "tu-turno",
+      "startTime": 48.5,
+      "endTime": 56,
+      "notes": "Ejercicio de la página 9.1, en parejas, tres minutos. Toman el caso de uso Comprar un producto y lo recorren por las tres capas. Pista: dónde se revisa que haya stock suficiente; no lo decide la pantalla. Revelar fila por fila después de escuchar respuestas. Presentación recibe cantidad y producto y revisa que la cantidad no esté vacía. Negocio, en PedidoService, revisa el stock, calcula el total y pide el cobro a la pasarela. Datos guarda el pedido y descuenta el stock. Prohibido: presentación no llama a datos ni a la pasarela; datos no llama a nadie hacia arriba. Regla para dudar: mostrar es presentación, decidir es negocio, guardar es datos.",
+      "fragments": [
+        50.5,
+        51.5,
+        52.5,
+        53.5,
+        54.5
+      ]
+    },
+    {
+      "sceneId": "ramas",
+      "startTime": 56,
+      "endTime": 62.5,
+      "notes": "Segundo frente. Con la arquitectura escrita, el equipo empieza a programar en el mismo repositorio. Kim et al. (2016, capítulo 11): mientras más tiempo trabajan aislados en sus ramas, más cuesta integrar, y aparece el retrabajo. Primer avance: una rama de tres semanas y conflictos al juntar. Segundo avance: desarrollo basado en el tronco, integrar a main al menos una vez al día; lotes pequeños y pruebas corriendo sobre el sistema integrado. Tercer avance: el capítulo 18 agrega que el riesgo de integrar crece mucho más rápido que el tamaño del cambio; ante diez líneas, diez problemas; ante quinientas, 'se ve bien'.",
+      "fragments": [
+        58,
+        59,
+        60,
+        61
+      ]
+    },
+    {
+      "sceneId": "pull-request",
+      "startTime": 62.5,
+      "endTime": 69,
+      "notes": "Así se corrige el café de Aurora con una rama corta, como en la página 9.2. Al entrar: actualizar main y crear la rama feature/HU-07-publicar-producto, con el número de la historia en el nombre. Primer avance: el commit con un mensaje que dice qué hace y el push. Segundo avance: en GitHub, Compare & pull request: se pide que la rama entre a main. Tercer avance: la descripción le ahorra trabajo al revisor: qué cambia, por qué y cómo probarlo. El tamaño, +48 −6 en 3 archivos, es razonable para revisarlo bien.",
+      "fragments": [
+        64.5,
+        65.5,
+        66.5,
+        67.5
+      ]
+    },
+    {
+      "sceneId": "revision",
+      "startTime": 69,
+      "endTime": 75.5,
+      "notes": "Sommerville (2020, sección 9.5): la revisión actual es ligera, muchas veces de una sola persona; revisa el código y sus pruebas, busca errores de lógica, comenta si se entiende y sigue una lista de puntos como nombres con significado, datos erróneos y excepciones. El estilo se deja a herramientas. Al entrar: Paula, que revisa, abre Files changed. Primer avance: su comentario en la línea 41 señala la línea, dice qué pasa y propone algo. Segundo avance: habla del código, no de la persona: 'esta comparación lanza', no 'te olvidaste'. Es lo que trabaja el módulo 7 del curso ASU Inclusive Mindset, que completan con la TA-2.4. Tercer avance: Jhosty responde con un commit y Paula aprueba.",
+      "fragments": [
+        71,
+        72,
+        73,
+        74
+      ]
+    },
+    {
+      "sceneId": "dividir",
+      "startTime": 75.5,
+      "endTime": 81,
+      "notes": "Ejemplo resuelto de la página 9.2. Al entrar: Jhosty abre un pull request de 300 líneas que agrega la búsqueda, cambia los colores y corrige un error del carrito. Primer avance: Paula le pide dividirlo en tres, uno por idea; el de la búsqueda queda en 90 líneas. Segundo avance: dos comentarios, uno sobre una consulta que no ignora mayúsculas y otro sobre una prueba que falta; Jhosty agrega un commit, Paula aprueba y entra a main el mismo día. Regla de Kim et al.: si un cambio no se entiende después de leerlo un par de veces, hay que dividirlo.",
+      "fragments": [
+        77.5,
+        78.5,
+        79.5
+      ]
+    },
+    {
+      "sceneId": "proteger",
+      "startTime": 81,
+      "endTime": 87.5,
+      "notes": "Para que nadie se salte la revisión, GitHub permite proteger main en Settings, Branches, con Require a pull request before merging y al menos una aprobación. Al entrar: la integración está bloqueada. Primer avance: GitHub Actions corre las pruebas en cada pull request y pasan. Segundo avance: falta la aprobación, y CODEOWNERS indica quién aprueba los cambios de cada carpeta. Tercer avance: con pruebas y aprobación, el botón se habilita. Kim et al. (capítulos 8 y 9) llaman a esto plataforma interna: herramientas compartidas que los desarrolladores usan sin pedir permiso y que son el camino más fácil y seguro; hoy se le dice Platform Engineering. En un proyecto de curso, la plataforma mínima es main protegida y un workflow que corre las pruebas. La TA-2.4 pide main protegida con una aprobación.",
+      "fragments": [
+        83,
+        84,
+        85,
+        86
+      ]
+    },
+    {
+      "sceneId": "predefensa",
+      "startTime": 87.5,
+      "endTime": 94,
+      "notes": "Página 9.3. El lunes 4 de enero, en la clase de 15:00 a 17:00, es la predefensa, la GA-2.4, grupal y de 1 punto. De 15:00 a 15:30 se repasa; desde las 15:30 se presentan en un orden que se sortea al inicio, así que todos llegan listos. Al entrar: lo que se revisa, semana por semana, ya corregido con la retroalimentación de Canvas. Primer avance: lo que más se pregunta es la coherencia; un requisito debe aparecer en una historia, en un caso de uso, en las clases, en los mensajes de la secuencia, en un componente y en una capa. Antes de la clase sigan un requisito por todos los artefactos: donde se pierde, hay algo que corregir. Segundo avance: 8 minutos de presentación y 4 de preguntas; hablan todos y se muestra el repositorio en vivo. Tercer avance: lo que se observe entra al plan de la Fase II. Preguntas posibles: qué requisito no funcional costó medir, qué clase está en la secuencia pero no en el diagrama de clases, qué desventaja aceptan con su patrón, quién revisó el último pull request.",
+      "fragments": [
+        89.5,
+        90.5,
+        91.5,
+        92.5
+      ]
+    },
+    {
+      "sceneId": "actividades",
+      "startTime": 94,
+      "endTime": 100.5,
+      "notes": "Antes de las actividades, recuperación en voz alta: qué pregunta responde cada patrón, qué desventaja tiene cada uno, por qué conviene una rama corta y cómo se escribe un comentario de revisión. GA-2.4 es la predefensa, grupal: una persona sube las diapositivas en PDF y la plantilla completada hasta el lunes 4 de enero a las 15:00; se presenta desde las 15:30; vale 1 punto. PE-2.4 es individual, abre el lunes 4 y cierra el domingo 10 de enero a las 23:59: vista de arquitectura en draw.io con los componentes de la TA-2.3, tabla de responsabilidades, recorrido del caso principal, cliente y servidor, y un ADR con al menos una desventaja; vale 3 puntos. TA-2.4 es individual en el repositorio del grupo, mismas fechas: un pull request propio pequeño con main protegida, tres comentarios en el de un compañero, respuesta a la revisión recibida y una reflexión; vale 3 puntos e incorpora el módulo 7 y la página de cierre del curso ASU Inclusive Mindset.",
+      "fragments": [
+        96,
+        97,
+        98,
+        99
+      ]
+    },
+    {
+      "sceneId": "cierre",
+      "startTime": 100.5,
+      "endTime": 104,
+      "notes": "Volver a la pregunta de la portada: el -6,50 llegó porque fallaron dos cosas. La arquitectura no estaba escrita, y la pantalla llamó a datos saltándose negocio, donde se valida el precio. Y nadie revisó el cambio antes de que entrara a main. La solución también tiene dos partes: una regla de capas que el equipo cumple y ramas cortas con pull requests revisados y main protegida. Pregunta de salida: en su proyecto, ¿qué clase se encarga de rechazar un dato inválido, y quién revisó el último cambio que entró a main?"
+    }
+  ],
+  "slideSequences": []
+}
+    </script>
+    </hyperframes-slideshow>
+  </body>
+</html>
