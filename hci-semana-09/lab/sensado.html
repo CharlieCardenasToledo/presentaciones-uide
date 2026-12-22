@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio de contexto - IHC semana 9</title>
+<style>
+  :root { --tinta:#1f2937; --gris:#6b7280; --linea:#d1d5db; --fondo:#f9fafb; --azul:#1d4ed8; --verde:#15803d; --rojo:#b91c1c; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color:var(--tinta); background:#fff; }
+  header { padding:14px 16px; border-bottom:1px solid var(--linea); }
+  header h1 { font-size:18px; margin:0; }
+  header p { margin:4px 0 0; color:var(--gris); font-size:13px; }
+  main { max-width:980px; margin:0 auto; padding:12px 16px 40px; display:grid; gap:14px; grid-template-columns: 1fr; }
+  @media (min-width: 860px) { main { grid-template-columns: 1fr 1fr; } .ancho { grid-column: 1 / -1; } }
+  section { border:1px solid var(--linea); border-radius:8px; padding:12px 14px; background:#fff; }
+  section h2 { font-size:15px; margin:0 0 10px; }
+  label { font-size:13px; color:var(--gris); display:block; margin:8px 0 3px; }
+  input[type=text], input[type=number], select { width:100%; padding:7px 8px; border:1px solid var(--linea); border-radius:6px; font-size:14px; }
+  input[type=range] { width:100%; }
+  button { font-size:14px; padding:8px 12px; border-radius:6px; border:1px solid var(--azul); background:var(--azul); color:#fff; cursor:pointer; }
+  button.sec { background:#fff; color:var(--azul); }
+  button:disabled { opacity:.5; cursor:default; }
+  .fila { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .lectura { display:grid; grid-template-columns: auto 1fr; gap:4px 12px; font-size:14px; }
+  .lectura b { font-variant-numeric: tabular-nums; }
+  .nota { font-size:12px; color:var(--gris); margin-top:6px; }
+  .pantalla { border:1px solid var(--linea); border-radius:14px; padding:16px; min-height:120px; background:var(--fondo); }
+  .pantalla .ctx { font-size:12px; color:var(--gris); }
+  .pantalla .msg { font-size:18px; margin-top:6px; }
+  .regla { display:grid; grid-template-columns: 1.1fr 1.1fr .8fr .8fr; gap:6px; align-items:end; margin-bottom:8px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { border:1px solid var(--linea); padding:5px 7px; text-align:left; }
+  th { background:#ebebeb; }
+  .ok { color:var(--verde); } .mal { color:var(--rojo); }
+  .metricas { display:grid; grid-template-columns: repeat(auto-fit, minmax(120px,1fr)); gap:8px; margin-top:10px; }
+  .metricas div { background:var(--fondo); border-radius:6px; padding:8px; font-size:12px; color:var(--gris); }
+  .metricas b { display:block; font-size:18px; color:var(--tinta); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Laboratorio de contexto</h1>
+  <p>Interacción Hombre Computadora, semana 9. Lee los sensores del celular (o los simula), aplica tu regla, cambia la pantalla y registra si la inferencia acertó.</p>
+</header>
+<main>
+
+<section>
+  <h2>1. Sensores</h2>
+  <div class="fila">
+    <button id="btnReal">Usar sensores del celular</button>
+    <button id="btnSim" class="sec">Simular datos</button>
+  </div>
+  <div id="sim" style="display:none">
+    <label>Movimiento (variación del acelerómetro, m/s²): <b id="vMov">0.0</b></label>
+    <input id="sMov" type="range" min="0" max="8" step="0.1" value="0">
+    <label>Velocidad (km/h): <b id="vVel">0</b></label>
+    <input id="sVel" type="range" min="0" max="80" step="1" value="0">
+    <label>Luz ambiente (lux): <b id="vLuz">300</b></label>
+    <input id="sLuz" type="range" min="0" max="1000" step="10" value="300">
+    <label>Ruido de la medición</label>
+    <select id="sRuido"><option value="0">sin ruido</option><option value="0.15" selected>ruido moderado</option><option value="0.35">ruido alto</option></select>
+  </div>
+  <div class="lectura" style="margin-top:12px">
+    <span>Fuente</span><b id="fuente">ninguna</b>
+    <span>Movimiento</span><b id="lMov">-</b>
+    <span>Velocidad</span><b id="lVel">-</b>
+    <span>Luz</span><b id="lLuz">-</b>
+    <span>Hora</span><b id="lHora">-</b>
+  </div>
+  <p class="nota" id="aviso">El movimiento es la desviación estándar de la aceleración en la última ventana de 2 segundos. La velocidad sale del GPS y necesita cielo abierto; la luz solo se simula porque los navegadores no la exponen.</p>
+</section>
+
+<section>
+  <h2>2. Tu regla de contexto</h2>
+  <label>Contexto que tu sistema quiere detectar</label>
+  <input id="nombreCtx" type="text" value="caminando">
+  <div class="regla" style="margin-top:10px">
+    <div><label>Variable</label><select id="rVar"><option value="mov">movimiento</option><option value="vel">velocidad</option><option value="luz">luz</option><option value="hora">hora</option></select></div>
+    <div><label>Condición</label><select id="rOp"><option value=">">mayor que</option><option value="<">menor que</option></select></div>
+    <div><label>Umbral</label><input id="rUmbral" type="number" step="0.1" value="1.5"></div>
+    <div><label>Durante (s)</label><input id="rDur" type="number" step="0.5" min="0" value="3"></div>
+  </div>
+  <label>Lo que muestra la pantalla cuando se infiere el contexto</label>
+  <input id="msgSi" type="text" value="Vas caminando: te leo la siguiente indicación en voz alta.">
+  <label>Lo que muestra en cualquier otro caso</label>
+  <input id="msgNo" type="text" value="Indicaciones en pantalla.">
+  <p class="nota">La condición debe cumplirse sin interrupción durante el tiempo indicado. Más tiempo da menos falsas alarmas, pero más latencia.</p>
+</section>
+
+<section>
+  <h2>3. La interfaz adaptada</h2>
+  <div class="pantalla">
+    <div class="ctx">Contexto inferido: <b id="inferido">ninguno</b></div>
+    <div class="msg" id="pantallaMsg">Indicaciones en pantalla.</div>
+  </div>
+  <p class="nota" id="cuenta">&nbsp;</p>
+</section>
+
+<section>
+  <h2>4. Ensayos</h2>
+  <p class="nota" style="margin-top:0">Antes de cada ensayo decide si de verdad vas a estar en el contexto o no. Toca Empezar, haz la acción unos 10 segundos (por ejemplo, caminar o quedarte quieto) y toca Terminar. Haz al menos 5 ensayos con el contexto y 5 sin él.</p>
+  <label>En este ensayo el contexto real es</label>
+  <select id="real"><option value="si">sí está presente</option><option value="no">no está presente</option></select>
+  <div class="fila" style="margin-top:10px">
+    <button id="btnEmpezar">Empezar ensayo</button>
+    <button id="btnTerminar" class="sec" disabled>Terminar ensayo</button>
+  </div>
+  <p class="nota" id="estadoEnsayo">&nbsp;</p>
+</section>
+
+<section class="ancho">
+  <h2>5. Resultados</h2>
+  <table>
+    <thead><tr><th>#</th><th>Contexto real</th><th>¿Lo infirió?</th><th>Resultado</th><th>Latencia (s)</th><th>Regla</th></tr></thead>
+    <tbody id="tabla"></tbody>
+  </table>
+  <div class="metricas">
+    <div>Aciertos<b id="mH">0</b></div>
+    <div>Falsas alarmas<b id="mFA">0</b></div>
+    <div>Omisiones<b id="mM">0</b></div>
+    <div>Rechazos correctos<b id="mCR">0</b></div>
+    <div>Tasa de aciertos<b id="mTH">-</b></div>
+    <div>Tasa de falsas alarmas<b id="mTFA">-</b></div>
+    <div>Latencia media<b id="mLat">-</b></div>
+  </div>
+  <div class="fila" style="margin-top:12px">
+    <button id="btnCSV">Descargar CSV</button>
+    <button id="btnBorrar" class="sec">Borrar ensayos</button>
+  </div>
+</section>
+
+</main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const estado = { fuente: null, mov: null, vel: null, luz: null, hora: new Date().getHours() };
+  const muestras = [];             // [t, |a|]
+  let condDesde = null;            // cuándo empezó a cumplirse la condición
+  let inferido = false;
+  let ensayo = null;
+  const ensayos = [];
+
+  // ── Sensores reales ──────────────────────────────────────────────
+  function onMotion(e) {
+    const a = e.accelerationIncludingGravity || e.acceleration;
+    if (!a || a.x == null) return;
+    const m = Math.sqrt(a.x * a.x + a.y * a.y + a.z * a.z);
+    const t = performance.now();
+    muestras.push([t, m]);
+    while (muestras.length && t - muestras[0][0] > 2000) muestras.shift();
+    const media = muestras.reduce((s, x) => s + x[1], 0) / muestras.length;
+    const varz = muestras.reduce((s, x) => s + (x[1] - media) ** 2, 0) / muestras.length;
+    estado.mov = Math.sqrt(varz);
+  }
+  async function usarReales() {
+    estado.fuente = "sensores del celular";
+    $("sim").style.display = "none";
+    try {
+      if (typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission === "function") {
+        const r = await DeviceMotionEvent.requestPermission();
+        if (r !== "granted") throw new Error("permiso negado");
+      }
+      window.addEventListener("devicemotion", onMotion);
+    } catch (err) {
+      $("aviso").textContent = "No se pudo leer el acelerómetro (" + err.message + "). Usa Simular datos.";
+    }
+    if ("geolocation" in navigator) {
+      navigator.geolocation.watchPosition(p => {
+        estado.vel = p.coords.speed == null ? null : p.coords.speed * 3.6;
+      }, err => { $("aviso").textContent = "GPS no disponible: " + err.message + ". La velocidad queda sin dato."; },
+      { enableHighAccuracy: true, maximumAge: 1000 });
+    }
+    estado.luz = null;
+    setTimeout(() => { if (estado.mov == null) $("aviso").textContent = "El navegador no entrega datos del acelerómetro. Ábrelo en el celular con https o usa Simular datos."; }, 2500);
+  }
+
+  // ── Datos simulados ──────────────────────────────────────────────
+  function usarSimulados() {
+    window.removeEventListener("devicemotion", onMotion);
+    estado.fuente = "simulación";
+    $("sim").style.display = "block";
+  }
+  function leerSimulados() {
+    const ruido = parseFloat($("sRuido").value);
+    const r = v => v * (1 + (Math.random() * 2 - 1) * ruido);
+    estado.mov = Math.max(0, r(parseFloat($("sMov").value)));
+    estado.vel = Math.max(0, r(parseFloat($("sVel").value)));
+    estado.luz = Math.max(0, r(parseFloat($("sLuz").value)));
+    $("vMov").textContent = parseFloat($("sMov").value).toFixed(1);
+    $("vVel").textContent = $("sVel").value;
+    $("vLuz").textContent = $("sLuz").value;
+  }
+
+  // ── Regla e interfaz ─────────────────────────────────────────────
+  function regla() {
+    return { v: $("rVar").value, op: $("rOp").value, u: parseFloat($("rUmbral").value), d: parseFloat($("rDur").value) || 0 };
+  }
+  function textoRegla(r) {
+    const nombres = { mov: "movimiento", vel: "velocidad", luz: "luz", hora: "hora" };
+    return `${nombres[r.v]} ${r.op} ${r.u} durante ${r.d} s`;
+  }
+  function tick() {
+    if (estado.fuente === "simulación") leerSimulados();
+    estado.hora = new Date().getHours() + new Date().getMinutes() / 60;
+    const f = (x, n, u) => x == null ? "sin dato" : x.toFixed(n) + " " + u;
+    $("fuente").textContent = estado.fuente || "ninguna";
+    $("lMov").textContent = f(estado.mov, 2, "m/s²");
+    $("lVel").textContent = f(estado.vel, 1, "km/h");
+    $("lLuz").textContent = f(estado.luz, 0, "lux");
+    $("lHora").textContent = new Date().toLocaleTimeString("es-EC", { hour: "2-digit", minute: "2-digit" });
+
+    const r = regla();
+    const x = estado[r.v];
+    const cumple = x != null && (r.op === ">" ? x > r.u : x < r.u);
+    const ahora = performance.now();
+    if (cumple) { if (condDesde == null) condDesde = ahora; } else condDesde = null;
+    const nuevo = cumple && (ahora - condDesde) / 1000 >= r.d;
+    if (cumple && !nuevo) $("cuenta").textContent = `La condición se cumple hace ${((ahora - condDesde) / 1000).toFixed(1)} s de ${r.d} s.`;
+    else $("cuenta").innerHTML = "&nbsp;";
+    if (nuevo !== inferido) {
+      inferido = nuevo;
+      if (inferido && ensayo && ensayo.latencia == null) ensayo.latencia = (ahora - ensayo.t0) / 1000;
+    }
+    if (ensayo && inferido) ensayo.algunaVez = true;
+    $("inferido").textContent = inferido ? $("nombreCtx").value : "ninguno";
+    $("pantallaMsg").textContent = inferido ? $("msgSi").value : $("msgNo").value;
+    if (ensayo) $("estadoEnsayo").textContent = `Ensayo en curso: ${((ahora - ensayo.t0) / 1000).toFixed(0)} s.`;
+  }
+
+  // ── Ensayos ──────────────────────────────────────────────────────
+  $("btnEmpezar").onclick = () => {
+    if (!estado.fuente) { $("estadoEnsayo").textContent = "Primero elige sensores reales o simulados."; return; }
+    ensayo = { t0: performance.now(), real: $("real").value === "si", latencia: null, algunaVez: false, regla: textoRegla(regla()) };
+    $("btnEmpezar").disabled = true; $("btnTerminar").disabled = false;
+  };
+  $("btnTerminar").onclick = () => {
+    const e = ensayo; ensayo = null;
+    const infirio = e.algunaVez;
+    e.resultado = e.real ? (infirio ? "acierto" : "omisión") : (infirio ? "falsa alarma" : "rechazo correcto");
+    e.infirio = infirio;
+    ensayos.push(e);
+    $("btnEmpezar").disabled = false; $("btnTerminar").disabled = true;
+    $("estadoEnsayo").textContent = `Ensayo ${ensayos.length} registrado: ${e.resultado}.`;
+    pintar();
+  };
+  function pintar() {
+    $("tabla").innerHTML = ensayos.map((e, i) => {
+      const bien = e.resultado === "acierto" || e.resultado === "rechazo correcto";
+      return `<tr><td>${i + 1}</td><td>${e.real ? "sí" : "no"}</td><td>${e.infirio ? "sí" : "no"}</td><td class="${bien ? "ok" : "mal"}">${e.resultado}</td><td>${e.real && e.latencia != null ? e.latencia.toFixed(1) : "-"}</td><td>${e.regla}</td></tr>`;
+    }).join("");
+    const c = k => ensayos.filter(e => e.resultado === k).length;
+    const H = c("acierto"), FA = c("falsa alarma"), M = c("omisión"), CR = c("rechazo correcto");
+    $("mH").textContent = H; $("mFA").textContent = FA; $("mM").textContent = M; $("mCR").textContent = CR;
+    $("mTH").textContent = H + M ? (H / (H + M)).toFixed(2) : "-";
+    $("mTFA").textContent = FA + CR ? (FA / (FA + CR)).toFixed(2) : "-";
+    const lats = ensayos.filter(e => e.resultado === "acierto" && e.latencia != null).map(e => e.latencia);
+    $("mLat").textContent = lats.length ? (lats.reduce((a, b) => a + b, 0) / lats.length).toFixed(1) + " s" : "-";
+  }
+  $("btnCSV").onclick = () => {
+    const filas = [["ensayo", "contexto_real", "infirio", "resultado", "latencia_s", "regla", "fuente"]];
+    ensayos.forEach((e, i) => filas.push([i + 1, e.real ? "si" : "no", e.infirio ? "si" : "no", e.resultado, e.latencia == null ? "" : e.latencia.toFixed(2), e.regla, estado.fuente]));
+    const csv = filas.map(f => f.map(x => `"${String(x).replace(/"/g, '""')}"`).join(",")).join("\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv" }));
+    a.download = "ensayos-contexto.csv"; a.click();
+  };
+  $("btnBorrar").onclick = () => { if (confirm("¿Borrar todos los ensayos?")) { ensayos.length = 0; pintar(); } };
+  $("btnReal").onclick = usarReales;
+  $("btnSim").onclick = usarSimulados;
+  setInterval(tick, 200);
+})();
+</script>
+</body>
+</html>
