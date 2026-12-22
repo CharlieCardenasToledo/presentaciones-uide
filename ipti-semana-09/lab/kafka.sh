@@ -60,7 +60,7 @@ leer)
 grupo)
   T=${2:?Falta el tópico}; G=${3:?Falta el grupo}; N=${4:-2}
   for i in $(seq 1 "$N"); do
-    kubectl exec kafka -- /opt/kafka/bin/kafka-console-consumer.sh $BS --topic "$T" --group "$G" \
+    kubectl exec kafka -- /opt/kafka/bin/kafka-console-consumer.sh $BS --topic "$T" --group "$G" --from-beginning \
       --timeout-ms 25000 --property print.partition=true --property print.key=true \
       > "consumidor-$i.txt" 2>/dev/null &
   done
