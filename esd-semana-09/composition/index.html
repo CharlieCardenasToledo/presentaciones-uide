@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Semana 9 · Ordenamiento por selección e inserción, y predefensa</title>
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      :root {
+        /* Colores tomados del logotipo UIDE: vino #910048 y dorado #E8A920. Sin degradados. */
+        --paper: #ffffff; --ink: #1f1a1d; --muted: #5a5257; --wine: #910048; --wine-deep: #6d0036; --gold: #e8a920;
+        --teal: #0c6b62; --teal-soft: #e3f2f0; --amber: #7a5200; --amber-soft: #fcefc9; --card: #ffffff; --line: #e2dcdf; --tint: #f6f1f3;
+      }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--paper); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: system-ui, sans-serif; color: var(--ink); }
+      .slide { position: absolute; inset: 0; }
+      .frame { position: absolute; inset: 0; padding: 92px 120px 150px; display: flex; flex-direction: column; justify-content: center; opacity: 0; background: var(--paper); }
+      .dark .frame { background: var(--wine); color: #fff; }
+      .logo { position: absolute; top: 44px; right: 96px; height: 92px; width: auto; }
+      .dark .logo { top: 0; right: 96px; height: 150px; padding: 26px 30px 22px; background: #fff; border-radius: 0 0 18px 18px; box-sizing: border-box; }
+      .num { position: absolute; bottom: 52px; left: 120px; font-size: 26px; letter-spacing: 0.14em; color: var(--muted); font-variant-numeric: tabular-nums; }
+      .dark .num { color: #f1d3e0; }
+      .course { font-size: 34px; font-weight: 600; color: var(--gold); margin-bottom: 30px; }
+      .claim { font-family: ui-serif, serif; font-weight: 700; font-size: 74px; line-height: 1.08; letter-spacing: -0.015em; max-width: 1480px; margin-bottom: 44px; }
+      .claim.long { font-size: 62px; max-width: 1640px; }
+      .claim.xl { font-size: 96px; max-width: 1500px; }
+      .lead { font-size: 48px; line-height: 1.25; color: #ffffff; max-width: 1400px; }
+      .lead.dark-ink { color: var(--muted); margin-top: -14px; margin-bottom: 40px; }
+      .byline { font-size: 32px; color: #f6dfe9; margin-top: 70px; }
+      .source { font-size: 30px; color: var(--muted); margin-top: 34px; }
+      .punch { font-family: ui-serif, serif; font-size: 56px; font-weight: 700; color: var(--wine); margin-top: 44px; }
+      .punch.soft { color: var(--ink); font-size: 46px; margin-top: 18px; }
+      .punch.good { color: var(--teal); }
+
+      .steps { list-style: none; display: grid; gap: 18px; max-width: 1500px; }
+      .steps li { display: flex; align-items: center; gap: 30px; font-size: 46px; background: var(--tint); border-radius: 18px; padding: 18px 30px; }
+      .steps b { flex: none; width: 72px; height: 72px; border-radius: 50%; background: var(--wine); color: #fff; display: grid; place-items: center; font-size: 40px; }
+
+      .cards { display: grid; gap: 30px; }
+      .cards.three { grid-template-columns: repeat(3, 1fr); }
+      .cards.two { grid-template-columns: repeat(2, 1fr); }
+      .cards.four { grid-template-columns: repeat(4, 1fr); }
+      .cards.grid2 { grid-template-columns: repeat(2, 1fr); gap: 26px; }
+      .cards.tight { margin-top: 30px; }
+      .card { background: var(--tint); border-radius: 22px; padding: 36px 40px; display: flex; flex-direction: column; gap: 14px; }
+      .card strong { font-size: 48px; line-height: 1.12; font-weight: 800; }
+      .card em { font-style: normal; font-size: 40px; line-height: 1.2; color: var(--muted); }
+      .card .tag, .panel .tag { align-self: flex-start; font-size: 34px; font-weight: 600; color: var(--wine); }
+      .card.file strong { font-family: ui-monospace, monospace; font-size: 46px; }
+      .card.empty, .card.warn { background: var(--amber-soft); }
+      .card.warn strong { color: var(--amber); }
+      .card.pill { align-items: center; text-align: center; padding: 30px 20px; }
+      .card.pill b { width: 68px; height: 68px; border-radius: 50%; background: var(--wine); color: #fff; display: grid; place-items: center; font-size: 38px; }
+      .cards.tall .card { min-height: 300px; }
+      .verdict { margin-top: auto; padding: 14px 18px; border-radius: 12px; background: #fbe3a6; color: var(--amber) !important; font-weight: 700; }
+      .verdict.good { background: #cfe9e5; color: var(--teal) !important; }
+
+      table.data { border-collapse: collapse; width: 100%; background: var(--tint); border-radius: 20px; overflow: hidden; }
+      table.data th { text-align: left; font-size: 30px; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; background: var(--wine-deep); padding: 20px 28px; }
+      table.data td { font-size: 42px; padding: 22px 28px; border-top: 3px solid #ffffff; font-variant-numeric: tabular-nums; }
+      table.data.matrix td { font-size: 40px; padding: 24px 28px; }
+      table.data.matrix b { color: var(--wine); }
+      table.data.cmp th { font-size: 24px; letter-spacing: 0.06em; padding: 18px 20px; }
+      table.data.cmp td { font-size: 31px; padding: 18px 20px; line-height: 1.2; }
+      table.data.cmp td:first-child { font-weight: 700; }
+      table.data.cmp td.good { color: var(--teal); font-weight: 700; }
+      table.data.cmp td.bad { color: #b3261e; }
+      .chips { display: flex; gap: 22px; margin-top: 36px; flex-wrap: wrap; }
+      .chip { font-size: 40px; font-weight: 700; padding: 16px 28px; border-radius: 999px; background: var(--amber-soft); color: var(--amber); }
+
+      .split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+      .panel { background: var(--tint); border-radius: 22px; padding: 30px 34px; display: flex; flex-direction: column; gap: 18px; }
+      .panel.good { background: var(--teal-soft); }
+      .panel.good .tag { color: var(--teal); }
+      .box { font-size: 40px; padding: 18px 24px; border-radius: 14px; background: #ffffff; }
+      .box i { font-style: normal; color: var(--amber); font-weight: 700; }
+      .box.strong { background: var(--teal); color: #fff; font-weight: 700; }
+      .box.new { background: var(--teal-soft); color: var(--teal); font-weight: 700; }
+      .schema { font-family: ui-monospace, monospace; font-size: 44px; font-weight: 700; padding: 26px 32px; border-radius: 18px; background: var(--tint); }
+      .schema.main { font-size: 50px; background: var(--wine-deep); color: #fff; }
+      .schema.small { font-size: 40px; background: #ffffff; }
+      .schema u { text-decoration-thickness: 5px; text-underline-offset: 8px; }
+
+      .layers { display: grid; gap: 22px; max-width: 1500px; }
+      .layer { display: flex; align-items: baseline; gap: 34px; padding: 30px 38px; border-radius: 20px; background: var(--wine); color: #fff; }
+      .layer.mid { background: #7f003f; margin-left: 70px; }
+      .layer.low { background: var(--wine-deep); margin-left: 140px; }
+      .layer strong { font-size: 50px; flex: none; width: 430px; }
+      .layer em { font-style: normal; font-size: 40px; color: #ffffff; }
+
+      .timeline { display: grid; gap: 14px; }
+      .timeline .row { display: grid; grid-template-columns: 170px 560px 1fr; align-items: center; gap: 30px; background: var(--tint); border-radius: 16px; padding: 14px 28px; }
+      .timeline b { font-family: ui-serif, serif; font-size: 52px; color: var(--wine); font-variant-numeric: tabular-nums; }
+      .timeline strong { font-size: 42px; }
+      .timeline em { font-style: normal; font-size: 40px; color: var(--muted); }
+
+      img.shot { flex: none; height: 640px; width: auto; align-self: center; margin-top: -10px; }
+      iframe.fig { flex: none; width: 1560px; height: 720px; border: 0; background: transparent; align-self: center; margin-top: -24px; }
+
+      /* Transiciones solo al presentar en vivo: el reproductor salta entre
+         puntos de la línea de tiempo y el navegador suaviza el cambio. */
+      html.live .frame { transition: opacity 0.45s ease; }
+      html.live [data-in], html.live [data-f] { transition: opacity 0.5s ease, transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: calc(var(--i, 0) * 70ms); }
+      html.live [data-hl] { transition: background-color 0.4s ease, color 0.4s ease; }
+    </style>
+  </head>
+  <body>
+    <script type="application/hyperframes-slideshow+json">
+{
+  "slides": [
+    {
+      "sceneId": "portada",
+      "startTime": 0,
+      "endTime": 3.5,
+      "notes": "Abrir con algo que todos han hecho: ordenar una columna en una hoja de cálculo. Deyvi exporta de Canvas los puntos de un examen y los quiere de menor a mayor; un clic y listo. Preguntar: ¿qué hace la computadora cuando damos ese clic? ¿Cómo lo harían ustedes con una lista de Python, sin sort()? Recoger respuestas sin corregirlas. La pregunta se responde en la última diapositiva."
+    },
+    {
+      "sceneId": "ruta",
+      "startTime": 3.5,
+      "endTime": 7,
+      "notes": "Presentar la ruta en un minuto. Es la secuencia de las páginas 9.1, 9.2 y 9.3 del módulo. Todo el tiempo trabajamos con los puntos del examen de Deyvi: 29, 10, 14, 37 y 13, sobre 40. Primero los dos algoritmos trazados a mano, después cuánto cuestan contados y medidos, luego la estabilidad y cuándo conviene cada uno, y al final la predefensa del miércoles 6 de enero. Textos base: Karumanchi (2017), secciones 10.6, 10.7 y 10.13, y Joyanes (2008), secciones 10.2.2 y 10.2.3."
+    },
+    {
+      "sceneId": "caso",
+      "startTime": 7,
+      "endTime": 12.5,
+      "notes": "Es el caso de la página 9.1. Al entrar: el archivo que Deyvi exportó de Canvas, con los puntos de cinco estudiantes en el orden en que aparecen en la lista. Primer avance: el menú Datos, Ordenar hoja de la A a la Z. Segundo avance: la columna queda 10, 13, 14, 29, 37, y lo mismo pasa con notas.sort() en Python. Subrayar que el clic no es magia: alguien escribió un algoritmo que compara y mueve elementos. Hoy escribimos dos de esos algoritmos, los más sencillos, y los agregamos a la biblioteca del proyecto.",
+      "fragments": [
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "sceneId": "seleccion",
+      "startTime": 12.5,
+      "endTime": 20,
+      "notes": "Selección (Joyanes 10.2.2; Karumanchi 10.6): en cada pasada se busca el menor de la parte que falta y se intercambia con el primero de esa parte. Antes de cada avance preguntar cuál es el menor. Pasada 1: compara los cinco, el menor es 10, se intercambia con 29. Pasada 2: del resto, 29, 14, 37, 13, el menor es 13 y se intercambia con 29. Pasada 3: el menor del resto es 14, que ya está en su lugar; no hay intercambio, pero las dos comparaciones se hicieron igual. Pasada 4: 29 y 37, se intercambian. Total: 10 comparaciones y 3 intercambios. Con n elementos hay n menos 1 pasadas.",
+      "fragments": [
+        14.5,
+        15.5,
+        16.5,
+        17.5,
+        18.5
+      ]
+    },
+    {
+      "sceneId": "insercion",
+      "startTime": 20,
+      "endTime": 27.5,
+      "notes": "Inserción (Karumanchi 10.7; Joyanes 10.2.3): como quien ordena las cartas que recibe. La parte de la izquierda ya está ordenada; se toma el siguiente y se desplazan a la derecha los mayores hasta abrirle hueco. Toma 10: 29 es mayor, se desplaza, 10 entra al inicio. Toma 14: desplaza a 29, se detiene en 10. Toma 37: es mayor que 29, no desplaza nada, una sola comparación. Toma 13: desplaza a 37, 29 y 14, se detiene en 10. Total: 8 comparaciones y 5 desplazamientos. Comparar con selección: misma lista, 10 comparaciones contra 8.",
+      "fragments": [
+        22,
+        23,
+        24,
+        25,
+        26
+      ]
+    },
+    {
+      "sceneId": "codigo",
+      "startTime": 27.5,
+      "endTime": 34,
+      "notes": "Es la función de la página 9.1, la que agregan en la PE-2.4. Se ejecuta el último paso, i igual a 4. Al entrar: actual vale 13 y j empieza en 3. Primer avance: el while compara datos[j] con actual; 37, 29 y 14 son mayores y cada uno se copia una posición a la derecha; queda un hueco en la posición 1 y j termina en 0. Segundo avance: 10 no es mayor que 13, el while se detiene y datos[j + 1] = actual pone el 13 en el hueco. Tercer avance: el detalle que importa la próxima diapositiva: el while usa > y no >=. Ante un elemento igual se detiene, así que el nuevo queda detrás del igual que ya estaba. Preguntar: ¿qué pasaría con >=?",
+      "fragments": [
+        29.5,
+        30.5,
+        31.5,
+        32.5
+      ]
+    },
+    {
+      "sceneId": "costos",
+      "startTime": 34,
+      "endTime": 40.5,
+      "notes": "Ahora se cuenta, sin reloj. Con cinco elementos, una lista ordenada y una invertida. Primer avance: selección hace 4 + 3 + 2 + 1 = 10 en las dos listas, porque en cada pasada revisa todo lo que falta aunque ya esté ordenado. Segundo avance: inserción con la lista ya ordenada hace una sola comparación por elemento: 4. Tercer avance: inserción con la lista invertida tiene que desplazar todo: 1 + 2 + 3 + 4 = 10. Esa suma, en general, es n(n − 1)/2: O(n²) para selección siempre y para inserción en el peor caso; inserción en el mejor caso es O(n). La fórmula se hace en la pizarra de la siguiente diapositiva.",
+      "fragments": [
+        36,
+        37,
+        38,
+        39
+      ]
+    },
+    {
+      "sceneId": "pizarra",
+      "startTime": 40.5,
+      "endTime": 49,
+      "notes": "Diapositiva tipo pizarra: pedir que copien la fórmula. Es la suma 1 + 2 + ... + (n − 1), las comparaciones de selección siempre y de inserción con la lista invertida. Primer avance: reemplazar con la lista invertida de cinco, [5, 4, 3, 2, 1]: n igual a 5. Segundo: 5 por 4 es 20. Tercero: 20 entre 2 es 10, las mismas 10 que contamos con los puntos. Cuarto avance: con 8 000 números da casi 32 millones, que es la cifra exacta que reporta el script: 31 996 000. Quinto avance, su turno con [8, 3, 5, 1]. Respuesta: n igual a 4, 4 por 3 entre 2 da 6 comparaciones en selección. Selección hace 1 solo intercambio, el 8 con el 1; inserción también hace 6 comparaciones, porque esa lista está casi invertida, y 5 desplazamientos.",
+      "fragments": [
+        42.5,
+        43.5,
+        44.5,
+        45.5,
+        46.5,
+        47.5
+      ]
+    },
+    {
+      "sceneId": "medicion",
+      "startTime": 49,
+      "endTime": 55.5,
+      "notes": "Son los tiempos de la página 9.1, medidos en Python con la mediana de tres repeticiones. Primer avance: selección tarda lo mismo con datos ordenados, aleatorios o invertidos, entre 2,6 y 3,1 segundos, porque hace siempre 31 996 000 comparaciones. Segundo avance: inserción depende de los datos: 1,2 ms con la lista ordenada, casi lo mismo que selección con aleatorios, y 4,6 s con la lista invertida, más lenta que selección porque además de comparar mueve 32 millones de veces. Tercer avance: con 1 000 números selección tardaba 42,2 ms. Ocho veces más datos dio unas 64 veces más tiempo: 8 al cuadrado. Eso es O(n²) visto en el reloj.",
+      "fragments": [
+        51,
+        52,
+        53,
+        54
+      ]
+    },
+    {
+      "sceneId": "estabilidad",
+      "startTime": 55.5,
+      "endTime": 62,
+      "notes": "Es el ejemplo de la página 9.2, con salidas reales de las dos funciones. Ahora se ordena la lista de nombres con su nota, usando clave igual a la nota. Deyvi y Félix tienen 8 y Deyvi está primero. Primer avance: con inserción, Deyvi sigue antes que Félix. Un algoritmo es estable si los elementos con la misma clave conservan el orden en que venían. Segundo avance: con selección, Félix quedó antes que Deyvi: selección no es estable. Tercer avance: la causa es la pasada 1. El menor es Aurora, en la posición 3, y el intercambio largo manda a Deyvi a esa posición, detrás de Félix. Importa cuando se ordena por una columna después de haber ordenado por otra. sorted() y list.sort() de Python son estables, lo garantiza la documentación.",
+      "fragments": [
+        57.5,
+        58.5,
+        59.5,
+        60.5
+      ]
+    },
+    {
+      "sceneId": "cuando",
+      "startTime": 62,
+      "endTime": 68.5,
+      "notes": "Página 9.2. Ninguno de los dos sirve para un millón de datos; para eso vienen Merge Sort y Quick Sort. Pero cada uno tiene su lugar (Karumanchi 10.6 y 10.7). Primer avance: selección hace a lo sumo n − 1 intercambios. Si mover es caro, como ordenar cajas pesadas con una montacargas o escribir en una memoria que se desgasta, conviene. Segundo avance: inserción es adaptativa, cuesta O(n + d) donde d es cuántos pares están desordenados, trabaja en línea, es decir, puede ordenar a medida que llegan los datos, y es estable. Los mensajes de un chat que llegan un poco desordenados son su caso ideal. Tercer avance: por eso los algoritmos rápidos usan inserción para los tramos pequeños, y el ordenamiento de Python, que es estable, también lo hace por dentro.",
+      "fragments": [
+        64,
+        65,
+        66,
+        67
+      ]
+    },
+    {
+      "sceneId": "comparacion",
+      "startTime": 68.5,
+      "endTime": 74,
+      "notes": "Resumen de la tabla comparativa de la página 9.2, que sigue la de Karumanchi 10.13, fila por fila. Selección: O(n²) en los tres casos, a lo sumo n − 1 intercambios, no estable en su versión con intercambio, en el mismo lugar y no adaptativa. Inserción: O(n) en el mejor caso y O(n²) en el promedio y el peor, hasta n²/2 desplazamientos, estable, en el mismo lugar y adaptativa. En el mismo lugar significa que no usa otro arreglo: solo unas pocas variables. Esta tabla es el esqueleto del cuadro de la TA-2.4, que se llena con sus propias mediciones.",
+      "fragments": [
+        70.5,
+        71.5,
+        72.5
+      ]
+    },
+    {
+      "sceneId": "biblioteca",
+      "startTime": 74,
+      "endTime": 79.5,
+      "notes": "Así se ve la PE-2.4. Al entrar: el grupo crea ordenamiento.py en la biblioteca del proyecto con las dos funciones, que ordenan en el mismo lugar y aceptan una clave, como sorted(). Primer avance: medir_ordenamiento.py, que está en Canvas, mide las dos con 1 000, 2 000, 4 000 y 8 000 números, ordenados, aleatorios e invertidos, y guarda resultados_ordenamiento.csv. Esta es una corrida real con la solución docente; la tabla está recortada. Los milisegundos no coinciden con los de la página 9.1 porque cada corrida y cada computador da otros números: lo que se repite es la forma, y eso es lo que se explica. Segundo avance: si una función ordena mal, el script se detiene con un AssertionError antes de reportar tiempos. Las filas de 8 000 son las que se interpretan en la TA-2.4.",
+      "fragments": [
+        76,
+        77,
+        78
+      ]
+    },
+    {
+      "sceneId": "predefensa",
+      "startTime": 79.5,
+      "endTime": 86,
+      "notes": "Página 9.3. El miércoles 6 de enero es la predefensa, que se registra en la GA-2.2. De 13:00 a 14:30 los grupos hacen la PE-2.4; desde las 14:40 se presentan en un orden que se sortea en ese momento. Primer avance: lo que se revisa es todo lo construido: ArregloDinamico, ListaEnlazada, Pila y Cola de las semanas 1 a 4 con sus contratos, pruebas y la medición de la Fase I; la lista genérica con iterador de la semana 6; la doblemente enlazada de la semana 7; la tabla hash de la semana 8; y los ordenamientos de hoy, con la prueba de estabilidad. Segundo avance: siete minutos de presentación y cuatro de preguntas; hablan todos y las pruebas se corren en vivo. Las preguntas van sobre el costo de cada operación con sus datos medidos y sobre las pruebas. Tercer avance: las observaciones se corrigen para la Fase II de la semana 10. La plantilla se sube hasta las 13:00 del mismo miércoles.",
+      "fragments": [
+        81.5,
+        82.5,
+        83.5,
+        84.5
+      ]
+    },
+    {
+      "sceneId": "actividades",
+      "startTime": 86,
+      "endTime": 92.5,
+      "notes": "Antes de las actividades, recuperación en voz alta: cómo trabaja cada algoritmo, cuántas comparaciones hace con n elementos, cuál es estable y cuál conviene con datos casi ordenados. PE-2.4 es grupal y en clase, el miércoles 6 de enero de 13:00 a 14:30, y cierra a las 16:00: agregan seleccion e insercion a la biblioteca, con la prueba de estabilidad, y corren medir_ordenamiento.py; vale 2,25 puntos. GA-2.2 es la predefensa, el mismo miércoles desde las 14:40, y vale 1 punto. TA-2.4 es autónoma hasta el domingo 10 de enero: un cuadro comparativo con sus propios datos medidos y cinco conclusiones; vale 2,25 puntos.",
+      "fragments": [
+        88,
+        89,
+        90,
+        91
+      ]
+    },
+    {
+      "sceneId": "cierre",
+      "startTime": 92.5,
+      "endTime": 96,
+      "notes": "Volver a la pregunta de la portada: el clic llama a un algoritmo que compara y mueve elementos. Selección busca el menor y lo pone adelante; inserción mete cada elemento en su lugar. Los dos cuestan O(n²): con 8 000 números ya son segundos, y por eso las hojas de cálculo y Python usan algoritmos más rápidos, que veremos después y que por dentro usan inserción en los tramos pequeños. Lo que se aprende hoy: contar, medir y decidir con datos. Pregunta de salida: si Deyvi ordena por nombre y luego por nota, ¿cuál de los dos algoritmos mantiene el orden alfabético entre los que empatan?"
+    }
+  ],
+  "slideSequences": []
+}
+    </script>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="96" data-width="1920" data-height="1080">
+
+      <section id="portada" class="clip slide dark" data-start="0" data-duration="3.5" data-track-index="0" data-label="Portada" data-frags="0">
+        <div class="frame" id="portada-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">01 / 16</span>
+      <p class="course" data-in="0" style="--i:0">Estructura de Datos · Semana 9</p>
+      <h1 class="claim xl" data-in="1" style="--i:1">¿Qué pasa por dentro cuando ordenas una columna con un clic?</h1>
+      <p class="lead" data-in="2" style="--i:2">Ordenamiento por selección e inserción, y predefensa del proyecto</p>
+      <p class="byline" data-in="3" style="--i:3">Estructura de Datos · Charlie Cárdenas Toledo</p>
+        </div>
+      </section>
+
+      <section id="ruta" class="clip slide" data-start="3.5" data-duration="3.5" data-track-index="0" data-label="Ruta de la clase" data-frags="0">
+        <div class="frame" id="ruta-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">02 / 16</span>
+      <h1 class="claim" data-in="0" style="--i:0">Hoy Deyvi ordena los puntos de su examen a mano, en cinco pasos</h1>
+      <ol class="steps">
+        <li data-in="1" style="--i:1"><b>1</b><span>Ordenar con selección: buscar el menor y ponerlo adelante</span></li>
+        <li data-in="2" style="--i:2"><b>2</b><span>Ordenar con inserción: meter cada elemento en su lugar</span></li>
+        <li data-in="3" style="--i:3"><b>3</b><span>Contar comparaciones y medir tiempos con 1 000 y 8 000 números</span></li>
+        <li data-in="4" style="--i:4"><b>4</b><span>Ver qué pasa con los empates y decidir cuál conviene</span></li>
+        <li data-in="5" style="--i:5"><b>5</b><span>Preparar la predefensa del proyecto</span></li>
+      </ol>
+        </div>
+      </section>
+
+      <section id="caso" class="clip slide" data-start="7" data-duration="5.5" data-track-index="0" data-label="El caso de las notas" data-frags="2">
+        <div class="frame" id="caso-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">03 / 16</span>
+      <h1 class="claim" data-in="0" style="--i:0">Detrás del clic en Ordenar hay un algoritmo que compara y mueve</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="2" src="figuras/caso/caso.html?embed" title="A la izquierda, la hoja notas_examen.csv con los puntos 29, 10, 14, 37 y 13; se abre el menú Datos con Ordenar hoja y la columna queda 10, 13, 14, 29, 37. A la derecha, notas.py con notas.sort() y la terminal que imprime la lista ordenada." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="seleccion" class="clip slide" data-start="12.5" data-duration="7.5" data-track-index="0" data-label="Selección" data-frags="4">
+        <div class="frame" id="seleccion-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">04 / 16</span>
+      <h1 class="claim" data-in="0" style="--i:0">Selección busca el menor de lo que falta y lo pone adelante</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/seleccion/seleccion.html?embed" title="Cinco filas de celdas: la lista 29, 10, 14, 37, 13 y el estado después de cada una de las cuatro pasadas de selección, con la parte ordenada en verde, los intercambiados en vino y el 14 en ámbar en la pasada 3; a la derecha, las comparaciones e intercambios de cada pasada." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="insercion" class="clip slide" data-start="20" data-duration="7.5" data-track-index="0" data-label="Inserción" data-frags="4">
+        <div class="frame" id="insercion-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">05 / 16</span>
+      <h1 class="claim" data-in="0" style="--i:0">Inserción toma el siguiente y lo mete en su lugar, como las cartas</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="4" src="figuras/insercion/insercion.html?embed" title="Cinco filas de celdas: la lista 29, 10, 14, 37, 13 y el estado después de tomar 10, 14, 37 y 13; el que entra en vino, los desplazados en ámbar y la parte ordenada en verde; a la derecha, cuántos desplazó cada uno: 1, 1, 0 y 3." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="codigo" class="clip slide" data-start="27.5" data-duration="6.5" data-track-index="0" data-label="La inserción en código" data-frags="3">
+        <div class="frame" id="codigo-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">06 / 16</span>
+      <h1 class="claim" data-in="0" style="--i:0">En código, el while desplaza los mayores y deja un hueco para el nuevo</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/codigo/codigo.html?embed" title="A la izquierda, la función insercion en Python con la línea que se ejecuta resaltada. A la derecha, la lista antes del último paso, 10, 14, 29, 37 y 13; después del while, con un hueco en la posición 1 y 14, 29 y 37 desplazados; y al final, con 13 en el hueco. Abajo, actual = 13 y j de 3 a 0." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="costos" class="clip slide" data-start="34" data-duration="6.5" data-track-index="0" data-label="Contar comparaciones" data-frags="3">
+        <div class="frame" id="costos-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">07 / 16</span>
+      <h1 class="claim" data-in="0" style="--i:0">Selección compara todo siempre; inserción compara menos si ya casi está ordenado</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/costos/costos.html?embed" title="Cuatro columnas de puntos, una por comparación: selección con la lista ordenada y con la invertida, 10 cada una; inserción con la lista ordenada, 4; e inserción con la invertida, 10. Abajo, la fórmula n(n − 1)/2." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="pizarra" class="clip slide" data-start="40.5" data-duration="8.5" data-track-index="0" data-label="Pizarra: n(n − 1)/2" data-frags="5">
+        <div class="frame" id="pizarra-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">08 / 16</span>
+      <h1 class="claim" data-in="0" style="--i:0">Las comparaciones se calculan con una sola fórmula: n(n − 1)/2</h1>
+      <table class="data matrix cmp" data-in="1" style="--i:1">
+        <tbody>
+          <tr><td>Fórmula</td><td><b>comparaciones = n(n − 1) / 2</b></td></tr>
+          <tr data-f="1"><td>Reemplazo</td><td>[5, 4, 3, 2, 1], n = 5: 5 · (5 − 1) / 2</td></tr>
+          <tr data-f="2"><td>Operación</td><td>5 · 4 = 20, y 20 / 2</td></tr>
+          <tr data-f="3"><td>Resultado</td><td class="good"><b>10 comparaciones</b>, las que contamos</td></tr>
+          <tr data-f="4"><td>Con n = 8 000</td><td>8 000 · 7 999 / 2 = 31 996 000</td></tr>
+          <tr data-f="5"><td>Tu turno</td><td>¿Cuántas comparaciones hace selección con [8, 3, 5, 1]? ¿Y cuántos intercambios?</td></tr>
+        </tbody>
+      </table>
+        </div>
+      </section>
+
+      <section id="medicion" class="clip slide" data-start="49" data-duration="6.5" data-track-index="0" data-label="Tiempos medidos" data-frags="3">
+        <div class="frame" id="medicion-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">09 / 16</span>
+      <h1 class="claim" data-in="0" style="--i:0">Medido: 8 veces más datos, unas 64 veces más tiempo</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/medicion/medicion.html?embed" title="Barras horizontales con los tiempos para 8 000 números. Selección: 2 581,2 ms ordenado, 2 694,1 ms aleatorio y 3 097,1 ms invertido. Inserción: 1,2 ms ordenado, 2 497,7 ms aleatorio y 4 592,1 ms invertido. Abajo, con 1 000 números selección tardaba 42,2 ms." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="estabilidad" class="clip slide" data-start="55.5" data-duration="6.5" data-track-index="0" data-label="Estabilidad" data-frags="3">
+        <div class="frame" id="estabilidad-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">10 / 16</span>
+      <h1 class="claim" data-in="0" style="--i:0">Inserción respeta el orden de los empates; selección puede romperlo</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/estabilidad/estabilidad.html?embed" title="Cuatro filas de nombres con su nota. Original: Deyvi 8, Paula 9, Félix 8, Aurora 7, Kevin 9. Ordenada con inserción: Aurora, Deyvi, Félix, Paula, Kevin. Ordenada con selección: Aurora, Félix, Deyvi, Paula, Kevin. Y la pasada 1 de selección, donde una flecha muestra el intercambio de Aurora con Deyvi." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="cuando" class="clip slide" data-start="62" data-duration="6.5" data-track-index="0" data-label="Cuándo usar cada uno" data-frags="3">
+        <div class="frame" id="cuando-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">11 / 16</span>
+      <h1 class="claim" data-in="0" style="--i:0">Selección si mover es caro; inserción si los datos llegan casi ordenados</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/cuando/cuando.html?embed" title="Una pregunta arriba: qué es caro, mover, comparar o perder el orden de los empates. Una flecha lleva a selección, con a lo sumo n − 1 intercambios y el ejemplo de 20 cajas con una montacargas. Otra flecha lleva a inserción, adaptativa, en línea y estable, con el ejemplo de los mensajes de un chat." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="comparacion" class="clip slide" data-start="68.5" data-duration="5.5" data-track-index="0" data-label="Comparación" data-frags="2">
+        <div class="frame" id="comparacion-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">12 / 16</span>
+      <h1 class="claim" data-in="0" style="--i:0">Los dos son O(n²), pero se diferencian en escrituras, empates y datos casi ordenados</h1>
+      <table class="data matrix cmp" data-in="1" style="--i:1">
+        <thead><tr><th>Algoritmo</th><th>Mejor caso</th><th>Peor caso</th><th>Escrituras</th><th>Estable</th><th>Adaptativo</th></tr></thead>
+        <tbody>
+          <tr data-f="1"><td>Selección</td><td class="bad">O(n²)</td><td class="bad">O(n²)</td><td class="good">a lo sumo n − 1 intercambios</td><td class="bad">no</td><td class="bad">no</td></tr>
+          <tr data-f="2"><td>Inserción</td><td class="good">O(n)</td><td class="bad">O(n²)</td><td class="bad">hasta n²/2 desplazamientos</td><td class="good">sí</td><td class="good">sí</td></tr>
+        </tbody>
+      </table>
+      <p class="lead dark-ink" style="font-size:30px;margin-top:32px" data-in="2" style="--i:2">Los dos ordenan en el mismo lugar, sin un arreglo extra.</p>
+        </div>
+      </section>
+
+      <section id="biblioteca" class="clip slide" data-start="74" data-duration="5.5" data-track-index="0" data-label="En la biblioteca del proyecto" data-frags="2">
+        <div class="frame" id="biblioteca-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">13 / 16</span>
+      <h1 class="claim" data-in="0" style="--i:0">En la PE, el grupo agrega los dos algoritmos a su biblioteca y los mide</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="2" src="figuras/biblioteca/biblioteca.html?embed" title="A la izquierda, ordenamiento.py con las funciones seleccion e insercion. A la derecha, la terminal con la salida de medir_ordenamiento.py: tiempos de selección e inserción con 1 000 a 8 000 números en tres casos, con las filas de 8 000 resaltadas, y el mensaje Guardado en resultados_ordenamiento.csv." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="predefensa" class="clip slide" data-start="79.5" data-duration="6.5" data-track-index="0" data-label="Predefensa" data-frags="3">
+        <div class="frame" id="predefensa-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">14 / 16</span>
+      <h1 class="claim" data-in="0" style="--i:0">En la predefensa, cada grupo muestra su biblioteca funcionando de la semana 1 a la 9</h1>
+      <iframe class="fig" data-in="1" style="--i:1" data-fig="3" src="figuras/predefensa/predefensa.html?embed" title="Una línea de tiempo con las semanas 1 a 4, 6, 7, 8 y 9 y la estructura de cada una; todas confluyen en la biblioteca del proyecto con sus pruebas pasando. Abajo, una barra de 7 minutos de presentación y 4 de preguntas. Una flecha de observaciones lleva a la entrega de la Fase II en la semana 10." loading="eager"></iframe>
+        </div>
+      </section>
+
+      <section id="actividades" class="clip slide" data-start="86" data-duration="6.5" data-track-index="0" data-label="Actividades" data-frags="3">
+        <div class="frame" id="actividades-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">15 / 16</span>
+      <h1 class="claim" data-in="0" style="--i:0">Tres actividades llevan los ordenamientos y la biblioteca a la predefensa</h1>
+      <table class="data matrix" data-in="1" style="--i:1">
+        <thead><tr><th>Actividad</th><th>Qué se hace con lo de hoy</th><th>Puntos</th></tr></thead>
+        <tbody>
+          <tr data-f="1"><td><b>PE-2.4</b>, grupal en clase</td><td>Agregar selección e inserción a la biblioteca, probar la estabilidad y medir con el script</td><td>2,25</td></tr>
+          <tr data-f="2"><td><b>GA-2.2</b>, en clase</td><td>Predefensa: 7 minutos de presentación y 4 de preguntas, con las pruebas en vivo</td><td>1</td></tr>
+          <tr data-f="3"><td><b>TA-2.4</b>, autónoma</td><td>Cuadro comparativo con tus propias mediciones y cinco conclusiones</td><td>2,25</td></tr>
+        </tbody>
+      </table>
+        </div>
+      </section>
+
+      <section id="cierre" class="clip slide dark" data-start="92.5" data-duration="3.5" data-track-index="0" data-label="Cierre" data-frags="0">
+        <div class="frame" id="cierre-frame">
+          <img class="logo" src="assets/logo-uide.png" alt="UIDE, Powered by Arizona State University" />
+          <span class="num">16 / 16</span>
+      <h1 class="claim xl" data-in="0" style="--i:0">El clic compara y mueve: hoy lo hicimos a mano y lo medimos</h1>
+      <p class="lead" data-in="1" style="--i:1">Selección e inserción cuestan O(n²); inserción gana con datos casi ordenados y respeta los empates.</p>
+      <p class="byline" data-in="2" style="--i:2">Fuentes: Karumanchi (2017) · Joyanes (2008) · Documentación de Python</p>
+        </div>
+      </section>
+    </div>
+    <script>
+      // Con el motor de HyperFrames (check, Studio) el registro ya existe.
+      // Al presentar, el reproductor mueve esta línea de tiempo directamente.
+      const engineHosted = Object.prototype.hasOwnProperty.call(window, "__timelines");
+      window.__timelines = window.__timelines || {};
+      if (!engineHosted) document.documentElement.classList.add("live");
+
+      // Las figuras incrustadas reenvían las flechas aquí: se les quita el foco y se entrega la tecla
+      // al documento donde el reproductor la escucha, para que las flechas siempre controlen el deck.
+      window.addEventListener("message", (ev) => {
+        const m = ev.data;
+        if (!m || m.type !== "deck-key") return;
+        let w = window;
+        for (;;) {
+          try { if (w.document.activeElement && w.document.activeElement !== w.document.body) w.document.activeElement.blur(); } catch (e) {}
+          if (w === w.parent) break;
+          w = w.parent;
+        }
+        try { w.focus(); w.document.dispatchEvent(new KeyboardEvent("keydown", { key: m.key, bubbles: true, cancelable: true })); } catch (e) {}
+      });
+
+      // El reproductor retrocede de diapositiva en diapositiva. Se reemplaza prev() del controlador para
+      // que teclado, botón y deslizamiento deshagan un avance a la vez: de un avance al anterior y,
+      // desde el primero, al último avance de la diapositiva previa.
+      (function installStepBack() {
+        let w = window, host = null;
+        for (;;) {
+          try { host = w.document.querySelector("hyperframes-slideshow"); } catch (e) {}
+          if (host || w === w.parent) break;
+          w = w.parent;
+        }
+        if (!host) return;
+        const patch = () => {
+          const c = host.controller;
+          if (!c) return false;
+          if (c.__stepBack) return true;
+          c.__stepBack = true;
+          const original = c.prev.bind(c);
+          c.prev = () => {
+            const f = c.frame;
+            if (c.stack.length > 1) return original();
+            if (f.fragmentIndex > 0) c.resumeSlide(f.slideIndex, f.fragmentIndex - 1);
+            else if (f.slideIndex > 0) {
+              const p = f.slideIndex - 1, n = c.show.slides[p].fragments.length;
+              c.resumeSlide(p, n > 0 ? n - 1 : -1);
+            }
+          };
+          return true;
+        };
+        setInterval(patch, 300);
+        patch();
+      })();
+
+      const ENTER = 2;
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 96 }, 0);
+
+      const figSyncs = [];
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      slides.forEach((slide, index) => {
+        const start = Number(slide.dataset.start);
+        const end = start + Number(slide.dataset.duration);
+        const frame = slide.querySelector(".frame");
+        tl.set(frame, { opacity: 1 }, start);
+        if (index < slides.length - 1) tl.set(frame, { opacity: 0 }, end);
+
+        slide.querySelectorAll("[data-in]").forEach((el) => {
+          const i = Number(el.dataset.in);
+          tl.fromTo(el, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, start + 0.12 + i * 0.07);
+        });
+        slide.querySelectorAll("[data-f]").forEach((el) => {
+          const hold = start + ENTER + Number(el.dataset.f);
+          tl.fromTo(el, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, hold - 0.6);
+        });
+        slide.querySelectorAll("iframe[data-fig]").forEach((el) => {
+          // La figura corre en su propio documento: en vivo anima sola hacia el estado pedido;
+          // con el motor (check, Studio) sigue la línea de tiempo cuadro a cuadro.
+          // El estado se calcula desde el tiempo de la línea de tiempo, así responde igual
+          // al avanzar, al retroceder y al saltar entre diapositivas.
+          const steps = Number(el.dataset.fig);
+          let sent = -1;
+          const wanted = () => {
+            const t = tl.time();
+            let u = 0;
+            for (let step = 1; step <= steps; step++) u += Math.min(1, Math.max(0, (t - (start + ENTER + step - 0.6)) / 0.6));
+            return engineHosted ? u / steps : Math.round(u) / steps;
+          };
+          const send = (force) => {
+            const value = wanted();
+            if (!el.contentWindow || (!force && value === sent)) return;
+            sent = value;
+            el.contentWindow.postMessage({ type: "fig", mode: engineHosted ? "set" : "go", value }, "*");
+          };
+          figSyncs.push(send);
+          el.addEventListener("load", () => send(true));
+        });
+        slide.querySelectorAll("[data-hl]").forEach((el) => {
+          const hold = start + ENTER + Number(el.dataset.hl);
+          tl.to(el, { backgroundColor: "#fbe3a6", color: "#5c3d00", duration: 0.4 }, hold - 0.5);
+        });
+      });
+
+      tl.eventCallback("onUpdate", () => figSyncs.forEach((sync) => sync()));
+      // En vivo el reproductor puede mover la línea de tiempo sin emitir eventos: se revisa en cada tic de GSAP.
+      if (!engineHosted) gsap.ticker.add(() => figSyncs.forEach((sync) => sync()));
+
+      window.__timelines["main"] = tl;
+    </script>
+    <script>
+      // Solo al presentar en vivo: en check, Studio o render la capa no existe.
+      if (document.documentElement.classList.contains("live")) {
+        const annotate = document.createElement("script");
+        annotate.src = "assets/annotate.js";
+        document.body.appendChild(annotate);
+      }
+    </script>
+  </body>
+</html>

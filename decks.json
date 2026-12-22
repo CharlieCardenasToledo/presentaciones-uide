@@ -87,6 +87,11 @@
         "n": 8,
         "slug": "esd-semana-08",
         "tema": "Tablas hash (Map y Set): función hash, colisiones, factor de carga y redimensionamiento"
+      },
+      {
+        "n": 9,
+        "slug": "esd-semana-09",
+        "tema": "Ordenamiento por selección e inserción, y predefensa del proyecto"
       }
     ]
   },
